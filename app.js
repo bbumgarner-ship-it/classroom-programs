@@ -13,7 +13,7 @@ for (const [index, button] of [...weekTabs.querySelectorAll("button")].entries()
   button.dataset.week = String(index + 1);
 }
 function weekLabel(week, heading = false) {
-  return week === 1 ? `Week one ${heading ? "·" : "—"} Clicker games` : week === 2 ? `Week 2 ${heading ? "·" : "—"} Tower defense` : `Week ${week}`;
+  return week === 1 ? `Week one ${heading ? "·" : "—"} Clicker games` : week === 2 ? `Week 2 ${heading ? "·" : "—"} Tower defense` : week === 3 ? `Week 3 ${heading ? "·" : "—"} Tycoon games` : `Week ${week}`;
 }
 function renderWeeks() {
   const available = new Set(games.filter(g => g.week > 0).map(g => g.week));
