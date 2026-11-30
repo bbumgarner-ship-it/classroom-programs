@@ -564,236 +564,236 @@
       "sha256": "682de8a7318942a6ff1a21a0693894474f25f9794f0a44bebf4186dca3dd5a6b"
     },
     {
-      "title": "Pixel Pizzeria",
-      "description": "Turn an inherited microwave pizza counter into a neighborhood institution.",
+      "title": "Work at a Pizza Place",
+      "description": "Cook, customize your shop, drive deliveries, and keep collision fines from eating the profits.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-pixel-pizzeria",
-      "path": "game-ty-pixel-pizzeria-v1.html",
-      "version": 1,
+      "path": "game-ty-pixel-pizzeria-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Oddball Café",
-      "description": "Serve curious customers and fill your Mansion Funds jar.",
+      "description": "Make timed drinks and pastries, handle the afternoon rush and run a café that can fund a mansion.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-oddball-cafe",
-      "path": "game-ty-oddball-cafe-v1.html",
-      "version": 1,
+      "path": "game-ty-oddball-cafe-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Esports Tycoon",
-      "description": "Start in a spare room and build a tournament-ready gaming team.",
+      "description": "Build out ten gaming stations while balancing energy, hardware upgrades and electricity bills.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-esports-tycoon",
-      "path": "game-ty-esports-tycoon-v1.html",
-      "version": 1,
+      "path": "game-ty-esports-tycoon-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
-      "title": "Zoo Tycoon",
-      "description": "Build a bigger zoo without letting your animals go hungry or the pens get dirty.",
+      "title": "Zone Zoo",
+      "description": "Clean pens and care for animals, then earn enough to add new species and more space.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-zoo-tycoon",
-      "path": "game-ty-zoo-tycoon-v1.html",
-      "version": 1,
+      "path": "game-ty-zoo-tycoon-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Theme Park Tycoon",
-      "description": "Turn an empty lot into the park everyone wants to visit.",
+      "description": "Explore your park from behind your avatar, build rides and staff them, and grow through visitor quests.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-theme-park-tycoon",
-      "path": "game-ty-theme-park-tycoon-v1.html",
-      "version": 1,
+      "path": "game-ty-theme-park-tycoon-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Bread Factory 2.2.2.1",
-      "description": "Inspect every loaf and build a five-star bread empire.",
+      "description": "Inspect loaves under a magnifier, pull mold off the conveyor, and balance speed, quality and upgrades.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-bread-factory",
-      "path": "game-ty-bread-factory-v1.html",
-      "version": 1,
+      "path": "game-ty-bread-factory-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "E-Bike Tycoon",
-      "description": "Build a garage full of bikes and send your best rides out on demo runs.",
+      "description": "Equip bikes, display them in paid slots, and collect their earnings as the garage grows.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-e-bike-tycoon",
-      "path": "game-ty-e-bike-tycoon-v1.html",
-      "version": 1,
+      "path": "game-ty-e-bike-tycoon-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Burger Shop",
-      "description": "Keep the grill and register moving as your burger shop gets bigger.",
+      "description": "Time the grill, ring up burgers and assign helpers. Optional two-player controls share a keyboard.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-burger-shop",
-      "path": "game-ty-burger-shop-v1.html",
-      "version": 1,
+      "path": "game-ty-burger-shop-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Lobby Rebuild",
-      "description": "Step on the green cash pad and restore a deserted game lobby.",
+      "description": "Step onto the green cash pad, spend on blue build pads, and bring the deserted lobby back piece by piece.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-lobby-rebuild",
-      "path": "game-ty-lobby-rebuild-v1.html",
-      "version": 1,
+      "path": "game-ty-lobby-rebuild-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "President Tycoon",
-      "description": "Balance public approval and the federal budget while deciding which bills become law.",
+      "description": "Fund or veto bills, track public reaction and explain your decisions while managing two budgets.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-president-tycoon",
-      "path": "game-ty-president-tycoon-v1.html",
-      "version": 1,
+      "path": "game-ty-president-tycoon-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
-      "title": "Supermarket Tycoon",
-      "description": "Stock your first shelf, hire a cashier, and turn a small shop into a superstore.",
+      "title": "Grocery Store Tycoon",
+      "description": "Order stock, fill shelves and run the register, then expand the store with staff and advertising.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-supermarket-tycoon",
-      "path": "game-ty-supermarket-tycoon-v1.html",
-      "version": 1,
+      "path": "game-ty-supermarket-tycoon-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Kitten Rescue Clinic",
-      "description": "Check in rescued kittens, help them recover, and find them adoptive homes.",
+      "description": "Check in, care for and adopt out kittens, then reinvest in room for more patients.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-kitten-rescue",
-      "path": "game-ty-kitten-rescue-v1.html",
-      "version": 1,
+      "path": "game-ty-kitten-rescue-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
-      "title": "Cryptid Sightings",
-      "description": "Film a fictional creature, get back to your base, and use your clips to upgrade the operation.",
+      "title": "Verity Sightings",
+      "description": "Release a Verity, get it on camera and survive the chase to post footage and expand your house.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-cryptid-sightings",
-      "path": "game-ty-cryptid-sightings-v1.html",
-      "version": 1,
+      "path": "game-ty-cryptid-sightings-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "High Rise",
-      "description": "Buy stock, hire more workers, and move your growing business into bigger buildings.",
+      "description": "Grow a cardboard stand into a skyline by choosing between worker and building upgrades.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-high-rise",
-      "path": "game-ty-high-rise-v1.html",
-      "version": 1,
+      "path": "game-ty-high-rise-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Grocery Closing Shift",
-      "description": "Restock the aisles and guide shoppers before closing time. Seven shifts get progressively more hectic.",
+      "description": "Navigate a first-person store after hours, restock aisles and escort or evade demanding customers.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-grocery-closing-shift",
-      "path": "game-ty-grocery-closing-shift-v1.html",
-      "version": 1,
+      "path": "game-ty-grocery-closing-shift-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
       "title": "Striker Draft",
-      "description": "Draft a roster, take shots, and climb the league table with your upgraded squad.",
+      "description": "Draft a soccer roster, play matches with the team you built, and challenge increasingly tough opponents.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-striker-draft",
-      "path": "game-ty-striker-draft-v1.html",
-      "version": 1,
+      "path": "game-ty-striker-draft-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
-      "title": "Stadium Soccer",
-      "description": "Fill the stands, score goals, and build a squad rated 99 overall.",
+      "title": "Soccer Tycoon",
+      "description": "Earn through on-field goals, strengthen your roster and build toward a 99-rated squad.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-stadium-soccer",
-      "path": "game-ty-stadium-soccer-v1.html",
-      "version": 1,
+      "path": "game-ty-stadium-soccer-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     },
     {
-      "title": "Pirate Token Empire",
-      "description": "Hunt for a rare token from your gaming room while staying on top of sleep, chores, and homework.",
+      "title": "The Pirate Token Empire",
+      "description": "Open chests, earn through chores and customize your gaming room while hunting for a token.",
       "tags": [
         "tycoon",
         "management"
       ],
       "id": "week3-pirate-token-empire",
-      "path": "game-ty-pirate-token-empire-v1.html",
-      "version": 1,
+      "path": "game-ty-pirate-token-empire-v2.html",
+      "version": 2,
       "generator": "ASSISTANT",
       "week": 3
     }

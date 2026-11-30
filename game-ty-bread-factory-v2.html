@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bread Factory 2.2.2.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b2429;color:#f8efe0;font:16px system-ui}main{max-width:1050px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}h1{margin:0;text-transform:uppercase;letter-spacing:.045em}small{color:#d6c6ad}.tag{letter-spacing:.18em;color:#ffc978;font-weight:750}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pill,aside{background:#303c41;border:1px solid #435158;border-radius:10px;padding:10px 15px}.pill b{color:#ffcb80}.floor{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:#26353a;border:2px solid #586867;border-radius:9px;overflow:hidden}.tile{position:relative;min-height:83px;aspect-ratio:1.42;border:1px solid #46585b;background:#31434a;color:#fff;padding:4px;margin:0;border-radius:0;font-size:12px}.tile.clear{background:#384b4d}.tile.belt{background:repeating-linear-gradient(90deg,#242e33 0 9px,#455054 9px 11px);border-block:5px solid #687777}.tile.station{background:#665444;border:1px dashed #ffe0ac}.tile.player{box-shadow:inset 0 0 0 2px #ffdd8d}.tile .loaf{border-radius:60% 65% 30% 30%;display:inline-block;background:#efad64;color:#422519;padding:6px 8px;font-weight:bold}.tile .flag{background:#d45b4b;color:#fff}.operator{position:absolute;bottom:4px;right:5px;color:#fff;background:linear-gradient(#af382e 55%,#204f88 55%);border-radius:8px 8px 3px 3px;padding:3px 5px;font-size:10px}.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}button{background:#ffd387;color:#2a2118;padding:9px 12px;border:1px solid #b99a61;border-radius:7px;font-weight:720;cursor:pointer}button:hover{filter:brightness(1.1)}button:focus-visible{outline:3px solid #fff}button.alt{background:#45545a;color:#fff;border-color:#738288}#notice{min-height:44px;margin-top:8px}dialog{width:min(90vw,470px);background:#27363c;border:2px solid #ffcd7d;border-radius:16px;color:white;padding:24px;box-shadow:0 24px 80px #000b}dialog::backdrop{background:#111c}dialog h2{margin:0 0 8px}.loafclose{height:145px;border-radius:50% 49% 26% 28%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 36% 36%,#ffe5ae,#d49149 77%);border:9px solid #995a31;margin:12px auto;max-width:285px}.speck{position:absolute;border-radius:50%;width:5px;height:4px;background:#9452247d}.speck.mold{background:#267039;box-shadow:0 0 4px #c4d377;width:10px;height:7px}.shop-row{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid #52646b;padding:8px 0}.shop-row small{display:block}#intro{margin:8px 0 13px}.warn{color:#ffc6a9}@media(max-width:590px){main{padding:9px}.tile{min-height:53px;font-size:9px}.tile .loaf{padding:3px}.operator{font-size:8px}}
+.welcome{position:relative;overflow:hidden;padding:28px;background:repeating-radial-gradient(ellipse at 81% 77%,#ae7432 0 9px,#764823 10px 12px,#d7a15c 13px 23px,#ac783e 24px 26px);border:2px solid #8e734a;border-radius:12px}.welcome[hidden]{display:none}.welcome article{background:#24241ae8;max-width:430px;border-radius:9px;padding:15px}.welcome h2{margin:0}.shop-hero{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;background:repeating-linear-gradient(135deg,#715137 0 12px,#785639 12px 24px);padding:10px;border:1px solid #a4845e;border-radius:8px}.shop-hero svg{width:100%;height:auto}.shop-hero h2{margin:0}</style>
+<main><header><div><div class="tag">QUALITY CONTROL / LINE 01</div><h1>Bread Factory</h1><small>Machine 2.2.2.1 • Quality-control floor</small></div><button class="alt" id="pause">Pause</button></header>
+<div class="stats" id="stats"></div><div class="welcome" id="welcome"><article><h2>Start on the factory floor</h2><p>One line, one magnifier, one star. Keep bad loaves out of the packing station and work toward a bread empire.</p></article></div><div id="intro">Walk with <b>arrows or WASD</b> (or tap an adjacent square). Use <b>Space</b> next to a loaf, the bin, or the office PC. The belt keeps moving while you inspect.</div>
+<div id="floor" class="floor" aria-label="Factory floor"></div><div class="controls"><button id="start">Start line</button><button id="act">Interact [Space]</button><button class="alt" id="inspectHelp">How to play</button><button class="alt" id="music">Play music</button><button class="alt" id="save">Save / Return code</button><button class="alt" id="settings">Balance settings</button></div><div id="notice" role="status">Start the line when you’re ready. Your first shift begins with white bread. Keep mold out of packing and check the Office PC to expand.</div></main>
+<dialog id="modal"><div id="inside"></div></dialog>
+<script>
+const $=q=>document.querySelector(q), W=8,H=5, BELT=2,BIN=[1,0],PC=[4,0];
+let cash=0,rating=1,tick=0,phase=0,breads=[],p=[3,1],carry=null,zoom=null,live=false,pause=false,lost=false,mode='',notice='',rank=0,speed=0,hands=0,statue=false,recipe=0,packed=0,discarded=0,bad=0,serial=0,denied=0,stack=0,clock=0,code='';
+const types=['White','Sugar','Milk','Baguette'];const pay=[20,40,60,80];
+const defaults={mold:18,added:8,reduce:14,debit:20,breadstar:8,lossstar:.40,faster:.65,bonus:30,rainbow:8};
+const recipeCosts=[0,120,325,750], recipeMold=[0,-5,4,11];
+let unlocked=0,production=0,revenue=0,rule={...defaults},audio=null,music=false,song=0,selected='';const cap=100000000000000;
+const options=[['mold','Starting mold chance (%)'],['added','Extra mold chance per faster motor (%)'],['reduce','Mold chance removed by statue (%)'],['debit','Money lost if mold reaches packing'],['breadstar','Clean loaves needed per star'],['lossstar','Stars lost per moldy sale'],['faster','Seconds shaved off spawn per faster motor'],['bonus','Added payout per revenue upgrade'],['rainbow','Rainbow loaf chance after rebirth (%)']];const inRange=(x,y)=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<=1;
+const stars=()=>Math.max(0,Math.min(5,Math.ceil(rating)));
+function msg(s){notice=s;$('#notice').textContent=s}
+function close(){mode='';zoom=null;if($('#modal').open)$('#modal').close()}
+function show(m,html){mode=m;$('#inside').innerHTML=html;if(!$('#modal').open)$('#modal').showModal()}
+function reset(first=false){close();cash=0;rating=1;tick=phase=clock=0;nextSpawn=1;breads=[];p=[3,1];carry=null;speed=hands=unlocked=recipe=packed=discarded=bad=serial=denied=stack=clock=0;statue=false;production=revenue=0;lost=false;pause=false;live=!first;msg('A new line. Inspect the loaf before it reaches packing.');draw()}
+function move(dx,dy){if(lost||pause||mode)return;let x=p[0]+dx,y=p[1]+dy;if(x>=0&&x<W&&y>=0&&y<H&&y!==BELT){p=[x,y];draw()}}
+function draw(){
+ $('#stats').innerHTML=[['Cash','$'+cash.toLocaleString()],['Rating','★'.repeat(stars())+'☆'.repeat(5-stars())],['Packed',packed],['Waste / recalls',discarded+' / '+bad],['Crew',hands],['Empire rank',rank],['Recipe',types[recipe]],['Next loaf',live?Math.ceil(Math.max(0,nextSpawn-clock)/4)+'s':'Ready']].map(([n,v])=>'<div class="pill">'+n+' <b>'+v+'</b></div>').join('');
+ $('#pause').textContent=pause?'Resume':'Pause';$('#start').hidden=live||lost;$('#welcome').hidden=live||lost;
+ let out='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const st=(x===BIN[0]&&y===BIN[1])?'Waste bin':(x===PC[0]&&y===PC[1])?'Office PC':'',line=y===BELT,b=line&&breads.find(o=>o.x===x),me=x===p[0]&&y===p[1];
+ let t=st||(line&&x===0?'⚙ Oven':line&&x===7?'↪ Pack':'');
+ if(b)t='<span class="loaf '+(b.flag?'flag':'')+'">'+(b.flag?'⚠ ':b.look?'✓ ':'')+b.type+'</span>';
+ if(me)t+='<span class="operator">'+(carry?'YOU 🍞':'YOU')+'</span>';
+ out+='<button class="tile '+(line?'belt':st?'station':'clear')+(me?' player':'')+'" aria-label="'+(b?b.type+' loaf':st||'Floor square '+(x+1)+', '+(y+1))+'" data-x="'+x+'" data-y="'+y+'">'+t+'</button>'}
+ $('#floor').innerHTML=out;
+}
+let nextSpawn=1;
+function spawn(){
+ let n=++serial;
+ const probability=Math.min(100,Math.max(0,rule.mold+speed*rule.added+recipeMold[recipe]-(statue?rule.reduce:0)));
+ const mold=n<=2?false:n===3?true:Math.random()*100<probability;
+ const rainbow=rank>0&&Math.random()*100<rule.rainbow;
+ return {id:n,x:0,mold,type:rainbow?'Rainbow':types[recipe],value:rainbow?100:pay[recipe],look:false,flag:false}
+}
+function step(){
+ if(!live||pause||lost)return;
+ ++clock;
+ if(clock%8===0){for(const b of breads)b.x++;let sold=breads.filter(b=>b.x>=W);breads=breads.filter(b=>b.x<W);
+ for(const b of sold){if(b.mold){
+  cash=Math.max(0,cash-rule.debit);
+  rating=Math.max(0,+(rating-rule.lossstar).toFixed(3));
+  bad++;stack=0;msg('Recall! A moldy loaf reached packing. Lost $'+rule.debit+' and some reputation.');
+ }else{
+  const payment=b.value+rule.bonus*revenue;
+  cash=Math.min(cap,cash+payment);packed++;stack++;
+  rating=Math.min(5,+(rating+(b.checked?1.2:1)/rule.breadstar).toFixed(4));
+  msg('Packed '+b.type+' for $'+payment+(b.look?' with a quality check.':'.'));
+ }}
+ if(hands){const scanAt=Math.max(1,6-hands);let scan=breads.filter(b=>!b.look&&b.x>=scanAt).slice(0,hands);scan.forEach(b=>{b.look=true;b.flag=b.mold;});if(scan.some(b=>b.mold))msg('Inspector flagged mold. Get it off the belt!');}}
+ const interval=Math.round(4*Math.max(.5,4-speed*rule.faster));
+ if(clock>=nextSpawn && !breads.some(b=>b.x===0)){breads.push(spawn());nextSpawn=clock+interval;draw();}
+ if(rating<=0){lost=true;live=false;show('over','<h2>The factory failed inspection</h2><p>You reached zero stars.</p><button data-do="reset">Open a new line</button>')}
+ if(mode==='inspect'&&zoom&&!breads.includes(zoom)){close();msg('That loaf reached packing while you were looking.');}
+ if(clock%4===0)draw();
+ if(music&&clock%2===0)tone();
+}
+function inspect(b){if(!b)return;zoom=b;b.look=true;b.checked=true;let bits='';for(let j=0;j<21;j++){const left=8+((j*37+b.id*13)%82),top=13+((j*47+b.id*17)%71);bits+='<i class="speck '+(b.mold&&(j===5||j===12)?'mold':'')+'" style="left:'+left+'%;top:'+top+'%"></i>'}
+ show('inspect','<h2>'+b.type+' loaf · Magnifier</h2><div class="loafclose" aria-label="'+(b.mold?'Green patches among the brown spots':'Brown toast marks only')+'">'+bits+'</div><p>Brown toast marks are harmless. Green patches mean mold.</p><button data-do="pass">Pass [Space]</button> <button class="alt" data-do="pull">Pull from line [3847]</button>');draw()}
+function pull(){if(!zoom||carry)return msg('You can only carry one loaf. Use the waste bin first.');carry=zoom;breads=breads.filter(b=>b!==zoom);close();draw();msg('Carry the loaf to the waste bin. Space to discard.')}
+function issues(){return [['Faster motor',20*1.1**speed,'Buy up to three. Faster output and higher mold risk.',speed<3,()=>speed++],['Hire inspector',50,'Flags mold; more crew checks it earlier. You still pull it. Up to 15.',hands<15,()=>hands++],['Bread statue',70,'Lowers mold odds.',!statue,()=>statue=true],['Revenue upgrade',40*1.1**revenue,'Repeatable; adds $'+rule.bonus+' to every clean loaf.',true,()=>revenue++],['Bread Empire',25000,'Requires ★★★★★. Start over with rainbow loaves unlocked.',stars()===5,()=>{rank++;reset()}]]}
+function shop(){show('shop','<div class="shop-hero"><svg viewBox="0 0 100 67" aria-label="Sliced loaves on a board"><path fill="#c19767" d="M4 47l77-11 16 18-73 12z"/><path fill="#a56339" d="M13 19C16 2 54 3 65 12l11 22-60 11z"/><path fill="#d98b49" d="M13 20c4-14 33-15 42-11l9 6-41 16z"/><path fill="#f5d7a0" d="M46 30c6-12 19-13 27-4l9 14-30 10z"/><path fill="#eabb80" d="M58 38c6-12 20-13 28-4l9 13-30 11z"/><path fill="#f3d6a1" d="M65 39c6-7 15-9 19-2l8 9-24 10z"/></svg><div><h2>Office PC</h2><small>The upgrade shop · line still running</small></div></div><p>Cash: $'+cash.toLocaleString()+'. The line runs while you shop.</p>'+issues().map(([n,c,h,ok],i)=>'<div class="shop-row"><div><b>'+n+'</b><small>'+h+'</small></div><button data-do="buy'+i+'">'+(ok?'$'+money(c):i===4?'Need 5 stars':'Unavailable')+'</button></div>').join('')+'<h3>Recipe rack</h3><p>Different doughs sell for different prices. Sugar dough is forgiving; milk and baguette require closer inspection.</p>'+types.map((t,i)=>'<div class="shop-row"><div><b>'+t+'</b><small>Sells for $'+pay[i]+'</small></div><button data-do="recipe'+i+'">'+(i<=unlocked?(recipe===i?'In production':'Select'):i===unlocked+1?'Unlock $'+recipeCosts[i]:'Locked')+'</button></div>').join('')+'<p><button class="alt" data-do="close">Back to floor</button></p>')}
+function recipeBuy(i){
+ if(i<0||i>=types.length)return;
+ if(i>unlocked+1)return msg('Unlock the earlier recipe first.');
+ if(i>unlocked){if(cash<recipeCosts[i]){deny('need $'+money(recipeCosts[i]-cash)+' more.');return;}cash-=recipeCosts[i];unlocked=i;}
+ recipe=i;shop();draw();msg(types[i]+' dough selected. Bread already on the belt is unchanged.');
+}
+function deny(why){
+ denied++;
+ if(denied%5===0){
+ pause=true;show('warning','<svg viewBox="0 0 210 106" role="img" aria-label="A cartoon loaf with red eyes" style="width:100%;max-height:105px"><path d="M22 48C25 3 185 3 188 48L181 94H29Z" fill="#b16632" stroke="#f9b27a" stroke-width="4"/><path d="M57 40l31 10m65-10-31 10" stroke="#e14247" stroke-width="11" stroke-linecap="round"/><path d="M65 69q40 34 79 0" stroke="#341b15" stroke-width="6" fill="none"/></svg><h2>The bread disapproves.</h2><p>No money was spent. Rejoin the line to keep baking.</p><button data-do="rejoin">Rejoin the factory</button>');
+ }else{shop();$('#inside').insertAdjacentHTML('afterbegin','<p class="warn" role="alert">Purchase blocked: '+why+'</p>');}
+}
+function buy(i){const [n,c,h,ok,run]=issues()[i];if(!ok||cash<c){deny(!ok?'requirement not met.':'need $'+money(c-cash)+' more.');return;}cash=+(cash-c).toFixed(2);run();if(i!==4)shop();draw();msg(n+' purchased.')}
+function act(){if(lost||pause)return;if(mode==='inspect'){close();return}if(mode)return;if(inRange(...BIN)&&carry){carry=null;discarded++;draw();msg('Discarded. The packing line is clear.');return}if(inRange(...PC)){shop();return}let b=breads.find(b=>inRange(b.x,BELT));if(b)inspect(b);else msg('Stand beside a loaf, the office PC or the waste bin.')}
+$('#floor').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=+b.dataset.x,y=+b.dataset.y;if(!inRange(x,y))return;if(y===BELT||((x===BIN[0]&&y===BIN[1])||(x===PC[0]&&y===PC[1])))act();else move(x-p[0],y-p[1])});
+$('#inside').addEventListener('click',e=>{const v=e.target.dataset.do;if(!v)return;if(v==='pull')pull();else if(v==='reset')reset();else if(v==='shop')shop();else if(v==='rejoin'){pause=false;shop();draw()}else if(v==='rules')applyRules();else if(v==='load')restore();else if(v.startsWith('buy'))buy(+v.slice(3));else if(v.startsWith('recipe'))recipeBuy(+v.slice(6));else close()});
+$('#modal').addEventListener('cancel',e=>{e.preventDefault();close()});$('#start').onclick=()=>reset();$('#act').onclick=act;$('#pause').onclick=()=>{pause=!pause;draw();msg(pause?'Line paused.':'Line running.')};$('#inspectHelp').onclick=()=>show('help','<h2>Run the line</h2><p>Move to the square above or below a loaf. Space opens the magnifier; leave good loaves on the belt. Pull moldy ones with 3-8-4-7 and carry them to the waste bin. At the computer, trade throughput against more mold, or hire someone to flag it.</p><p>Five stars and $25,000 unlock Bread Empire, a fresh run with rare $100 rainbow loaves.</p><button data-do="close">Back to floor</button>');
+document.addEventListener('keydown',e=>{if(e.repeat||['TEXTAREA','INPUT'].includes(e.target.tagName))return;let k=e.key.toLowerCase(),m={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]}[k];if(m){e.preventDefault();move(...m)}else if(k===' '){e.preventDefault();act()}else if(mode==='inspect'){code=(code+k).slice(-4);if(code==='3847'){code='';pull()}}});
+function money(v){return (+v.toFixed(2)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function openRules(){show('rules','<h2>Balance settings</h2><p>These settings fill in tuning details the workbook leaves open. Clear a field to use the release balance again.</p>'+options.map(([k,label])=>'<label style="display:block;margin:6px 0">'+label+' <input type="number" min="0" '+(k==='breadstar'?'min="1" ':'')+'id="rule-'+k+'" value="'+(rule[k]??'')+'"></label>').join('')+'<button data-do="rules">Use test settings</button> <button data-do="close">Close</button>')}
+function applyRules(){
+ const next={...defaults}; for(const [k] of options){const x=$('#rule-'+k);if(x.value==='')continue;let n=Number(x.value);if(!Number.isFinite(n)||n<0||(['mold','reduce','added','rainbow'].includes(k)&&n>100)||(k==='breadstar'&&(!Number.isInteger(n)||n<1))||(k==='faster'&&(n<=0||n>1))||(k==='lossstar'&&n>5)){msg('Invalid setting: '+k);return;}next[k]=n;}rule=next;close();draw();msg('Factory balance settings applied.');
+}
+function saveCode(){
+ const value=btoa(JSON.stringify({cash,rating,packed,bad,discarded,rank,speed,revenue,hands,statue,recipe,unlocked,rule}));
+ show('save','<h2>Save / Return code</h2><p>Copy this local progress code to save. Return here and paste the code to load. The line restarts empty.</p><textarea id="savecode" rows="4" style="width:100%;overflow-wrap:anywhere"></textarea><button data-do="load">Load pasted code</button> <button data-do="close">Close</button>');$('#savecode').value=value;
+}
+function restore(){try{const a=JSON.parse(atob($('#savecode').value.trim()));for(const key of ['cash','rating','packed','bad','discarded','rank','speed','revenue','hands','recipe'])if(!Number.isFinite(a[key])||a[key]<0)throw Error();if(a.cash>cap||a.rating>5||a.speed>3||a.hands>15||a.recipe>=types.length)throw Error();reset();({cash,rating,packed,bad,discarded,rank,speed,revenue,hands,statue,recipe}=a);unlocked=Number.isInteger(a.unlocked)?Math.max(recipe,Math.min(3,a.unlocked)):recipe;rule={...defaults,...Object.fromEntries(options.filter(([k])=>typeof a.rule?.[k]==='number'&&Number.isFinite(a.rule[k])).map(([k])=>[k,a.rule[k]]))};draw();msg('Factory progress loaded.');}catch {$('#inside').insertAdjacentHTML('afterbegin','<p role="alert" class="warn">That’s not a valid return code.</p>')}}
+function tone(){if(!audio)return;const notes=[220,261.63,293.66,261.63,196,220,174.61,196],n=audio.currentTime;const o=audio.createOscillator(),v=audio.createGain();o.type='triangle';o.frequency.value=notes[song++%notes.length];v.gain.setValueAtTime(.035,n);v.gain.exponentialRampToValueAtTime(.001,n+.32);o.connect(v).connect(audio.destination);o.start(n);o.stop(n+.35)}
+$('#settings').onclick=openRules;$('#save').onclick=saveCode;$('#music').onclick=async()=>{music=!music;if(music){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();tone()}catch{music=false;}}$('#music').textContent=music?'Pause music':'Play music';};
+setInterval(step,250);draw();
+</script></html>

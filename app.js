@@ -86,7 +86,19 @@ function render() {
     standalone.title = "Standalone play supports browser saves and dialogs when the game provides them.";
     standalone.rel = "noopener noreferrer";
     standalone.style.cssText = "display:block;margin-top:12px;font-size:.82rem;color:inherit;text-decoration:underline;text-underline-offset:3px";
-    body.append(tags, button, standalone);
+    // Week 3 rebuilds use full pages so local save, code export and dialogs work.
+    if (game.week === 3 && game.version >= 2) {
+      const direct = text("a", "", "play");
+      direct.href = standaloneURL.href;
+      direct.target = "_blank";
+      direct.rel = "noopener noreferrer";
+      direct.title = "Opens a new tab to support saves and dialogs.";
+      direct.style.cssText = "border-radius:8px;padding:12px 18px;background:var(--lime);color:var(--bg);font-size:13px;font-weight:750;text-decoration:none";
+      direct.append(text("span","Play game"),text("span","↗"));
+      body.append(tags, direct);
+    } else {
+      body.append(tags, button, standalone);
+    }
     card.append(art, body);
     list.append(card);
   }

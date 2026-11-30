@@ -1,0 +1,106 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Theme Park Tycoon</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#e7eef6;color:#183048;font:16px system-ui}header,main{max-width:1000px;margin:auto;padding:18px}header{display:flex;align-items:center;flex-wrap:wrap;gap:18px}h1{margin:0 auto 0 0;font-size:clamp(1.7rem,4vw,3rem);color:#114557}.board{position:relative;background:linear-gradient(#a5d3f5,#d4edf9);border:3px solid #f6ffff;border-radius:12px;overflow:hidden;box-shadow:0 10px 28px #214c5e44}canvas{display:block;width:100%;touch-action:none}.actions{position:absolute;bottom:10px;left:10px;display:flex;gap:8px}.walk{display:flex;gap:4px;position:absolute;right:10px;top:10px}.walk button{padding:5px 9px;touch-action:none}.panel{position:absolute;bottom:56px;left:10px;background:#f7ffffec;padding:12px;border-radius:10px;max-width:85%;box-shadow:0 4px 15px #02274555}.panel[hidden]{display:none}button{background:#075767;color:white;border:0;padding:9px 14px;border-radius:8px;font:inherit;cursor:pointer}button:hover{background:#0b728b}button:disabled{background:#566a74;cursor:default}.note{min-height:1.25em;color:#a7182e;font-weight:700}.chip{background:#fff;border-radius:24px;padding:8px 14px;font-weight:650}dialog{border:0;border-radius:16px;max-width:440px;padding:28px}dialog::backdrop{background:#15344fb0}#help{font-size:.94rem}</style>
+<header><h1>Theme Park Tycoon</h1><span class=chip id=cash></span><span class=chip id=visitors></span><button id=quest></button><button id=sound aria-pressed=false>Ride sound off</button><button id=save>Save</button></header><main><div class=board><canvas id=park width=960 height=520 aria-label="Third-person perspective theme park. Walk with WASD or arrow keys."></canvas><div class=panel id=panel hidden></div><div class=actions><button data-menu=build>Build</button><button data-menu=decor>Decorations</button><button data-menu=staff>Hire staff</button><button id=tutorial>Tutorial</button></div><div class=walk><button id=interact>Interact</button><button aria-label="Walk left" data-walk=a>←</button><button aria-label="Walk forward" data-walk=w>↑</button><button aria-label="Walk back" data-walk=s>↓</button><button aria-label="Walk right" data-walk=d>→</button></div></div><p class=note id=note role=status></p><p id=help>Walk with WASD or arrow keys. Then choose a layout tool and click a tile. Esc returns to walking. Visitors buy admission and snacks; rides, decor and staff bring in business. Find a visitor and press E to start unlocking more rides.</p></main><dialog id=guide><h2>Welcome to your park</h2><p>Walk with WASD or the arrow keys, or use the on-screen walk arrows. Visitors enter automatically. Open Build or Decorations and place an item on open grass. Use Remove if it is in the wrong spot. Open Hire staff to see the planned park roles.</p><p>The shop also shows the park upgrade. Find a visitor, walk close and press E or Interact to complete the first quest. Tickets earn income, and a staffed food kiosk earns additional revenue.</p><button id=close>Skip / start</button></dialog>
+<script>
+const c=document.getElementById('park'),ctx=c.getContext('2d'),$=x=>document.getElementById(x),map=()=>({'1,2':'ride','4,3':'ride','7,2':'food'});
+let s={cash:5000,tiles:map(),upgrades:0,level:1,staff:{cleaner:1,ride:1,food:0},quest:{claimed:0},land:false},vis=[],count=0,tool=null,hover=null,mode='',start=performance.now();
+try{const o=JSON.parse(localStorage.getItem('park-tycoon-v3'));if(o&&o.tiles&&Number.isFinite(o.cash))s=o}catch{}
+const avatar={x:4.4,z:6.65},cam={x:4.4,z:12.45},keys=new Set(),F=610,HORIZ=130,HEIGHT=3.35;
+let prev=performance.now();
+const tell=t=>$('note').textContent=t, inPark=(i,j)=>i>=0&&j>=0&&i<(s.land?12:9)&&j<7;
+function project(x,y,z){const d=cam.z-z;return d>.15?[480+(x-cam.x)*F/d,HORIZ+(HEIGHT-y)*F/d]:null}
+function poly(a,col){if(a.some(x=>!x))return;ctx.beginPath();a.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+function dot(x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+function title(x,y,t,col){ctx.font='bold 15px system-ui';ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(t,x,y)}
+function tile(i,j,col){poly([project(i,0,j),project(i+1,0,j),project(i+1,0,j+1),project(i,0,j+1)],col)}
+function box(x,z,w,d,y,h,pal){
+ const po=(u,v,a)=>project(x+u*w,y+a*h,z+v*d);
+ poly([po(0,0,1),po(1,0,1),po(1,1,1),po(0,1,1)],pal[0]);
+ poly([po(0,0,0),po(0,1,0),po(0,1,1),po(0,0,1)],pal[1]);
+ poly([po(1,0,0),po(1,1,0),po(1,1,1),po(1,0,1)],pal[1]);
+ poly([po(0,1,0),po(1,1,0),po(1,1,1),po(0,1,1)],pal[2]);
+}
+function ellipse(x,z,rx,rz,color){
+ const a=[];for(let i=0;i<16;i++){const t=i*Math.PI/8;a.push(project(x+Math.cos(t)*rx,.01,z+Math.sin(t)*rz))}poly(a,color);
+}
+function ride(x,z,t){
+ ellipse(x,z,.44,.42,'#467d57');box(x-.37,z-.27,.74,.55,0,.13,['#f9cf70','#9c7058','#ca9654']);
+ box(x-.07,z-.07,.14,.14,.12,1.06,['#c7ffe9','#196b6c','#228580']);
+ const a=project(x,1.27,z),v=project(x+.55,1.27,z);if(!a||!v)return;
+ const [ax,ay]=a,r=Math.abs(v[0]-ax);dot(ax,ay,r,'#114b65');dot(ax,ay,r*.91,'#f9e7a2');for(let i=0;i<8;i++){const q=t*.001+i*Math.PI/4,px=ax+Math.cos(q)*r*.87,py=ay+Math.sin(q)*r*.87;ctx.strokeStyle='#205876';ctx.lineWidth=Math.max(2,r*.06);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(px,py);ctx.stroke();dot(px,py,r*.14,i%2?'#f96278':'#27baa9')}dot(ax,ay,r*.10,'#124b65')
+}
+function carousel(x,z,t){ellipse(x,z,.48,.36,'#7b5f64');box(x-.34,z-.32,.68,.64,0,.13,['#ffb17f','#aa6076','#d97d6e']);box(x-.065,z-.065,.13,.13,.12,.72,['#fff7a7','#ffdc76','#e89755']);const p=project(x,.93,z),l=project(x-.46,.55,z),r=project(x+.46,.55,z);poly([p,l,r],'#c95878');for(let i=0;i<5;i++){const a=t*.003+i*1.256,q=project(x+Math.cos(a)*.32,.30,z+Math.sin(a)*.27);if(q)dot(q[0],q[1],Math.max(3,Math.abs(r[0]-l[0])*.09),i%2?'#fff4ac':'#f4d6d2')}}
+function coaster(x,z){const q=project(x,0,z);if(!q)return;ellipse(x,z,.48,.36,'#547864');const points=[[-.44,0],[-.29,.85],[0,.55],[.20,1.35],[.43,.39]];ctx.strokeStyle='#884567';ctx.lineWidth=4;ctx.beginPath();points.forEach(([d,y],i)=>{const p=project(x+d,y,z);if(p)i?ctx.lineTo(...p):ctx.moveTo(...p)});ctx.stroke();for(const [d,y] of points)box(x+d-.025,z-.02,.05,.07,0,y,['#f3c9a8','#915c70','#bc7b7e'])}
+function fountain(x,z,t){ellipse(x,z,.43,.33,'#a6c0bd');ellipse(x,z,.34,.26,'#3eafcb');const p=project(x,.38+Math.sin(t*.004)*.05,z);if(p)dot(p[0],p[1],4,'#defdff')}
+function tree(x,z){
+ ellipse(x,z,.27,.20,'#4a8555');box(x-.065,z-.06,.13,.12,0,.5,['#b68860','#715949','#8f6247']);
+ const p=project(x,.75,z),q=project(x+.28,.75,z);if(!p||!q)return;const r=q[0]-p[0];dot(p[0],p[1],r,'#26836a');dot(p[0]-r*.35,p[1]-r*.16,r*.6,'#46aa75');
+}
+function food(x,z){
+ ellipse(x,z,.46,.36,'#517f58');box(x-.34,z-.24,.68,.48,0,.70,['#ffeb90','#d67c4c','#ffe8a8']);box(x-.43,z-.34,.86,.68,.68,.13,['#f86667','#ab414f','#cf4153']);const p=project(x,.53,z+.26);if(p)title(...p,'FOOD','#804339');
+}
+function person(x,z,t,color,player){
+ const q=project(x,0,z),h=project(x,player?1.34:.68,z);if(!q||!h)return;
+ const scale=q[1]-h[1],swing=Math.sin(t*.014)*(player&&keys.size?scale*.10:scale*.03);ellipse(x,z,.18,.1,'#3d604866');
+ const X=q[0],Y=q[1];ctx.strokeStyle=player?'#233655':'#3c4751';ctx.lineCap='round';ctx.lineWidth=scale*.115;ctx.beginPath();ctx.moveTo(X-scale*.075,Y-scale*.35);ctx.lineTo(X-scale*.08-swing,Y-scale*.04);ctx.moveTo(X+scale*.075,Y-scale*.35);ctx.lineTo(X+scale*.08+swing,Y-scale*.04);ctx.stroke();
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(X-scale*.18,Y-scale*.76,scale*.36,scale*.44,scale*.07);ctx.fill();dot(X,Y-scale*.85,scale*.135,player?'#c48a69':'#a97456');if(player){ctx.fillStyle='#223043';ctx.fillRect(X-scale*.14,Y-scale*.96,scale*.28,scale*.07);title(X,Y-scale*1.03,'YOU','#16334c')}
+}
+function frame(t){
+ const dt=Math.min(.05,(t-prev)/1000);prev=t;if(!$('guide').open&&!tool){let dx=+(keys.has('d')||keys.has('arrowright'))-+(keys.has('a')||keys.has('arrowleft')),dz=+(keys.has('s')||keys.has('arrowdown'))-+(keys.has('w')||keys.has('arrowup'));if(dx||dz){let m=Math.hypot(dx,dz);avatar.x=Math.min(s.land?11.86:8.86,Math.max(.13,avatar.x+dx*dt*2.6/m));avatar.z=Math.min(6.88,Math.max(.15,avatar.z+dz*dt*2.6/m));}}
+ cam.x+=(avatar.x-cam.x)*Math.min(1,dt*12);cam.z+=(avatar.z+5.8-cam.z)*Math.min(1,dt*12);
+ ctx.clearRect(0,0,960,520);let sky=ctx.createLinearGradient(0,0,0,220);sky.addColorStop(0,'#548fc2');sky.addColorStop(1,'#d4eef7');ctx.fillStyle=sky;ctx.fillRect(0,0,960,250);dot(773,65,33,'#fff1b3');poly([[0,175],[138,112],[226,145],[402,94],[594,159],[784,110],[960,150],[960,245],[0,245]],'#b4d6c9');ctx.fillStyle='#75a56e';ctx.fillRect(0,190,960,330);
+ for(let j=0;j<7;j++)for(let i=0;i<(s.land?12:9);i++){tile(i,j,j===4||i===0?((i+j)%2?'#dfb080':'#ebc08a'):(i+j)%2?'#86bd71':'#96c87c');if(hover&&hover[0]===i&&hover[1]===j&&tool)tile(i,j,'#ffdeb0')}
+ const items=Object.entries(s.tiles).map(([k,type])=>{const[i,j]=k.split(',').map(Number);return {x:i+.5,z:j+.5,type}});for(const v of vis){const q=(t-v.t)/1100;if(q>=0&&q<8.8)items.push({x:q,z:4.5+v.off*.025,type:'visitor',color:v.color})}items.push({x:avatar.x,z:avatar.z,type:'player',color:'#f07858'});
+ for(const o of items.sort((a,b)=>a.z-b.z)){if(o.type==='ride')ride(o.x,o.z,t);else if(o.type==='carousel')carousel(o.x,o.z,t);else if(o.type==='coaster')coaster(o.x,o.z);else if(o.type==='fountain')fountain(o.x,o.z,t);else if(o.type==='food')food(o.x,o.z);else if(o.type==='decor')tree(o.x,o.z);else person(o.x,o.z,t,o.color,o.type==='player')}
+ requestAnimationFrame(frame);
+}
+function tileAt(e){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*520/r.height;if(y<HORIZ+20)return [-1,-1];const d=HEIGHT*F/(y-HORIZ);return [Math.floor(cam.x+(x-480)*d/F),Math.floor(cam.z-d)]}
+const movement=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='e'&&!e.repeat&&!$('guide').open){doTask();return}if((k==='escape'||k===' ')&&tool){tool=null;tell('Walk mode.');return}if(!movement.includes(k)||$('guide').open||/select|input/i.test(e.target.tagName||''))return;e.preventDefault();keys.add(k)});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
+c.onpointermove=e=>hover=tileAt(e);c.onpointerleave=()=>hover=null;c.onclick=e=>{if(!tool)return;const[i,j]=tileAt(e),k=i+','+j;if(!inPark(i,j)||i===0||j===4){tell('Not Enough Room');return}if(tool==='remove'){delete s.tiles[k];tell('');return}if(s.tiles[k]){tell('Not Enough Room');return}const o=opts[tool];if(!o)return;if(s.level<o.level){tell('You Must Unlock This Item');return}if(s.cash<o.price){tell('Not Enough Money');return}s.cash-=o.price;s.tiles[k]=o.type;view();tell(o.label+' built.');};
+const opts={
+ wheel:{label:'Ferris wheel',price:1300,level:1,type:'ride'},carousel:{label:'Carousel',price:750,level:1,type:'carousel'},coaster:{label:'Roller coaster',price:4200,level:2,type:'coaster'},
+ food:{label:'Food kiosk',price:400,level:1,type:'food'},tree:{label:'Shade trees',price:170,level:1,type:'decor'},fountain:{label:'Fountain',price:620,level:2,type:'fountain'}
+},roles={cleaner:{label:'Cleaner',price:500},ride:{label:'Ride attendant',price:650},food:{label:'Food employee',price:450}};
+const resetQuest=()=>({n:0,claimed:0}),qs=[{label:'Find a visitor',hint:'Walk up to a visitor and press E. Earn $750 and unlock Level 2 rides.',cash:750},{label:'Give a visitor a snack',hint:'Build a food kiosk, hire a food employee, then walk up to a visitor and press E. Earn $1,250 and reach Level 3.',cash:1250}];
+function view(){
+ $('cash').textContent='$'+s.cash.toLocaleString();$('visitors').textContent=count+' visitors · Level '+s.level;
+ $('quest').textContent=qs[s.quest.claimed]?.label||'Quests complete';
+}
+function chooseTool(k){const o=opts[k];if(s.level<o.level){tell('You Must Unlock This Item');return}if(s.cash<o.price){tell('Not Enough Money');return}tool=k;$('panel').hidden=true;tell('Choose an empty grass tile for '+o.label+'.')}
+function doTask(){
+ const q=qs[s.quest.claimed];if(!q){tell('Quests complete.');return}
+ const now=performance.now(),near=vis.some(v=>{const x=(now-v.t)/1100;return x>=0&&x<8.8&&Math.hypot(avatar.x-x,avatar.z-(4.5+v.off*.025))<1.25});
+ if(!near){tell('Walk closer to a visitor and press E.');return}
+ if(s.quest.claimed===1&&(!s.staff.food||!Object.values(s.tiles).includes('food'))){tell('The snack quest requires a food kiosk and food employee.');return}
+ s.quest.claimed++;s.level++;s.cash+=q.cash;view();tell(q.label+' complete. +$'+q.cash.toLocaleString());
+}
+let audio=null,soundOn=false;
+function rideSound(){if(!soundOn||!audio||audio.state!=='running')return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='triangle';o.frequency.setValueAtTime(360,t);o.frequency.exponentialRampToValueAtTime(730,t+.12);o.frequency.exponentialRampToValueAtTime(240,t+.38);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.05,t+.10);g.gain.exponentialRampToValueAtTime(.001,t+.40);o.connect(g).connect(audio.destination);o.start();o.stop(t+.41)}
+function visitor(){
+ count++;vis=vis.filter(v=>performance.now()-v.t<11000);vis.push({t:performance.now(),off:(count%3-1)*8,color:['#5d67bc','#aa3d58','#2e8b8b'][count%3]});
+ const items=Object.values(s.tiles),rides=items.filter(x=>['ride','carousel','coaster'].includes(x)).length,food=items.filter(x=>x==='food').length,decor=items.filter(x=>['decor','fountain'].includes(x)).length;
+ if(rides&&count%3===0)rideSound();s.cash+=140+rides*25+Math.min(food,s.staff.food)*75+s.staff.ride*20+s.upgrades*60;view();
+ const delay=10000-Math.min(5000,rides*600+decor*250+s.staff.cleaner*500+s.upgrades*900);setTimeout(visitor,delay);
+}
+function select(which,force=false){
+ let p=$('panel');p.hidden=!force&&mode===which&&!p.hidden;mode=which;if(p.hidden)return;
+ const item=k=>{const o=opts[k];return '<button data-item='+k+'>'+o.label+' · $'+o.price.toLocaleString()+(s.level<o.level?' 🔒':'')+'</button>'};
+ const upgradePrice=50000+s.upgrades*25000;
+ const menus={build:['wheel','carousel','coaster','food'].map(item).join(' ')+' <button data-tool=remove>Remove</button> <button id=upgrade>Upgrade park · $'+upgradePrice.toLocaleString()+'</button> <button id=land>'+(s.land?'Land purchased':'Buy land · $2,500')+'</button>',
+ decor:['tree','fountain'].map(item).join(' ')+' <button data-tool=remove>Remove</button>',
+ staff:Object.entries(roles).map(([k,r])=>'<button data-role='+k+'>'+r.label+' · $'+r.price+' ('+s.staff[k]+' hired)</button>').join(' ')};
+ p.innerHTML=menus[which];
+}
+document.onclick=e=>{let d=e.target.dataset;if(d.menu){select(d.menu);tool=null;}if(d.item)chooseTool(d.item);if(d.tool){tool=d.tool;$('panel').hidden=true;tell('Select a tile to remove.')}
+ if(d.role){const r=roles[d.role];if(s.cash<r.price)tell('Not Enough Money');else{s.cash-=r.price;s.staff[d.role]++;view();select('staff',true);tell(r.label+' hired.')}}
+ if(e.target.id==='upgrade'){const price=50000+s.upgrades*25000;if(s.cash<price)tell('Not Enough Money');else{s.cash-=price;s.upgrades++;s.staff.cleaner++;s.staff.ride++;view();select('build',true);tell('Park upgraded. More staff, visitors and revenue.');}}
+ if(e.target.id==='land'){if(s.land)tell('Land purchased already.');else if(s.cash<2500)tell('Not Enough Money');else{s.cash-=2500;s.land=true;view();select('build',true);tell('Extra plots are open along the right edge.');}}
+ if(e.target.id==='sound'){soundOn=!soundOn;if(soundOn){try{audio??=new AudioContext();audio.resume().catch(()=>{});}catch{soundOn=false}}e.target.setAttribute('aria-pressed',String(soundOn));e.target.textContent=soundOn?'Ride sound on':'Ride sound off';}
+ if(e.target.id==='quest')tell(qs[s.quest.claimed]?.hint||'Quests complete.');if(e.target.id==='interact')doTask();
+ if(e.target.id==='save'){try{localStorage.setItem('park-tycoon-v3',JSON.stringify(s));tell('Park saved.')}catch{tell('Save unavailable in this browser.')}}
+ if(e.target.id==='tutorial')$('guide').showModal();if(e.target.id==='close')$('guide').close();
+};
+document.querySelectorAll('[data-walk]').forEach(b=>{b.onpointerdown=e=>{tool=null;b.setPointerCapture(e.pointerId);keys.add(b.dataset.walk)};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.walk)});view();for(let i=0;i<3;i++) {count++;vis.push({t:start+i*300-1100,off:i*5,color:'#5d67bc'})}view();requestAnimationFrame(frame);setTimeout(visitor,5000);$('guide').showModal();
+</script></html>
