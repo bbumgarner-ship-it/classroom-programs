@@ -1,32 +1,134 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Zone Zoo</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f5edda;color:#253b2b;font:17px system-ui}header{padding:20px 7vw;background:#254837;color:#fff1c7;border-bottom:8px solid #d99e59}header p{margin:.2rem 0}h1{margin:0;font-size:clamp(2rem,6vw,4rem);font-family:Georgia,serif}.page{max-width:1040px;margin:auto;padding:22px}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-bottom:15px}.stat{border:1px solid #c8b680;background:#fff9e9;padding:8px 12px;border-radius:8px;font-weight:700}.pens{display:grid;grid-template-columns:repeat(auto-fit,minmax(264px,1fr));gap:13px}.pen{border-radius:14px;background:#e3e4b8;padding:14px;border:2px solid #82915f}.pen h2{margin:0;font-size:1.2rem}.scene{position:relative;overflow:hidden;background:#a5cb8e;border:4px dashed #816243;border-radius:13px;height:130px;margin:8px 0}.scene svg{height:100%;display:block;width:100%}.scene button{position:absolute;z-index:1;background:#96542a;line-height:1;padding:5px;font-size:.8rem}.scene button:hover{background:#aa6b36}button,select{background:#254837;color:#fff6d5;border:0;border-radius:8px;padding:9px 11px;font:inherit;cursor:pointer}button:hover{background:#3b6b50}button:disabled{background:#747e64;cursor:default;opacity:.72}.actions{display:flex;flex-wrap:wrap;gap:6px}.note{background:#fff8e6;border-left:4px solid #d99e59;padding:10px 12px;min-height:2.8em}.meter{display:grid;grid-template-columns:1.1fr 1fr;gap:6px;margin:8px 0}progress{width:100%;accent-color:#3b6b50}.sub{font-size:.86rem}.goal{font-weight:700;color:#3f5427}.shop{margin:18px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chip{display:inline-block;padding:4px 8px;background:#f3f7cf;border-radius:8px;font-size:.8rem}</style>
-<header><h1>Zone Zoo</h1><p>Run a clean zoo, bring in animals, and care for them before sale.</p></header><main class=page><div class=top><span class=stat id=cash></span><span class=stat id=rep></span><span class=stat id=sold></span><button id=save>Save</button></div><p class=goal id=goal></p><p>Tap the brown litter spots inside each pen to clean them. Feed an animal twice and tidy its pen before a buyer takes it.</p><div id=pens class=pens></div><section class=shop><button id=expand></button><span class=sub id=slots></span></section><div class=note id=note role=status>Open your first pen to get started.</div></main>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5edda;color:#253b2b;font:17px system-ui}header{padding:20px 7vw;background:#254837;color:#fff1c7;border-bottom:8px solid #d99e59}header p{margin:.2rem 0}h1{margin:0;font-size:clamp(2rem,6vw,4rem);font-family:Georgia,serif}.page{max-width:1040px;margin:auto;padding:22px}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-bottom:15px}.stat{border:1px solid #c8b680;background:#fff9e9;padding:8px 12px;border-radius:8px;font-weight:700}.pens{display:grid;grid-template-columns:repeat(auto-fit,minmax(264px,1fr));gap:13px}.pen{border-radius:14px;background:#e3e4b8;padding:14px;border:2px solid #82915f}.pen h2{margin:0;font-size:1.2rem}.scene{position:relative;overflow:hidden;background:#a5cb8e;border:4px dashed #816243;border-radius:13px;height:130px;margin:8px 0}.scene svg{height:100%;display:block;width:100%}.scene button{position:absolute;z-index:1;background:#96542a;line-height:1;padding:5px;font-size:.8rem}.scene button:hover{background:#aa6b36}button,select{background:#254837;color:#fff6d5;border:0;border-radius:8px;padding:9px 11px;font:inherit;cursor:pointer}button:hover{background:#3b6b50}button:disabled{background:#747e64;cursor:default;opacity:.72}.actions{display:flex;flex-wrap:wrap;gap:6px}.note{background:#fff8e6;border-left:4px solid #d99e59;padding:10px 12px;min-height:2.8em}.meter{display:grid;grid-template-columns:1.1fr 1fr;gap:6px;margin:8px 0}progress{width:100%;accent-color:#3b6b50}.sub{font-size:.86rem}.goal{font-weight:700;color:#3f5427}.shop{margin:18px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chip{display:inline-block;padding:4px 8px;background:#f3f7cf;border-radius:8px;font-size:.8rem} .pick{display:grid;gap:3px;min-width:0;flex:1 1 135px;font-weight:700}.pick select{min-width:0;width:100%;font-size:.88rem;background:#385945}.offer{flex-basis:100%;min-height:1.2em}.resident{margin:.25em 0;font-weight:700}.habitat{margin:.3em 0;color:#375e43}.field{margin:18px 0;background:#fff9e9;padding:12px 16px;border-radius:10px;border:1px solid #c8b680}.field summary{cursor:pointer;font-weight:700}.field #fieldguide{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin-top:12px}.field section{padding:10px 12px;background:#eef0d6;border-radius:7px}.field h3{margin:0;font-size:1rem}.field section p{margin:5px 0;font-size:.88rem;line-height:1.55}</style>
+<header><h1>Zone Zoo</h1><p>Run a clean zoo, bring in animals, and care for them before sale.</p></header><main class=page><div class=top><span class=stat id=cash></span><span class=stat id=rep></span><span class=stat id=sold></span><button id=save>Save</button></div><p class=goal id=goal></p><p>Tap the brown litter spots inside each pen to clean them. Feed an animal twice and tidy its pen before a buyer takes it.</p><div id=pens class=pens></div><details class=field><summary>Animal field guide · all habitats and species</summary><div id=fieldguide></div></details><section class=shop><button id=expand></button><span class=sub id=slots></span></section><div class=note id=note role=status>Open your first pen to get started.</div></main>
 <script>
-const $=id=>document.getElementById(id),types=[{name:'Rabbit',admit:35,sale:95,rep:0,color:'#ba8a72',ear:true},{name:'Goat',admit:68,sale:160,rep:2,color:'#e8bd7e',ear:false},{name:'Capybara',admit:110,sale:255,rep:5,color:'#a76749',ear:false}],price=[0,125,300,620],spots=[[14,57],[59,69],[78,33]],fresh=()=>({cash:105,rep:0,sold:0,pens:[{open:false,animal:null,feed:0,dirt:[0,2]}]});
-let s=fresh();try{let v=JSON.parse(localStorage.getItem('zone-zoo-v3'));if(v&&Number.isFinite(v.cash)&&Array.isArray(v.pens))s=v}catch{}
-function save(){try{localStorage.setItem('zone-zoo-v3',JSON.stringify(s));return true}catch{return false}}
-const note=t=>$('note').textContent=t;
-function draw(a){return '<svg viewBox="0 0 320 134" aria-hidden=true><ellipse cx="58" cy="46" rx="29" ry="16" fill="#97d5ce"/><ellipse cx="275" cy="102" rx="30" ry="10" fill="#cca87b"/><path d="M0 111q92-30 154-11t166 14v20H0z" fill="#b9cf82"/><path d="M239 41h8v51h-8z" fill="#846243"/><circle cx="243" cy="29" r="29" fill="#6b9251"/>'+(a?'<ellipse cx="156" cy="88" rx="46" ry="12" fill="#668a54"/><path d="M126 80v15m39-15v15" stroke="#684638" stroke-width="7" stroke-linecap="round"/><ellipse cx="147" cy="69" rx="41" ry="22" fill="'+a.color+'"/><circle cx="182" cy="58" r="19" fill="'+a.color+'"/>'+(a.ear?'<ellipse cx="177" cy="32" rx="7" ry="17" fill="'+a.color+'"/><ellipse cx="189" cy="32" rx="6" ry="15" fill="'+a.color+'"/>':'<circle cx="173" cy="44" r="7" fill="#93664b"/>')+'<circle cx="190" cy="57" r="2.8" fill="#2c2520"/>':'')+'</svg>'}
+
+const $=id=>document.getElementById(id);
+const biomes={
+ cats:{label:'Wild cats',ground:'#b9cf82',sky:'#a5cb8e',pool:'#97d5ce',habitat:'Forest floor with shade and climbing logs',mark:'Paw prints'},
+ primates:{label:'Apes & monkeys',ground:'#89ac69',sky:'#a9c9a1',pool:'#9cb7a0',habitat:'Canopy with branches and hanging vines',mark:'Canopy ropes'},
+ mammals:{label:'Other mammals',ground:'#a2bb79',sky:'#bed196',pool:'#8cbdb9',habitat:'Forest and riverbank',mark:'Riverbank'},
+ birds:{label:'Birds',ground:'#90ad69',sky:'#c0ddd1',pool:'#abc9a5',habitat:'Planted aviary with elevated branches',mark:'Perches'},
+ reptiles:{label:'Reptiles',ground:'#a5ac71',sky:'#b3bc8a',pool:'#79b9b4',habitat:'Wetland edge with sandy basking rocks',mark:'Basking rocks'},
+ amphibians:{label:'Amphibians',ground:'#8cab77',sky:'#a6cfb5',pool:'#83c8bc',habitat:'Rainforest pond with broad leaves',mark:'Pond plants'},
+ fish:{label:'Fish',ground:'#638f84',sky:'#83c3cf',pool:'#9ed3d9',habitat:'Freshwater river tank',mark:'River tank'},
+ legacy:{label:'Legacy pens',ground:'#b9cf82',sky:'#a5cb8e',pool:'#97d5ce',habitat:'Original zoo pen',mark:''},
+};
+const roster={
+ cats:[['Bengal tiger','tiger','#d9863d',7],['Malayan tiger','tiger','#bc6f35',8],['Jaguar','spotted','#dcaa59',6],['Leopard','spotted','#b58d56',5],['Clouded leopard','clouded','#af9673',6],['Ocelot','spotted','#c7a269',0],['Margay','spotted','#d5af77',2],['Asiatic lion','lion','#b88f58',9]],
+ primates:[['Gorilla','ape','#454448',8],['Chimpanzee','ape','#5c4b45',6],['Bonobo','ape','#464552',7],['Orangutan','ape','#ba5937',8],['Gibbon','monkey','#c9af88',4],['Capuchin monkey','monkey','#ad8d64',1],['Howler monkey','monkey','#825044',3],['Spider monkey','monkey','#675248',5],['Squirrel monkey','monkey','#c2aa5a',2],['Mandrill','mandrill','#62546f',6],['Proboscis monkey','monkey','#ba8865',5],['Tamarin','monkey','#b75132',2],['Marmoset','monkey','#abaab4',0],['Lemur','lemur','#92949d',2]],
+ mammals:[['African forest elephant','elephant','#858d8a',9],['Asian elephant','elephant','#8e858c',9],['Tapir','tapir','#5b5654',4],['Sloth','sloth','#9d846a',3],['Giant anteater','anteater','#989291',5],['Okapi','okapi','#87543e',6],['Pangolin','pangolin','#9e775a',5],['Kinkajou','monkey','#aa7a4a',2],['Coati','coati','#a07960',3],['Agouti','rodent','#b17d4c',0],['Pygmy hippopotamus','hippo','#74737b',6],['Fruit bat','bat','#665467',3],['Amazon river dolphin','dolphin','#c887a0',8]],
+ birds:[['Toucan','toucan','#53545a',1],['Macaw','bird','#b74742',4],['Parrot','bird','#4c9677',0],['Parakeet','bird','#a3bd59',0],['Cockatoo','crest','#eee5cd',3],['Hornbill','toucan','#504752',5],['Harpy eagle','raptor','#657077',7],['Cassowary','cassowary','#344258',8],['Quetzal','longbird','#3eaa85',6],['Hoatzin','crest','#a98251',4],['Hummingbird','hummer','#54a9a3',2],['Bird-of-paradise','longbird','#d79a37',5]],
+ reptiles:[['Anaconda','snake','#82974b',5],['Boa constrictor','snake','#9b7655',3],['Emerald tree boa','snake','#4d9f62',4],['Python','snake','#c2a35d',5],['King cobra','cobra','#827448',7],['Bushmaster','snake','#a28156',6],['Caiman','croc','#73935a',4],['Crocodile','croc','#728255',8],['Chameleon','lizard','#74a667',2],['Iguana','lizard','#699f73',1],['Basilisk lizard','lizard','#668b47',3]],
+ amphibians:[['Poison dart frog','frog','#538dca',2],['Golden poison frog','frog','#e2bc3c',4],['Glass frog','frog','#91ca92',3],['Red-eyed tree frog','redeye','#70b65b',1],['Goliath frog','frog','#739363',5],['Golden mantella','frog','#e0924d',2],['Caecilian','caecilian','#6c5c79',6]],
+ fish:[['Piranha','fish','#b58668',2],['River stingray','ray','#666e74',5]],
+};
+const types=[
+ {name:'Rabbit',admit:35,sale:95,rep:0,color:'#ba8a72',shape:'rabbit',group:'legacy',legacy:true},
+ {name:'Goat',admit:68,sale:160,rep:2,color:'#e8bd7e',shape:'goat',group:'legacy',legacy:true},
+ {name:'Capybara',admit:110,sale:255,rep:5,color:'#a76749',shape:'rodent',group:'mammals'},
+ ...Object.entries(roster).flatMap(([group,animals])=>animals.map(([name,shape,color,rep],i)=>{
+   const admit=35+rep*16+(rep?i%3*4:0), sale=admit+60+rep*17;
+   return {name,shape,color,rep,admit,sale,group};
+ }))
+];
+const price=[0,125,300,620,920,1350,1800,2400],spots=[[14,57],[59,69],[78,33]],emptyPen=()=>({open:false,animal:null,feed:0,dirt:[1]}),fresh=()=>({cash:105,rep:0,sold:0,pens:[{...emptyPen(),dirt:[0,2]}]});
+const key='zone-zoo-v3',groups=Object.keys(roster);
+let s=fresh(),selection=new Map();
+try{
+ const v=JSON.parse(localStorage.getItem(key));
+ if(v&&[v.cash,v.rep,v.sold].every(x=>Number.isInteger(x)&&x>=0)&&Array.isArray(v.pens)&&v.pens.length&&v.pens.length<=price.length&&v.pens.every(x=>x&&typeof x.open==='boolean'&&(x.animal===null||Number.isInteger(x.animal)&&types[x.animal])&&Number.isInteger(x.feed)&&x.feed>=0&&x.feed<=2&&Array.isArray(x.dirt)&&x.dirt.every(i=>Number.isInteger(i)&&spots[i])))s=v;
+}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));return true}catch{return false}}
+const note=t=>$('note').textContent=t, hd=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>', el=(x,y,rx,ry,fill)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"/>', ph=(path,f,s='',w=2)=>'<path d="'+path+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"':'')+'/>';
+function animal(a){
+ const c=a.color,shade='#4f403e', ink='#302c2c', pale='#e5c8a8',black='#47474f';
+ const eye=(x,y)=>hd(x,y,3.1,ink)+hd(x+1,y-1,1,'#fff');
+ const body=(rx=38,ry=21)=>el(151,78,rx,ry,c);
+ const legs=()=>ph('M126 79v19m23-17v18m16-19v17m17-17v17','none',shade,7);
+ const cat=()=>ph('M125 78q-34 9-40-12t13-16','none',c,8)+legs()+body()+hd(183,62,17,c)+hd(177,50,6,c)+hd(191,49,6,c)+el(190,68,12,6,pale)+eye(189,59)+hd(198,66,3,ink);
+ const roundface=()=>body(35,22)+el(180,67,15,14,c)+hd(174,56,5,c)+eye(188,64);
+ if(['tiger','spotted','clouded','lion'].includes(a.shape)){
+  if(a.shape==='lion')return ph('M125 78q-34 4-40-15','none',c,6)+hd(85,63,6,shade)+legs()+body()+hd(180,62,23,'#855238')+hd(186,61,16,c)+el(194,70,10,6,pale)+eye(191,58)+hd(201,67,3,ink);
+  let z=cat(); if(a.shape==='tiger')z+=ph('M119 69l12 13m2-22l12 21m3-22l10 17m10-14l10 14m2-22l6 6','none',shade,4);
+  else for(let i=0;i<(a.shape==='clouded'?8:15);i++){const x=121+(i*17)%57,y=67+(i*11)%24;z+=el(x,y,a.shape==='clouded'?5:2.4,a.shape==='clouded'?3.8:2,a.shape==='clouded'?'#68503e':shade)}return z;
+ }
+ switch(a.shape){
+ case 'ape':return ph('M138 64q-26 8-25 32M168 64q27 7 27 31','none',c,13)+el(155,73,26,28,c)+el(155,77,17,20,shade)+hd(155,48,19,c)+el(155,54,13,10,pale)+eye(150,48)+eye(161,48)+ph('M151 59h9','none',shade);
+ case 'lemur':case 'monkey':case 'mandrill':{
+  const tail=ph('M139 83q-43-4-28-49 8-10 14-1','none',c,8);
+  const pattern=a.shape==='lemur'?ph('M122 79l-5 4m-6-10l-5 1m2-15h-6m10-14l-6-4m11-7l-3-5','none',black,5):'';
+  return tail+pattern+ph('M147 66l-12 24m36-21l12 20','none',c,8)+el(158,72,17,23,c)+hd(157,49,16,c)+hd(143,49,5,c)+hd(171,49,5,c)+el(157,51,10,11,pale)+eye(153,47)+eye(161,47)+(a.shape==='mandrill'?ph('M154 49v9m6-9v9','none','#437fc2',3)+ph('M157 51v9','none','#d56863',2):'');
+ }
+ case 'elephant':return ph('M130 84v19m23-18v18m20-18v18m16-18v18','none',c,9)+body(41,24)+hd(182,67,22,c)+el(174,66,15,19,'#a49296')+ph('M199 73q-2 28 12 24 6-2 3-10','none',c,10)+ph('M191 81q14 8 21 1','none','#f4e3c4',3)+eye(193,62);
+ case 'tapir':return legs()+body(39,21)+el(147,78,20,20,'#b9b0a2')+hd(185,67,15,c)+ph('M194 66q14 4 9 15h-9','none',c,7)+eye(189,63);
+ case 'sloth':return ph('M116 47h83','none','#725739',7)+ph('M144 74l-13-25m40 23l13-23','none',c,9)+el(156,79,26,17,c)+hd(176,70,15,c)+el(180,73,11,9,pale)+ph('M173 70l6 3m3-2l7-4','none',shade,3)+eye(178,71)+eye(185,71);
+ case 'anteater':return ph('M129 76q-23 10-47-7 21-13 43-9','none',shade,15)+legs()+body()+ph('M166 59q18 2 47 20l-2 7-41-5z',c)+ph('M129 60l24 38m6-39l-12 37','none',shade,9)+eye(183,65);
+ case 'okapi':return ph('M128 79v23m20-21v21m20-23v23m14-24v24','none',pale,7)+ph('M125 84h6m-6 7h6m14-7h6m-6 7h6m14-8h6m-6 7h6m8-7h6m-6 7h6','none',black,3)+body(37,19)+ph('M174 76l9-28','none',c,16)+hd(192,47,12,c)+el(183,37,5,8,c)+el(195,35,5,8,c)+eye(197,46);
+ case 'pangolin':return ph('M128 80q-22 18-49 12l34-26z',c)+legs()+roundface()+[0,1,2,3].map(i=>ph('M'+(119+4*i)+' '+(70+7*i)+'q12-10 24 0t24 0','none',shade,2)).join('');
+ case 'coati':return ph('M126 74q-16-11-24-35','none',c,9)+ph('M104 41l-6 2m10 8l-6 3m12 8l-6 4','none',shade,3)+legs()+roundface()+ph('M190 64l17 11-18 1z',c)+hd(206,75,3,ink);
+ case 'hippo':return legs()+body(42,25)+hd(188,73,23,c)+hd(181,55,6,c)+hd(195,55,6,c)+el(199,82,22,13,'#9c8286')+eye(193,69)+hd(207,77,2.5,shade);
+ case 'bat':return ph('M156 75Q109 24 79 51q30-2 30 29 21-13 41 11M161 75q45-51 76-24-30-2-30 29-21-13-41 11',c,shade,2)+el(157,73,12,20,c)+hd(157,57,10,c)+ph('M150 53l-6-13 13 8m8 5l6-13-13 8',c)+eye(154,56)+eye(161,56);
+ case 'dolphin':return ph('M109 85q10-47 52-32l13-18 2 19q25 4 35 18l20 5-23 7q-34 13-79 5l-18 11 2-13-19 4z',c,shade,2)+ph('M172 73l-11 19 25-11',c,shade)+eye(202,71);
+ case 'cassowary':return ph('M142 82v19l-7 4m25-24v20l7 3','none','#ae8b68',5)+body(29,22)+ph('M174 74l10-29','none','#5482bb',12)+hd(186,47,9,'#4876aa')+el(180,55,4,9,'#ba604d')+ph('M178 42l7-18 6 17m2 4l15 4-16 4', '#83694d')+eye(189,45);
+ case 'bird':case 'toucan':case 'raptor':case 'crest':case 'longbird':case 'hummer':{
+  const beak=a.shape==='toucan'?ph('M180 56q30-10 42 7l-40 2z','#e6a43b'):a.shape==='hummer'?ph('M181 56l41 5-43 3z',black):ph('M181 56l16 4-12 8z','#d79e56');
+  let opt=a.shape==='longbird'?ph('M149 77l-37 28m43-26l-19 24','none',c,8):a.shape==='crest'?ph('M169 53l-11-17 16 9 3-13 3 18z',c):'';
+  return ph('M128 92h69m-42-15v13m13-13v13','none','#7c6542',4)+el(154,71,24,17,c)+ph('M145 64q-14 13-17 18 33 0 44-17z',a.shape==='raptor'?'#ddd9c2':'#e5c27e')+hd(176,59,13,c)+beak+opt+eye(182,56);
+ }
+ case 'snake':case 'cobra':case 'caecilian':{
+  let z=ph('M112 92q-23-1-18-12 8-15 30 7t49-4q7-14 1-31','none',c,a.shape==='caecilian'?8:14);
+  if(a.shape==='cobra')z+=el(174,58,20,22,c);
+  for(let i=0;i<6;i++)z+=el(133+i*7,92-(i*i%12),2.4,2.1,a.shape==='caecilian'?'#977e99':'#40574b');
+  return z+el(176,48,12,8,c)+eye(182,48)+ph('M188 49h9l4-3m-4 3l4 4','none','#a44d48',2);
+ }
+ case 'croc':case 'lizard':return ph('M113 83q-24-3-40-21 33 12 55 10z',c)+ph('M137 76l-16 20m36-20l13 18m22-20l12 18','none',c,7)+el(154,77,42,13,c)+el(186,70,11,9,c)+ph(a.shape==='croc'?'M187 69l41 2-3 12-38 1z':'M184 63l23 7-9 10-14-2z',c,shade)+ph('M125 67l5-9 5 9 5-9 5 8 5-8 5 8 5-6 5 7','none',shade,2)+eye(190,67);
+ case 'frog':case 'redeye':return ph('M134 81l-23 18m39-17l25 15m16-16l20 14','none',c,8)+el(150,81,27,14,c)+el(175,71,23,15,c)+hd(168,64,8,c)+hd(187,63,9,c)+hd(168,64,4,a.shape==='redeye'?'#d75837':shade)+hd(188,62,5,a.shape==='redeye'?'#d75837':shade)+eye(189,62);
+ case 'fish':return ph('M136 75l-27-16v29z',c)+ph('M140 67l16-19 15 18m-20 13l9 14 18-10',c)+el(167,75,31,20,c)+el(175,81,17,9,'#aa5961')+eye(185,67)+ph('M188 78h13m-11 0l3 4 3-4','none',pale,2);
+ case 'ray':return ph('M164 83q-23 21-50 19','none',c,4)+ph('M126 69q33-36 69-8l26 18q-34 24-55 9-26 4-40-19z',c,ink,2)+el(176,67,20,13,'#a09b85')+eye(186,65)+eye(180,58);
+ case 'rabbit':return legs()+roundface()+el(177,47,5,13,c)+el(184,45,5,15,c)+hd(118,72,8,'#e6d8ce');
+ case 'goat':return legs()+roundface()+ph('M176 58l-3-15m10 15l3-15','none',shade,3)+ph('M193 73l-3 9-5-7',c);
+ default:return legs()+roundface();
+ }
+}
+function draw(a){
+ const b=biomes[a?.group]??biomes.cats,bg=ph('M0 109q90-29 155-12t165 15v22H0z',b.ground);
+ let extra=ph('M239 41h8v55h-8z','#846243')+hd(243,28,29,'#6b9251')+el(54,51,29,16,b.pool);
+ if(a?.group==='birds'||a?.group==='primates')extra+=ph('M227 44l-50 7m72-18l38 30','none','#83684a',6)+ph('M98 8q0 27 15 45m177-43q-24 20-14 53','none','#618850',5);
+ if(['amphibians','reptiles'].includes(a?.group))extra+=el(47,108,59,17,b.pool)+el(268,99,36,11,'#a29772')+ph('M50 106l-16-14m16 14l17-14','none','#4a7359',4);
+ if(a?.group==='fish'||a?.shape==='dolphin')extra=el(48,52,69,28,'#a4d6d6')+el(252,103,56,8,'#9aa68a')+ph('M32 118q19-29 4-46m6 48q26-24 16-40m210 40q-21-23-13-42m18 42q13-18 9-34','none','#4f8c71',5)+[0,1,2,3,4].map(i=>el(220+i*10,28+(i*13)%41,3+i%2,3+i%2,'#d4edf3')).join('');
+ return '<svg viewBox="0 0 320 134" aria-hidden=true style="background:'+b.sky+'">'+bg+extra+(a?el(158,108,57,9,'#31483a29')+animal(a):'')+'</svg>';
+}
+function familyPicker(i,sel){return '<label class="sub pick">Habitat<select aria-label="Habitat for pen '+(i+1)+'" data-family="'+i+'">'+groups.map(g=>'<option value="'+g+'"'+(g===sel.g?' selected':'')+'>'+biomes[g].label+'</option>').join('')+'</select></label>'}
+function speciesPicker(i,sel){const animals=types.map((x,k)=>[x,k]).filter(([x])=>x.group===sel.g&&!x.legacy).sort((a,b)=>a[0].rep-b[0].rep||a[0].name.localeCompare(b[0].name));if(!animals.some(([,k])=>k===sel.k))sel.k=animals.find(([a])=>a.rep<=s.rep)?.[1]??animals[0][1];
+ return '<label class="sub pick">Animal<select aria-label="Animal for pen '+(i+1)+'" data-species="'+i+'">'+animals.map(([a,k])=>'<option value="'+k+'"'+(k===sel.k?' selected':'')+(s.rep<a.rep?' disabled':'')+'>'+a.name+' · $'+a.admit+(s.rep<a.rep?' (rep '+a.rep+')':'')+'</option>').join('')+'</select></label>'
+}
 function render(){
  $('cash').textContent='$'+s.cash;$('rep').textContent='Reputation '+s.rep;$('sold').textContent='Animals sold '+s.sold;
- $('goal').textContent=s.rep<2?'Next milestone: sell 2 animals to unlock goats.':s.rep<5?'Next milestone: reach reputation 5 to unlock capybaras.':'All animal species unlocked. Grow your zoo or improve your balance.';
+ const c=types.filter(x=>!x.legacy),next=Math.min(...c.filter(x=>x.rep>s.rep).map(x=>x.rep));
+ $('goal').textContent=c.filter(x=>x.rep<=s.rep).length+' of '+c.length+' species unlocked. '+(Number.isFinite(next)?'Next animals unlock at reputation '+next+'.':'Every species is available.');
  $('pens').innerHTML=s.pens.map((p,i)=>{
   const a=p.animal===null?null:types[p.animal],ready=a&&p.feed>=2&&!p.dirt.length;
-  return '<article class=pen><h2>Pen '+(i+1)+' <span class=chip>'+(p.open?(a?a.name:'Vacant'):'Closed')+'</span></h2><div class=scene>'+draw(a)+p.dirt.map(k=>'<button aria-label="Clean spot '+(k+1)+' in pen '+(i+1)+'" data-do=clean data-pen='+i+' data-spot='+k+' style="left:'+spots[k][0]+'%;top:'+spots[k][1]+'%">✦</button>').join('')+'</div><div class=meter><span>Cleanliness</span><progress max=3 value='+(3-p.dirt.length)+'></progress><span>Feedings</span><progress max=2 value='+p.feed+'></progress></div><div class=actions>'+(!p.open?'<button data-do=open data-pen='+i+'>Open pen</button>':a?'<button data-do=feed data-pen='+i+(p.feed>=2?' disabled':'')+'>Feed · $6</button><button data-do=sell data-pen='+i+(ready?'':' disabled')+'>Sell · $'+a.sale+'</button>':'<label class=sub>Animal <select id=animal'+i+'>'+types.map((x,k)=>'<option value='+k+(s.rep<x.rep?' disabled':'')+'>'+x.name+' · $'+x.admit+(s.rep<x.rep?' (rep '+x.rep+')':'')+'</option>').join('')+'</select></label><button data-do=admit data-pen='+i+'>Admit</button>')+'</div></article>';
+  const sel=selection.get(i)??{g:'cats',k:-1};selection.set(i,sel);
+  const vacant=p.open&&!a, picker=vacant?familyPicker(i,sel)+speciesPicker(i,sel):'', chosen=types[sel.k];
+  const visible=a||null, tag=a?biomes[a.group].label:p.open?'Vacant':'Closed';
+  return '<article class=pen><h2>Pen '+(i+1)+' <span class=chip>'+tag+'</span></h2><p class=resident>'+(a?a.name:vacant?'Choose your next animal':'Open this pen to admit an animal')+'</p><div class=scene>'+draw(visible)+p.dirt.map(k=>'<button aria-label="Clean spot '+(k+1)+' in pen '+(i+1)+'" data-do=clean data-pen='+i+' data-spot='+k+' style="left:'+spots[k][0]+'%;top:'+spots[k][1]+'%">✦</button>').join('')+'</div>'+(a?'<p class="sub habitat">'+biomes[a.group].habitat+'</p>':'')+'<div class=meter><span>Cleanliness</span><progress max=3 value='+(3-p.dirt.length)+'></progress><span>Feedings</span><progress max=2 value='+p.feed+'></progress></div><div class=actions>'+(!p.open?'<button data-do=open data-pen='+i+'>Open pen</button>':a?'<button data-do=feed data-pen='+i+(p.feed>=2?' disabled':'')+'>Feed · $6</button><button data-do=sell data-pen='+i+(ready?'':' disabled')+'>Sell · $'+a.sale+'</button>':picker+'<button data-do=admit data-pen='+i+(s.rep<chosen.rep||s.cash<chosen.admit+12?' disabled':'')+'>Admit · $'+chosen.admit+'</button><span class="sub offer">Buyer offers $'+chosen.sale+' after care. '+(s.rep<chosen.rep?'Unlocks at reputation '+chosen.rep+'.':s.cash<chosen.admit+12?'Keep $12 for two feedings.':'')+'</span>')+'</div></article>';
  }).join('');
- const next=price[s.pens.length];$('expand').disabled=next===undefined||s.cash<next+47;$('expand').textContent=next===undefined?'All pens built':'Build a pen · $'+next;$('slots').textContent=s.pens.length+' of '+price.length+' pens built. Pen purchases keep a $47 operating reserve.';
+ const nextPen=price[s.pens.length];$('expand').disabled=nextPen===undefined||s.cash<nextPen+47;$('expand').textContent=nextPen===undefined?'All pens built':'Build a pen · $'+nextPen;$('slots').textContent=s.pens.length+' of '+price.length+' pens built. Pen purchases keep a $47 operating reserve.';
 }
-document.onclick=e=>{
+$('fieldguide').innerHTML=groups.map(g=>'<section><h3>'+biomes[g].label+'</h3><p>'+types.filter(x=>x.group===g&&!x.legacy).map(a=>a.name).join(' · ')+'</p></section>').join('');
+document.addEventListener('change',e=>{const {family,species}=e.target.dataset;if(family!==undefined){const i=+family;selection.set(i,{g:e.target.value,k:-1});render();document.querySelector('[data-family="'+i+'"]')?.focus()}if(species!==undefined){const i=+species;selection.get(i).k=+e.target.value;render();document.querySelector('[data-species="'+i+'"]')?.focus()}});
+document.addEventListener('click',e=>{
  const d=e.target.dataset,i=+d.pen,p=s.pens[i];
  if(e.target.id==='save'){note(save()?'Zoo saved.':'Saving unavailable.');return}
- if(e.target.id==='expand'){let cost=price[s.pens.length];if(cost!==undefined&&s.cash>=cost+47){s.cash-=cost;s.pens.push({open:false,animal:null,feed:0,dirt:[1]});render();note('New pen built. Clean it and open it when ready.')}return}
- if(!p)return;
- if(d.do==='open'){p.open=true;note('Pen open. Choose an animal to admit.')}
+ if(e.target.id==='expand'){const cost=price[s.pens.length];if(cost!==undefined&&s.cash>=cost+47){s.cash-=cost;s.pens.push(emptyPen());render();note('New pen built. Clean it and open it when ready.')}return}
+ if(!p||!d.do)return;
+ if(d.do==='open'){p.open=true;note('Pen open. Pick a habitat and animal.')}
  if(d.do==='clean'){p.dirt=p.dirt.filter(k=>k!==+d.spot);note(p.dirt.length?'Spot cleaned. Keep going.':'This pen is clean.')}
- if(d.do==='admit'){if(!p.open||p.animal!==null)return;const k=+$('animal'+i).value,a=types[k];if(s.rep<a.rep||s.cash<a.admit){note('Not enough cash or reputation.');return}if(s.cash<a.admit+12){note('Keep $12 for two feedings before buying this animal.');return}s.cash-=a.admit;p.animal=k;p.feed=0;note(a.name+' admitted. Feed it twice and clean the pen.')}
+ if(d.do==='admit'){if(!p.open||p.animal!==null)return;const k=selection.get(i)?.k,a=types[k];if(!a||a.legacy||s.rep<a.rep||s.cash<a.admit+12)return;s.cash-=a.admit;p.animal=k;p.feed=0;note(a.name+' admitted. Feed it twice and clean the pen.')}
  if(d.do==='feed'){if(p.animal===null||p.feed>=2)return;if(s.cash<6){note('Not enough cash for food.');return}s.cash-=6;p.feed++;if(!p.dirt.includes(1))p.dirt.push(1);note(p.feed===2?'Animal fed. Clean any last litter before selling.':'Animal fed. One feeding to go.')}
  if(d.do==='sell'){if(p.animal===null||p.feed<2||p.dirt.length)return;const a=types[p.animal];s.cash+=a.sale;s.rep++;s.sold++;p.animal=null;p.feed=0;note(a.name+' sold for $'+a.sale+'. Reputation increased.')}
  render();
-};
+});
 render();
 </script></html>

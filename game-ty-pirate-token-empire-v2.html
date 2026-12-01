@@ -4,20 +4,20 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#30234b,transparent 60%),var(--back);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 main{width:min(1160px,100%);margin:auto;padding:clamp(12px,3vw,36px)}.header{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap}.kicker{color:var(--violet);font-size:.74rem;letter-spacing:.2em;font-weight:800}h1{font-size:clamp(2.25rem,6vw,4.1rem);letter-spacing:-.07em;margin:.05em 0;line-height:1}h1 em{font-style:normal;color:var(--gold)}.desc{color:var(--dim);margin:.65rem 0 1rem}.tools{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem}
-.btn,.room,.action{border-radius:10px;background:#303752;border:1px solid #515a80;padding:.55em .85em;font-weight:720}.btn:hover,.room:hover,.action:hover{background:#465376}.btn.gold{background:var(--gold);color:#241c14;border-color:#fff0b2}.btn.gold:hover{background:#ffe4a6}.btn:disabled{opacity:.6}.statusbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.3rem 0 1rem}.stat{background:#212740;border:1px solid #434b6b;border-radius:11px;padding:.5rem .8rem}.stat b{display:block;color:var(--gold);font-size:clamp(1rem,3vw,1.45rem);font-variant-numeric:tabular-nums}.stat span{font-size:.78rem;color:var(--dim)}
+.btn,.room,.action{border-radius:10px;background:#303752;border:1px solid #515a80;padding:.55em .85em;font-weight:720}.btn:hover,.room:hover,.action:hover{background:#465376}.btn.gold{background:var(--gold);color:#241c14;border-color:#fff0b2}.btn.gold:hover{background:#ffe4a6}.btn:disabled{opacity:.6}.statusbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.3rem 0 1rem}.stat{background:#212740;border:1px solid #434b6b;border-radius:11px;padding:.5rem .8rem}.stat b{display:block;overflow-wrap:anywhere;color:var(--gold);font-size:clamp(1rem,3vw,1.45rem);font-variant-numeric:tabular-nums}.stat span{font-size:.78rem;color:var(--dim)}
 .house{position:relative;background:#181d31;border:1px solid #58537a;border-radius:15px;overflow:hidden}.floorplan{display:block;width:100%;height:auto;min-height:155px}.rooms{display:flex;gap:5px;padding:7px;position:absolute;top:0;left:0}.room{font-size:.75rem;padding:.3em .65em;background:#15182adf}.room[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
 .svgspot{cursor:pointer;outline:none}.svgspot .hot{fill:#181827;stroke:#626284;stroke-width:2}.svgspot:hover .hot,.svgspot:focus-visible .hot{stroke:var(--gold);stroke-width:4}.svgspot text{fill:var(--ink);font-size:17px;text-anchor:middle;font-weight:750;pointer-events:none}
 #avatar{transition:transform .48s cubic-bezier(.28,.62,.37,1);pointer-events:none}#avatar.walking #legs{animation:step .2s ease-in-out infinite alternate;transform-origin:center}@keyframes step{to{transform:scaleX(.6)}}.actionstrip{display:flex;gap:.4rem;align-items:center;padding:.65rem;flex-wrap:wrap;background:#1c2035}.actionstrip b{font-size:.8rem;color:var(--dim);margin-right:.3rem}.action{font-size:.86rem}.action.primary{border-color:var(--gold);color:var(--gold)}.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:12px}.console,.ledger{background:var(--panel);border:1px solid #414968;border-radius:14px;padding:.8rem 1rem;min-width:0}h2,h3,p{margin-top:0}h2{font-size:1.12rem;margin-bottom:.3rem}.console p,.ledger p{color:var(--dim);margin-bottom:.4rem}.loot{display:flex;align-items:center;gap:.9rem;min-height:100px}.loot svg{width:108px;flex:0 0 108px}.loot #lid{transform-origin:29px 48px;transition:transform .24s}.loot.ready #lid{transform:rotate(-27deg)}.loot #token{opacity:0;transform-origin:70px 42px}.loot.win #token{opacity:1;animation:spin .52s ease-out}.loot.win #chestbody{filter:drop-shadow(0 0 7px #ffd274)}@keyframes spin{from{transform:translateY(14px) scale(.4) rotate(-140deg)}to{transform:none}}
 dialog{width:min(650px,94vw);max-height:90vh;background:#20243a;color:var(--ink);border:1px solid #72658d;border-radius:16px;padding:1.1rem;box-shadow:0 14px 70px #000a}dialog::backdrop{background:#0a0a18cf}.dlghead{display:flex;justify-content:space-between;gap:8px;align-items:start}.shopgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.card{background:#282f48;border:1px solid #4f5a7d;border-radius:11px;padding:.65rem}.card svg{width:52px;height:38px;float:left;margin-right:10px}.card h3{font-size:1rem;margin:0}.card p{font-size:.83rem;color:var(--dim);margin-bottom:.3rem}.card small{color:var(--gold)}label[for=saveurl]{display:block}#saveurl{width:100%;padding:.5rem;background:#111627;border:1px solid #65708d;border-radius:6px;margin:.35rem 0}.note{font-size:.85rem;color:var(--dim)}@media(max-width:590px){.stage{grid-template-columns:1fr}.tools,.actionstrip{gap:.35rem}.action{padding:.4em .55em}.rooms{padding:4px}.room{font-size:.62rem}.statusbar .stat{padding:.35rem .5rem}.stat span{font-size:.68rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-</style></head><body><main>
-<header class="header"><div><div class="kicker">BEDROOM QUEST / CHEST HUNT</div><h1>The Pirate Token <em>Empire</em></h1><p class="desc">Find the pirate token on your gaming PC, then get up and deal with real life.</p></div><nav class="tools" aria-label="Game controls"><button class="btn" id="mute" aria-pressed="false">Sound on</button><button class="btn" id="save">Save link</button><button class="btn gold" id="shop">Open shop</button></nav></header>
-<section class="statusbar" aria-label="Progress"><div class="stat"><b id="money">$10,000</b><span>Cash</span></div><div class="stat"><b id="opened">0</b><span>Chests opened</span></div><div class="stat"><b id="found">Not yet</b><span>Pirate token found</span></div></section>
+.shoptools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.wear-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wear-swatch{display:block;width:32px;height:17px;border:1px solid #fff5;box-shadow:0 2px 7px #0008;border-radius:4px;margin:.3rem 0}.preview-flag{border-radius:5px;color:#171830;background:#ffc581;padding:3px 7px;font-size:.75rem;font-weight:850}.preview-flag[hidden]{display:none}.field-label{display:block;margin:.5em 0}.textentry{display:block;background:#0f1527;border:1px solid #65708d;border-radius:6px;color:var(--ink);padding:7px;width:100%}#monitorChest{transform-origin:156px 154px}.stat span.preview-flag{color:#21160d}.stat #money{max-height:4.25em;overflow:auto}#monitorChest.opening{animation:screenShake .1s ease-in-out infinite alternate}#monitorChest .screen-top{transform-origin:135px 148px;transition:transform .25s}#monitorChest.open .screen-top{transform:rotate(-28deg)}#monitorChest .screen-token{opacity:0}#monitorChest.found .screen-token{opacity:1;animation:screenToken .36s ease-out}@keyframes screenShake{to{transform:translateX(3px)}}@keyframes screenToken{from{transform:translateY(8px);opacity:0}}.seat-avatar{filter:drop-shadow(0 2px 2px #1b1727)}.navselect{font:inherit;background:#232940;border:1px solid #59688c;color:#fff;border-radius:6px;padding:7px}@media(max-width:560px){.wear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main>
+<header class="header"><div><div class="kicker">BEDROOM QUEST / CHEST HUNT</div><h1>The Pirate Token <em>Empire</em></h1><p class="desc">Find the pirate token on your gaming PC, then get up and deal with real life.</p></div><nav class="tools" aria-label="Game controls"><button class="btn" id="mute" aria-pressed="false">Sound on</button><button class="btn" id="save">Save link</button><button class="btn" id="wardrobe">Wardrobe</button><button class="btn gold" id="shop">Room shop</button><button class="btn" id="dev">Test money</button></nav></header>
+<section class="statusbar" aria-label="Progress"><div class="stat"><b id="money">$10,000</b><span>Cash</span> <span id="testbadge" class="preview-flag" hidden>TEST MODE</span></div><div class="stat"><b id="opened">0</b><span>Chests opened</span></div><div class="stat"><b id="found">Not yet</b><span>Pirate token found</span></div></section>
 <section class="house" aria-label="Two-room floor plan">
 <svg class="floorplan" viewBox="0 0 1060 400" xmlns="http://www.w3.org/2000/svg" aria-label="Bedroom with gaming setup and bed, next to the chores and homework room">
 <defs>
 <linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#3d2c62"/><stop offset="1" stop-color="#272241"/></linearGradient>
 <linearGradient id="monitor"><stop stop-color="#623bf4"/><stop offset="1" stop-color="#d56ac1"/></linearGradient>
-<linearGradient id="led"><stop stop-color="#31e4f5"/><stop offset=".5" stop-color="#ae99ff"/><stop offset="1" stop-color="#f376d1"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3c3a0"/><stop offset="1" stop-color="#ba785d"/></linearGradient><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#583c41"/><stop offset="1" stop-color="#242333"/></linearGradient><linearGradient id="led"><stop stop-color="#31e4f5"/><stop offset=".5" stop-color="#ae99ff"/><stop offset="1" stop-color="#f376d1"/></linearGradient>
 <pattern id="boards" width="180" height="32" patternUnits="userSpaceOnUse"><path d="M0 1H180M40 1v32" stroke="#816584" opacity=".25" fill="none"/></pattern>
 <pattern id="tile" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 0H38V38" stroke="#94b8c1" opacity=".18" fill="none"/></pattern>
 </defs>
@@ -29,8 +29,11 @@ dialog{width:min(650px,94vw);max-height:90vh;background:#20243a;color:var(--ink)
 <ellipse cx="171" cy="272" rx="136" ry="28" fill="#211c39"/>
 <path d="M40 199h264v19H40zM51 216h10v57H51zm233 0h10v57h-10z" fill="#9275a6"/>
 <path d="M60 129h39v60H60zm45-16h103v76H105zm108 16h38v60h-38z" fill="#101425" stroke="#a5a0e9" stroke-width="3"/><path d="M65 135h29v46H65zm46-15h91v61h-91zm107 15h28v46h-28z" fill="url(#monitor)"/>
-<path d="M123 165l24-24 15 15 13-10 19 19z" fill="#eed0ff" opacity=".7"/><path d="M140 190h24v9h-24z" fill="#2a2443"/><path d="M105 200h95" stroke="#8fdefa" stroke-width="3"/>
-<rect x="259" y="128" width="40" height="68" rx="4" fill="#22233b" stroke="#6b6695" stroke-width="3"/><circle cx="278" cy="145" r="9" stroke="#71e1f0" stroke-width="3" fill="none"/><circle cx="278" cy="170" r="9" stroke="#e58cff" stroke-width="3" fill="none"/>
+<g id="monitorChest"><rect x="115" y="124" width="83" height="52" rx="3" fill="#212b4b"/><path d="M118 130h75m-75 42h75" stroke="#7eeaf5" opacity=".46"/><path d="M134 149h44v16h-44z" fill="#834934" stroke="#e9b965" stroke-width="2"/><rect x="152" y="148" width="9" height="10" rx="2" fill="#e9b965"/><path class="screen-top" d="M134 149v-6q4-7 12-7h21q9 0 11 7v6z" fill="#ac6d48" stroke="#f3c870" stroke-width="2"/><circle class="screen-token" cx="157" cy="135" r="7" fill="#ffd77a" stroke="#fff0b2" stroke-width="2"/></g><path d="M140 190h24v9h-24z" fill="#2a2443"/><path d="M105 200h95" stroke="#8fdefa" stroke-width="3"/>
+<rect x="259" y="128" width="40" height="68" rx="4" fill="#22233b" stroke="#6b6695" stroke-width="3"/><circle cx="278" cy="145" r="9" stroke="#71e1f0" stroke-width="3" fill="none"/><circle cx="278" cy="170" r="9" stroke="#e58cff" stroke-width="3" fill="none"/><g id="betterPC" style="display:none"><rect x="259" y="126" width="41" height="70" rx="5" fill="#2f5e78" stroke="#a4f4ff" stroke-width="3"/><circle cx="278" cy="144" r="10" fill="#75d6fa"/><circle cx="278" cy="171" r="10" fill="#d883ed"/><path d="M270 184h16" stroke="#b2ffe3" stroke-width="3"/></g>
+<g id="deskMic" style="display:none"><path d="M214 197h18m-9 0v-18l7-10" fill="none" stroke="#f7e0b0" stroke-width="3"/><rect x="223" y="158" width="10" height="18" rx="5" fill="#9ae8c7" transform="rotate(17 228 167)"/></g>
+<g id="rgbKeys" style="display:none"><rect x="112" y="196" width="69" height="6" rx="3" fill="#8ae5ff"/><path d="M118 198h10m5 0h12m5 0h10m6 0h9" stroke="#e7bcff" stroke-width="2"/></g>
+<g id="rgbMouse" style="display:none"><path d="M188 200q0-9 7-9 7 0 8 9z" fill="#7259a2" stroke="#e5a2f8" stroke-width="2"/></g>
 <path d="M139 221q27-14 51 0l-3 42h-45zM127 263h74v13h-74zM159 276h10v15h-10zM143 293h42" fill="#302641" stroke="#b361b7" stroke-width="4"/>
 <ellipse cx="442" cy="263" rx="94" ry="25" fill="#211d35"/><path d="M371 178h129v82H371z" fill="#63517b" stroke="#a685a5" stroke-width="5"/><rect x="379" y="186" width="112" height="65" rx="9" fill="#dfbcf4"/><rect x="389" y="192" width="88" height="18" rx="9" fill="#fbecfa"/><path id="roomBed" d="M379 220h112v31H379z" fill="#9c67ba"/><path d="M367 254h136v13H367z" fill="#715877"/>
 <g id="roomPlant" style="display:none"><ellipse cx="522" cy="241" rx="28" ry="9" fill="#201b35"/><path d="M508 218h28l-5 21h-18z" fill="#e59969"/><path d="M523 219q-27-13-18-24 14 4 18 24m0 0q-5-27 11-30 8 12-11 30m0 0q11-26 22-15 1 12-22 15" fill="#8be4b3"/></g>
@@ -38,32 +41,39 @@ dialog{width:min(650px,94vw);max-height:90vh;background:#20243a;color:var(--ink)
 <path d="M602 69h414v10H602zM606 82h8v43h-8zM1003 82h8v43h-8z" fill="#527383"/><path d="M641 46h74v23h-74z" fill="#7ca49e"/><path d="M989 48h19v20h-19z" fill="#e6b279"/><path d="M996 47q-12-28-19-12 1 12 19 12m4 2q14-29 22-17-1 15-22 17" fill="#78bc92"/>
 <ellipse cx="660" cy="242" rx="38" ry="14" fill="#223740"/><path d="M633 170h49l-5 62h-38z" fill="#638b91" stroke="#99b7b6" stroke-width="3"/><path d="M627 171h61m-39 9 3 44m11-44-1 44" stroke="#b4cdcb" stroke-width="4"/><path d="M606 235l8-11 15 9-9 10zM683 238l9-12 12 11-7 7z" fill="#ddba87"/>
 <path d="M744 118l-29 106" stroke="#e4b081" stroke-width="7"/><path d="M705 213l24 7 6 28-41-10z" fill="#e9c47d" stroke="#947249" stroke-width="3"/>
-<rect x="773" y="154" width="79" height="83" rx="6" fill="#b5d5d2" stroke="#d8e7dd" stroke-width="3"/><circle cx="812" cy="199" r="26" fill="#446b7f" stroke="#719fa9" stroke-width="4"/><path d="M793 201q10-10 19 2t20 0" stroke="#80cdd7" stroke-width="4" fill="none"/><circle cx="835" cy="167" r="4" fill="#406374"/>
-<path d="M891 187h140v13H891zM900 199h9v46h-9zm112 0h9v46h-9z" fill="#b28266"/><path d="M935 179l21-8 23 8v10l-23-3-21 3z" fill="#e9e5bd"/><path d="M956 171v15" stroke="#9b805e" stroke-width="2"/><path d="M1008 185h-23m11-1 4-29 14-13" stroke="#ffc873" stroke-width="4" fill="none"/><path d="M1002 150l17-17 7 21z" fill="#ffc873"/>
+<rect x="773" y="154" width="79" height="83" rx="6" fill="#b5d5d2" stroke="#d8e7dd" stroke-width="3"/><circle cx="812" cy="199" r="26" fill="#446b7f" stroke="#719fa9" stroke-width="4"/><path d="M793 201q10-10 19 2t20 0" stroke="#80cdd7" stroke-width="4" fill="none"/><g id="betterWasher" style="display:none"><rect x="775" y="154" width="79" height="82" rx="6" fill="#618e9f" stroke="#a4d8db" stroke-width="3"/><circle cx="814" cy="200" r="26" fill="#282c4c" stroke="#bbefff" stroke-width="4"/><path d="M795 204q18-20 35 0" stroke="#66d9e7" stroke-width="4" fill="none"/></g>
+<g id="roomDryer"><rect x="777" y="103" width="72" height="47" rx="5" fill="#9ab2b2" stroke="#c4dad5" stroke-width="3"/><rect id="dryerFace" x="796" y="111" width="32" height="29" rx="7" fill="#5c7880" stroke="#bfd7d6"/><path d="M804 120h14m-14 5h14m-14 5h14" stroke="#d1e0df" stroke-width="2"/></g><circle cx="835" cy="167" r="4" fill="#406374"/>
+<path d="M891 187h140v13H891zM900 199h9v46h-9zm112 0h9v46h-9z" fill="#b28266"/><path d="M935 179l21-8 23 8v10l-23-3-21 3z" fill="#e9e5bd"/><path d="M956 171v15" stroke="#9b805e" stroke-width="2"/><path d="M1008 185h-23m11-1 4-29 14-13" stroke="#ffc873" stroke-width="4" fill="none"/><path d="M1002 150l17-17 7 21z" fill="#ffc873"/><g id="betterStudy" style="display:none"><path d="M887 186h147v13H887zM898 199h9v49h-9zm114 0h10v49h-10z" fill="#bc946f" stroke="#e6c9a2" stroke-width="2"/><rect x="900" y="202" width="31" height="33" rx="3" fill="#8e654f"/><path d="M907 210h15m-15 13h15m15-38h51" stroke="#ead6a0" stroke-width="3"/><path d="M942 180l20-8 20 8v8l-20-4-20 4z" fill="#fff0bf"/></g>
 <g class="svgspot" tabindex="0" role="button" aria-label="Go to PC and open a chest" data-action="chest"><rect class="hot" x="70" y="292" width="162" height="37" rx="11"/><text x="151" y="317">$100K GAMING PC</text></g>
 <g class="svgspot" tabindex="0" role="button" aria-label="Go to bed and sleep" data-action="sleep"><rect class="hot" x="381" y="292" width="120" height="37" rx="11"/><text x="441" y="317">SLEEP</text></g>
 <g class="svgspot" tabindex="0" role="button" aria-label="Pick up trash" data-action="trash"><rect class="hot" x="600" y="267" width="94" height="37" rx="11"/><text x="647" y="292">TRASH</text></g>
 <g class="svgspot" tabindex="0" role="button" aria-label="Sweep" data-action="sweep"><rect class="hot" x="702" y="267" width="79" height="37" rx="11"/><text x="742" y="292">SWEEP</text></g>
 <g class="svgspot" tabindex="0" role="button" aria-label="Do laundry" data-action="laundry"><rect class="hot" x="789" y="267" width="113" height="37" rx="11"/><text x="845" y="292">LAUNDRY</text></g>
 <g class="svgspot" tabindex="0" role="button" aria-label="Do homework" data-action="homework"><rect class="hot" x="910" y="267" width="133" height="37" rx="11"/><text x="976" y="292">HOMEWORK</text></g>
-<g id="avatar" style="transform:translate(276px,364px)">
-<ellipse cy="0" rx="25" ry="7" fill="#0007"/><path id="legs" d="M-10-15v12m20-12v12" stroke="#dad4ff" stroke-width="7" stroke-linecap="round"/><path d="M-17-17v-14q17-18 34 0v14z" fill="#6ff0cd" stroke="#182034" stroke-width="3"/><circle cy="-42" r="13" fill="#e8ae8a" stroke="#182034" stroke-width="3"/><path d="M-14-43q-2-15 15-16 15 1 15 16-16-2-30 0z" fill="#222039"/><circle cx="4" cy="-41" r="1.6" fill="#242238"/><circle cx="-4" cy="-41" r="1.6" fill="#242238"/><g id="prop"></g>
+<g id="avatar" style="transform:translate(276px,364px) scale(1.55)">
+<ellipse cy="0" rx="24" ry="6" fill="#0007"/><g id="legs"><path id="playerPants" d="M-14-25h28l-3 12-2 12H1l-2-16-3 16h-9z" fill="#464b65" stroke="#282533" stroke-width="2"/><path id="playerShoes" d="M-14-3l15 0v5h-18v-3zm17 0h11l5 2v3H3z" fill="#ded9c9" stroke="#292737" stroke-width="1.7"/></g><path id="playerShirt" d="M-14-52l9-3 9 0 12 5 6 16-9 4-2-7 2 14h-27v-14l-3 7-8-4 6-16z" fill="#538f87" stroke="#222633" stroke-width="2"/><path id="shirtDetails" d="M-8-44h16m-16 6h16" stroke="#fff" opacity=".25" stroke-width="2" fill="none"/><path d="M-23-34l-3 11q1 3 5 3l6-12m35-3 5 12-2 4-7-4-4-9" fill="url(#skin)" stroke="#593a38" stroke-width="1.3"/>
+<path d="M-13-67q3-10 13-11 9 1 13 10l-2 10q-5 6-11 7-6-1-11-7z" fill="url(#skin)" stroke="#48323a" stroke-width="1.8"/><path d="M-15-66l0-7q6-12 17-10 13 0 14 16l-5-2-4-5-9 4-7 0-2 6z" fill="url(#hair)"/><path d="M-6-64h3m7 0h3m-9 6q3 2 6 0" stroke="#573942" stroke-linecap="round" stroke-width="1.3" fill="none"/><g id="personWear"></g><g id="prop"></g></g>
+<g id="seatedAvatar" class="seat-avatar" transform="translate(174 269) scale(1.29)" style="display:none"><ellipse cy="13" rx="34" ry="8" fill="#0007"/>
+<path id="seatPants" d="M-13-17q10-1 26-1l17 8 3 23h-9l-8-15H-3l-13-6z" fill="#464b65" stroke="#282533" stroke-width="2"/><path id="seatShoes" d="M24 12h10l10 3v4H24z" fill="#ded9c9" stroke="#292737" stroke-width="2"/>
+<path id="seatShirt" d="M-18-45q8-8 23-10l15 12-7 25q-12 7-26-1z" fill="#538f87" stroke="#241f2e" stroke-width="2"/><path d="M11-39l14-10 7-2 3 4-10 8-8 3zM16-30l21-10 5-3 2 3-8 10-17 7z" fill="url(#skin)" stroke="#583839" stroke-width="2"/><path d="M-9-57q-7-12 1-22 9-10 20-4 9 5 10 16l-5 3-1 7-9 4z" fill="url(#skin)" stroke="#583839" stroke-width="2"/><path d="M-12-63q-8-15 2-22 19-10 31 5l1 9-5-4-8-2-4 8-10 7z" fill="url(#hair)"/><path d="M14-68h3" stroke="#533744" stroke-width="2"/><g id="seatWear"></g>
 </g>
 </svg>
 <div class="rooms" aria-label="Move between rooms"><button class="room" data-room="bedroom" aria-pressed="true">01 Bedroom</button><button class="room" data-room="chores" aria-pressed="false">02 Chores + homework</button></div>
 <div class="actionstrip"><b>Choose what to do:</b><button class="action primary" data-action="chest">Open chest</button><button class="action" data-action="sleep">Sleep</button><button class="action" data-action="trash">Pick up trash</button><button class="action" data-action="sweep">Sweep</button><button class="action" data-action="laundry">Do laundry</button><button class="action" data-action="homework">Do homework</button></div>
 </section>
 <div class="stage"><section class="console"><h2>PC screen · Chest hunt</h2><div id="loot" class="loot"><svg viewBox="0 0 140 100" aria-hidden="true"><g id="chestbody"><path d="M20 49h100v30l-11 10H31L20 79z" fill="#82402f" stroke="#ffd27a" stroke-width="4"/><path d="M29 57h82m-82 16h82" stroke="#ac6544" stroke-width="5"/><path d="M35 50v37m70-37v37" stroke="#ffc96b" stroke-width="5"/><rect x="63" y="50" width="14" height="19" rx="3" fill="#ffe4a3"/><path d="M70 56v6" stroke="#644032" stroke-width="3"/></g><g id="lid"><path d="M20 50V41q4-17 20-17h61q16 0 19 17v9z" fill="#a45e3b" stroke="#ffd27a" stroke-width="4"/><path d="M34 50V31m72 19V31" stroke="#ffc96b" stroke-width="5"/></g><g id="token"><circle cx="70" cy="40" r="16" fill="#ffcc56" stroke="#fff4b5" stroke-width="3"/><path d="M61 39a9 9 0 1 1 18 0q0 6-5 6v4h-8v-4q-5 0-5-6zm4 0h3m4 0h3" fill="#a35932" stroke="#653724" stroke-width="1.5"/></g></svg><div><strong id="result">Ready when you are.</strong><p><span id="odds">Base odds: 1 in 2 per chest.</span></p></div></div></section>
-<section class="ledger"><h2>What you're doing</h2><p id="activity">In your bedroom. Choose the PC, go to bed, or head next door.</p><p class="note">Finding the token is the goal, not the end. Keep playing after you find it.</p><p class="note">Earn cash: trash $150, sweeping $225, laundry $350, homework $450. Sleep is free.</p></section></div>
+<section class="ledger"><h2>What you're doing</h2><p id="activity">In your bedroom. Choose the PC, go to bed, or head next door.</p><p class="note">Finding the token is the goal, not the end. Keep playing after you find it.</p><p class="note" id="payout"></p></section></div>
 <div role="status" id="announce" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </main>
 <dialog id="shopdlg" aria-labelledby="shophead"><div class="dlghead"><h2 id="shophead">Room &amp; PC shop</h2><button class="btn" data-close>Close</button></div><p class="note">Earn cash by helping around the house. Upgrade the PC to open more chests or improve your odds, or use your cash to decorate.</p><p class="note" id="shopstatus" role="status"></p><div class="shopgrid" id="shopgrid"></div></dialog>
+<dialog id="warddlg" aria-labelledby="wardhead"><div class="dlghead"><h2 id="wardhead">Clothing shop &amp; fitting room</h2><button class="btn" data-close>Close</button></div><div class="shoptools"><label>Category <select id="wearCategory" class="navselect"><option value="pants">Pants (20)</option><option value="shirts">Shirts (20)</option><option value="shoes">Shoes (20)</option><option value="accessories">Hats, hoodies &amp; accessories</option></select></label><button id="clearWear" class="btn">Remove category items</button></div><p class="note" id="wearstatus" role="status"></p><div class="shopgrid wear-grid" id="weargrid"></div></dialog>
+<dialog id="devdlg" aria-labelledby="devhead"><div class="dlghead"><h2 id="devhead">Local test-money tools</h2><button class="btn" data-close>Close</button></div><p class="note">For testing this game’s upgrades. Works only on this browser’s game state. Pick a new game-only code; do not use a real password.</p><form id="devUnlock"><label class="field-label"><span id="devPrompt">Choose a local game code</span><input class="textentry" id="devCode" type="password" minlength="4" maxlength="48" autocomplete="off" required></label><button class="btn gold">Unlock local tools</button></form><form id="devGrant" hidden><label class="field-label">Add cash to this test save<input class="textentry" id="gift" inputmode="numeric" pattern="[0-9]+" placeholder="Any positive whole-dollar amount" required></label><button class="btn gold">Add test cash</button></form><p class="note" id="devstatus" role="status"></p></dialog>
 <dialog id="savedlg" aria-labelledby="savehead"><div class="dlghead"><h2 id="savehead">Save your game link</h2><button class="btn" data-close>Close</button></div><p>Copy this link into a Doc or Slides. Open it again to return to this exact save. Save a new link when your progress changes.</p><label for="saveurl">Your progress link</label><input id="saveurl" readonly><button class="btn gold" id="copy">Copy link</button><p class="note" id="copymsg"></p><p class="note" id="localnote" hidden>A link to this local file only works where the same file is available.</p></dialog>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
 const plan = {
- chest:{room:"bedroom",xy:[151,367],label:"Opening a chest at the gaming PC"},
+ chest:{room:"bedroom",xy:[174,269],label:"Opening a chest at the gaming PC"},
  sleep:{room:"bedroom",xy:[441,367],label:"Sleeping in bed",prop:'<text x="17" y="-51" fill="#f1dfff" font-size="19">Zz</text>'},
  trash:{room:"chores",xy:[647,349],label:"Picking up trash",prop:'<path d="M19-19l3-12 11 2 2 10z" fill="#d9b682" stroke="#3e3142" stroke-width="2"/>'},
  sweep:{room:"chores",xy:[742,349],label:"Sweeping the floor",prop:'<path d="M16-10l16-36" stroke="#e6be86" stroke-width="3"/><path d="M10-13l12 5v8L5-6z" fill="#e7b969"/>'},
@@ -79,54 +89,80 @@ const catalog=[
 ["Wall paint","Change the bedroom wall color.","<rect x='5' y='6' width='32' height='9' rx='3' fill='#db95e9'/><path d='M38 10h7v11H22v15' fill='none' stroke='#f0c095' stroke-width='4'/>"]
 ];
 const jobPay={trash:150,sweep:225,laundry:350,homework:450};
+const gear=[
+ ['Better graphics PC','Add one extra chest to every batch.','betterPC',5400],
+ ['Desk microphone','Install a broadcast microphone beside your screens.','deskMic',600],
+ ['RGB keyboard','Give the gaming keyboard a visible RGB backlight.','rgbKeys',800],
+ ['Gaming mouse','Set a light-up mouse beside the keyboard.','rgbMouse',500],
+ ['Homework desk','Replace the desk, and earn $650 from homework.','betterStudy',1850],
+ ['Efficient washer','Upgrade the washer; laundry earns $125 more.','betterWasher',1550],
+ ['Matching dryer','Upgrade the separate dryer; laundry earns $125 more.','dryerFace',1650]
+];
+const palettes=[['Slate','#596680'],['Teal','#4c9e9c'],['Olive','#778950'],['Brick','#a95b55'],['Indigo','#645ba3'],['Sand','#c1a775'],['Merlot','#893e5f'],['Forest','#4b6f58'],['Ocean','#497eae'],['Plum','#936d9a'],['Smoke','#85838b'],['Coral','#d18273'],['Night','#30364b'],['Sky','#6fc1d1'],['Sunset','#c68d56'],['Frost','#d1d6de'],['Moss','#91a06a'],['Cocoa','#8d6855'],['Lilac','#a68fc7'],['Gold','#bf9d53']];
+const wear={};for(const [c,styles,base] of [['pants',['Cargos','Denim','Joggers','Slacks'],540],['shirts',['Tee','Rugby','Button-up','Sweater'],470],['shoes',['Sneakers','Canvas','High-tops','Trainers'],400]])palettes.forEach(([n,col],i)=>{wear[c+i]={group:c,label:n+' '+styles[i%styles.length],color:col,price:base+(i%5)*45,style:i%4,slot:c}});
+for(const [id,label,c,slot,price] of [['cap','Indigo cap','#5062aa','head',320],['sunhat','Sand brim hat','#b58f59','head',450],['beanie','Amber knit beanie','#c47444','head',290],['bluebeanie','Ocean knit beanie','#4a90a5','head',310],['glasses','Square glasses','#89bedc','eyes',330],['shades','Smoked shades','#483a4e','eyes',410],['chain','Gold chain','#ffc960','neck',560],['silver','Silver chain','#dad8e1','neck',475],['hoodie','Pine hoodie','#556f66','hood',700],['berryhood','Berry hoodie','#925875','hood',725]])wear[id]={group:'accessories',label,color:c,price,style:id,slot};
+const slots=['pants','shirts','shoes','head','eyes','neck','hood'];
 const prices=[[2000,3500,5000,6500,8000,9500,11000],[2500,4000,5500,7000,8500,10000,11500],[1000],[2200],[750],[1400]];
-const initial=()=>({v:2,opened:0,misses:0,found:false,room:"bedroom",at:null,mute:false,cash:10000,shop:[0,0,0,0,0,0]});
+const initial=()=>({v:3,opened:0,misses:0,found:false,room:'bedroom',at:null,mute:false,cash:10000n,shop:[0,0,0,0,0,0],gear:[],owned:[],equipped:{},paint:'plum',test:false});
 const dollars=n=>"$"+fmt(n);
-const speed=()=>1+state.shop[0], chance=()=>.50+.05*state.shop[1];
+const speed=()=>1+state.shop[0]+Number(state.gear.includes('betterPC')), chance=()=>.50+.05*state.shop[1];
 const $shop=$("shopgrid");
-$shop.innerHTML=catalog.map(([name,desc,art],i)=>'<div class="card"><svg viewBox="0 0 52 38" aria-hidden="true">'+art+'</svg><h3>'+name+'</h3><p>'+desc+'</p><button class="btn" data-buy="'+i+'"></button></div>').join("");
+$shop.innerHTML=catalog.map(([name,desc,art],i)=>'<div class="card"><svg viewBox="0 0 52 38" aria-hidden="true">'+art+'</svg><h3>'+name+'</h3><p>'+desc+'</p><button class="btn" data-buy="'+i+'"></button></div>').join('')+gear.map(([n,d,id,cost])=>'<div class="card"><h3>'+n+'</h3><p>'+d+'</p><button class="btn" data-gear="'+id+'"></button></div>').join('')+
+ '<div class="card" id="paintChoices"><h3>Paint samples</h3><p>Pick a shade after buying Wall paint.</p><div class="shoptools"><button type="button" class="btn" data-shade="plum">Plum</button><button type="button" class="btn" data-shade="teal">Deep teal</button><button type="button" class="btn" data-shade="umber">Warm umber</button></div></div>';
 const buyButtons=[...$shop.querySelectorAll("[data-buy]")];
 function renderStore(){
  buyButtons.forEach((button,i)=>{
   const level=state.shop[i], price=prices[i][level];
-  button.disabled=price===undefined||state.cash<price;
-  button.textContent=price===undefined?(i<2?"Max level":"Installed"):(state.cash<price?"Need ":"Buy · ")+dollars(price);
+  button.disabled=price===undefined||state.cash<BigInt(price);
+  button.textContent=price===undefined?(i<2?"Max level":"Installed"):(state.cash<BigInt(price)?"Need ":"Buy · ")+dollars(price);
   button.setAttribute("aria-label",catalog[i][0]+": "+button.textContent);
  });
+ gear.forEach(([name,,id,cost])=>{const btn=$shop.querySelector('[data-gear="'+id+'"]'),owned=state.gear.includes(id);btn.disabled=owned||state.cash<BigInt(cost);btn.textContent=owned?'Installed':(state.cash<BigInt(cost)?'Need ':'Buy · ')+dollars(cost);btn.setAttribute('aria-label',name+': '+btn.textContent)});
+ $('paintChoices').hidden=!state.shop[5];
 }
 function buy(i){
  const price=prices[i]?.[state.shop[i]];
- if(price===undefined||state.cash<price)return;
- state.cash-=price;state.shop[i]++;
+ if(price===undefined||state.cash<BigInt(price))return;
+ state.cash-=BigInt(price);state.shop[i]++;
  $("shopstatus").textContent=catalog[i][0]+(i<2?" upgraded.":" installed.")+" Cash available: "+dollars(state.cash);
  view();
 }
 buyButtons.forEach(btn=>btn.addEventListener("click",()=>buy(Number(btn.dataset.buy))));
-let state=initial(), busy=false, ac=null, saveError="";
+let state=initial(), busy=false, ac=null, saveError="", devOpen=false;let sessionSecret='';
+const devKey='pirate-token-local-debug-v1';
+function savedSecret(){try{return localStorage.getItem(devKey)||sessionSecret}catch{return sessionSecret}}
+const assertVec=(x,possible)=>Array.isArray(x)&&x.length<=possible.length&&new Set(x).size===x.length&&x.every(v=>possible.includes(v));
+function seat(on){$('avatar').style.display=on?'none':'';$('seatedAvatar').style.display=on?'':'none';}
 try{
  if(location.hash.startsWith("#save=")){
    const saved=JSON.parse(atob(decodeURIComponent(location.hash.slice(6))));
-   if(!saved || ![1,2].includes(saved.v) || !Number.isSafeInteger(saved.opened) || saved.opened<0 ||
+   if(!saved || ![1,2,3].includes(saved.v) || !Number.isSafeInteger(saved.opened) || saved.opened<0 ||
     !Number.isSafeInteger(saved.misses) || saved.misses<0 || saved.misses>saved.opened || saved.misses>1000004 ||
     typeof saved.found!=="boolean" || typeof saved.mute!=="boolean" ||
     !["bedroom","chores"].includes(saved.room) ||
     !(saved.at===null || (Object.hasOwn(plan,saved.at)&&plan[saved.at].room===saved.room)) ||
     (!saved.found&&saved.misses!==saved.opened) || (saved.found&&(saved.misses!==0||saved.opened===0))) throw Error("Invalid save");
-   if(saved.v===2&&(!Number.isSafeInteger(saved.cash)||saved.cash<0||!Array.isArray(saved.shop)||saved.shop.length!==prices.length||
-    saved.shop.some((n,i)=>!Number.isInteger(n)||n<0||n>prices[i].length)))throw Error("Invalid shop save");
+   if(saved.v>=2&&(!Array.isArray(saved.shop)||saved.shop.length!==prices.length||saved.shop.some((n,i)=>!Number.isInteger(n)||n<0||n>prices[i].length)))throw Error('Invalid shop save');
+   if(saved.v===2&&(!Number.isSafeInteger(saved.cash)||saved.cash<0))throw Error('Invalid cash');
+   if(saved.v===3&&(typeof saved.cash!=='string'||!/^\d+$/.test(saved.cash)||!assertVec(saved.gear,gear.map(x=>x[2]))||!assertVec(saved.owned,Object.keys(wear))||!saved.equipped||Array.isArray(saved.equipped)||!Object.entries(saved.equipped).every(([k,id])=>slots.includes(k)&&saved.owned.includes(id)&&wear[id].slot===k)||!['plum','teal','umber'].includes(saved.paint)||typeof saved.test!=='boolean'))throw Error('Invalid customization');
    state={...initial(),opened:saved.opened,misses:saved.misses,found:saved.found,room:saved.room,at:saved.at,mute:saved.mute,
-    ...(saved.v===2?{cash:saved.cash,shop:saved.shop.slice()}: {})};
+    ...(saved.v>=2?{cash:BigInt(saved.cash),shop:saved.shop.slice()}: {}),...(saved.v===3?{gear:saved.gear,owned:saved.owned,equipped:saved.equipped,paint:saved.paint,test:saved.test}:{})};
  }
 }catch{saveError="That save link is invalid. A new game is available."}
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function jobIncome(id){return id==='homework'&&state.gear.includes('betterStudy')?650:jobPay[id]+(id==='laundry'?125*(Number(state.gear.includes('betterWasher'))+Number(state.gear.includes('dryerFace'))):0)}
 function view(){
- $("money").textContent=dollars(state.cash);
+ $('money').textContent=dollars(state.cash);$('money').title=dollars(state.cash);
+ $('payout').textContent='Earn cash: trash $150, sweeping $225, laundry '+dollars(jobIncome('laundry'))+', homework '+dollars(jobIncome('homework'))+'. Sleep is free.';
  $("odds").textContent=(state.shop[1]?Math.round(chance()*100)+"% chance per chest.":"Base odds: 1 in 2 per chest.")+" "+speed()+" per click.";
  document.querySelector('button[data-action="chest"]').textContent=speed()>1?"Open "+speed()+" chests":"Open chest";
- $("roomLed").setAttribute("stroke",state.shop[2]?"#82ffd0":"url(#led)");
+ $('testbadge').hidden=!state.test;
+ for(const [,,id] of gear){if(id!=='dryerFace')$(id).style.display=state.gear.includes(id)?'':'none'}
+ $('dryerFace').setAttribute('fill',state.gear.includes('dryerFace')?'#916fba':'#5c7880');
+ $('roomLed').setAttribute('stroke',state.shop[2]?'#82ffd0':'url(#led)');
  $("roomBed").setAttribute("fill",state.shop[3]?"#42acb1":"#9c67ba");
  $("roomPlant").style.display=state.shop[4]?"":"none";
- $("bedroomWall").setAttribute("fill",state.shop[5]?"#563552":"url(#wall)");
+  $('bedroomWall').setAttribute('fill',state.shop[5]?({plum:'#563552',teal:'#244c54',umber:'#694c3a'})[state.paint]:'url(#wall)');drawWear();
  renderStore();
  $("opened").textContent=fmt(state.opened);
  $("found").textContent=state.found?"Found!":"Not yet";
@@ -154,7 +190,7 @@ function chestSound(){
  }catch{}
 }
 async function walk(room,xy){
- $("prop").replaceChildren();$("avatar").classList.add("walking");
+ seat(false);$('prop').replaceChildren();$('avatar').classList.add('walking');
  if(state.room!==room){place([575,345]);await pause(460)}
  place(xy);await pause(500);$("avatar").classList.remove("walking");state.room=room;view();
 }
@@ -168,16 +204,15 @@ async function act(id){
  const item=plan[id];if(id==="chest")enableAudio();lock(true);
  try{
   activity("Walking to "+(id==="chest"?"the gaming PC":id==="sleep"?"bed":"the "+({trash:"trash can",sweep:"broom",laundry:"washing machine",homework:"study desk"})[id])+"…");
-  await walk(item.room,item.xy);state.at=id;activity(item.label+"…");
+  await walk(item.room,item.xy);state.at=id;activity(item.label+'…');if(id==='chest')seat(true);
   if(id!=="chest"){
    $("prop").innerHTML=item.prop;
    if(jobPay[id]){
-     state.cash=Math.min(Number.MAX_SAFE_INTEGER,state.cash+jobPay[id]);
-     activity(item.label+" complete. +"+dollars(jobPay[id])+".");view();
+     const inc=jobIncome(id);state.cash+=BigInt(inc);activity(item.label+' complete. +'+dollars(inc)+'.');view();
    }
    return;
   }
-  $("result").textContent="Opening…";$("loot").className="loot";chestSound();await pause(340);
+  $('result').textContent='Opening…';$('loot').className='loot';$('monitorChest').setAttribute('class','opening');chestSound();await pause(340);
   // Each chest resolves independently. The guarantee applies only before the first token.
   let wins=0, guaranteed=false;
   const count=speed();
@@ -187,15 +222,47 @@ async function act(id){
     if(state.opened<Number.MAX_SAFE_INTEGER)state.opened++;
     if(win){wins++;guaranteed ||= guarantee;state.found=true;state.misses=0}else if(!state.found)state.misses++;
   }
-  $("loot").className="loot ready"+(wins?" win":"");
+  $('loot').className='loot ready'+(wins?' win':'');$('monitorChest').setAttribute('class','open'+(wins?' found':''));
   let result=wins?(guaranteed?"Guaranteed pirate token found!":"Pirate token found!"):"No pirate token in this chest.";
   if(count>1)result=count+" chests opened · "+wins+(wins===1?" token":" tokens")+(guaranteed?" · guarantee triggered":"");
   $("result").textContent=result;
   activity(wins?"Found the pirate token! Keep going or do something else.":"Try again or take a break.");view();
  }finally{lock(false)}
 }
+function drawWear(){
+ const get=(k,base)=>wear[state.equipped[k]]?.color||base, sh=wear[state.equipped.hood]||wear[state.equipped.shirts];
+ for(const [id,col] of [['playerPants',get('pants','#464b65')],['seatPants',get('pants','#464b65')],['playerShoes',get('shoes','#ded9c9')],['seatShoes',get('shoes','#ded9c9')],['playerShirt',sh?.color||'#538f87'],['seatShirt',sh?.color||'#538f87']])$(id).setAttribute('fill',col);
+ $('shirtDetails').setAttribute('d',['M-8-44h16m-16 6h16','M-6-44h12v5H-6z','M0-49v18m-3-13h6','M-9-42l7 4 8-4 4 2'][sh?.style]||'M-8-44h16m-16 6h16');
+ const h=wear[state.equipped.head],e=wear[state.equipped.eyes],n=wear[state.equipped.neck],hd=wear[state.equipped.hood];
+ const shapes=(s)=>{let out='';
+ if(h){const y=s?-82:-79;out+='<path d="M-14 '+(y+7)+'q3-23 16-20 12 0 15 20z" fill="'+h.color+'" stroke="#302637" stroke-width="2"/>';if(h.style==='cap'||h.style==='sunhat')out+='<path d="M-14 '+(y+7)+'h33" stroke="'+h.color+'" stroke-width="4"/>'}
+ if(e){const y=s?-73:-68;out+='<path d="M-8 '+y+'h19v5h-7v-5h-4v5h-8z" fill="none" stroke="'+e.color+'" stroke-width="1.8"/>'}
+ if(n){const y=s?-49:-52;out+='<path d="M-8 '+y+'l7 8 10-7" fill="none" stroke="'+n.color+'" stroke-width="2"/><circle cx="-1" cy="'+(y+8)+'" r="2" fill="'+n.color+'"/>'}
+ if(hd)out+='<path d="M-11 -52q2 8 8 8t12-8" stroke="'+hd.color+'" stroke-width="4" fill="none"/><path d="M-3 -46l1 13m2-13 2 13" stroke="#ded3c0" stroke-width="1.4"/>';
+ return out};
+ $('personWear').innerHTML=shapes(false);$('seatWear').innerHTML='<g transform="translate(8 0)">'+shapes(true)+'</g>';
+}
+function renderWard(){
+ const group=$('wearCategory').value, w=$('weargrid');w.replaceChildren();
+ for(const [key,v] of Object.entries(wear).filter(([,x])=>x.group===group)){
+  const el=document.createElement('div');el.className='card';const ho=document.createElement('h3');ho.textContent=v.label;const sw=document.createElement('i');sw.className='wear-swatch';sw.style.background=v.color;
+  const b=document.createElement('button');b.className='btn';b.dataset.wear=key;const own=state.owned.includes(key),on=state.equipped[v.slot]===key;b.disabled=on||(!own&&state.cash<BigInt(v.price));b.textContent=on?'Wearing':own?'Equip':'Buy · '+dollars(v.price);b.setAttribute('aria-label',v.label+': '+b.textContent);b.onclick=()=>{if(!own){if(state.cash<BigInt(v.price))return;state.cash-=BigInt(v.price);state.owned.push(key)}state.equipped[v.slot]=key;$('wearstatus').textContent=v.label+' equipped. Cash: '+dollars(state.cash);view();renderWard()};el.append(ho,sw,b);w.append(el);
+ }
+}
+$('wardrobe').onclick=()=>{$('wearstatus').textContent='Buy a new item or equip one you own. Cash: '+dollars(state.cash);renderWard();$('warddlg').showModal()};
+$('wearCategory').onchange=renderWard;
+$('clearWear').onclick=()=>{const group=$('wearCategory').value;for(const slot of slots){const item=wear[state.equipped[slot]];if(item?.group===group)delete state.equipped[slot]}$('wearstatus').textContent='Removed equipped items from this category.';view();renderWard()};
+$shop.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{const [name,,id,cost]=gear.find(row=>row[2]===b.dataset.gear);if(state.gear.includes(id)||state.cash<BigInt(cost))return;state.cash-=BigInt(cost);state.gear.push(id);$('shopstatus').textContent=name+' installed. Cash available: '+dollars(state.cash);view()});
+$shop.querySelectorAll('[data-shade]').forEach(b=>b.onclick=()=>{if(!state.shop[5])return;state.paint=b.dataset.shade;view();$('shopstatus').textContent='Room paint changed.'});
+$('dev').onclick=()=>{$('devstatus').textContent='';$('devCode').value='';$('gift').value='';$('devUnlock').hidden=devOpen;$('devGrant').hidden=!devOpen;$('devPrompt').textContent=savedSecret()?'Enter your local game code':'Choose a local game code (4+ characters)';$('devdlg').showModal()};
+$('devUnlock').onsubmit=async evt=>{evt.preventDefault();const raw=$('devCode').value;if(raw.length<4)return;const existing=savedSecret();let sum;
+ try{const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));sum=Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')}catch{sum=raw.split('').map(c=>c.charCodeAt(0).toString(16)).join('.')};
+ if(existing&&existing!==sum){$('devstatus').textContent='That local game code did not match.';return}if(!existing){sessionSecret=sum;try{localStorage.setItem(devKey,sum)}catch{}}
+ devOpen=true;$('devCode').value='';$('devUnlock').hidden=true;$('devGrant').hidden=false;$('devstatus').textContent='Local test tools unlocked.';$('gift').focus();
+};
+$('devGrant').onsubmit=evt=>{evt.preventDefault();if(!devOpen)return;const amt=$('gift').value.trim();if(!/^\d+$/.test(amt)||BigInt(amt)<=0n){$('devstatus').textContent='Use a positive whole-dollar amount.';return}state.cash+=BigInt(amt);state.test=true;$('gift').value='';$('devstatus').textContent='Test cash added to this game.';view()};
 view();
-if(state.at){const item=plan[state.at];place(item.xy);if(item.prop)$("prop").innerHTML=item.prop}
+if(state.at){const item=plan[state.at];place(item.xy);if(state.at==='chest')seat(true);if(item.prop)$("prop").innerHTML=item.prop}
 else if(state.room==="chores")place([826,359]);
 if(saveError)activity(saveError);else if(state.opened||state.at||state.room==="chores")activity(state.at?"Save restored. Last action: "+plan[state.at].label+".":"Save restored.");
 document.querySelectorAll("[data-action]").forEach(b=>{
@@ -207,7 +274,7 @@ $("mute").onclick=()=>{state.mute=!state.mute;view()};
 $("shop").onclick=()=>{$("shopstatus").textContent="Cash available: "+dollars(state.cash);$("shopdlg").showModal()};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("save").onclick=()=>{
- const u=new URL(location.href);u.hash="save="+encodeURIComponent(btoa(JSON.stringify(state)));
+ const u=new URL(location.href);u.hash="save="+encodeURIComponent(btoa(JSON.stringify({...state,cash:String(state.cash)})));
  $("saveurl").value=u.href;$("copymsg").textContent="";$("localnote").hidden=u.protocol!=="file:";
  $("savedlg").showModal();
 };

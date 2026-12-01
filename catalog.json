@@ -572,7 +572,7 @@
       ],
       "id": "week3-pixel-pizzeria",
       "path": "game-ty-pixel-pizzeria-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -585,7 +585,7 @@
       ],
       "id": "week3-oddball-cafe",
       "path": "game-ty-oddball-cafe-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -611,7 +611,7 @@
       ],
       "id": "week3-zoo-tycoon",
       "path": "game-ty-zoo-tycoon-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -624,7 +624,7 @@
       ],
       "id": "week3-theme-park-tycoon",
       "path": "game-ty-theme-park-tycoon-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -650,7 +650,7 @@
       ],
       "id": "week3-e-bike-tycoon",
       "path": "game-ty-e-bike-tycoon-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -676,7 +676,7 @@
       ],
       "id": "week3-lobby-rebuild",
       "path": "game-ty-lobby-rebuild-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -689,7 +689,7 @@
       ],
       "id": "week3-president-tycoon",
       "path": "game-ty-president-tycoon-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -702,7 +702,7 @@
       ],
       "id": "week3-supermarket-tycoon",
       "path": "game-ty-supermarket-tycoon-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -728,7 +728,7 @@
       ],
       "id": "week3-cryptid-sightings",
       "path": "game-ty-cryptid-sightings-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -741,7 +741,7 @@
       ],
       "id": "week3-high-rise",
       "path": "game-ty-high-rise-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -754,7 +754,7 @@
       ],
       "id": "week3-grocery-closing-shift",
       "path": "game-ty-grocery-closing-shift-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -767,7 +767,7 @@
       ],
       "id": "week3-striker-draft",
       "path": "game-ty-striker-draft-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -780,7 +780,7 @@
       ],
       "id": "week3-stadium-soccer",
       "path": "game-ty-stadium-soccer-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     },
@@ -793,7 +793,7 @@
       ],
       "id": "week3-pirate-token-empire",
       "path": "game-ty-pirate-token-empire-v2.html",
-      "version": 2,
+      "version": 3,
       "generator": "ASSISTANT",
       "week": 3
     }
