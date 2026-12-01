@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verity Sightings</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1514;color:#e6efd9;font:16px system-ui}main{max-width:1160px;margin:auto;padding:20px}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}h1{margin:0;font-size:clamp(28px,4vw,50px);letter-spacing:.02em}h2{margin:0 0 8px;font-size:1.1rem}small,.muted{color:#b4c5ad}.tape{color:#ffc37a;letter-spacing:.18em;font:750 12px monospace}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:15px;margin-top:16px}.screen,aside{border:1px solid #455749;border-radius:10px;background:#192521;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none;image-rendering:pixelated}aside{padding:13px}button{cursor:pointer;background:#d6e4a9;color:#1a251c;border:0;padding:8px 11px;border-radius:6px;font-weight:750}button:focus-visible{outline:3px solid #ffce8d}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#354840;color:#ecf4df;border:1px solid #587363}.stats{line-height:1.85;font:700 14px/1.9 monospace}.meter{height:8px;border-radius:4px;background:#344739;overflow:hidden;margin:5px 0 11px}.meter i{display:block;height:100%;width:0;background:#f7bf70}.danger{color:#ff9a80}.phone{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.log{padding:8px 11px;min-height:58px;font-size:14px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.dpad{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.dpad button{touch-action:none}dialog{width:min(90vw,550px);padding:21px;background:#192923;color:white;border:1px solid #91a57f;border-radius:12px}dialog::backdrop{background:#080f0de0}dialog button{margin:4px 4px 4px 0}input{display:block;width:100%;padding:9px;margin:8px 0;background:#0e1915;border:1px solid #6c816c;border-radius:5px;color:white}label{display:block}.notice{border-left:3px solid #f3bb79;padding-left:8px}.clip{border-bottom:1px solid #3f5548;padding:4px 0;overflow-wrap:anywhere}@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:10px}aside{order:2}}
-.poster{display:grid;place-items:center;position:relative;background:linear-gradient(150deg,#314240,#11241d 56%,#283730);width:100%;aspect-ratio:16/9.1;overflow:hidden}.poster strong{position:absolute;z-index:1;top:10%;text-align:center;color:#ff6258;font:900 clamp(25px,5vw,56px)/1.1 monospace;letter-spacing:.05em;text-shadow:4px 4px #321111}.poster svg{width:100%;height:100%}.poster[hidden],canvas[hidden]{display:none}.roomtools{display:flex;gap:7px;flex-wrap:wrap}.clip img{width:100%;height:auto;display:block;margin-top:6px;border:1px solid #63766a}.phone-preview{display:block;width:min(100%,260px);height:auto;margin:5px auto;border:2px solid #71917d}.capture-input{width:100%;background:#15251b;color:#f3f8e4;border:1px solid #617d66;border-radius:5px;padding:8px}.room-code{font-family:monospace}.clip{white-space:pre-wrap;overflow-wrap:anywhere}</style>
-<main><header><div><div class="tape">FIELD ARCHIVE / PRIVATE FEED</div><h1>Verity Sightings</h1><small>Film it. Lose it. Make it home.</small></div><div class="roomtools"><button class="secondary" id="multiplayer">Multiplayer</button><button class="secondary" id="sound">Sound off</button></div></header>
+.poster{display:grid;place-items:center;position:relative;background:linear-gradient(150deg,#314240,#11241d 56%,#283730);width:100%;aspect-ratio:16/9.1;overflow:hidden}.poster strong{position:absolute;z-index:1;top:10%;text-align:center;color:#ff6258;font:900 clamp(25px,5vw,56px)/1.1 monospace;letter-spacing:.05em;text-shadow:4px 4px #321111}.poster svg{width:100%;height:100%}.poster[hidden],canvas[hidden]{display:none}.clip img{width:100%;height:auto;display:block;margin-top:6px;border:1px solid #63766a}.phone-preview{display:block;width:min(100%,260px);height:auto;margin:5px auto;border:2px solid #71917d}.capture-input{width:100%;background:#15251b;color:#f3f8e4;border:1px solid #617d66;border-radius:5px;padding:8px}.clip{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<main><header><div><div class="tape">FIELD ARCHIVE / PRIVATE FEED</div><h1>Verity Sightings</h1><small>Film it. Lose it. Make it home.</small></div><button class="secondary" id="sound">Sound off</button></header>
 <div class="layout"><div><div class="screen"><div class="poster" id="poster" aria-label="Cameras and phones point toward a circled yellow Verity under a red headline"><strong>VERITY SIGHTINGS...</strong><svg viewBox="0 0 768 435" role="img"><defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#6d7371"/><stop offset="1" stop-color="#182629"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff72e"/><stop offset="1" stop-color="#ffbc17"/></radialGradient></defs><path fill="url(#fog)" d="M0 115Q192 55 340 159T768 124V435H0Z"/><path fill="#323b39" d="M0 283L192 251l120 25 225-37 231 30v166H0Z"/><path fill="#212d2b" d="M0 346l174-51 213 31 130-25 251 36v99H0Z"/><g fill="#202829" stroke="#a2aba0" stroke-width="4"><g transform="translate(138 239) rotate(20)"><rect width="123" height="78" rx="15"/><rect x="15" y="-12" width="47" height="15" rx="5"/><circle cx="77" cy="38" r="25" fill="#3c4d50"/><circle cx="77" cy="38" r="15" fill="#152529"/></g><g transform="translate(617 158) rotate(-20)"><rect width="80" height="134" rx="10"/><rect x="7" y="12" width="66" height="100" rx="4" fill="#b9d2ca"/><circle cx="40" cy="122" r="4" fill="#a1bdb5"/></g><g transform="translate(38 120) rotate(-12)"><rect width="67" height="115" rx="8"/><rect x="6" y="11" width="55" height="91" rx="3" fill="#bac5be"/></g><g transform="translate(562 316) rotate(18)"><rect width="116" height="71" rx="14"/><circle cx="45" cy="34" r="23" fill="#49565d"/><circle cx="45" cy="34" r="14" fill="#16272a"/></g></g><path fill="#ff4c3d" d="M229 224h30v-28l58 46-58 41v-28h-30z"/><circle cx="415" cy="247" r="112" fill="none" stroke="#ec3f35" stroke-width="11"/><circle cx="415" cy="247" r="90" fill="url(#glow)" stroke="#291d12" stroke-width="7"/><path d="M383 222l18 7m43-8-16 7" fill="none" stroke="#2e2014" stroke-width="7" stroke-linecap="round"/><ellipse cx="394" cy="240" rx="5" ry="8" fill="#2e2014"/><ellipse cx="438" cy="240" rx="5" ry="8" fill="#2e2014"/><path d="M375 260q40 37 81 0" fill="none" stroke="#2e2014" stroke-width="6" stroke-linecap="round"/></svg></div><canvas hidden id="map" width="768" height="480" aria-label="Top-down map of the safehouse, forest and creature factory"></canvas><div class="log" id="log" role="status"></div></div>
 <div class="actions"><button id="begin">Start shift</button><button id="action" disabled>Use [E]</button><button id="film" disabled>Record [Space]</button><button id="tool" class="secondary">Help</button><button id="stairs" class="secondary" disabled>Stairs [R]</button></div>
 <div class="dpad" aria-label="On-screen movement"><button class="secondary" data-key="w">↑</button><button class="secondary" data-key="a">←</button><button class="secondary" data-key="s">↓</button><button class="secondary" data-key="d">→</button></div></div>
-<aside><h2>Phone</h2><div class="stats"><div id="clock"></div><div id="cash"></div><div id="gear"></div><div id="floorview"></div><div id="roomview"></div><div id="meterlabel">No footage</div></div><div class="meter"><i id="clipmeter"></i></div><div id="chase"></div><div class="phone"><button id="post" disabled>Post clip</button><button id="shop" disabled class="secondary">Upgrade base</button><button id="savecode" class="secondary">Save / return code</button><button id="stamp" class="secondary">Date and time</button></div><p class="muted" id="goal"></p><h2>Local feed</h2><div id="feed" class="muted"></div></aside></div></main>
+<aside><h2>Phone</h2><div class="stats"><div id="clock"></div><div id="cash"></div><div id="gear"></div><div id="floorview"></div><div id="meterlabel">No footage</div></div><div class="meter"><i id="clipmeter"></i></div><div id="chase"></div><div class="phone"><button id="post" disabled>Post clip</button><button id="shop" disabled class="secondary">Upgrade base</button><button id="savecode" class="secondary">Save / return code</button><button id="stamp" class="secondary">Date and time</button></div><p class="muted" id="goal"></p><h2>Local feed</h2><div id="feed" class="muted"></div></aside></div></main>
 <dialog id="dialog"><div id="pane"></div></dialog>
 <script>
 const $=q=>document.querySelector(q), map=$('#map'), g=map.getContext('2d'), W=24,H=15,S=32;
@@ -17,13 +17,12 @@ const buildings=[
 ];
 const walls=buildings.map(x=>x.slice(0,4)).concat([[12,5,1,1],[17,5,1,1],[20,9,2,1],[6,10,1,2],[2,1,2,1]]);
 const exits=[{x:22.7,y:7.5},{x:20.1,y:6.1},{x:22.2,y:8.8},{x:18.8,y:8.7},{x:21.7,y:5.8}];
-let beasts=[],capturedPhoto='',photoAttached=true,houseLevel=0,room=null,lastNet=0,nextPursuer=0;
-const remotes=new Map();
+let beasts=[],capturedPhoto='',houseLevel=0,nextPursuer=0;
 const fCount=()=>1+Math.floor(build/2);
 const houseWidth=()=>Math.min(7.7,4.45+Math.log2(1+build/2)*.94);
 const homeAt=(o)=>o.x>1.1&&o.x<1.1+houseWidth()&&o.y>4.4&&o.y<9.9;
-const capacity=()=>Math.min(5,Math.max(1,1+remotes.size+Math.floor(fast/2)));
-const pursuit=()=>Math.min(6.3,4.35+Math.min(totalPosts,9)*.075+Math.min(fast,4)*.35+remotes.size*.15);
+const capacity=()=>Math.min(5,Math.max(1,1+Math.floor(fast/2)));
+const pursuit=()=>Math.min(6.3,4.35+Math.min(totalPosts,9)*.075+Math.min(fast,4)*.35);
 const clippedPhoto=(s)=>typeof s==='string'&&s.length<54000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
 const clearBeasts=()=>{beasts=[];beast=null;alerted=0};
 
@@ -43,9 +42,8 @@ function spawn(manual){
  if(manual&&cash<20)return say(blockedPay);
  if(manual)cash-=20;
  clip=0;filming=false;grace=1;seen=0;capturedPhoto='';
- if(room?.connected&&!room.host){netSend({type:'release'});say('Release requested from the host.');}
- else releasePack();
- spawned++;save();playTone('pop');if(!room||room.host)say('Pop! Verity activity at the factory. Record it and get home.');hud()
+ releasePack();
+ spawned++;save();playTone('pop');say('Pop! Verity activity at the factory. Record it and get home.');hud()
 }
 function releasePack(){
  const n=capacity();
@@ -65,7 +63,7 @@ function trace(a,b){const d=dp(a,b);for(let i=.2;i<d;i+=.23)if(blocked(a.x+(b.x-
 function move(o,x,y,r){if(!blocked(o.x+x,o.y,r))o.x+=x;if(!blocked(o.x,o.y+y,r))o.y+=y}
 function say(s){$('#log').textContent=s}
 function newShift(play){let d=load();
- p={...home};if(!room?.connected||room.host)clearBeasts();assign(d);cycle=0;houseLevel=0;capturedPhoto='';
+ p={...home};clearBeasts();assign(d);cycle=0;houseLevel=0;capturedPhoto='';
  clip=0;filming=false;needsRelease=false;running=play;started=play;stamps=0;caps=0;t=0;prowling=false;alerted=0;seen=0;grace=0;mode='';keys.clear();
  say(play?'Objective: Leave the house, go to the Verity factory, and buy a Verity for $20.':'The Verity is strongest in the dark. Keep a clear route back to the safehouse.');hud()
 }
@@ -86,23 +84,20 @@ function record(){
  if(filming){filming=false;return say('Recording stopped. The Veritys are still out there.');}
  const target=lookTarget();if(!target)return say(beasts.length?'Keep a Verity in camera range with a clear line of sight.':'Buy a Verity release at the factory first.');
  if(!clip)stamps=Date.now();filming=true;target.active=true;alerted=1;
- if(room?.connected)netSend({type:'alarm'});
  say('REC · Keep the subject in your camera frame.');hud();
 }
 function caught(){
- const wasHost=room?.host;filming=false;clip=0;capturedPhoto='';p={...home};houseLevel=0;grace=2.5;
- if(!room?.connected){running=false;save();open('over','<h2>Signal lost</h2><p>The Verity caught you before the upload. Your money, posts and base upgrades are still saved.</p><button data-what="start">Restart at home</button>');}
- else{save();netSend({type:'pos',x:p.x,y:p.y,floor:0,safe:true,rec:false});}
+ filming=false;clip=0;capturedPhoto='';p={...home};houseLevel=0;grace=2.5;
+ running=false;save();open('over','<h2>Signal lost</h2><p>The Verity caught you before the upload. Your money, posts and base upgrades are still saved.</p><button data-what="start">Restart at home</button>');
  say('Caught before upload. Footage lost.');
 }
 function updateBeasts(dt){
- const candidates=[{...p,safe:safe()},...remotes.values()].filter(o=>!o.safe);
- if(!candidates.length){if(beasts.some(b=>b.active))clearBeasts();return}
+ const target=p;
+ if(safe()){if(beasts.some(b=>b.active))clearBeasts();return}
  if(beasts.some(b=>b.active)&&fast>=2)addPursuer();
- for(const [i,b] of beasts.entries()){
-  const target=candidates.slice().sort((a,z)=>dp(b,a)-dp(b,z))[i%candidates.length];
+ for(const b of beasts){
   const d=dp(b,target);
-  if(!b.active&&(target.rec||filming||b.id>0&&beasts.some(a=>a.active)&&t>nextPursuer+.8))b.active=true;
+  if(!b.active&&(filming||b.id>0&&beasts.some(a=>a.active)&&t>nextPursuer+.8))b.active=true;
   if(!b.active){move(b,Math.sin(t*1.3+b.ang)*.25*dt,Math.cos(t*.83+b.ang)*.25*dt,.22);continue}
   const old={x:b.x,y:b.y};let direction=trace(b,target)?target:routeStep(b,target);
   let xd=direction.x-b.x,yd=direction.y-b.y,len=Math.max(.001,Math.hypot(xd,yd));
@@ -145,18 +140,17 @@ function frameStep(dt){
    if(target){clip=Math.min(100,clip+(64+Math.min(phone,5)*5)*dt);if(clip===100){capturedPhoto=takePhoto(target);filming=false;say('Sighting captured with a still frame. Run home and publish.');}}
   }
  }
- if(machine&&!factoryPaused&&(!room?.connected||room.host)&&t>=nextRelease){
+ if(machine&&!factoryPaused&&t>=nextRelease){
   nextRelease=t+Math.max(1,15-payout*(rules.cadence??0));if(!beasts.length&&!clip)spawn(false)
  }
- if(!room?.connected||room.host)updateBeasts(dt);
+ updateBeasts(dt);
  beast=beasts[0]??null;alerted=beasts.some(b=>b.active)?1:0;
  if(!safe()&&grace<=0&&beasts.some(b=>b.active&&dp(p,b)<.56))caught();
  if(alerted&&!safe()&&t-lastPulse>.65){playTone();lastPulse=t}
- if(room?.relay){relayTick()}else if(room?.connected&&t-lastNet>.09){lastNet=t;netSend({type:'pos',x:p.x,y:p.y,floor:houseLevel,safe:safe(),rec:filming});if(room.host)netSend({type:'world',beasts:beasts.map(({id,x,y,active})=>({id,x,y,active}))})}
 }
 function clockLabel(at=Date.now()){return new Date(at).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function hud(){
- $('#clock').textContent=clockLabel();$('#cash').textContent='Balance $'+cash;$('#gear').textContent='Veritys: '+beasts.length+' loose / '+spawned+' spawned · Recordings posted: '+totalPosts;$('#floorview').textContent='Safehouse: '+fCount()+' floors'+(build%2?' + extension':'')+(houseLevel?' · on floor '+(houseLevel+1):' · ground floor');$('#roomview').textContent=room?.connected?'Room '+room.code+' · '+(1+remotes.size)+' connected · '+capacity()+' possible Veritys':'';$('#stairs').disabled=!(started&&safe()&&fCount()>1);
+ $('#clock').textContent=clockLabel();$('#cash').textContent='Balance $'+cash;$('#gear').textContent='Veritys: '+beasts.length+' loose / '+spawned+' spawned · Recordings posted: '+totalPosts;$('#floorview').textContent='Safehouse: '+fCount()+' floors'+(build%2?' + extension':'')+(houseLevel?' · on floor '+(houseLevel+1):' · ground floor');$('#stairs').disabled=!(started&&safe()&&fCount()>1);
  $('#meterlabel').textContent=filming?'● REC · '+Math.floor(clip)+'%':clip===100?'Clip ready':clip?'Unfinished footage':'No footage';$('#clipmeter').style.width=clip+'%';
  $('#chase').textContent=alerted>0&&beast?'!! VERITY IS CHASING':safe()?'SAFEHOUSE SIGNAL':'GOING DARK';$('#chase').className=alerted>0&&beast?'danger':'muted';
  $('#begin').hidden=started;$('#poster').hidden=started;map.hidden=!started;$('#action').disabled=!running;$('#film').disabled=!running;$('#film').textContent=filming?'Stop recording [Space]':'Record [Space]';
@@ -216,7 +210,6 @@ function picture(){
   g.fillStyle='#3b2d12';g.fillRect(-6,-5,3,4);g.fillRect(3,-5,3,4);g.strokeStyle='#3b2d12';g.lineWidth=2;g.beginPath();g.arc(0,0,7,.2,Math.PI-.2);g.stroke();g.restore();
  }
  if(filming){g.strokeStyle='#ffbb70';g.lineWidth=1.5;g.beginPath();g.arc(p.x*S,p.y*S,range()*S,0,Math.PI*2);g.stroke()}
- for(const q of remotes.values())if((q.floor||0)===houseLevel)person(q,q.slot||1);
  person(p);if(alerted&&!safe()){g.strokeStyle='#f161495e';g.lineWidth=10;g.strokeRect(5,5,W*S-10,H*S-10)}
 }
 function loop(now){let dt=Math.min(.048,(now-(prior||now))/1000);prior=now;frameStep(dt);picture();if(now-lastHud>125){lastHud=now;hud()}requestAnimationFrame(loop)}
@@ -252,168 +245,5 @@ $('#sound').onclick=async()=>{sound=!sound;$('#sound').textContent=sound?'Sound 
 $('#tool').onclick=()=>open('help','<h2>The first sighting</h2><p><b>Move:</b> WASD, arrows or on-screen arrows. <b>Release:</b> E by the yellow factory machine, then buy a $20 release. <b>Record:</b> Space when the Verity is nearby and not behind a wall.</p><p>The Verity starts chasing as soon as you film it. Keep it in range until the recording fills, then sprint back into the green safehouse before you’re caught. Add a title, notes and your camera still to the local feed. Two construction purchases open a walkable story (R for stairs).</p><button data-what="close">Close</button>');
 document.addEventListener('keydown',e=>{if(mode||e.target.tagName==='INPUT')return;let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d'].includes(k)){e.preventDefault();keys.add(k)}if(!e.repeat&&k==='r'){e.preventDefault();stairs()}if(!e.repeat&&k==='e'){e.preventDefault();use()}if(!e.repeat&&k===' '){e.preventDefault();record()}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
 document.querySelectorAll('[data-key]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)});for(const k of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,()=>keys.delete(b.dataset.key))});
-// A host-authoritative match. Direct connections use clipboard-only ICE signaling,
-// no remote lookup, analytics, user identifiers, account, or centralized data store.
-const peers=new Map();let rendezvous=null,answerParty=null,peerSeq=1, signalEpoch=0;
-const roomRole=()=>room?.host?'Host':'Guest';
-const localCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),z=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[z%32]).join('');
-const encRTC=(x)=>btoa(JSON.stringify(x)).replace(/=+$/,'');
-const decRTC=(s,kind)=>{
- if(typeof s!=='string'||s.length>32000||!/^[A-Za-z0-9+/]+={0,2}$/.test(s.trim()))throw Error('That is not a valid connection code.');
- const x=JSON.parse(atob(s.trim()));if(!x||x.type!==kind||typeof x.sdp!=='string'||x.sdp.length>21000||!x.sdp.startsWith('v=0'))throw Error('That is not a valid '+kind+' code.');return x;
-};
-function rtcGather(pc){
- if(pc.iceGatheringState==='complete')return Promise.resolve(pc.localDescription);
- return new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>{pc.removeEventListener('icegatheringstatechange',done);pc.localDescription?resolve(pc.localDescription):reject(Error('No network address available.'));},4500);
-  function done(){if(pc.iceGatheringState!=='complete')return;clearTimeout(timer);pc.removeEventListener('icegatheringstatechange',done);resolve(pc.localDescription);}
-  pc.addEventListener('icegatheringstatechange',done);
- });
-}
-function wire(link){
- const dc=link.dc;
- dc.onopen=()=>{
-  if(!room)return;
-  room.connected=true;if(room.host)peers.set(link.slot,link);
-  if(room.host){wireSend(link,{type:'hello',slot:link.slot,code:room.code});wireSend(link,{type:'world',beasts:beasts.map(({id,x,y,active})=>({id,x,y,active}))});}
-  if(!started){newShift(true);feed();}
-  lastNet=0;hud();
-  if(mode==='room'){close();}
-  say(room.host?'Teammate connected. Each player adds another possible Verity.':'Connected to the host. Find your teammate and record a sighting.');
- };
- dc.onclose=()=>{
-  if(!room)return;
-  if(room.host){peers.delete(link.slot);remotes.delete(link.slot);for(const q of peers.values())wireSend(q,{type:'left',slot:link.slot});say('A teammate left the room.');if(mode==='room')roomMenu();}
-  else{clearRoom();say('Host connection closed. You can keep playing solo.');}
-  hud();
- };
- dc.onmessage=e=>{
-  if(typeof e.data!=='string'||e.data.length>5000)return;let msg;try{msg=JSON.parse(e.data)}catch{return;}
-  if(!msg||typeof msg.type!=='string'||!room)return;
-  if(room.host){receive(msg,link.slot);if(msg.type==='pos')for(const q of peers.values())if(q!==link)wireSend(q,{...msg,slot:link.slot});}
-  else receive(msg,Number.isInteger(msg.slot)?msg.slot:1);
- };
-}
-function wireSend(link,msg){if(link?.dc?.readyState==='open'&&link.dc.bufferedAmount<100000)try{link.dc.send(JSON.stringify(msg))}catch{}}
-function netSend(msg){
- if(!room?.connected)return;
- if(room.relay){if(!room.host&&(msg.type==='release'||msg.type==='alarm'))relayEvents.push(msg.type);return;}
- if(room.host){for(const q of peers.values())wireSend(q,{...msg,slot:1});}
- else wireSend(answerParty,msg);
-}
-function receive(msg,slot){
- if(msg.type==='hello'&&!room.host){room.code=typeof msg.code==='string'&&/^[A-Z0-9]{1,12}$/.test(msg.code)?msg.code:'DIRECT';room.slot=msg.slot;return}
- if(msg.type==='pos'&&[msg.x,msg.y].every(Number.isFinite)&&msg.x>=0&&msg.x<=W&&msg.y>=0&&msg.y<=H){
-  remotes.set(slot,{x:msg.x,y:msg.y,floor:Math.max(0,Math.min(500,Math.floor(msg.floor||0))),safe:!!msg.safe,rec:!!msg.rec,slot});return
- }
- if(msg.type==='left'&&!room.host){remotes.delete(slot);return}
- if(msg.type==='release'&&room.host&&!beasts.length){releasePack();playTone('pop');return}
- if(msg.type==='alarm'&&room.host){const r=remotes.get(slot);if(r){const nearest=beasts.slice().sort((a,b)=>dp(a,r)-dp(b,r))[0];if(nearest)nearest.active=true;}return}
- if(msg.type==='world'&&!room.host&&Array.isArray(msg.beasts)){
-  beasts=msg.beasts.slice(0,5).filter(q=>[q?.x,q?.y].every(Number.isFinite)&&q.x>=0&&q.x<=W&&q.y>=0&&q.y<=H).map((q,i)=>({id:i,x:q.x,y:q.y,active:!!q.active}));
- }
-}
-function clearRoom(){
- relayLeave();++signalEpoch;room=null;remotes.clear();
- for(const link of [rendezvous,answerParty,...peers.values()])try{link?.pc.close()}catch{}
- peers.clear();rendezvous=null;answerParty=null;peerSeq=1;lastNet=0;
-}
-function statusRoom(text){const el=$('#net-status');if(el)el.textContent=text}
-function roomMenu(){
- open('room','<h2>Multiplayer</h2>'+(relayAvailable?'<p>Make a room code, give it to friends, and have them choose Play multiplayer. Connect up to four players total. More players means more Veritys.</p>':'<p>Direct multiplayer (experimental): on a network that permits device-to-device play, the host makes an invite, the teammate makes a reply, and the host pastes the reply. The hosted short-code service is not available on this build.</p>')+''+(room?.connected?'<p>Room '+room.code+' · '+roomRole()+' · '+(1+remotes.size)+' players</p>':'')+'<div class="roomtools">'+(!room||room.host?'<button data-what="make-code">Make code</button>':'')+(!room?'<button data-what="play-room">Play multiplayer</button>':'')+(room?'<button data-what="leave-room" class="secondary">Leave room</button>':'')+'<button data-what="close" class="secondary">Back</button></div><p id="net-status" role="status"></p>');
-}
-function startPeer(){
- if(!window.RTCPeerConnection)throw Error('This browser does not support direct multiplayer.');
- return new RTCPeerConnection({iceServers:[]});
-}
-async function makeCode(){
- if(peers.size>=3)return statusRoom('This room already has four players.');
- if(room&&!room.host)return statusRoom('Leave your current room before hosting.');
- if(!room){room={code:localCode(),host:true,connected:false,slot:1};}
- let pending;
- const epoch=++signalEpoch;
- try{
-  if(rendezvous)rendezvous.pc.close();
-  const pc=startPeer(),dc=pc.createDataChannel('verity-state',{ordered:true});pending={pc,dc,slot:++peerSeq};rendezvous=pending;
-  statusRoom('Preparing direct invite…');await pc.setLocalDescription(await pc.createOffer());const offer=await rtcGather(pc);
-  if(epoch!==signalEpoch){pc.close();return;}
-  open('room','<h2>Make code · Room '+room.code+'</h2><p>Copy the invite and give it to one teammate. Once they create a reply, paste it below. Repeat for each teammate.</p><label>Invite <textarea id="out-code" readonly rows="3" class="capture-input room-code"></textarea></label><button data-what="copy-room" class="secondary">Copy invite</button><label>Paste friend’s reply <textarea id="in-code" rows="3" class="capture-input room-code"></textarea></label><button data-what="connect-host">Connect teammate</button> <button data-what="menu-room" class="secondary">Room menu</button><p id="net-status" role="status"></p>');
-  $('#out-code').value=encRTC(offer);
- }catch(e){try{pending?.pc.close()}catch{}if(epoch===signalEpoch)statusRoom(e.message||'Could not create an invite.');}
-}
-function playRoom(){
- open('room','<h2>Play multiplayer</h2><label>Paste the host’s invite <textarea id="in-code" rows="4" class="capture-input room-code"></textarea></label><button data-what="create-reply">Create reply code</button> <button data-what="menu-room" class="secondary">Back</button><p id="net-status" role="status"></p>');
-}
-async function createReply(){
- if(room)return statusRoom('A connection is already open.');
- const epoch=++signalEpoch;
- try{
-  const invite=decRTC($('#in-code').value,'offer'),pc=startPeer();
-  room={code:'DIRECT',host:false,connected:false};answerParty={pc,dc:null};pc.ondatachannel=e=>{if(e.channel.label!=='verity-state')return e.channel.close();answerParty.dc=e.channel;wire(answerParty);};
-  statusRoom('Generating reply…');await pc.setRemoteDescription(invite);await pc.setLocalDescription(await pc.createAnswer());const answer=await rtcGather(pc);if(epoch!==signalEpoch){pc.close();return;}
-  open('room','<h2>Reply to your host</h2><p>Send this code back to the host. Keep this tab open. The game starts once they paste it. If the connection doesn’t open, your network may be blocking device-to-device play.</p><label>Reply <textarea id="out-code" readonly rows="4" class="capture-input room-code"></textarea></label><button data-what="copy-room">Copy reply</button> <button data-what="leave-room" class="secondary">Cancel</button><p id="net-status" role="status"></p>');$('#out-code').value=encRTC(answer);
- }catch(e){if(epoch===signalEpoch){clearRoom();statusRoom(e.message||'Could not build a reply.');}}
-}
-async function connectHost(){
- const pending=rendezvous;
- if(!pending)return statusRoom('Create an invite first.');
- try{
-  const answer=decRTC($('#in-code').value,'answer');
-  wire(pending);await pending.pc.setRemoteDescription(answer);rendezvous=null;peers.set(pending.slot,pending);statusRoom('Connecting…');
-  setTimeout(()=>{if(pending.dc.readyState!=='open'){peers.delete(pending.slot);try{pending.pc.close()}catch{}statusRoom('No direct connection. Check that you are on the same network, then make a fresh invite.');}},14000);
- }catch(e){statusRoom(e.message||'Could not connect. Make a new invite and try again.');}
-}
-async function copyRoom(){const out=$('#out-code');if(!out)return;try{await navigator.clipboard.writeText(out.value);statusRoom('Code copied.');}catch{out.focus();out.select();statusRoom('Press Ctrl+C to copy the selected code.');}}
-$('#multiplayer').onclick=roomMenu;
-$('#pane').addEventListener('click',e=>{
- switch(e.target.dataset.what){
- case 'make-code':relayAvailable?relayMenu('create'):makeCode();break;case 'play-room':relayAvailable?relayMenu('join'):playRoom();break;case 'create-reply':createReply();break;
- case 'relay-create':relayStart('create');break;case 'relay-join':relayStart('join');break;
- case 'connect-host':connectHost();break;case 'copy-room':copyRoom();break;case 'menu-room':roomMenu();break;
- case 'leave-room':clearRoom();roomMenu();hud();break;
- }
-});
-
-let relayAvailable=false,relayPending=false,relayEvents=[];
-const endpoint='/verity-room';
-if(/^https?:$/.test(location.protocol))fetch(endpoint,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(r=>{relayAvailable=r?.version===1;if(mode==='room'&&!room)roomMenu();}).catch(()=>{});
-async function relayRequest(o){
- const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),cache:'no-store',signal:AbortSignal.timeout(5000)});
- const j=await r.json();if(!r.ok){const e=Error(j.error||'Room could not be reached.');e.status=r.status;throw e}return j;
-}
-function relayMenu(action){
- open('room','<h2>'+(action==='create'?'Make a room code':'Play multiplayer')+'</h2><p>'+(action==='create'?'Share this code with up to three friends.':'Enter the code your friend made.')+'</p><label>Room code <input id="relay-code" class="capture-input room-code" maxlength="16" autocomplete="off" autocapitalize="characters"></label><p><button data-what="relay-'+action+'">'+(action==='create'?'Create room':'Join room')+'</button> <button data-what="menu-room" class="secondary">Back</button></p><p id="net-status" role="status"></p>');
- if(action==='create')$('#relay-code').value=localCode();
-}
-async function relayStart(action){
- if(relayPending)return;relayPending=true;
- try{
-  const code=$('#relay-code').value.trim().toUpperCase();if(!/^[A-Z0-9-]{4,16}$/.test(code))return statusRoom('Use 4–16 letters, numbers, or dashes.');
-  const j=await relayRequest({action,code});
-  room={host:action==='create',code,connected:true,slot:j.slot,token:j.token,relay:true};clearBeasts();lastNet=0;
-  if(!started){newShift(true);feed();}else if(!running)running=true;
-  close();hud();say(action==='create'?'Room '+code+' ready. Share the code with a friend.':'Joined room '+code+'. Stay together in the dark.');
- }catch(e){statusRoom(e.message);}finally{relayPending=false;}
-}
-async function relayTick(){
- if(relayPending||!room?.relay||t-lastNet<.14)return;
- const own=room;lastNet=t;relayPending=true;
- const args={action:'tick',code:own.code,token:own.token,pos:{x:p.x,y:p.y,floor:houseLevel,safe:safe(),rec:filming}};
- if(own.host)args.beasts=beasts.map(({id,x,y,active})=>({id,x,y,active}));
- else args.events=relayEvents.splice(0,8);
- try{
-  const m=await relayRequest(args);if(own!==room)return;
-  remotes.clear();for(const q of m.players)receive({type:'pos',...q},q.slot);
-  if(own.host)for(const event of m.events)receive(event,event.slot);
-  else receive({type:'world',beasts:m.beasts},1);
- }catch(e){if(own===room){if(e.status===403||e.status===404){clearRoom();say('Room closed. You can keep playing solo.');}else if(e.status!==429)say('Connection interrupted; trying again.');}}
- finally{relayPending=false;}
-}
-function relayLeave(){
- if(!room?.relay)return;
- const {code,token}=room;fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'leave',code,token}),cache:'no-store',keepalive:true}).catch(()=>{});
- relayEvents=[];
-}
-
 newShift(false);feed();requestAnimationFrame(loop);
 </script></html>
