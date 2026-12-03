@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verity Sightings</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1514;color:#e6efd9;font:16px system-ui}main{max-width:1160px;margin:auto;padding:20px}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}h1{margin:0;font-size:clamp(28px,4vw,50px);letter-spacing:.02em}h2{margin:0 0 8px;font-size:1.1rem}small,.muted{color:#b4c5ad}.tape{color:#ffc37a;letter-spacing:.18em;font:750 12px monospace}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:15px;margin-top:16px}.screen,aside{border:1px solid #455749;border-radius:10px;background:#192521;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none;image-rendering:pixelated}aside{padding:13px}button{cursor:pointer;background:#d6e4a9;color:#1a251c;border:0;padding:8px 11px;border-radius:6px;font-weight:750}button:focus-visible{outline:3px solid #ffce8d}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#354840;color:#ecf4df;border:1px solid #587363}.stats{line-height:1.85;font:700 14px/1.9 monospace}.meter{height:8px;border-radius:4px;background:#344739;overflow:hidden;margin:5px 0 11px}.meter i{display:block;height:100%;width:0;background:#f7bf70}.danger{color:#ff9a80}.phone{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.log{padding:8px 11px;min-height:58px;font-size:14px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.dpad{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.dpad button{touch-action:none}dialog{width:min(90vw,550px);padding:21px;background:#192923;color:white;border:1px solid #91a57f;border-radius:12px}dialog::backdrop{background:#080f0de0}dialog button{margin:4px 4px 4px 0}input{display:block;width:100%;padding:9px;margin:8px 0;background:#0e1915;border:1px solid #6c816c;border-radius:5px;color:white}label{display:block}.notice{border-left:3px solid #f3bb79;padding-left:8px}.clip{border-bottom:1px solid #3f5548;padding:4px 0;overflow-wrap:anywhere}@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:10px}aside{order:2}}
-.poster{display:grid;place-items:center;position:relative;background:linear-gradient(150deg,#314240,#11241d 56%,#283730);width:100%;aspect-ratio:16/9.1;overflow:hidden}.poster strong{position:absolute;z-index:1;top:10%;text-align:center;color:#ff6258;font:900 clamp(25px,5vw,56px)/1.1 monospace;letter-spacing:.05em;text-shadow:4px 4px #321111}.poster svg{width:100%;height:100%}.poster[hidden],canvas[hidden]{display:none}.clip img{width:100%;height:auto;display:block;margin-top:6px;border:1px solid #63766a}.phone-preview{display:block;width:min(100%,260px);height:auto;margin:5px auto;border:2px solid #71917d}.capture-input{width:100%;background:#15251b;color:#f3f8e4;border:1px solid #617d66;border-radius:5px;padding:8px}.clip{white-space:pre-wrap;overflow-wrap:anywhere}</style>
-<main><header><div><div class="tape">FIELD ARCHIVE / PRIVATE FEED</div><h1>Verity Sightings</h1><small>Film it. Lose it. Make it home.</small></div><button class="secondary" id="sound">Sound off</button></header>
-<div class="layout"><div><div class="screen"><div class="poster" id="poster" aria-label="Cameras and phones point toward a circled yellow Verity under a red headline"><strong>VERITY SIGHTINGS...</strong><svg viewBox="0 0 768 435" role="img"><defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#6d7371"/><stop offset="1" stop-color="#182629"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff72e"/><stop offset="1" stop-color="#ffbc17"/></radialGradient></defs><path fill="url(#fog)" d="M0 115Q192 55 340 159T768 124V435H0Z"/><path fill="#323b39" d="M0 283L192 251l120 25 225-37 231 30v166H0Z"/><path fill="#212d2b" d="M0 346l174-51 213 31 130-25 251 36v99H0Z"/><g fill="#202829" stroke="#a2aba0" stroke-width="4"><g transform="translate(138 239) rotate(20)"><rect width="123" height="78" rx="15"/><rect x="15" y="-12" width="47" height="15" rx="5"/><circle cx="77" cy="38" r="25" fill="#3c4d50"/><circle cx="77" cy="38" r="15" fill="#152529"/></g><g transform="translate(617 158) rotate(-20)"><rect width="80" height="134" rx="10"/><rect x="7" y="12" width="66" height="100" rx="4" fill="#b9d2ca"/><circle cx="40" cy="122" r="4" fill="#a1bdb5"/></g><g transform="translate(38 120) rotate(-12)"><rect width="67" height="115" rx="8"/><rect x="6" y="11" width="55" height="91" rx="3" fill="#bac5be"/></g><g transform="translate(562 316) rotate(18)"><rect width="116" height="71" rx="14"/><circle cx="45" cy="34" r="23" fill="#49565d"/><circle cx="45" cy="34" r="14" fill="#16272a"/></g></g><path fill="#ff4c3d" d="M229 224h30v-28l58 46-58 41v-28h-30z"/><circle cx="415" cy="247" r="112" fill="none" stroke="#ec3f35" stroke-width="11"/><circle cx="415" cy="247" r="90" fill="url(#glow)" stroke="#291d12" stroke-width="7"/><path d="M383 222l18 7m43-8-16 7" fill="none" stroke="#2e2014" stroke-width="7" stroke-linecap="round"/><ellipse cx="394" cy="240" rx="5" ry="8" fill="#2e2014"/><ellipse cx="438" cy="240" rx="5" ry="8" fill="#2e2014"/><path d="M375 260q40 37 81 0" fill="none" stroke="#2e2014" stroke-width="6" stroke-linecap="round"/></svg></div><canvas hidden id="map" width="768" height="480" aria-label="Top-down map of the safehouse, forest and creature factory"></canvas><div class="log" id="log" role="status"></div></div>
-<div class="actions"><button id="begin">Start shift</button><button id="action" disabled>Use [E]</button><button id="film" disabled>Record [Space]</button><button id="tool" class="secondary">Help</button><button id="stairs" class="secondary" disabled>Stairs [R]</button></div>
-<div class="dpad" aria-label="On-screen movement"><button class="secondary" data-key="w">↑</button><button class="secondary" data-key="a">←</button><button class="secondary" data-key="s">↓</button><button class="secondary" data-key="d">→</button></div></div>
-<aside><h2>Phone</h2><div class="stats"><div id="clock"></div><div id="cash"></div><div id="gear"></div><div id="floorview"></div><div id="meterlabel">No footage</div></div><div class="meter"><i id="clipmeter"></i></div><div id="chase"></div><div class="phone"><button id="post" disabled>Post clip</button><button id="shop" disabled class="secondary">Upgrade base</button><button id="savecode" class="secondary">Save / return code</button><button id="stamp" class="secondary">Date and time</button></div><p class="muted" id="goal"></p><h2>Local feed</h2><div id="feed" class="muted"></div></aside></div></main>
-<dialog id="dialog"><div id="pane"></div></dialog>
+.poster{display:grid;place-items:center;position:relative;background:linear-gradient(150deg,#314240,#11241d 56%,#283730);width:100%;aspect-ratio:16/9.1;overflow:hidden}.poster strong{position:absolute;z-index:1;top:10%;text-align:center;color:#ff6258;font:900 clamp(25px,5vw,56px)/1.1 monospace;letter-spacing:.05em;text-shadow:4px 4px #321111}.poster svg{width:100%;height:100%}.poster[hidden],canvas[hidden]{display:none}.clip img{width:100%;height:auto;display:block;margin-top:6px;border:1px solid #63766a}.phone-preview{display:block;width:min(100%,260px);height:auto;margin:5px auto;border:2px solid #71917d}.capture-input{width:100%;background:#15251b;color:#f3f8e4;border:1px solid #617d66;border-radius:5px;padding:8px}.clip{white-space:pre-wrap;overflow-wrap:anywhere}.caught-art{max-height:225px;width:100%;border-radius:8px;border:2px solid #9c624c}.caught-caption{font:700 12px monospace;color:#ffd19c;margin:.45rem 0 .8rem}.capture-pref{position:relative;display:flex;align-items:center;gap:9px;margin:.75rem 0}.capture-pref input{width:auto;margin:0}</style>
+<main><header><div><div class="tape">FIELD ARCHIVE / PRIVATE FEED</div><h1>Verity Sightings</h1><small>Film it. Lose it. Make it home.</small></div><button class="secondary" id="sound" aria-pressed="false">Sound off</button></header>
+<div class="layout"><div><div class="screen"><div class="poster" id="poster" aria-label="Cameras and phones point toward a circled yellow Verity under a red headline"><strong>VERITY SIGHTINGS...</strong><svg viewBox="0 0 768 435" role="img"><defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#6d7371"/><stop offset="1" stop-color="#182629"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff72e"/><stop offset="1" stop-color="#ffbc17"/></radialGradient></defs><path fill="url(#fog)" d="M0 115Q192 55 340 159T768 124V435H0Z"/><path fill="#323b39" d="M0 283L192 251l120 25 225-37 231 30v166H0Z"/><path fill="#212d2b" d="M0 346l174-51 213 31 130-25 251 36v99H0Z"/><g fill="#202829" stroke="#a2aba0" stroke-width="4"><g transform="translate(138 239) rotate(20)"><rect width="123" height="78" rx="15"/><rect x="15" y="-12" width="47" height="15" rx="5"/><circle cx="77" cy="38" r="25" fill="#3c4d50"/><circle cx="77" cy="38" r="15" fill="#152529"/></g><g transform="translate(617 158) rotate(-20)"><rect width="80" height="134" rx="10"/><rect x="7" y="12" width="66" height="100" rx="4" fill="#b9d2ca"/><circle cx="40" cy="122" r="4" fill="#a1bdb5"/></g><g transform="translate(38 120) rotate(-12)"><rect width="67" height="115" rx="8"/><rect x="6" y="11" width="55" height="91" rx="3" fill="#bac5be"/></g><g transform="translate(562 316) rotate(18)"><rect width="116" height="71" rx="14"/><circle cx="45" cy="34" r="23" fill="#49565d"/><circle cx="45" cy="34" r="14" fill="#16272a"/></g></g><path fill="#ff4c3d" d="M229 224h30v-28l58 46-58 41v-28h-30z"/><circle cx="415" cy="247" r="112" fill="none" stroke="#ec3f35" stroke-width="11"/><circle cx="415" cy="247" r="90" fill="url(#glow)" stroke="#291d12" stroke-width="7"/><path d="M383 222l18 7m43-8-16 7" fill="none" stroke="#2e2014" stroke-width="7" stroke-linecap="round"/><ellipse cx="394" cy="240" rx="5" ry="8" fill="#2e2014"/><ellipse cx="438" cy="240" rx="5" ry="8" fill="#2e2014"/><path d="M375 260q40 37 81 0" fill="none" stroke="#2e2014" stroke-width="6" stroke-linecap="round"/></svg></div><canvas hidden id="map" tabindex="-1" width="768" height="480" aria-label="Third-person lantern street, safehouse and Verity factory, with a compass map"></canvas><div class="log" id="log" role="status"></div></div>
+<div class="actions"><button id="begin">Start shift</button><button id="action" disabled>Use [E]</button><button id="film" disabled>Record [Space]</button><button id="tool" class="secondary" aria-keyshortcuts="Escape">Help</button><button id="stairs" class="secondary" disabled>Stairs [R]</button></div>
+<div class="dpad" aria-label="On-screen movement"><button class="secondary" data-key="w" aria-label="Move north">↑</button><button class="secondary" data-key="a" aria-label="Move west">←</button><button class="secondary" data-key="s" aria-label="Move south">↓</button><button class="secondary" data-key="d" aria-label="Move east">→</button></div></div>
+<aside><h2>Phone</h2><div class="stats"><div id="clock"></div><div id="cash"></div><div id="gear"></div><div id="floorview"></div><div id="meterlabel">No footage</div></div><div class="meter" id="progress" role="progressbar" aria-label="Recording progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="clipmeter"></i></div><div id="chase"></div><div class="phone"><button id="post" disabled>Post clip</button><button id="shop" disabled class="secondary">Upgrade base</button><button id="savecode" class="secondary">Save / return code</button><button id="stamp" class="secondary">Date and time</button></div><p class="muted" id="goal"></p><h2>Local feed</h2><div id="feed" class="muted"></div></aside></div></main>
+<dialog id="dialog" aria-label="Field terminal"><div id="pane"></div></dialog>
 <script>
 const $=q=>document.querySelector(q), map=$('#map'), g=map.getContext('2d'), W=24,H=15,S=32;
 const buildings=[
@@ -21,8 +21,17 @@ let beasts=[],capturedPhoto='',houseLevel=0,nextPursuer=0;
 const fCount=()=>1+Math.floor(build/2);
 const houseWidth=()=>Math.min(7.7,4.45+Math.log2(1+build/2)*.94);
 const homeAt=(o)=>o.x>1.1&&o.x<1.1+houseWidth()&&o.y>4.4&&o.y<9.9;
-const capacity=()=>Math.min(5,Math.max(1,1+Math.floor(fast/2)));
-const pursuit=()=>Math.min(6.3,4.35+Math.min(totalPosts,9)*.075+Math.min(fast,4)*.35);
+const difficulty=()=>Math.log1p(fast+phone*.36+build*.12+payout*.29);
+const capacity=()=>Math.min(exits.length,1+Math.floor(fast/2)+Math.floor((phone+build+payout)/9));
+const speedBoost=()=>rules.speedBonus*4*Math.log1p(fast/4);
+const pursuit=()=>4.26+speedBoost()*.69+Math.log1p(totalPosts)*.125+difficulty()*.21;
+const phoneBoost=()=>5*Math.log1p(phone/5);
+const productionInterval=()=>1+14/(1+payout*(rules.cadence??0)/11);
+const tierPrice=(n,start)=>Math.max(start,Math.round(start*(1+n*.21+n*n*.012)/5)*5);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reducedScene=false,catchNumber=0,lastNote=-1,lastFootageSave=0;
+try{reducedScene=localStorage.getItem('verity-capture-illustration-off')==='true'}catch{}
+
 const clippedPhoto=(s)=>typeof s==='string'&&s.length<54000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
 const clearBeasts=()=>{beasts=[];beast=null;alerted=0};
 
@@ -30,13 +39,40 @@ const home={x:3.5,y:7.5}, factory={x:22,y:7.5}, keys=new Set(), storageKey='veri
 let p,beast,cash,clip,filming,needsRelease,running,started,posts,stamps,caps,equip,payout,cycle,t,prowling,alerted,seen,grace,mode,prior=0,lastHud=0,audio=null,sound=false,lastPulse=0;
 let build=0, totalPosts=0, spawned=0, machine=false, factoryPaused=false, nextRelease=0, rules={}, phone=0, fast=0;
 const basicRules={machine:85,earnings:8,phoneBonus:.7,phoneRise:15,speedBonus:.30,cadence:2,cadencePrice:50};
-const floorPrice=()=>Math.min(10000,Math.round((rules.floorNext??100)*1.18**build/5)*5);
+const floorPrice=()=>tierPrice(build,rules.floorNext??100);
 const blockedPay='Not enough money! Must record verity to earn more';
 const buildInputs=[['machine','Automatic machine price ($)'],['earnings','Increase per published sighting ($)'],['phoneBonus','Extra recording range per phone upgrade'],['phoneRise','Price increase per phone upgrade ($)'],['speedBonus','Speed increase per speed upgrade'],['floorNext','Starting half-floor price ($)'],['cadence','Seconds saved per production upgrade'],['cadencePrice','Production-upgrade price ($)']];
-function progress(){return {cash,posts,totalPosts,spawned,build,machine,factoryPaused,phone,fast,rules,equip,payout}}
+function progress(){return {cash,posts,totalPosts,spawned,build,machine,factoryPaused,phone,fast,rules,equip,payout,inFlight:clip?{amount:clip,recordedAt:stamps,photo:clip===100?capturedPhoto:""}:null}}
 function readRules(a){const values={};for(const [key] of buildInputs){const n=a?.[key];if(Number.isFinite(n)&&n>=0&&n<=1000000)values[key]=n}return values}
-function assign(a){cash=Number.isFinite(a.cash)?a.cash:200;posts=Array.isArray(a.posts)?a.posts.flatMap(x=>typeof x==='string'?[x.slice(0,240)]:x&&typeof x.text==='string'?[{text:x.text.slice(0,300),photo:clippedPhoto(x.photo)}]:[]).slice(0,7):[];totalPosts=a.totalPosts||0;spawned=a.spawned||0;build=a.build||0;phone=a.phone||0;fast=a.fast||0;machine=!!a.machine;factoryPaused=!!a.factoryPaused;rules={...basicRules,...readRules(a.rules)};equip=phone;payout=a.payout||0;nextRelease=15;}
-function playTone(instrument='chase'){if(!sound||!audio)return;const o=audio.createOscillator(),v=audio.createGain(),now=audio.currentTime;o.type='triangle';o.frequency.setValueAtTime(instrument==='pop'?155:69,now);o.frequency.exponentialRampToValueAtTime(instrument==='pop'?47:43,now+.13);v.gain.setValueAtTime(.15,now);v.gain.exponentialRampToValueAtTime(.001,now+.19);o.connect(v).connect(audio.destination);o.start();o.stop(now+.21)}
+const safeCount=v=>Number.isSafeInteger(v)&&v>0?v:0;
+function assign(a){
+ cash=Number.isFinite(a.cash)&&a.cash>=0?a.cash:200;
+ posts=Array.isArray(a.posts)?a.posts.slice(0,20).flatMap(x=>typeof x==='string'?[x.slice(0,240)]:x&&typeof x.text==='string'?[{text:x.text.slice(0,300),photo:clippedPhoto(x.photo)}]:[]).slice(0,7):[];
+ totalPosts=safeCount(a.totalPosts);spawned=safeCount(a.spawned);build=safeCount(a.build);
+ phone=safeCount(a.phone);fast=safeCount(a.fast);payout=safeCount(a.payout);equip=phone;
+ machine=!!a.machine;factoryPaused=!!a.factoryPaused;rules={...basicRules,...readRules(a.rules)};
+ const footage=a.inFlight;
+ clip=Number.isFinite(footage?.amount)?Math.min(100,Math.max(0,footage.amount)):0;
+ stamps=clip&&Number.isFinite(footage?.recordedAt)&&footage.recordedAt>0&&footage.recordedAt<=Date.now()?footage.recordedAt:Date.now();
+ capturedPhoto=clip===100?clippedPhoto(footage?.photo):'';
+ nextRelease=productionInterval();
+}
+function tone(freq,end,dur,vol,type='triangle',beat=.012){
+ if(!sound||!audio||audio.state!=='running')return;
+ const now=audio.currentTime+beat,o=audio.createOscillator(),v=audio.createGain();
+ o.type=type;o.frequency.setValueAtTime(freq,now);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),now+dur);
+ v.gain.setValueAtTime(.001,now);v.gain.exponentialRampToValueAtTime(vol,now+.023);v.gain.exponentialRampToValueAtTime(.001,now+dur);
+ o.connect(v).connect(audio.destination);o.start(now);o.stop(now+dur+.02);
+}
+function playTone(name){
+ if(name==='pop'){tone(155,47,.20,.10);return}
+ if(name==='catch'){tone(146,41,.35,.13,'triangle');tone(97,53,.31,.06,'sine',.08);return}
+ // Original, low-level minor ostinato. Stop scheduling notes immediately on escaping.
+ const scale=[55,55,58.27,51.91,55,65.41,58.27,51.91],k=lastNote%scale.length,f=scale[k];
+ tone(f,f*.97,.23,k%4===0?.11:.075);
+ if(k%2===0)tone(f*2.997,f*2.89,.25,.030,'sine',.045);
+ if(k%4===0)tone(57,35,.21,.07,'sine',.015);
+}
 function spawn(manual){
  if(beasts.length||clip)return say('Finish the active sighting before buying another release.');
  if(manual&&cash<20)return say(blockedPay);
@@ -62,18 +98,18 @@ const dp=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), safe=()=>homeAt(p);
 function trace(a,b){const d=dp(a,b);for(let i=.2;i<d;i+=.23)if(blocked(a.x+(b.x-a.x)*i/d,a.y+(b.y-a.y)*i/d))return false;return true}
 function move(o,x,y,r){if(!blocked(o.x+x,o.y,r))o.x+=x;if(!blocked(o.x,o.y+y,r))o.y+=y}
 function say(s){$('#log').textContent=s}
-function newShift(play){let d=load();
- p={...home};clearBeasts();assign(d);cycle=0;houseLevel=0;capturedPhoto='';
- clip=0;filming=false;needsRelease=false;running=play;started=play;stamps=0;caps=0;t=0;prowling=false;alerted=0;seen=0;grace=0;mode='';keys.clear();
- say(play?'Objective: Leave the house, go to the Verity factory, and buy a Verity for $20.':'The Verity is strongest in the dark. Keep a clear route back to the safehouse.');hud()
+function newShift(play,d=load()){
+ p={...home};clearBeasts();assign(d);cycle=0;houseLevel=0;
+ filming=false;needsRelease=clip>0&&clip<100;running=play;started=play;caps=0;t=0;prowling=false;alerted=0;seen=0;grace=0;mode='';keys.clear();actorAngle=cameraAngle=walkPhase=walkStrength=0;lastPulse=lastFootageSave=0;lastNote=-1;
+ say(!play?'The Verity is strongest in the dark. Keep a clear route back to the safehouse.':clip===100?'You have a complete recording. Use Post clip to add it to your local feed.':clip>0?'You have '+Math.floor(clip)+'% of a recording. Head east to the factory to respawn the Veritys and finish it.':'Follow the road east to the yellow release machine. Use [E] to buy your first Verity for $20.');hud()
 }
 function use(){if(!running||mode)return;if(dp(p,factory)<1.8)factoryMenu();else if(safe()&&houseLevel>0)say('Floor '+(houseLevel+1)+' · Press R or use Stairs to go down.');else if(safe())shops();else say('You can use the machine at the factory or the workbench at the house.')}
-const range=()=>4.5+Math.min(phone,5)*rules.phoneBonus;
+const range=()=>4.5+phoneBoost()*rules.phoneBonus;
 const lookTarget=()=>beasts.filter(b=>dp(p,b)<=range()&&trace(p,b)).sort((a,b)=>dp(p,a)-dp(p,b))[0];
 function takePhoto(b){
- picture();const img=document.createElement('canvas');img.width=176;img.height=112;
- const cx=Math.max(0,Math.min(map.width-250,b.x*S-125)),cy=Math.max(0,Math.min(map.height-160,b.y*S-80));
- const ctx=img.getContext('2d');ctx.drawImage(map,cx,cy,250,160,0,0,176,112);
+ const a=cameraAngle;cameraAngle=Math.atan2(b.y-p.y,b.x-p.x);picture(false);cameraAngle=a;
+ const img=document.createElement('canvas');img.width=176;img.height=112;
+ const ctx=img.getContext('2d');ctx.drawImage(map,120,51,528,336,0,0,176,112);
  ctx.strokeStyle='#e9f8e2';ctx.strokeRect(8,8,160,96);ctx.fillStyle='#ff6363';ctx.font='bold 10px monospace';ctx.fillText('REC  VERITY / '+new Date().toLocaleTimeString(),13,22);
  return img.toDataURL('image/jpeg',.58)
 }
@@ -81,19 +117,29 @@ function record(){
  if(!running||mode)return;
  if(clip===100)return say('Clip captured. Take it home and post it.');
  if(safe())return say('Step outside before recording.');
- if(filming){filming=false;return say('Recording stopped. The Veritys are still out there.');}
+ if(filming){filming=false;save();return say('Recording stopped. Resume near a Verity or go back to the factory to respawn it.');}
  const target=lookTarget();if(!target)return say(beasts.length?'Keep a Verity in camera range with a clear line of sight.':'Buy a Verity release at the factory first.');
  if(!clip)stamps=Date.now();filming=true;target.active=true;alerted=1;
  say('REC · Keep the subject in your camera frame.');hud();
 }
+function caughtArt(variant){
+ const second=variant%2===0, base=second?'#311e2d':'#223130',glow=second?'#e1a029':'#e8bb3c';
+ return '<svg class="caught-art" viewBox="0 0 440 220" role="img" aria-label="Illustration of a yellow Verity with pointed ears and pink cheeks on a lost camera signal"><rect width="440" height="220" rx="9" fill="'+base+'"/><rect x="16" y="16" width="408" height="188" fill="none" stroke="#725b57" stroke-dasharray="38 6"/><path d="M28 38V27h28m356 11V27h-28M28 180v13h28m356-13v13h-28" fill="none" stroke="#c89c80" stroke-width="2"/><g transform="translate('+ (second?'-12 -6':'13 2') +') rotate('+(second?'7':'-5')+' 220 117)"><path d="m146 92 -16-63 65 38m87 0 51-34-8 61" stroke="#1b1815" stroke-width="8" stroke-linejoin="round" fill="#d87f96"/><ellipse cx="220" cy="122" rx="110" ry="74" fill="'+glow+'" stroke="#3a2a15" stroke-width="6"/><path d="m172 105 25 9m48 0 25-9" stroke="#443322" stroke-width="8" stroke-linecap="round"/><ellipse cx="185" cy="120" rx="5" ry="9" fill="#291e15"/><ellipse cx="255" cy="120" rx="5" ry="9" fill="#291e15"/><ellipse cx="163" cy="140" rx="18" ry="10" fill="#db8197"/><ellipse cx="278" cy="140" rx="18" ry="10" fill="#db8197"/><path d="m152 137 9 7m4-7 8 7m94-7 9 7m4-7 8 7m-82 3q13 9 27-1" fill="none" stroke="#f2aab3" stroke-width="2" stroke-linecap="round"/><path d="M207 147q12 9 26 0" fill="none" stroke="#3f2c17" stroke-linecap="round" stroke-width="3"/></g><text x="31" y="178" fill="#ffb3a2" font-family="monospace" font-size="13">REC / SIGNAL LOST</text></svg>';
+}
 function caught(){
  filming=false;clip=0;capturedPhoto='';p={...home};houseLevel=0;grace=2.5;
- running=false;save();open('over','<h2>Signal lost</h2><p>The Verity caught you before the upload. Your money, posts and base upgrades are still saved.</p><button data-what="start">Restart at home</button>');
+ running=false;save();catchNumber++;if(!reducedScene)playTone('catch');
+ open('over','<h2>Signal lost</h2>'+(!reducedScene?caughtArt(catchNumber):'')+'<p>The Verity caught you before the upload. Your money, posts and base upgrades are still saved.</p><button data-what="start">Restart at home</button>');
  say('Caught before upload. Footage lost.');
+}
+function respawn(){
+ if(!running||dp(p,factory)>=1.8||clip<=0||clip>=100)return;
+ clearBeasts();releasePack();needsRelease=false;filming=false;grace=1.8;seen=0;save();playTone('pop');close();hud();
+ say('The Veritys have returned. Press Space near one to continue the same recording at '+Math.floor(clip)+'%.');
 }
 function updateBeasts(dt){
  const target=p;
- if(safe()){if(beasts.some(b=>b.active))clearBeasts();return}
+ if(safe()){if(beasts.some(b=>b.active)){clearBeasts();if(clip>0&&clip<100){needsRelease=true;save();say('Unfinished footage saved. Return to the factory to respawn the Veritys and continue.');}}return}
  if(beasts.some(b=>b.active)&&fast>=2)addPursuer();
  for(const b of beasts){
   const d=dp(b,target);
@@ -126,36 +172,45 @@ function routeStep(b,target){
  return b.path;
 }
 function frameStep(dt){
- if(!running)return;t+=dt;grace=Math.max(0,grace-dt);
+ if(!running||mode)return;t+=dt;grace=Math.max(0,grace-dt);
  if(!mode){
   let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),
   dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);
-  if(dx||dy){const speed=(5.35+Math.min(fast,4)*rules.speedBonus-(filming?1.45:0))*dt/Math.hypot(dx,dy);
+  const start={...p};
+  if(dx||dy){const speed=(5.35+speedBoost()-(filming?1.06:0))*dt/Math.hypot(dx,dy);
    if(!houseLevel)move(p,dx*speed,dy*speed,.24);
    else {p.x=Math.min(1.02+houseWidth(),Math.max(1.28,p.x+dx*speed));p.y=Math.min(9.72,Math.max(4.54,p.y+dy*speed));}
   }
-  if(safe()&&filming){filming=false;if(clip<100)clip=0;say('Back at base. Stay out a little longer next time to complete the recording.')}
+  const delta=dp(start,p);
+  const focus=filming?lookTarget():null;
+  if(focus)actorAngle=Math.atan2(focus.y-p.y,focus.x-p.x);
+  else if(delta>.001)actorAngle=Math.atan2(p.y-start.y,p.x-start.x);
+  walkPhase+=delta*5.7;walkStrength+=(Math.min(delta/(dt*2.2||1),1)-walkStrength)*Math.min(1,dt*12);
+  if(safe()&&filming){filming=false;save();if(clip>0&&clip<100)say('Back at base. Your unfinished footage is saved.');}
+
   if(filming){
    const target=lookTarget();
-   if(target){clip=Math.min(100,clip+(64+Math.min(phone,5)*5)*dt);if(clip===100){capturedPhoto=takePhoto(target);filming=false;say('Sighting captured with a still frame. Run home and publish.');}}
+   if(target){clip=Math.min(100,clip+(64+phoneBoost()*5)*dt);if(clip===100){capturedPhoto=takePhoto(target);filming=false;save();say('Sighting captured with a still frame. Run home and publish.');}else if(t-lastFootageSave>1.5){lastFootageSave=t;save();}}
   }
  }
  if(machine&&!factoryPaused&&t>=nextRelease){
-  nextRelease=t+Math.max(1,15-payout*(rules.cadence??0));if(!beasts.length&&!clip)spawn(false)
+  nextRelease=t+productionInterval();if(!beasts.length&&!clip)spawn(false)
  }
  updateBeasts(dt);
  beast=beasts[0]??null;alerted=beasts.some(b=>b.active)?1:0;
  if(!safe()&&grace<=0&&beasts.some(b=>b.active&&dp(p,b)<.56))caught();
- if(alerted&&!safe()&&t-lastPulse>.65){playTone();lastPulse=t}
+ if(running&&alerted&&!safe()&&sound){const step=Math.max(.22,.39-difficulty()*.028);if(lastNote<0||t-lastPulse>step){lastNote++;playTone('chase');lastPulse=t;}}else lastNote=-1;
 }
 function clockLabel(at=Date.now()){return new Date(at).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function hud(){
  $('#clock').textContent=clockLabel();$('#cash').textContent='Balance $'+cash;$('#gear').textContent='Veritys: '+beasts.length+' loose / '+spawned+' spawned · Recordings posted: '+totalPosts;$('#floorview').textContent='Safehouse: '+fCount()+' floors'+(build%2?' + extension':'')+(houseLevel?' · on floor '+(houseLevel+1):' · ground floor');$('#stairs').disabled=!(started&&safe()&&fCount()>1);
- $('#meterlabel').textContent=filming?'● REC · '+Math.floor(clip)+'%':clip===100?'Clip ready':clip?'Unfinished footage':'No footage';$('#clipmeter').style.width=clip+'%';
+ const filmTarget=filming?lookTarget():null;
+ $('#meterlabel').textContent=filming?(filmTarget?'● REC · ':'No clear shot · ')+Math.floor(clip)+'%':clip===100?'Clip ready':clip?'Footage paused · '+Math.floor(clip)+'%':'No footage';
+ $('#clipmeter').style.width=clip+'%';$('#progress').setAttribute('aria-valuenow',String(Math.floor(clip)));
  $('#chase').textContent=alerted>0&&beast?'!! VERITY IS CHASING':safe()?'SAFEHOUSE SIGNAL':'GOING DARK';$('#chase').className=alerted>0&&beast?'danger':'muted';
- $('#begin').hidden=started;$('#poster').hidden=started;map.hidden=!started;$('#action').disabled=!running;$('#film').disabled=!running;$('#film').textContent=filming?'Stop recording [Space]':'Record [Space]';
+ $('#begin').hidden=started;$('#poster').hidden=started;map.hidden=!started;$('#action').disabled=!running;$('#action').textContent=running&&dp(p,factory)<1.8?'Release bay [E]':running&&safe()&&!houseLevel?'Workbench [E]':'Use [E]';$('#film').disabled=!running;$('#film').textContent=filming?'Stop recording [Space]':clip>0&&clip<100?'Resume [Space]':'Record [Space]';
  $('#post').disabled=!(running&&safe()&&clip===100);$('#shop').disabled=!(running&&safe());
- $('#goal').textContent=clip?'Objective: Get safely home to post your sighting.':beast?'Objective: Get close and keep the Verity in frame.':'Objective: Go to the factory, spawn a Verity, and build up your house.';
+ $('#goal').textContent=clip===100?(safe()?'Post your clip from the safehouse.':'Follow the road west to the safehouse.'):filming?(filmTarget?'Keep the target in view while moving toward home.':'Get close enough for a clear shot. The clip is not erased.'):clip?'Continue recording'+(needsRelease?' after respawning the Veritys at the factory.':'.'):beast?'Get within camera range and press Space.':'Follow the road east to the factory. Find the yellow release machine.';
 }
 function feed(){
  const el=$('#feed');el.replaceChildren();if(!posts.length){el.textContent='No posts yet.';return}
@@ -167,55 +222,183 @@ function stairs(){
  open('stairs','<h2>Safehouse stairs</h2><p>Each completed level is a walkable room. Add two extensions to finish the next floor.</p><p>On floor '+(houseLevel+1)+' of '+fCount()+'.</p><button data-what="stairs-up" '+(houseLevel+1>=fCount()?'disabled':'')+'>Go up one floor</button> <button data-what="stairs-down" '+(houseLevel?'':'disabled')+'>Go down one floor</button> <button data-what="close" class="secondary">Stay here</button>');
 }
 function changeFloor(dir){houseLevel=Math.max(0,Math.min(fCount()-1,houseLevel+dir));p={...home};close();hud();say('Safehouse · floor '+(houseLevel+1));}
-function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x*S,y*S,w*S,h*S)}
-function person(o,idx=0){
- const x=o.x*S,y=o.y*S,col=['#faeccf','#94ddec','#bde980','#eb9edc'][idx%4];
- g.fillStyle='#222824';g.beginPath();g.ellipse(x,y+11,10,3,0,0,Math.PI*2);g.fill();
- g.strokeStyle=col;g.lineWidth=2.4;g.beginPath();g.moveTo(x,y-5);g.lineTo(x,y+5);g.lineTo(x-4,y+11);g.moveTo(x,y+5);g.lineTo(x+5,y+11);g.moveTo(x-5,y);g.lineTo(x+7,y-2);g.stroke();
- g.fillStyle=col;g.beginPath();g.arc(x,y-8,4,0,Math.PI*2);g.fill();g.fillStyle='#9ad6ec';g.fillRect(x+6,y-6,4,7);
- if(idx){g.font='bold 11px monospace';g.fillStyle=col;g.fillText('P'+o.slot,x-7,y-16)}
+const worldTrees=[[.55,3.5],[1.9,2.7],[6.5,2.3],[.55,12.9],[4.5,11.2],[14,14],[23.5,10],[10,5.3],[11.5,9.6]];
+const roadMarks=Array.from({length:16},(_,i)=>2+1.4*i);
+const minimap=document.createElement('canvas');
+minimap.width=192;minimap.height=120;
+const mg=minimap.getContext('2d');
+let cameraAngle=0,worldTop=0,worldView,worldFaces=[],groundFaces=[],drawOpacity=1,actorAngle=0,walkPhase=0,walkStrength=0;
+const faceCircle=[...Array(14)].map((_,i)=>{const a=i/14*Math.PI*2;return [Math.cos(a),Math.sin(a)]});
+const sky=g.createLinearGradient(0,0,0,480);
+sky.addColorStop(0,'#101c22');sky.addColorStop(.48,'#515f56');sky.addColorStop(1,'#35473e');
+const fog=[46,60,54],colorCache=new Map();
+function shade(col,depth, light=1){
+ let rgb=colorCache.get(col);if(!rgb){const n=parseInt(col.slice(1),16);rgb=[n>>16,(n>>8)&255,n&255];colorCache.set(col,rgb)}
+ const d=Math.min(.82,Math.max(0,(depth-6)/27));
+ return 'rgb('+rgb.map((v,i)=>Math.round(Math.min(255,(v*light)*(1-d)+fog[i]*d))).join(' ')+')';
 }
-function picture(){
- rect(0,0,W,H,'#192620');
- for(let y=0;y<H;y++)for(let x=0;x<W;x++)rect(x,y,1,1,(x*71+y*17)%9===0?'#23332a':'#1d2c24');
- rect(0,6,24,3,'#776f5b');rect(0,6.24,24,2.53,'#343b3b');rect(15.9,0,1.15,15,'#42494a');rect(0,9,24,.08,'#a29b77');
- for(let x=2;x<24;x+=1.4)rect(x,7.46,.66,.075,'#a59868');
- for(let x=8;x<23;x+=2){rect(x,8.86,.1,.32,'#637e63');rect(x+.02,8.94,.06,.08,'#ffd898');}
- for(const [x,y,w,h,title,col] of buildings){
-  rect(x+.15,y+.28,w+.21,h,'#101917');rect(x,y,w,h,col);rect(x,y,w,.3,'#697871');rect(x,y+h-.4,w,.4,'#323d37');
-  for(let i=.25;i<w-.3;i+=.58)rect(x+i,y+h-.29,.25,.12,'#e3b47c');
-  g.font='10px monospace';g.fillStyle='#efe7cb';g.fillText(title.toUpperCase(),x*S+6,(y+.83)*S);
+function optical(pt){
+ const dx=pt[0]-worldView.x,dy=pt[1]-worldView.y,dz=pt[2]-worldView.z;
+ const z=dx*worldView.co+dy*worldView.si;
+ return [-dx*worldView.si+dy*worldView.co, dz*worldView.pcos+z*worldView.psin,z*worldView.pcos-dz*worldView.psin];
+}
+function screenPt(q){return [384+q[0]*430/q[2],235-q[1]*430/q[2]]}
+function face(vertices,col,l=1){
+ let points=vertices.map(optical), v=[];
+ for(let i=0;i<points.length;i++){
+  const a=points[i], b=points[(i+1)%points.length], aa=a[2]>=.22,bb=b[2]>=.22;
+  if(aa)v.push(a);
+  if(aa!==bb){const t=(.22-a[2])/(b[2]-a[2]);v.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.22])}
  }
- for(const [x,y,w,h] of walls.slice(buildings.length)){rect(x,y,w,h,'#34463a');rect(x,y,w,.14,'#5b7561')}
- for(const [x,y] of [[.55,3.5],[1.9,2.7],[6.5,2.3],[.55,12.9],[4.5,11.2],[14,14],[23.5,10],[10,5.3],[11.5,9.6]]){
-  g.fillStyle='#334f3b';g.beginPath();g.arc(x*S,y*S,11,0,Math.PI*2);g.fill();g.fillStyle='#557358';g.beginPath();g.arc(x*S-2,y*S-2,5,0,Math.PI*2);g.fill();
+ if(v.length<3)return;
+ const z=v.reduce((tot,q)=>tot+q[2],0)/v.length;
+ const p=v.map(screenPt);
+ if(p.every(q=>q[0]<-8)||p.every(q=>q[0]>776)||p.every(q=>q[1]<-8)||p.every(q=>q[1]>488))return;
+ worldFaces.push([z,p,col,l,drawOpacity]);
+}
+function slab(x,y,w,h,z,col,l=1){const n=worldFaces.length;face([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],col,l);if(worldFaces.length>n){const f=worldFaces.pop();groundFaces.push([z,...f])}}
+function prism(x,y,w,d,z,h,col,a=0){
+ const co=Math.cos(a),si=Math.sin(a);
+ const at=(dx,dy,dz)=>[x+(dx-w/2)*co-(dy-d/2)*si,y+(dx-w/2)*si+(dy-d/2)*co,z+dz];
+ const b=[at(0,0,0),at(w,0,0),at(w,d,0),at(0,d,0)],top=[at(0,0,h),at(w,0,h),at(w,d,h),at(0,d,h)];
+ face(top,col,1.16);
+ for(let i=0;i<4;i++){const j=(i+1)%4;
+  if((b[j][0]-b[i][0])*(worldView.y-b[i][1])-(b[j][1]-b[i][1])*(worldView.x-b[i][0])<.015)
+   face([b[i],b[j],top[j],top[i]],col,[.68,.86,.96,.78][i]);
  }
- const hw=houseWidth(),bh=5.5,hy=4.4;
- rect(1.1,hy,hw,bh,'#ad926b');for(let y=hy+.15;y<hy+bh;y+=.29)rect(1.1,y,hw,.024,'#806b51');
+}
+function solid(x,y,w,d,z,h,col){prism(x+w/2,y+d/2,w,d,z,h,col)}
+function panel(x,y,w,z,h,col){face([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],col,1.02)}
+function beam(a,b,r,col){
+ const axis=b.map((v,i)=>v-a[i]), n=Math.hypot(...axis)||1, unit=axis.map(v=>v/n);
+ let side=Math.hypot(unit[0],unit[1])>.1?[-unit[1],unit[0],0].map(v=>v*r/Math.hypot(unit[0],unit[1])):[r,0,0];
+ const up=[unit[1]*side[2]-unit[2]*side[1],unit[2]*side[0]-unit[0]*side[2],unit[0]*side[1]-unit[1]*side[0]];
+ const ends=[a,b].map(j=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([s,t])=>j.map((v,i)=>v+s*side[i]+t*up[i])));
+ face(ends[1],col,1.18);
+ for(let i=0;i<4;i++){const j=(i+1)%4;face([ends[0][i],ends[0][j],ends[1][j],ends[1][i]],col,[.77,1,.66,.88][i])}
+}
+function subject(o){
+ const a=actorAngle, c=Math.cos(a),s=Math.sin(a),footZ=.014,Z=worldTop;
+ const f=(front,right,height)=>[o.x+front*c-right*s,o.y+front*s+right*c,Z+height];
+ const stride=walkStrength*(reducedMotion?.7:1),phase=walkPhase, bob=reducedMotion?0:Math.sin(phase*2)*.027*stride;
+ const h=.71+bob,shoulder=1.12+bob;
+ prism(o.x,o.y,.27,.43,Z+h,.44,filming?'#6d8478':'#5a7669',a); // Field jacket
+ prism(o.x-.12*c,o.y-.12*s,.19,.34,Z+.83+bob,.28,'#938060',a); // Sling bag
+ const head=f(.026,0,1.22+bob);prism(head[0],head[1],.23,.25,head[2],.24,'#bd9678',a);
+ prism(head[0]-.027*c,head[1]-.027*s,.253,.265,head[2]+.16,.11,'#312d29',a);
+ for(let i of [-1,1]){
+  const swing=Math.sin(phase+(i===1?0:Math.PI))*stride, foot=f(.31*swing,i*.12,footZ+Math.max(0,Math.cos(phase+(i===1?0:Math.PI)))*.11*stride);
+  const hip=f(0,i*.118,h), knee=f(.10+.14*swing,i*.119,.37+foot[2]*.064-(Z*.064));
+  beam(hip,knee,.074,'#454f59');beam(knee,foot.map((v,j)=>j===2?v+.08:v),.063,'#3b4651');
+  prism(foot[0]+.044*c,foot[1]+.044*s,.22,.148,foot[2],.1,'#242d2c',a);
+  const sh=f(0,i*.234,shoulder), el=f(-swing*.22,i*.253,.89+bob+(filming&&i===1?.13:0));
+  const hand=filming&&i===1?f(.38,.20,1.22+bob):f(-swing*.32,i*.25,.731+bob);
+  beam(sh,el,.062,'#547165');beam(el,hand,.048,'#648071');prism(hand[0],hand[1],.10,.095,hand[2]-.03,.09,'#c49d78',a);
+  if(i===1)prism(hand[0]+.05*c,hand[1]+.05*s,.078,.153,hand[2]+.025,.13,filming?'#88b7bb':'#465e66',a);
+ }
+}
+function verity(o){
+ const h=worldTop+.60+.05*Math.sin(t*7+o.id),yaw=Math.atan2(p.y-o.y,p.x-o.x),r=o.active?.47:.405;
+ const shell=o.id%2?'#f5a832':'#ffcf31';
+ const ring=(rr,z)=>faceCircle.map(([u,v])=>[o.x+u*rr,o.y+v*rr,z]);
+ const A=ring(r*.55,h-r*.8),B=ring(r,h),C=ring(r*.72,h+r*.72);
+ face(C,shell,1.16);
+ for(let i=0;i<B.length;i++){const j=(i+1)%B.length,light=.79+.20*Math.sin(i*.62);face([A[i],A[j],B[j],B[i]],shell,light*.84);face([B[i],B[j],C[j],C[i]],shell,light)}
+ const F=(s,z,f=r)=>[o.x+f*Math.cos(yaw)-s*Math.sin(yaw),o.y+f*Math.sin(yaw)+s*Math.cos(yaw),h+z];
+ for(const i of [-1,1])face([F(i*.11-.034,.10),F(i*.11+.034,.063),F(i*.11+.029,-.044),F(i*.11-.027,-.041)],'#322615',.9);
+ face([F(-.13,-.095),F(.13,-.095),F(.081,-.177,.40),F(-.081,-.177,.40)],'#352616',.94);
+}
+function minimapDraw(){
+ mg.clearRect(0,0,192,120);mg.fillStyle='#1d2c24';mg.fillRect(0,0,192,120);
+ mg.fillStyle='#343b3b';mg.fillRect(0,49.92,192,20.24);mg.fillRect(127.2,0,9.2,120);
+ mg.fillStyle='#635a4b'; for(const [x,y,w,h] of walls)mg.fillRect(x*8,y*8,w*8,h*8);
+ mg.fillStyle='#ad926b';mg.fillRect(8.8,35.2,houseWidth()*8,44);
+ mg.fillStyle='#52606c';mg.fillRect(155.2,48.4,36,22.8);
+ mg.fillStyle='#ffc37a';mg.fillRect(174.4,57.6,7,6);
+ mg.font='bold 8px monospace';mg.fillStyle='#ffefc1';mg.fillText('BASE',12,47);mg.fillText('BAY',164,69);
+ for(const b of beasts){mg.fillStyle=b.active?'#ff744d':'#ffcf31';mg.beginPath();mg.arc(b.x*8,b.y*8,2.7,0,6.283);mg.fill();}
+ mg.save();mg.translate(p.x*8,p.y*8);mg.rotate(actorAngle);mg.fillStyle='#cdf4dd';mg.beginPath();mg.moveTo(6,0);mg.lineTo(-3.5,3.6);mg.lineTo(-3.5,-3.6);mg.closePath();mg.fill();mg.restore();
+ g.fillStyle='#101b18e8';g.fillRect(592,13,163,111);g.drawImage(minimap,598,23,151,94);
+ g.strokeStyle='#52695b';g.strokeRect(592.5,13.5,162,110);g.font='bold 9px monospace';g.fillStyle='#dce4d0';g.fillText('N ↑',726,29);
+}
+function cameraIntersects(x,y,w,h){
+ for(let i=.035;i<=.98;i+=.065){
+  const u=p.x+(worldView.x-p.x)*i,v=p.y+(worldView.y-p.y)*i;
+  if(u>x-.12&&u<x+w+.12&&v>y-.12&&v<y+h+.12)return true;
+ }
+ return false;
+}
+function drawFace([z,q,col,l,alpha]){
+ g.globalAlpha=alpha;
+ g.beginPath();g.moveTo(...q[0]);for(let i=1;i<q.length;i++)g.lineTo(...q[i]);g.closePath();
+ g.fillStyle=shade(col,z,l);g.fill();g.strokeStyle=g.fillStyle;g.lineWidth=.51;g.stroke();
+}
+function picture(includeMap=true){
+ const aim=filming&&lookTarget(), yaw=aim?Math.atan2(aim.y-p.y,aim.x-p.x):actorAngle;
+ const turn=Math.atan2(Math.sin(yaw-cameraAngle),Math.cos(yaw-cameraAngle));
+ cameraAngle+=turn*(includeMap?(reducedMotion?1:.14):.34);
+ const c=Math.cos(cameraAngle),s=Math.sin(cameraAngle), pitch=.35;
+ worldTop=0;worldView={x:p.x-3.10*c-.51*s,y:p.y-3.10*s+.51*c,z:2.22,co:c,si:s,pcos:Math.cos(pitch),psin:Math.sin(pitch)};
+ g.fillStyle=sky;g.fillRect(0,0,768,480);
+ g.fillStyle='#e6dfb499';g.beginPath();g.arc(146,44,21,0,6.283);g.fill();
+ worldFaces=[];groundFaces=[];drawOpacity=1;
+ const hw=houseWidth(),interior=safe()||cameraIntersects(1.1,4.4,hw,5.5);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Math.hypot(x-p.x,y-p.y)<24)slab(x,y,1,1,-.019,((x*71+y*17)%9===0?'#23332a':'#1d2c24'));
  if(!houseLevel){
-  const measured=Math.min(4.0,0.28*fCount());
-  g.fillStyle='#4a4d50';g.beginPath();g.moveTo(1.1*S,hy*S);g.lineTo((1.1+hw/2)*S,(hy-measured)*S);g.lineTo((1.1+hw)*S,hy*S);g.closePath();g.fill();
-  for(let i=0;i<Math.min(10,fCount());i++)rect(1.35+i*(hw-.5)/Math.max(1,Math.min(10,fCount())),hy-.22,.22,.13,'#ffdd9c');
-  rect(1.23,hy+.24,hw-.26,.28,'#dfb37e');rect(1.45,8.25,1.5,.7,'#665243');
-  rect(2.35,8.36,.46,.26,'#afe5bf');rect(19.4,6.05,4.5,2.85,'#52606c');rect(19.4,6.15,4.5,.32,'#292e33');rect(factory.x-.4,factory.y-.34,.8,.68,'#c9914e');
-  g.font='bold 13px monospace';g.fillStyle='#f5e4a8';g.fillText('FACTORY / RELEASE BAY',627,220);
+  for(let x=0;x<24;x++){slab(x,6,1,3,-.011,'#776f5b');slab(x,6.24,1,2.53,-.006,'#343b3b')}
+  for(let y=0;y<15;y++)slab(15.9,y,1.15,1,-.003,'#42494a');
+  for(const x of roadMarks)slab(x,7.46,.66,.075,0,'#a59868');
+  for(let x=8;x<23;x+=2){solid(x,8.88,.065,.065,0,.75,'#637e63');solid(x-.07,8.82,.19,.19,.73,.095,'#ffd898')}
+  for(const [x,y,w,h,title,col] of buildings){
+   const z=title==='Freight office'?1.9:title==='Mercer apartments'?2.6:1.58;
+   // Fade only the building blocking the camera, not its collision.
+   drawOpacity=cameraIntersects(x,y,w,h)?.18:1;
+   solid(x,y,w,h,0,z,col);solid(x-.035,y-.035,w+.07,h+.07,z,.086,'#697871');
+   for(let i=.25;i<w-.3;i+=.58)panel(x+i,y+h+.012,.26,.78,.31,'#e3b47c');
+   panel(x+w*.51,y+h+.015,.42,0,.73,'#323d37');drawOpacity=1;
+  }
+  for(const [x,y,w,h] of walls.slice(buildings.length)){drawOpacity=cameraIntersects(x,y,w,h)?.24:1;solid(x,y,w,h,0,.79,'#34463a');solid(x,y,w,h,.78,.08,'#5b7561');drawOpacity=1}
+  for(const [x,y] of worldTrees){solid(x-.065,y-.065,.13,.13,0,.87,'#5a4936');prism(x,y,.54,.55,.67,.56,'#334f3b',.35);prism(x+.03,y-.04,.42,.40,1.07,.28,'#557358',.76)}
+  slab(19.4,6.05,4.5,2.85,.015,'#52606c');
+  solid(19.4,6.05,4.5,.13,0,1.46,'#52606c');solid(19.4,6.03,4.5,.26,1.46,.12,'#292e33');
+  for(let x=19.65;x<23.8;x+=.65)panel(x,6.19,.38,.96,.26,'#dac280');
+  solid(factory.x-.4,factory.y-.34,.8,.68,.018,.75,'#c9914e');solid(factory.x-.29,factory.y-.25,.61,.48,.77,.10,'#dec080');solid(factory.x-.14,factory.y-.11,.29,.18,.87,.13,'#f0dd8d');
+ }
+ for(let x=1.1;x<1.1+hw;x+=.8)slab(x,4.4,Math.min(.8,1.1+hw-x),5.5,.019,'#ad926b');
+ for(let y=4.55;y<9.9;y+=.29)slab(1.1,y,hw,.025,.023,'#806b51');
+ if(!interior){
+  solid(1.1,4.4,hw,.2,0,1.65,'#dfb37e');solid(1.1,9.72,hw,.18,0,.81,'#dfb37e');
+  const x=1.1,y=4.4,h=5.5,ridge=1.8+Math.min(1.4,.29*fCount());
+  face([[x,y,1.65],[x+hw,y,1.65],[x+hw,y+2.6,ridge],[x,y+2.6,ridge]],'#4a4d50',.86);
+  face([[x,y+2.6,ridge],[x+hw,y+2.6,ridge],[x+hw,y+h,1.65],[x,y+h,1.65]],'#4a4d50',1.13);
+  for(let i=0;i<Math.min(10,fCount());i++)panel(1.35+i*(hw-.45)/Math.min(10,fCount()),4.635,.20,1.19,.25,'#ffdd9c');
  }else{
-  rect(1.15,hy,hw-.12,.17,'#213328');rect(1.23,hy+.78,1.3,1.03,houseLevel%2?'#53747c':'#6f483b');
-  rect(1.27,hy+.82,1.2,.3,'#e9d7ab');rect(1.15+hw-.95,hy+.46,.65,1.6,'#825e44');rect(1.44,8.35,1.38,.7,'#596c5a');
+  solid(1.1,4.4,hw,.15,0,.59,'#213328');
+  solid(1.33,5.01,1.3,1.03,0,.44,houseLevel%2?'#53747c':'#6f483b');
+  solid(1.37,5.06,1.18,.26,.44,.12,'#e9d7ab');
+  solid(1.44,8.35,1.38,.70,0,.54,'#665243');solid(2.35,8.39,.38,.18,.55,.21,'#afe5bf');
+  if(houseLevel)solid(1.15+hw-.95,4.86,.65,1.3,0,1.14,'#825e44');
  }
- rect(1.15+hw-.6,8.18,.39,1.38,'#5b473c');for(let i=0;i<6;i++)rect(1.17+hw-.59,8.23+i*.20,.32,.06,'#dac18b');
- g.font='bold 12px monospace';g.fillStyle='#1b2d20';g.fillText(houseLevel?'FLOOR '+(houseLevel+1)+' / '+fCount():'SAFEHOUSE / '+fCount()+' FL',1.34*S,5.04*S);
- if(!houseLevel)for(const [i,b] of beasts.entries()){
-  g.save();g.translate(b.x*S,b.y*S);g.rotate(b.active?t*4+i:0);g.fillStyle=i?'#f5a832':'#ffcf31';g.beginPath();g.arc(0,0,14,0,Math.PI*2);g.fill();
-  g.fillStyle='#3b2d12';g.fillRect(-6,-5,3,4);g.fillRect(3,-5,3,4);g.strokeStyle='#3b2d12';g.lineWidth=2;g.beginPath();g.arc(0,0,7,.2,Math.PI-.2);g.stroke();g.restore();
+ for(let i=0;i<6;i++)solid(1.15+hw-.6,8.21+i*.219,.37,.22,0,.066+i*.055,'#80664b');
+ if(!houseLevel)beasts.forEach(verity);subject(p);
+ groundFaces.sort((a,b)=>(a[0]-b[0])||(b[1]-a[1]));groundFaces.forEach(f=>drawFace(f.slice(1)));
+ worldFaces.sort((a,b)=>b[0]-a[0]);worldFaces.forEach(drawFace);g.globalAlpha=1;
+ if(includeMap){
+  minimapDraw();
+  const landmark=buildings.find(([x,y,w,h])=>Math.hypot(p.x-(x+w/2),p.y-(y+h/2))<3.15);
+  g.font='bold 12px monospace';g.fillStyle='#dce4d0';g.fillText(houseLevel?'SAFEHOUSE / FLOOR '+(houseLevel+1):safe()?'SAFEHOUSE / LANTERN STREET':dp(p,factory)<2.7?'FACTORY / RELEASE BAY':landmark?landmark[4].toUpperCase()+' / LANTERN STREET':'LANTERN STREET / NIGHT SHIFT',14,27);
+  if(filming){
+   g.strokeStyle='#ffbb70';g.lineWidth=1.5;const x1=168,x2=568,y1=118,y2=369,l=20;
+   g.beginPath();for(const [x,y,rx,ry] of [[x1,y1,1,1],[x2,y1,-1,1],[x1,y2,1,-1],[x2,y2,-1,-1]]){g.moveTo(x+rx*l,y);g.lineTo(x,y);g.lineTo(x,y+ry*l)}g.stroke();
+   g.fillStyle='#fd766a';g.fillText('● REC',x1+9,y1+19);
+  }
+  if(alerted&&!safe()){g.strokeStyle='#be50477c';g.lineWidth=11;g.strokeRect(5,5,758,470)}
  }
- if(filming){g.strokeStyle='#ffbb70';g.lineWidth=1.5;g.beginPath();g.arc(p.x*S,p.y*S,range()*S,0,Math.PI*2);g.stroke()}
- person(p);if(alerted&&!safe()){g.strokeStyle='#f161495e';g.lineWidth=10;g.strokeRect(5,5,W*S-10,H*S-10)}
 }
-function loop(now){let dt=Math.min(.048,(now-(prior||now))/1000);prior=now;frameStep(dt);picture();if(now-lastHud>125){lastHud=now;hud()}requestAnimationFrame(loop)}
+function loop(now){let dt=Math.min(.048,(now-(prior||now))/1000);prior=now;frameStep(dt);if(started&&!mode)picture();if(now-lastHud>125){lastHud=now;hud()}requestAnimationFrame(loop)}
 const box=$('#dialog');
-function open(m,html){mode=m;keys.clear();$('#pane').innerHTML=html;if(!box.open)box.showModal()}
-function close(){mode='';if(box.open)box.close()}
+function open(m,html){const choice=document.activeElement?.dataset?.what;mode=m;keys.clear();$('#pane').innerHTML=html;if(!box.open)box.showModal();else (choice?$('#pane [data-what="'+CSS.escape(choice)+'"]:not([disabled])'):null)?.focus();}
+function close(){mode='';if(box.open)box.close();(started?map:$('#begin')).focus({preventScroll:true});}
 function posting(){
  if($('#post').disabled)return;
  open('post','<h2>Compose field report</h2><p>Verity sighting · '+clockLabel(stamps)+'</p><label>Title <input id="post-title" maxlength="52" value="Verity sighting"></label><label>Field notes <textarea class="capture-input" id="caption" maxlength="190" rows="3" placeholder="Where it appeared, how many were there, and how you got away."></textarea></label>'+(capturedPhoto?'<label><input id="use-photo" type="checkbox" checked> Attach camera still</label><img class="phone-preview" id="draft-photo" alt="Recorded camera still">':'')+'<button data-what="publish">Publish to local feed</button> <button class="secondary" data-what="close">Cancel</button>');
@@ -229,21 +412,38 @@ function publish(){
 }
 const amt=(key)=>Number.isFinite(rules[key]);
 function menuRow(label,cost,id,subtitle=''){return '<p><button data-what="'+id+'" '+(!Number.isFinite(cost)?'disabled':'')+'>'+label+' · '+(Number.isFinite(cost)?'$'+cost:'rule not specified')+'</button> '+subtitle+'</p>'}
-function shops(){if(!safe()||!running)return;open('shop','<h2>Build your house</h2><p>Balance $'+cash+' · '+fCount()+' playable floors</p>'+menuRow('Build half a floor (2 halves open a story)',floorPrice(),'floor')+menuRow('Phone upgrade',phone<5?20+phone*rules.phoneRise:null,'phone','Starts at $20. Increases usable recording distance; later lenses cost more.')+menuRow('Speed upgrade',fast<4?50:null,'speed','Move faster, but Veritys accelerate to match and higher tiers attract more pursuers.')+'<p class="notice" id="shoptip"></p><button data-what="rules" class="secondary">Balance settings</button><button data-what="close" class="secondary">Back outside</button>')}
-function factoryMenu(){open('factory','<h2>Verity factory</h2><p>Balance $'+cash+' · '+capacity()+' possible pursuers at your current difficulty.</p>'+menuRow('Release a Verity',20,'spawn')+(machine?'<p>Machine interval: '+(payout?Math.max(1,15-payout*(rules.cadence??0)):15)+' s.</p><button data-what="machinepause">'+(factoryPaused?'Resume production':'Pause production')+'</button>'+menuRow('Quicken production',15-payout*rules.cadence>3?Math.round(rules.cadencePrice*(1+payout*.35)):null,'cadence') :menuRow('Buy automatic machine',rules.machine,'machine','Produces a new pack every 15 seconds when the last sighting is clear.'))+'<p class="notice" id="shoptip"></p><button data-what="rules" class="secondary">Balance settings</button><button data-what="close" class="secondary">Back outside</button>')}
-function buy(v){let cost={floor:floorPrice(),phone:phone<5?20+phone*rules.phoneRise:null,speed:fast<4?50:null,machine:rules.machine,cadence:15-payout*rules.cadence>3?Math.round(rules.cadencePrice*(1+payout*.35)):null}[v];if(!Number.isFinite(cost))return;if(cash<cost){$('#shoptip').textContent=blockedPay;return}
- cash-=cost;if(v==='floor')build++;if(v==='phone')phone++;if(v==='speed')fast++;if(v==='machine'){machine=true;nextRelease=t+15}if(v==='cadence')payout++;save();(v==='machine'||v==='cadence'?factoryMenu:shops)();hud();$('#shoptip').textContent='Purchased.'}
+const speedPrice=()=>tierPrice(fast,50),phonePrice=()=>Math.round(20+phone*rules.phoneRise),cadencePrice=()=>tierPrice(payout,rules.cadencePrice);
+function shops(){if(!safe()||!running)return;open('shop','<h2>Build your house</h2><p>Balance $'+cash+' · '+fCount()+' playable floors</p>'+menuRow('Build half a floor (2 halves open a story)',floorPrice(),'floor')+menuRow('Phone upgrade · tier '+(phone+1),phonePrice(),'phone','Increases recording distance. Higher tiers attract stronger Veritys.')+menuRow('Speed upgrade · tier '+(fast+1),speedPrice(),'speed','Move faster, but the Veritys accelerate and follow in larger groups.')+'<p class="notice" id="shoptip"></p><button data-what="rules" class="secondary">Balance settings</button><button data-what="close" class="secondary">Back outside</button>')}
+function factoryMenu(){open('factory','<h2>Verity factory</h2><p>Balance $'+cash+' · '+capacity()+' possible pursuers at your current difficulty.</p>'+((clip>0&&clip<100)?'<p><button data-what="respawn">Respawn Veritys · keep '+Math.floor(clip)+'% footage</button> No extra cost for this release.</p>':menuRow('Release a Verity',20,'spawn'))+(machine?'<p>Machine interval: '+productionInterval().toFixed(1)+' s.</p><button data-what="machinepause">'+(factoryPaused?'Resume production':'Pause production')+'</button>'+menuRow('Quicken production · tier '+(payout+1),cadencePrice(),'cadence') :menuRow('Buy automatic machine',rules.machine,'machine','Produces a new pack when the last sighting is clear.'))+'<p class="notice" id="shoptip"></p><button data-what="rules" class="secondary">Balance settings</button><button data-what="close" class="secondary">Back outside</button>')}
+function buy(v){let cost={floor:floorPrice(),phone:phonePrice(),speed:speedPrice(),machine:rules.machine,cadence:cadencePrice()}[v];if(!Number.isFinite(cost))return;if(cash<cost){$('#shoptip').textContent=blockedPay;return}
+ cash-=cost;if(v==='floor')build++;if(v==='phone')phone++;if(v==='speed')fast++;if(v==='machine'){machine=true;nextRelease=t+productionInterval()}if(v==='cadence'){payout++;nextRelease=Math.min(nextRelease,t+productionInterval())}save();(v==='machine'||v==='cadence'?factoryMenu:shops)();hud();$('#shoptip').textContent='Purchased.'}
 function ruleMenu(){open('rules','<h2>Balance settings</h2><p>These fill in gaps left by the workbook. Leave a field blank to restore the release balance.</p>'+buildInputs.map(([k,title])=>'<label>'+title+'<input type="number" id="set-'+k+'" min="0" value="'+(rules[k]??'')+'"></label>').join('')+'<button data-what="save-rules">Save test settings</button><button data-what="close" class="secondary">Close</button>')}
 function saveRules(){const a={};for(const [key] of buildInputs){let x=$('#set-'+key).value;if(x!=='')a[key]=Number(x)}rules={...basicRules,...readRules(a)};save();close();say('Balance saved.');}
-function returnMenu(){open('return','<h2>Save / return code</h2><p>Copy this code to save your posted sightings and upgrades. Paste it here to restore. No account or network is used.</p><input id="return-code" aria-label="Return code"><p id="return-error" role="status"></p><button data-what="restore">Load pasted code</button><button data-what="close" class="secondary">Close</button>');$('#return-code').value=btoa(unescape(encodeURIComponent(JSON.stringify(progress()))))}
-function restore(){try{let a=JSON.parse(decodeURIComponent(escape(atob($('#return-code').value.trim()))));if(!Number.isFinite(a.cash)||a.cash<0||!Array.isArray(a.posts)||!Number.isInteger(a.build)||a.build<0)throw Error();assign(a);save();close();newShift(true);feed()}catch{$('#return-error').textContent='That return code isn’t valid.'}}
+function returnMenu(){
+ open('return','<h2>Save / return code</h2><p>Your code includes posted sightings, upgrades, and any unfinished recording. Copy it somewhere safe, or paste a different code below to replace your local progress.</p><label for="return-code">Return code</label><textarea class="capture-input" id="return-code" rows="3" spellcheck="false"></textarea><p id="return-error" role="status"></p><button data-what="copy-code">Copy code</button><button data-what="restore">Load pasted code</button><button data-what="close" class="secondary">Close</button>');
+ $('#return-code').value=btoa(unescape(encodeURIComponent(JSON.stringify(progress()))));
+}
+async function copyCode(){
+ const field=$('#return-code'),status=$('#return-error');field.focus();field.select();
+ try{await navigator.clipboard.writeText(field.value);status.textContent='Return code copied.'}
+ catch{status.textContent='Code selected. Press Ctrl+C (or Command+C) to copy it.'}
+}
+function restore(){
+ const status=$('#return-error'),code=$('#return-code').value.trim();
+ try{
+  if(!code||code.length>600000)throw Error();
+  const a=JSON.parse(decodeURIComponent(escape(atob(code))));
+  if(!a||!Number.isFinite(a.cash)||a.cash<0||!Array.isArray(a.posts)||!Number.isSafeInteger(a.build)||a.build<0)throw Error();
+  close();newShift(true,a);save();feed();
+ }catch{status.textContent='That return code isn’t valid. Your current shift was not changed.'}
+}
 $('#savecode').onclick=returnMenu;$('#stairs').onclick=stairs;$('#stamp').onclick=()=>say('Phone date and time: '+clockLabel());
-$('#pane').addEventListener('click',e=>{let a=e.target.dataset.what;if(a==='publish')publish();else if(['floor','phone','speed','machine','cadence'].includes(a))buy(a);else if(a==='spawn'){close();spawn(true)}else if(a==='machinepause'){factoryPaused=!factoryPaused;nextRelease=t+15;save();factoryMenu()}else if(a==='rules')ruleMenu();else if(a==='save-rules')saveRules();else if(a==='restore')restore();else if(a==='stairs-up')changeFloor(1);else if(a==='stairs-down')changeFloor(-1);else if(a==='close')close();else if(a==='start'){close();newShift(true);feed()}});
+$('#pane').addEventListener('click',e=>{let a=e.target.dataset.what;if(a==='publish')publish();else if(['floor','phone','speed','machine','cadence'].includes(a))buy(a);else if(a==='spawn'){close();spawn(true)}else if(a==='respawn')respawn();else if(a==='machinepause'){factoryPaused=!factoryPaused;nextRelease=t+15;save();factoryMenu()}else if(a==='rules')ruleMenu();else if(a==='save-rules')saveRules();else if(a==='restore')restore();else if(a==='copy-code')copyCode();else if(a==='stairs-up')changeFloor(1);else if(a==='stairs-down')changeFloor(-1);else if(a==='close')close();else if(a==='start'){close();newShift(true);feed()}});
 box.addEventListener('cancel',e=>{e.preventDefault();if(mode!=='over')close()});
-$('#begin').onclick=()=>{newShift(true);feed()};$('#action').onclick=use;$('#film').onclick=record;$('#post').onclick=posting;$('#shop').onclick=shops;
-$('#sound').onclick=async()=>{sound=!sound;$('#sound').textContent=sound?'Sound on':'Sound off';if(sound){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume()}catch{sound=false;$('#sound').textContent='Sound unavailable'}}};
-$('#tool').onclick=()=>open('help','<h2>The first sighting</h2><p><b>Move:</b> WASD, arrows or on-screen arrows. <b>Release:</b> E by the yellow factory machine, then buy a $20 release. <b>Record:</b> Space when the Verity is nearby and not behind a wall.</p><p>The Verity starts chasing as soon as you film it. Keep it in range until the recording fills, then sprint back into the green safehouse before you’re caught. Add a title, notes and your camera still to the local feed. Two construction purchases open a walkable story (R for stairs).</p><button data-what="close">Close</button>');
-document.addEventListener('keydown',e=>{if(mode||e.target.tagName==='INPUT')return;let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d'].includes(k)){e.preventDefault();keys.add(k)}if(!e.repeat&&k==='r'){e.preventDefault();stairs()}if(!e.repeat&&k==='e'){e.preventDefault();use()}if(!e.repeat&&k===' '){e.preventDefault();record()}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
-document.querySelectorAll('[data-key]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)});for(const k of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,()=>keys.delete(b.dataset.key))});
+$('#begin').onclick=()=>{newShift(true);feed();map.focus({preventScroll:true})};$('#action').onclick=use;$('#film').onclick=record;$('#post').onclick=posting;$('#shop').onclick=shops;
+$('#sound').onclick=async()=>{sound=!sound;$('#sound').textContent=sound?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',String(sound));if(sound){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume()}catch{sound=false;$('#sound').textContent='Sound unavailable';$('#sound').setAttribute('aria-pressed','false')}}};
+$('#tool').onclick=()=>{open('help','<h2>The first sighting</h2><p><b>Move:</b> WASD, arrow keys or on-screen arrows. The corner map is north-up. <b>Release:</b> E by the yellow factory machine, then buy a $20 release. <b>Record:</b> Space when the Verity is nearby and not behind a wall.</p><p>The Verity starts chasing as soon as you film it. Keep it in range until the recording fills, then run back to the safehouse and publish to your local feed. If you get away with an unfinished clip, you can respawn the Veritys at the release bay and resume. Catching you still destroys the clip. Two construction purchases open a walkable story (R for stairs).</p><label class="capture-pref"><input type="checkbox" id="reduced-scene"> Skip the capture illustration and sound sting</label><button data-what="close">Close</button>');const pref=$('#reduced-scene');pref.checked=reducedScene;pref.onchange=()=>{reducedScene=pref.checked;try{localStorage.setItem('verity-capture-illustration-off',String(reducedScene))}catch{}};};
+document.addEventListener('keydown',e=>{if(mode||e.target.matches('input, textarea, select, [contenteditable]'))return;let k=e.key.toLowerCase();if(k==='escape'&&started){e.preventDefault();$('#tool').click();return;}if(['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d'].includes(k)){e.preventDefault();keys.add(k)}if(!e.repeat&&k==='r'){e.preventDefault();stairs()}if(!e.repeat&&k==='e'){e.preventDefault();use()}if(!e.repeat&&k===' '&&!e.target.closest('button:focus-visible')){e.preventDefault();record()}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
+document.querySelectorAll('[data-key]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)});b.addEventListener('click',e=>{if(e.detail===0){keys.add(b.dataset.key);setTimeout(()=>keys.delete(b.dataset.key),160)}});for(const k of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,()=>keys.delete(b.dataset.key))});
 newShift(false);feed();requestAnimationFrame(loop);
 </script></html>

@@ -1,6 +1,17 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Zone Zoo</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f5edda;color:#253b2b;font:17px system-ui}header{padding:20px 7vw;background:#254837;color:#fff1c7;border-bottom:8px solid #d99e59}header p{margin:.2rem 0}h1{margin:0;font-size:clamp(2rem,6vw,4rem);font-family:Georgia,serif}.page{max-width:1040px;margin:auto;padding:22px}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-bottom:15px}.stat{border:1px solid #c8b680;background:#fff9e9;padding:8px 12px;border-radius:8px;font-weight:700}.pens{display:grid;grid-template-columns:repeat(auto-fit,minmax(264px,1fr));gap:13px}.pen{border-radius:14px;background:#e3e4b8;padding:14px;border:2px solid #82915f}.pen h2{margin:0;font-size:1.2rem}.scene{position:relative;overflow:hidden;background:#a5cb8e;border:4px dashed #816243;border-radius:13px;height:130px;margin:8px 0}.scene svg{height:100%;display:block;width:100%}.scene button{position:absolute;z-index:1;background:#96542a;line-height:1;padding:5px;font-size:.8rem}.scene button:hover{background:#aa6b36}button,select{background:#254837;color:#fff6d5;border:0;border-radius:8px;padding:9px 11px;font:inherit;cursor:pointer}button:hover{background:#3b6b50}button:disabled{background:#747e64;cursor:default;opacity:.72}.actions{display:flex;flex-wrap:wrap;gap:6px}.note{background:#fff8e6;border-left:4px solid #d99e59;padding:10px 12px;min-height:2.8em}.meter{display:grid;grid-template-columns:1.1fr 1fr;gap:6px;margin:8px 0}progress{width:100%;accent-color:#3b6b50}.sub{font-size:.86rem}.goal{font-weight:700;color:#3f5427}.shop{margin:18px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chip{display:inline-block;padding:4px 8px;background:#f3f7cf;border-radius:8px;font-size:.8rem} .pick{display:grid;gap:3px;min-width:0;flex:1 1 135px;font-weight:700}.pick select{min-width:0;width:100%;font-size:.88rem;background:#385945}.offer{flex-basis:100%;min-height:1.2em}.resident{margin:.25em 0;font-weight:700}.habitat{margin:.3em 0;color:#375e43}.field{margin:18px 0;background:#fff9e9;padding:12px 16px;border-radius:10px;border:1px solid #c8b680}.field summary{cursor:pointer;font-weight:700}.field #fieldguide{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin-top:12px}.field section{padding:10px 12px;background:#eef0d6;border-radius:7px}.field h3{margin:0;font-size:1rem}.field section p{margin:5px 0;font-size:.88rem;line-height:1.55}</style>
-<header><h1>Zone Zoo</h1><p>Run a clean zoo, bring in animals, and care for them before sale.</p></header><main class=page><div class=top><span class=stat id=cash></span><span class=stat id=rep></span><span class=stat id=sold></span><button id=save>Save</button></div><p class=goal id=goal></p><p>Tap the brown litter spots inside each pen to clean them. Feed an animal twice and tidy its pen before a buyer takes it.</p><div id=pens class=pens></div><details class=field><summary>Animal field guide · all habitats and species</summary><div id=fieldguide></div></details><section class=shop><button id=expand></button><span class=sub id=slots></span></section><div class=note id=note role=status>Open your first pen to get started.</div></main>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5edda;color:#253b2b;font:17px system-ui}header{padding:20px 7vw;background:#254837;color:#fff1c7;border-bottom:8px solid #d99e59}header p{margin:.2rem 0}h1{margin:0;font-size:clamp(2rem,6vw,4rem);font-family:Georgia,serif}.page{max-width:1040px;margin:auto;padding:22px}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-bottom:15px}.stat{border:1px solid #c8b680;background:#fff9e9;padding:8px 12px;border-radius:8px;font-weight:700}.pens{display:grid;grid-template-columns:repeat(auto-fit,minmax(264px,1fr));gap:13px}.pen{border-radius:14px;background:#e3e4b8;padding:14px;border:2px solid #82915f}.pen h2{margin:0;font-size:1.2rem}.scene{position:relative;overflow:hidden;background:#a5cb8e;border:4px dashed #816243;border-radius:13px;height:130px;margin:8px 0}.scene svg{height:100%;display:block;width:100%}.scene button{position:absolute;z-index:1;background:#96542a;line-height:1;padding:5px;font-size:.8rem}.scene button:hover{background:#aa6b36}button,select{background:#254837;color:#fff6d5;border:0;border-radius:8px;padding:9px 11px;font:inherit;cursor:pointer}button:hover{background:#3b6b50}button:disabled{background:#747e64;cursor:default;opacity:.72}.actions{display:flex;flex-wrap:wrap;gap:6px}.note{background:#fff8e6;border-left:4px solid #d99e59;padding:10px 12px;min-height:2.8em}.meter{display:grid;grid-template-columns:1.1fr 1fr;gap:6px;margin:8px 0}progress{width:100%;accent-color:#3b6b50}.sub{font-size:.86rem}.goal{font-weight:700;color:#3f5427}.shop{margin:18px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chip{display:inline-block;padding:4px 8px;background:#f3f7cf;border-radius:8px;font-size:.8rem} .pick{display:grid;gap:3px;min-width:0;flex:1 1 135px;font-weight:700}.pick select{min-width:0;width:100%;font-size:.88rem;background:#385945}.offer{flex-basis:100%;min-height:1.2em}.resident{margin:.25em 0;font-weight:700}.habitat{margin:.3em 0;color:#375e43}.field{margin:18px 0;background:#fff9e9;padding:12px 16px;border-radius:10px;border:1px solid #c8b680}.field summary{cursor:pointer;font-weight:700}.field #fieldguide{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin-top:12px}.field section{padding:10px 12px;background:#eef0d6;border-radius:7px}.field h3{margin:0;font-size:1rem}.field section p{margin:5px 0;font-size:.88rem;line-height:1.55}
+:root{color-scheme:light}.page{padding:clamp(12px,3vw,24px)}.pens,.field #fieldguide{grid-template-columns:repeat(auto-fit,minmax(min(100%,258px),1fr))}
+.pen[data-habitat=deep]{border-color:#6b8ea9;background:#deecf0}.pen[data-habitat=arctic]{border-color:#7799ad;background:#e8f3f8}
+.pen[data-habitat=deep] .chip,.pen[data-habitat=arctic] .chip{background:#f4fbff;color:#25465b;border:1px solid #a8c3d2}
+.scene{isolation:isolate;height:clamp(125px,16vw,160px)}.scene svg{object-fit:contain}.previewTag{display:inline-block;position:absolute;right:6px;bottom:6px;z-index:1;padding:3px 5px;border-radius:5px;background:#fff7e3;color:#304933;font-size:.69rem;font-weight:750;line-height:1.1;letter-spacing:.03em}
+.scene button{z-index:2;min-width:26px;min-height:26px}.habitat{min-height:1.4em}.note{margin:10px 0 15px}
+.field-search{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:12px 0;color:#243f32;font-size:.89rem;font-weight:700}
+.field-search input{color:#203a2b;background:white;min-width:0;width:min(230px,100%);padding:6px 9px;font:inherit;border:1px solid #879c77;border-radius:6px}
+.field .guide-status{font-weight:600;color:#3d6549}.field .names{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.field .names li{background:#fff9e9;border-radius:4px;padding:3px 5px;font-size:.77rem}.field .names li[data-locked=true]{border:1px dashed #abb487;color:#4a5945}
+.field #fieldguide section[hidden]{display:none}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd6b30;outline-offset:2px}
+</style>
+<header><h1>Zone Zoo</h1><p>Run a clean zoo, bring in animals, and care for them before sale.</p></header><main class=page><div class=top><span class=stat id=cash></span><span class=stat id=rep></span><span class=stat id=sold></span><button id=save>Save</button></div><p class=goal id=goal></p><p>Tap the brown litter spots inside each pen to clean them. Feed an animal twice and tidy its pen before a buyer takes it.</p><div class=note id=note role=status>Open your first pen to get started.</div><div id=pens class=pens></div><section class=shop><button id=expand></button><span class=sub id=slots></span></section><details class=field><summary>Animal field guide · all habitats and species</summary><label class=field-search for=guidequery>Find an animal or habitat <input type=search id=guidequery placeholder="e.g. puffin or Arctic" autocomplete=off></label><p class="sub guide-status" id=guidestatus aria-live=polite></p><div id=fieldguide></div></details></main>
 <script>
 
 const $=id=>document.getElementById(id);
@@ -12,6 +23,8 @@ const biomes={
  reptiles:{label:'Reptiles',ground:'#a5ac71',sky:'#b3bc8a',pool:'#79b9b4',habitat:'Wetland edge with sandy basking rocks',mark:'Basking rocks'},
  amphibians:{label:'Amphibians',ground:'#8cab77',sky:'#a6cfb5',pool:'#83c8bc',habitat:'Rainforest pond with broad leaves',mark:'Pond plants'},
  fish:{label:'Fish',ground:'#638f84',sky:'#83c3cf',pool:'#9ed3d9',habitat:'Freshwater river tank',mark:'River tank'},
+ deep:{label:'Deep-sea aquarium',ground:'#18363e',sky:'#112d4b',pool:'#3976a1',habitat:'Low-light pressure tank with rocky ledges, marine snow and a soft seabed',mark:'Pressure tank'},
+ arctic:{label:'Arctic coast',ground:'#c9e6f0',sky:'#95bbc9',pool:'#397eaf',habitat:'Cold coast with snow, rocky tundra and a sheltered saltwater pool',mark:'Ice shelf'},
  legacy:{label:'Legacy pens',ground:'#b9cf82',sky:'#a5cb8e',pool:'#97d5ce',habitat:'Original zoo pen',mark:''},
 };
 const roster={
@@ -22,6 +35,16 @@ const roster={
  reptiles:[['Anaconda','snake','#82974b',5],['Boa constrictor','snake','#9b7655',3],['Emerald tree boa','snake','#4d9f62',4],['Python','snake','#c2a35d',5],['King cobra','cobra','#827448',7],['Bushmaster','snake','#a28156',6],['Caiman','croc','#73935a',4],['Crocodile','croc','#728255',8],['Chameleon','lizard','#74a667',2],['Iguana','lizard','#699f73',1],['Basilisk lizard','lizard','#668b47',3]],
  amphibians:[['Poison dart frog','frog','#538dca',2],['Golden poison frog','frog','#e2bc3c',4],['Glass frog','frog','#91ca92',3],['Red-eyed tree frog','redeye','#70b65b',1],['Goliath frog','frog','#739363',5],['Golden mantella','frog','#e0924d',2],['Caecilian','caecilian','#6c5c79',6]],
  fish:[['Piranha','fish','#b58668',2],['River stingray','ray','#666e74',5]],
+ deep:[
+  ['Mariana snailfish','snailfish','#ded0db',7],['Amphipods','amphipod','#dfa777',1],['Sea cucumbers','cucumber','#ac88bf',2],['Sea pigs','seapig','#e2a5a8',2],['Bone-boring zombie worms','worm','#cb5e7e',3],
+  ['Dumbo octopus','dumbo','#dc9cb7',4],['Bigfin squid (Magnapinna)','bigfin','#d9bdba',8],['Vampire squid','vampire','#a63953',5],['Barreleye fish','barreleye','#a3d3c2',6]
+ ],
+ arctic:[
+  ['Polar bear','bear','#f2ede0',8],['Reindeer (caribou)','antler','#a38a77',5],['Musk ox','musk','#7d6554',4],['Arctic fox','fox','#f5f0e9',3],['Arctic wolf','wolf','#d2cede',5],['Arctic hare','hare','#eae6ed',0],['Lemmings','rodent','#b48a69',0],
+  ['Beluga','beluga','#edf8fa',5],['Narwhal','narwhal','#a6b8cb',7],['Bowhead whale','bowhead','#525d79',8],['Humpback whale','humpback','#677b9a',8],['Orca','orca','#293747',8],['Walrus','walrus','#a47b60',6],
+  ['Ringed seal','ringed','#748991',2],['Bearded seal','bearded','#847e79',3],['Harp seal','harp','#c2b7a5',4],['Hooded seal','hooded','#8594a5',4],['Ribbon seal','ribbon','#666070',5],['Spotted seal','spottedseal','#b5b1aa',3],['Greenland shark','shark','#617b80',7],
+  ['Snowy owl','owl','#f6f3e8',5],['Gyrfalcon','gyr','#ddd8d4',5],['Arctic tern','tern','#eee8e1',2],['Puffin','puffin','#3d4455',3],['Ptarmigan','ptarmigan','#dfddd0',1],['Geese','goose','#91877b',1]
+ ],
 };
 const types=[
  {name:'Rabbit',admit:35,sale:95,rep:0,color:'#ba8a72',shape:'rabbit',group:'legacy',legacy:true},
@@ -52,6 +75,66 @@ function animal(a){
   if(a.shape==='lion')return ph('M125 78q-34 4-40-15','none',c,6)+hd(85,63,6,shade)+legs()+body()+hd(180,62,23,'#855238')+hd(186,61,16,c)+el(194,70,10,6,pale)+eye(191,58)+hd(201,67,3,ink);
   let z=cat(); if(a.shape==='tiger')z+=ph('M119 69l12 13m2-22l12 21m3-22l10 17m10-14l10 14m2-22l6 6','none',shade,4);
   else for(let i=0;i<(a.shape==='clouded'?8:15);i++){const x=121+(i*17)%57,y=67+(i*11)%24;z+=el(x,y,a.shape==='clouded'?5:2.4,a.shape==='clouded'?3.8:2,a.shape==='clouded'?'#68503e':shade)}return z;
+ }
+ if(['snailfish','barreleye','shark'].includes(a.shape)){
+  const shark=a.shape==='shark', bar=a.shape==='barreleye';
+  return ph('M121 77L88 55l10 22-10 18 37-13z',c)+ph(shark?'M143 74l23-29 7 31m-21 10-20 17 40-14z':'M135 76l13-16 20 16m-20 9l21 14 11-14z',c)+el(159,77,shark?54:40,shark?14:19,c)+
+   (bar?el(184,66,21,15,'#8dd9dfb8')+hd(176,66,6,'#b4ef81')+hd(187,66,6,'#d9f992')+hd(187,65,2,ink):eye(shark?197:185,72))+
+   ph(shark?'M188 84q12 4 21-1m-38-7v11m5-12v9':'M185 85q10 2 16-3','none',shade,2);
+ }
+ if(['cucumber','seapig','amphipod','worm'].includes(a.shape)){
+  let z='';
+  if(a.shape==='worm')return ph('M102 90q6-6 23-3l63-2q20-8 27 1t-9 10l-53-1q-14 15-27 4l-20 2z','#e9c7a7',shade)+[0,1,2,3,4,5].map(i=>ph('M'+(130+i*12)+' 90q-10-18 '+(i%2?0:6)+' -33m0 0l-5-5m5 5l7-6','none',c,3)).join('');
+  for(let i=0;i<7;i++){
+   const x=118+i*10;
+   if(a.shape==='amphipod')z+=el(x,73+Math.abs(3-i)*3,13,17,i%2?'#edbc95':c)+ph('M'+x+' 86l-9 15 13 4','none','#f4d2aa',2.6);
+   else z+=a.shape==='seapig'?ph('M'+x+' 82l-4 17','none',c,6):hd(x,78+Math.sin(i)*7,2.3,shade);
+  }
+  if(a.shape==='amphipod')return z+ph('M183 71q17-17 26-8m-23 11q18-7 26 0','none',c,2)+eye(181,75);
+  return (a.shape==='seapig'?z:'')+el(149,78,43,a.shape==='seapig'?13:10,c)+(a.shape==='cucumber'?z:ph('M178 74q4-15 7-13m-15 15q-2-12 3-16','none',c,5));
+ }
+ if(['dumbo','bigfin','vampire'].includes(a.shape)){
+  if(a.shape==='bigfin')return ph('M129 48q-13-25 12-18L164 55l23-25q25 1 5 21l-15 14h-29z',c,shade,2)+el(162,61,19,18,c)+eye(158,62)+eye(171,62)+
+   [0,1,2,3,4,5].map(i=>ph('M'+(149+i*5)+' 72l'+((i-2.5)*8)+' 8-1 42','none',c,1.7)).join('');
+  const vamp=a.shape==='vampire';
+  return (vamp?ph('M132 68q8 35 29 42 24-16 32-42','none','#6f2439',12):el(134,65,16,7,c)+el(180,65,16,7,c))+
+   ph('M135 74q-4-32 23-33t25 33q-4 15-24 17t-24-17z',c,shade)+
+   [0,1,2,3,4].map(i=>ph('M'+(140+i*10)+' 81q'+((i-2)*6)+' 24 '+((i-2)*12)+' 17','none',c,4)).join('')+
+   (vamp?hd(149,65,4,'#72d7e3')+hd(168,65,4,'#72d7e3'):eye(151,64)+eye(167,64));
+ }
+ if(['bear','antler','musk','fox','wolf','hare'].includes(a.shape)){
+  if(a.shape==='hare')return legs()+roundface()+el(177,47,4.5,15,c)+el(184,45,4.5,16,c)+hd(177,33,2.8,shade)+hd(184,30,2.8,shade)+hd(117,72,7,c);
+  if(a.shape==='bear')return ph('M124 82v18m21-18v18m24-18v18m18-24v24','none','#dbd7cd',9)+body(44,24)+el(183,68,22,16,c)+hd(174,56,7,c)+el(200,73,11,7,c)+hd(207,71,3.5,ink)+eye(190,65);
+  if(a.shape==='antler')return legs()+body()+ph('M176 75l10-24','none',c,14)+hd(187,52,13,c)+eye(194,49)+ph('M180 48q-4-14-11-17m8 7-12 2m9-9 2-10M189 46q10-16 4-23m4 10 10-5m-11 12 8-3','none','#d6c39b',3);
+  if(a.shape==='musk')return legs()+el(150,78,43,26,c)+ph('M118 80l4 15 8-4 5 9 8-5 10 4 7-4 7 4 15-8','none','#524237',5)+hd(184,66,16,c)+ph('M170 63q-9 8 1 13m25-12q9 8-1 13','none','#e7d9b6',6)+eye(189,65);
+  const wolf=a.shape==='wolf';
+  return ph(wolf?'M124 76q-35-1-42-22':'M124 80q-20 10-47-1 12-13 49-12','none',c,wolf?7:12)+legs()+body(36,wolf?18:16)+hd(181,63,14,c)+ph('M171 58l1-17 12 16m4 0 9-14 3 17-5 14 15 1-26-2z',c)+eye(187,60)+hd(203,69,3,ink);
+ }
+ if(['beluga','narwhal','bowhead','humpback','orca'].includes(a.shape)){
+  const big=['bowhead','humpback'].includes(a.shape);
+  return ph('M126 79q-22-16-36-12l12 15-14 17q22-3 42-14z',c)+ph('M116 83q17-28 39-27 17-16 40-5t14 24q-16 23-59 17z',c,shade)+
+   (a.shape==='orca'?ph('M149 62l13-31 9 31',c)+el(184,63,8,4,'#f1f3ee')+ph('M155 82q38-7 53-17-14 29-53 17','#f1f3ee'):big?ph('M178 77q25-14 35-10','none','#bfc8d4',3):'')+
+   (a.shape==='narwhal'?ph('M202 67l38-9-38 2z','#e5d7ae'):a.shape==='humpback'?ph('M157 78q-10 19-28 28 29-2 42-21z',c):ph('M171 78q-8 14-19 15 16 4 26-8',c,shade))+
+   eye(a.shape==='orca'?199:193,63);
+ }
+ if(['walrus','ringed','bearded','harp','hooded','ribbon','spottedseal'].includes(a.shape)){
+  const walrus=a.shape==='walrus';
+  let bits='';
+  if(['ringed','spottedseal'].includes(a.shape)){for(let i=0;i<10;i++)bits+=el(123+i*5,74+i*7%15,a.shape==='ringed'?3:1.8,2.1,'#585b72');}
+  if(a.shape==='ribbon')bits=ph('M131 66l3 25m31-27l2 27m20-32l2 24','none','#ded7d2',6);
+  if(a.shape==='harp')bits=ph('M125 71q12-7 33-3m-31 9q8 8 26 12','none','#746967',5);
+  if(a.shape==='hooded')bits=el(179,49,14,11,'#7b6576');
+  if(walrus)bits+=ph('M186 75q3 16-4 25m12-24q4 16-1 23','none','#f1e2ba',5);
+  if(a.shape==='bearded'||walrus)bits+=ph('M188 73h18m-17 2l16 6m-18-3l10 6','none','#eacfb0',2);
+  return ph('M125 82q-18 0-28-4l10 10-7 7q17-2 27-8z',c)+el(149,79,36,walrus?21:17,c)+ph('M153 82l-12 16 27-12z',c,shade)+hd(184,66,15,c)+bits+eye(189,63);
+ }
+ if(['owl','gyr','tern','puffin','ptarmigan','goose'].includes(a.shape)){
+  if(a.shape==='owl')return ph('M144 85v12m20-12v12','none','#847763',3)+el(155,74,21,26,c)+hd(156,52,18,c)+el(148,54,8,9,'#e4dfd3')+el(164,54,8,9,'#e4dfd3')+eye(149,51)+eye(162,51)+ph('M154 55l7 1-4 5z','#9c7a42')+ph('M136 70l9 3m24-3l7 4m-30 8 7 3m10 0 8-3','none','#a09280',2);
+  const puff=a.shape==='puffin', goose=a.shape==='goose', tern=a.shape==='tern';
+  return ph('M149 83v13m14-13v13','none','#d99761',3)+el(154,75,puff?19:26,puff?25:17,c)+el(158,77,15,13,'#e4ddd4')+
+   (goose?ph('M171 70l9-33','none',c,11):'')+hd(goose?184:177,goose?40:57,12,puff?'#eff2e5':c)+
+   (puff?ph('M181 51l19 10-14 9z','#da854b',shade):ph(goose?'M188 38l19 6-18 5z':'M185 54l16 5-17 5z',tern?'#cd5948':'#8f7061'))+
+   (tern?ph('M166 55q4-12 14-10l6 6z','#3f4653')+ph('M146 76l-33 10 28-19z',c):a.shape==='gyr'?ph('M134 70l16 5m-13-2l21 11m-5-13l10 3','none','#807a73',2):'')+eye(goose?188:182,goose?38:54);
  }
  switch(a.shape){
  case 'ape':return ph('M138 64q-26 8-25 32M168 64q27 7 27 31','none',c,13)+el(155,73,26,28,c)+el(155,77,17,20,shade)+hd(155,48,19,c)+el(155,54,13,10,pale)+eye(150,48)+eye(161,48)+ph('M151 59h9','none',shade);
@@ -97,6 +180,15 @@ function draw(a){
  if(a?.group==='birds'||a?.group==='primates')extra+=ph('M227 44l-50 7m72-18l38 30','none','#83684a',6)+ph('M98 8q0 27 15 45m177-43q-24 20-14 53','none','#618850',5);
  if(['amphibians','reptiles'].includes(a?.group))extra+=el(47,108,59,17,b.pool)+el(268,99,36,11,'#a29772')+ph('M50 106l-16-14m16 14l17-14','none','#4a7359',4);
  if(a?.group==='fish'||a?.shape==='dolphin')extra=el(48,52,69,28,'#a4d6d6')+el(252,103,56,8,'#9aa68a')+ph('M32 118q19-29 4-46m6 48q26-24 16-40m210 40q-21-23-13-42m18 42q13-18 9-34','none','#4f8c71',5)+[0,1,2,3,4].map(i=>el(220+i*10,28+(i*13)%41,3+i%2,3+i%2,'#d4edf3')).join('');
+ if(a?.group==='deep')extra=ph('M0 113l28-20 49 8 34-7 43 17 41-8 26 5 42-20 57 12v34H0z','#224750')+
+  ph('M35 113q-10-28 8-46m-3 31 15-15m-16 11-10-9m214 25q20-22 14-45m4 21 17-13m-28 23-13-13','none','#528089',3)+
+  [0,1,2,3,4,5,6,7,8,9,10,11].map(i=>hd((47*i+14)%309,12+(i*29)%99,i%3===0?1.5:.8,'#b2cbdf99')).join('');
+ if(a?.group==='arctic'){
+  const aquatic=['beluga','narwhal','bowhead','humpback','orca','walrus','ringed','bearded','harp','hooded','ribbon','spottedseal','shark'].includes(a.shape);
+  extra=ph('M0 94l37-44 33 30 50-37 41 47 34-28 29 21 57-46 39 59v38H0z','#c9dce8')+ph('M0 100l37-50 14 20-12-8-9 15-5-3zm84-31 36-26 26 29-17-6-10-13-14 15zm168-7 29-25 20 31-21-14-8 12z','#f6fafb')+
+  ph('M0 111q80-15 153-8t167-5v36H0z',aquatic?b.pool:'#e3f1f6')+
+  (aquatic?ph('M24 111h48m56 7h40m63-13h61m-49 21h48','none','#afddee',2):ph('M36 113l10-8 10 7m213-2 14-10 15 9','none','#8f9fa5',3));
+ }
  return '<svg viewBox="0 0 320 134" aria-hidden=true style="background:'+b.sky+'">'+bg+extra+(a?el(158,108,57,9,'#31483a29')+animal(a):'')+'</svg>';
 }
 function familyPicker(i,sel){return '<label class="sub pick">Habitat<select aria-label="Habitat for pen '+(i+1)+'" data-family="'+i+'">'+groups.map(g=>'<option value="'+g+'"'+(g===sel.g?' selected':'')+'>'+biomes[g].label+'</option>').join('')+'</select></label>'}
@@ -111,12 +203,32 @@ function render(){
   const a=p.animal===null?null:types[p.animal],ready=a&&p.feed>=2&&!p.dirt.length;
   const sel=selection.get(i)??{g:'cats',k:-1};selection.set(i,sel);
   const vacant=p.open&&!a, picker=vacant?familyPicker(i,sel)+speciesPicker(i,sel):'', chosen=types[sel.k];
-  const visible=a||null, tag=a?biomes[a.group].label:p.open?'Vacant':'Closed';
-  return '<article class=pen><h2>Pen '+(i+1)+' <span class=chip>'+tag+'</span></h2><p class=resident>'+(a?a.name:vacant?'Choose your next animal':'Open this pen to admit an animal')+'</p><div class=scene>'+draw(visible)+p.dirt.map(k=>'<button aria-label="Clean spot '+(k+1)+' in pen '+(i+1)+'" data-do=clean data-pen='+i+' data-spot='+k+' style="left:'+spots[k][0]+'%;top:'+spots[k][1]+'%">✦</button>').join('')+'</div>'+(a?'<p class="sub habitat">'+biomes[a.group].habitat+'</p>':'')+'<div class=meter><span>Cleanliness</span><progress max=3 value='+(3-p.dirt.length)+'></progress><span>Feedings</span><progress max=2 value='+p.feed+'></progress></div><div class=actions>'+(!p.open?'<button data-do=open data-pen='+i+'>Open pen</button>':a?'<button data-do=feed data-pen='+i+(p.feed>=2?' disabled':'')+'>Feed · $6</button><button data-do=sell data-pen='+i+(ready?'':' disabled')+'>Sell · $'+a.sale+'</button>':picker+'<button data-do=admit data-pen='+i+(s.rep<chosen.rep||s.cash<chosen.admit+12?' disabled':'')+'>Admit · $'+chosen.admit+'</button><span class="sub offer">Buyer offers $'+chosen.sale+' after care. '+(s.rep<chosen.rep?'Unlocks at reputation '+chosen.rep+'.':s.cash<chosen.admit+12?'Keep $12 for two feedings.':'')+'</span>')+'</div></article>';
+  const visible=a||(vacant?chosen:null),tag=a?biomes[a.group].label:p.open?'Vacant':'Closed';
+  const label=a?a.name:vacant?'Preview: '+chosen.name:'Open this pen to admit an animal';
+  return '<article class=pen data-habitat='+(visible?.group||'empty')+'><h2>Pen '+(i+1)+' <span class=chip>'+tag+'</span></h2><p class=resident>'+label+'</p><div class=scene>'+draw(visible)+(vacant?'<span class=previewTag>HABITAT PREVIEW</span>':'')+p.dirt.map(k=>'<button aria-label="Clean spot '+(k+1)+' in pen '+(i+1)+'" data-do=clean data-pen='+i+' data-spot='+k+' style="left:'+spots[k][0]+'%;top:'+spots[k][1]+'%">✦</button>').join('')+'</div>'+(visible?'<p class="sub habitat">'+biomes[visible.group].habitat+'</p>':'')+'<div class=meter><span>Cleanliness</span><progress max=3 value='+(3-p.dirt.length)+'></progress><span>Feedings</span><progress max=2 value='+p.feed+'></progress></div><div class=actions>'+(!p.open?'<button data-do=open data-pen='+i+'>Open pen</button>':a?'<button data-do=feed data-pen='+i+(p.feed>=2?' disabled':'')+'>Feed · $6</button><button data-do=sell data-pen='+i+(ready?'':' disabled')+'>Sell · $'+a.sale+'</button>':picker+'<button data-do=admit data-pen='+i+(s.rep<chosen.rep||s.cash<chosen.admit+12?' disabled':'')+'>Admit · $'+chosen.admit+'</button><span class="sub offer">Buyer offers $'+chosen.sale+' after care. '+(s.rep<chosen.rep?'Unlocks at reputation '+chosen.rep+'.':s.cash<chosen.admit+12?'Keep $12 for two feedings.':'')+'</span>')+'</div></article>';
  }).join('');
- const nextPen=price[s.pens.length];$('expand').disabled=nextPen===undefined||s.cash<nextPen+47;$('expand').textContent=nextPen===undefined?'All pens built':'Build a pen · $'+nextPen;$('slots').textContent=s.pens.length+' of '+price.length+' pens built. Pen purchases keep a $47 operating reserve.';
+ const nextPen=price[s.pens.length];$('expand').disabled=nextPen===undefined||s.cash<nextPen+47;$('expand').textContent=nextPen===undefined?'All pens built':'Build a pen · $'+nextPen;$('slots').textContent=s.pens.length+' of '+price.length+' pens built. Pen purchases keep a $47 operating reserve.';if(guidePanel.open)renderGuide();
 }
-$('fieldguide').innerHTML=groups.map(g=>'<section><h3>'+biomes[g].label+'</h3><p>'+types.filter(x=>x.group===g&&!x.legacy).map(a=>a.name).join(' · ')+'</p></section>').join('');
+function renderGuide(){
+ const wanted=$('guidequery').value.trim().toLowerCase();let count=0;
+ $('fieldguide').innerHTML=groups.map(g=>{
+  const found=types.filter(a=>a.group===g&&!a.legacy&&(g.includes(wanted)||biomes[g].label.toLowerCase().includes(wanted)||a.name.toLowerCase().includes(wanted)));
+  count+=found.length;
+  return found.length?'<section><h3>'+biomes[g].label+'</h3><p>Available '+found.filter(a=>a.rep<=s.rep).length+' of '+found.length+' shown</p><ul class=names>'+found.map(a=>'<li data-locked='+(a.rep>s.rep)+'>'+a.name+(a.rep>s.rep?' · Rep '+a.rep:'')+'</li>').join('')+'</ul></section>':'';
+ }).join('');
+ $('guidestatus').textContent=count?count+' species shown. Locked animals show the required reputation.':'No species match that search.';
+}
+$('guidequery').addEventListener('input',renderGuide);
+const guidePanel=$('fieldguide').closest('details');guidePanel.addEventListener('toggle',()=>{if(guidePanel.open)renderGuide()});
+function nextFocus(i,action){
+ const pick=(q)=>document.querySelector(q);
+ const button=(a)=>pick('[data-do="'+a+'"][data-pen="'+i+'"]:not(:disabled)');const picker=pick('[data-family="'+i+'"]');
+ const node=action==='open'||action==='sell'?picker:
+ action==='admit'?button('feed'):
+ action==='feed'?button('feed')||button('clean')||button('sell'):
+ action==='clean'?button('clean')||button('feed')||button('sell')||picker||button('open'):null;
+ node?.focus({preventScroll:true});
+}
 document.addEventListener('change',e=>{const {family,species}=e.target.dataset;if(family!==undefined){const i=+family;selection.set(i,{g:e.target.value,k:-1});render();document.querySelector('[data-family="'+i+'"]')?.focus()}if(species!==undefined){const i=+species;selection.get(i).k=+e.target.value;render();document.querySelector('[data-species="'+i+'"]')?.focus()}});
 document.addEventListener('click',e=>{
  const d=e.target.dataset,i=+d.pen,p=s.pens[i];
@@ -128,7 +240,7 @@ document.addEventListener('click',e=>{
  if(d.do==='admit'){if(!p.open||p.animal!==null)return;const k=selection.get(i)?.k,a=types[k];if(!a||a.legacy||s.rep<a.rep||s.cash<a.admit+12)return;s.cash-=a.admit;p.animal=k;p.feed=0;note(a.name+' admitted. Feed it twice and clean the pen.')}
  if(d.do==='feed'){if(p.animal===null||p.feed>=2)return;if(s.cash<6){note('Not enough cash for food.');return}s.cash-=6;p.feed++;if(!p.dirt.includes(1))p.dirt.push(1);note(p.feed===2?'Animal fed. Clean any last litter before selling.':'Animal fed. One feeding to go.')}
  if(d.do==='sell'){if(p.animal===null||p.feed<2||p.dirt.length)return;const a=types[p.animal];s.cash+=a.sale;s.rep++;s.sold++;p.animal=null;p.feed=0;note(a.name+' sold for $'+a.sale+'. Reputation increased.')}
- render();
+ const keepFocus=document.activeElement===e.target;render();if(keepFocus)nextFocus(i,d.do);
 });
 render();
 </script></html>

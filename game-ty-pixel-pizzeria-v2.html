@@ -1,27 +1,76 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Work at a Pizza Place</title><style>
-*{box-sizing:border-box}body{margin:0;background:#142122;color:#fff5dc;font:16px system-ui}main{max-width:1070px;margin:auto;padding:20px 12px}h1{font-size:clamp(32px,7vw,64px);margin:2px 0;color:#ffd17e}button,select,input{font:inherit;background:#263a38;color:#fff5dc;border:1px solid #b5a96c;border-radius:5px;padding:8px;margin:4px}button{cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}button:focus-visible{outline:3px solid #fcb25d}canvas{display:block;width:100%;height:auto;border:4px solid #b5a96c;background:#244340;image-rendering:pixelated}section{border:1px solid #b5a96c;padding:12px;margin:12px 0;background:#223937}#hud{display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}.maptips{color:#ddd1b3}#pills{display:flex;gap:12px;flex-wrap:wrap}.pill{padding:5px 7px;background:#b5a96c;color:#182523;font-weight:bold}dialog{border:2px solid #b5a96c;color:#fff5dc;background:#223937;width:min(92vw,600px)}dialog::backdrop{background:#101919bc}#arrows{display:flex;flex-wrap:wrap;touch-action:none}
-</style><main><header><small>2045 PIZZA STREET • CAMPAIGN WORKBENCH</small><h1>Work at a Pizza Place</h1><p>Grandpa left you a small pizzeria. Take over the kitchen, learn the town’s roads, and deliver your first pizza.</p></header>
-<div id="menu"><button id="play">Play / customize</button><button id="saveMenu">Save / find save</button></div>
-<section id="world" hidden><div id="hud"><strong id="place"></strong><strong id="clock">☀ Daylight</strong></div><canvas id="map" width="600" height="330" aria-label="Pixel town map centered on your character"></canvas><div id="pills"></div><details><summary>Scenery controls and sound</summary><label>Sky <select id="sky"><option>Daylight</option><option>Night</option></select></label><label>Weather <select id="weather"><option>Clear</option><option>Rain</option><option>Heavy rain</option><option>Snow</option><option>Hail</option><option>Storm in the distance</option></select></label><button id="sound">Sound off</button></details><p id="status" role="status">Walk to the microwave.</p><p class="maptips">W A S D / arrow keys · E interact / enter or exit vehicle. Steer while accelerating to drift. The camera follows you.</p><div id="arrows"></div><button id="interact">Interact [E]</button><button id="pause">Pause / save</button><button id="looks">Change appearance</button><div id="nearby"></div></section>
+*{box-sizing:border-box}body{margin:0;background:#142122;color:#fff5dc;font:16px system-ui}main{max-width:1070px;margin:auto;padding:20px 12px}h1{font-size:clamp(32px,7vw,64px);margin:2px 0;color:#ffd17e}button,select,input{font:inherit;background:#263a38;color:#fff5dc;border:1px solid #b5a96c;border-radius:5px;padding:8px;margin:4px}button{cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}button:focus-visible{outline:3px solid #fcb25d}canvas{display:block;width:100%;height:auto;border:4px solid #b5a96c;background:#244340;image-rendering:pixelated}section{border:1px solid #b5a96c;padding:12px;margin:12px 0;background:#223937}#hud{display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}.maptips{color:#ddd1b3}#pills{display:flex;gap:12px;flex-wrap:wrap}.pill{padding:5px 7px;background:#b5a96c;color:#182523;font-weight:bold}dialog{border:2px solid #b5a96c;color:#fff5dc;background:#223937;width:min(92vw,600px)}dialog::backdrop{background:#101919bc}#arrows{display:flex;flex-wrap:wrap;touch-action:none}.town-view{position:relative}#navigator{position:absolute;top:10px;right:10px;align-items:center;gap:6px;display:flex;background:#181e23e8;border:1px solid #d5ad68;border-radius:8px;padding:4px 9px;pointer-events:none;color:#ffe5a3}#navigator[hidden]{display:none}#navigator small{display:block;font-size:.72rem}#routeArrow{font-size:1.45rem;display:block;line-height:1}.look-grid{display:grid;grid-template-columns:128px 1fr;gap:17px;align-items:start}.look-grid canvas{border-radius:10px;border:1px solid #876a51;height:auto}.look-grid label{display:flex;align-items:center;justify-content:space-between;gap:10px}.look-grid input[type=range]{width:min(42%,120px)}.look-grid select{max-width:120px}.look-grid input[type=color]{min-width:40px;height:32px;padding:3px}.dress-preview small{display:block;text-align:center;color:#fbd69e;margin-top:6px}.look-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}.primary{background:#b94d39;color:#fff6db;border-color:#ffcb84;font-weight:bold}#nearby p{margin:8px 0 2px}.pizza-board{display:block;width:min(100%,320px);max-width:100%;cursor:crosshair;border-radius:8px;border:1px solid #8e7052;background:#413330}@media(max-width:430px){.look-grid{grid-template-columns:82px 1fr}.look-grid button,.look-grid select{padding:4px}#navigator{top:7px;right:7px;font-size:.72rem}}
+
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;flex-wrap:wrap}.control-actions{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.controls button{min-height:42px}.action-hint{margin:8px 0;color:#ffe3a7;font-size:.9rem}#arrows button{min-width:42px;font-size:1.14rem;line-height:1}.receipt{position:absolute;bottom:12px;left:12px;max-width:80%;padding:8px 12px;border:1px solid #f6d57d;background:#192822ef;color:#ffe8a8;border-radius:8px;pointer-events:none;box-shadow:0 2px 8px #14201777}.receipt small,.receipt strong{display:block}.receipt small{color:#e4d6ba}.location-pill{border:1px solid #868366;background:#273a35;color:#f7e8c8}.payout-pill{background:#e1bc68;color:#20231e}.controls button:active{background:#695749}#routeDistance{max-width:18ch}.controls .primary:active{background:#973e2f}
+@media(max-width:600px){main{padding:11px 8px}#world{padding:7px}.action-hint{margin-top:4px}.controls{gap:2px}.controls button{min-height:44px;margin:2px}.controls .control-actions>button{font-size:.86rem;padding:7px}.town-view #navigator{padding:3px 6px}#pills{gap:5px;margin-top:6px}#pills .pill{font-size:.78rem;padding:4px 6px}.receipt{left:6px;bottom:6px;padding:4px 8px;font-size:.76rem}#hud{gap:4px;font-size:.85rem;margin-bottom:4px}}
+</style><main><header><small>2045 PIZZA STREET • NEIGHBORHOOD CAMPAIGN</small><h1>Work at a Pizza Place</h1><p>Grandpa left you a small pizzeria. Take over the kitchen, learn the town’s roads, and deliver your first pizza.</p></header>
+<div id="menu"><button id="play" class="primary">Start a pizzeria</button><button id="saveMenu">Load a saved game</button></div>
+<section id="world" hidden>
+ <div id="hud"><strong id="place"></strong><strong id="clock">☀ Daylight</strong></div>
+ <div class="town-view">
+  <canvas id="map" width="600" height="330" aria-label="Pixel town map centered on your character"></canvas>
+  <div id="navigator" hidden aria-live="off"><span id="routeArrow" aria-hidden="true">➤</span><div><strong id="routeName"></strong><small id="routeDistance"></small></div></div>
+  <div id="receipt" class="receipt" hidden aria-hidden="true"><strong id="receiptTitle"></strong><small id="receiptDetail"></small></div>
+ </div>
+ <div id="pills"></div>
+ <p id="actionHint" class="action-hint"></p>
+ <div class="controls"><div id="arrows" aria-label="Hold to move"></div><div class="control-actions"><button class="primary" id="interact">Interact [E]</button><button id="pause">Pause / save</button><button id="looks">Change appearance</button></div></div>
+ <div id="nearby"></div>
+ <p id="status" role="status">Walk to the microwave.</p>
+ <details><summary>Controls, scenery and sound</summary>
+  <p class="maptips">Walk with W A S D or the arrow keys. In a vehicle: W/S accelerates or reverses; A/D steers. Hold the on-screen arrows for touch controls. Press E to interact, get in or park.</p>
+  <label>Sky <select id="sky"><option>Daylight</option><option>Night</option></select></label><label>Weather <select id="weather"><option>Clear</option><option>Rain</option><option>Heavy rain</option><option>Snow</option><option>Hail</option><option>Storm in the distance</option></select></label><button id="sound">Sound off</button>
+ </details>
+</section>
 <p class="maptips">Build a neighborhood favorite: install the oven and dining area, hire a cook, and deliver 12 pizzas. The microwave needs no fresh toppings; a proper oven makes higher-value pizzas using ingredients from the factory.</p></main>
 <dialog id="modal"><div id="modalBody"></div><form method="dialog"><button>Close</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id), canvas=$('map'), c=canvas.getContext('2d'), keys=new Set();
-const spots=[{k:'pizza',x:510,y:350,w:230,h:144,name:'PIZZERIA',col:'#b65e43'},{k:'factory',x:105,y:76,w:290,h:158,name:'TOPPING FACTORY',col:'#8393a1'},{k:'shop',x:905,y:100,w:184,h:123,name:'FURNITURE SHOP',col:'#6678a0'},{k:'hotel',x:780,y:570,w:224,h:166,name:'HOTEL',col:'#98736f'},{k:'home',x:1000,y:103,w:152,h:106,name:'DELIVERY HOUSE',col:'#b36954'},{k:'home2',x:1010,y:322,w:157,h:101,name:'HOUSE',col:'#aa654f'}];
-spots[0].w=285;spots[0].h=166;spots[1].w=305;spots[2].x=875;spots[2].w=194;spots[4].x=1130;spots[5].x=1250;
-for(let i=0;i<10;i++)spots.push({k:'home'+(i+3),name:'DELIVERY HOUSE '+(i+3),x:130+i%5*286,y:i<5?735:1045,w:190,h:135,col:['#ac6d58','#748aa0','#957961'][i%3]});
+const TOWN_W=2140,TOWN_H=1510;
+const roadX=[428,869,1436,2013],roadY=[268,552,913,1285];
+const spots=[
+ {k:'pizza',x:492,y:342,w:343,h:179,door:595,name:'PIZZERIA',col:'#a85341',trim:'#f2cb87'},
+ {k:'factory',x:105,y:76,w:305,h:153,door:250,name:'TOPPING FACTORY',col:'#667988',trim:'#b8dbe3'},
+ {k:'shop',x:939,y:95,w:212,h:132,door:1038,name:'FURNITURE SHOP',col:'#645c8a',trim:'#e4bd82'},
+ {k:'hotel',x:950,y:624,w:228,h:203,door:1064,name:'HOTEL',col:'#826166',trim:'#edc7b5'}
+];
+const homes=[
+ ['Logwood Cabin',1209,97,88,78,0],['Chimney Cottage',1020,351,77,78,1],
+ ['Market House',1580,357,94,85,2],['Round-Window Villa',1830,90,79,86,3],
+ ['Copper Gable',197,751,92,80,4],['Juniper House',522,742,83,69,0],
+ ['Maple Cottage',743,719,76,71,1],['Orchard House',1549,732,94,82,2],
+ ['Red Lantern House',1802,714,83,84,3],['Bridge Cottage',277,1081,94,74,4],
+ ['Poppy House',1041,1093,84,74,2],['Hillcrest Cabin',1848,1380,88,76,0]
+];
+for(let i=0;i<homes.length;i++){const [name,x,y,w,h,design]=homes[i];spots.push({k:'home'+(i||''),num:i+1,name,x,y,w,h,design});}
+const isHouse=p=>p.k.startsWith('home');
+const roomLabels={kitchen:'Back kitchen',office:'Manager’s office',counter:'Cashier',dining:'Dining room'};
+const townName=()=>s.y>1300?'HILLCREST':s.y>940?'ORCHARD HEIGHTS':s.x>1450?'EAST MARKET':'PIZZA DISTRICT';
+const pizzaRoom=()=>s.y<449?(s.x<694?'kitchen':'office'):(s.x<629?'counter':'dining');
+const buildingHere=()=>spots.find(p=>!isHouse(p)&&isIn(p,s.x,s.y));
+const YH=724;
+const roomLeft=i=>962+i*53;
 const ingredients=['Tomato sauce','Pepperonis','Mushrooms','Cheese','Pineapple','White sauce','Jalapeños','Olives','Sausage','Chicken'];
-const vehicles={Motorcycle:5,Car:15,Truck:20}, seed=()=>({x:592,y:435,a:0,vx:0,vy:0,vehicle:'',park:{Motorcycle:[530,519],Car:[595,525],Truck:[668,520]},cargo:{Motorcycle:[],Car:[],Truck:[]},pizza:false,delivered:0,appearance:{hair:'Black',beard:false,height:3,build:3,skin:'#b87959'},office:false,crash:false,floor:0,cash:45,stock:[],assets:{},fines:[],day:1,seconds:0,clockOverride:false,weatherOverride:false,vehicleOwned:{Motorcycle:true,Car:true,Truck:false},pizzaValue:0,failed:false,served:0,won:false,miniBest:0,sky:"Daylight",weather:"Clear"});
-let s=seed(),playing=false,last=performance.now(),loc='',near='';
+const vehicles={Motorcycle:5,Car:15,Truck:20}, seed=()=>({x:592,y:435,a:0,vx:0,vy:0,vehicle:'',park:{Motorcycle:[472,521],Car:[551,535],Truck:[671,535]},parkHeading:{Motorcycle:0,Car:0,Truck:0},cargo:{Motorcycle:[],Car:[],Truck:[]},pizza:false,delivered:0,appearance:{hair:'Black',beard:false,height:3,build:3,skin:'#b87959',shirt:'#c34237',hat:true},office:false,hotelRoom:-1,crash:false,floor:0,cash:45,stock:[],manualPizza:false,layout:3,assets:{},fines:[],day:1,seconds:0,clockOverride:false,weatherOverride:false,vehicleOwned:{Motorcycle:true,Car:true,Truck:false},pizzaValue:0,failed:false,served:0,won:false,miniBest:0,sky:"Daylight",weather:"Clear"});
+let s=seed(),playing=false,last=performance.now(),near='',pillsMarkup='',receiptUntil=0;
 let audioCtx, muted=true, enterFx=0, lastDrift=0, lastCrash=-5000;
-const prices={Oven:90,Table:45,Seats:30,Register:40,Tools:25,Parts:18,Truck:115,Cook:70}, delivery=spots.filter(p=>p.k.startsWith('home')).map(p=>[p.x+p.w/2,p.y+p.h-17]), locOrder=()=>delivery[s.delivered%delivery.length];
+const prices={Oven:90,Table:45,Seats:30,Register:40,Tools:25,Parts:18,Truck:115,Cook:70}, delivery=spots.filter(isHouse), currentOrder=()=>delivery[s.delivered%delivery.length], locOrder=()=>{let h=currentOrder();return [h.x+h.w/2,h.y+h.h+15]};
 function goalCheck(){if(s.delivered>=12&&s.assets.Oven&&s.assets.Table&&s.assets.Seats&&s.assets.Cook){s.won=true;return ' • Neighborhood favorite complete! 🏆';}return '';}
-function counterSale(){if(!s.pizza)return text('Make a pizza before serving a walk-in.');const total=Math.round(s.pizzaValue*.65)+(s.assets.Table&&s.assets.Seats?4:0);s.pizza=false;s.served++;s.cash+=total;text('Walk-in served for $'+total+'. Deliveries pay more.');hud(true);}
+function counterSale(){if(!s.pizza)return text('Make a pizza before serving a walk-in.');const total=Math.round(s.pizzaValue*.65)+(s.assets.Table&&s.assets.Seats?4:0);s.pizza=false;s.manualPizza=false;s.served++;s.cash+=total;text('Walk-in served for $'+total+'. Deliveries pay more.');hud(true);}
 function toppingQuiz(){const items=ingredients.slice(), order=items.splice(Math.floor(Math.random()*items.length),1)[0], options=[order,...items.slice(0,2)].sort();modal('<h2>Rush-order mini game</h2><p>When the ticket appears, pick its topping in time.</p><p id="quizTicket">Ready?</p><div id="quizButtons"></div>');setTimeout(()=>{if(!$('modal').open||!document.getElementById('quizTicket'))return;const start=performance.now();$('quizTicket').textContent='Ticket: '+order;$('quizButtons').innerHTML=options.map(x=>'<button data-q="'+x+'">'+x+'</button>').join('');$('quizButtons').onclick=e=>{if(!e.target.dataset.q)return;const ok=e.target.dataset.q===order&&performance.now()-start<=3000;if(ok){s.cash+=6;s.miniBest++;}$('quizTicket').textContent=ok?'Correct! +$6':'Missed this ticket.';$('quizButtons').replaceChildren();hud(true);};},600);}
 function priceBuy(it){let n=prices[it];if(s.assets[it])return text('Already installed.');if(s.cash<n)return text('You need $'+n+' for '+it+'.');s.cash-=n;s.assets[it]=true;if(it==='Truck')s.vehicleOwned.Truck=true;text(it+' purchased and ready to use.'+goalCheck());hud(true);}
 function settle(){if(!s.fines.length)return;const fine=s.fines[0];if(s.cash<fine.cost)return text('Fine payment needs $'+fine.cost+'. Make another delivery first.');s.cash-=fine.cost;s.fines.shift();tone(620,.18);text('Fine paid.');hud(true);}
 function unload(){let n=0;for(const [v,items] of Object.entries(s.cargo)){const [x,y]=s.park[v];if(Math.hypot(x-595,y-515)>160)continue;s.stock.push(...items);n+=items.length;s.cargo[v]=[];}text(n?'Unloaded '+n+' ingredients into the kitchen.':'Park a loaded vehicle by the pizzeria first.');hud(true);}
-function deliver(){if(!s.pizza)return text('Bring a pizza from the kitchen first.');let total=s.pizzaValue+(s.assets.Table&&s.assets.Seats?4:0)+(s.assets.Register?2:0);s.pizza=false;s.delivered++;s.cash+=total;text('Pizza delivered! +$'+total+(goalCheck()||'. Next delivery marker moved.'));hud(true);}
+function deliver(){
+ if(!s.pizza)return text('Bring a pizza from the kitchen first.');
+ const stop=currentOrder().name,total=s.pizzaValue+(s.assets.Table&&s.assets.Seats?4:0)+(s.assets.Register?2:0);
+ s.pizza=false;s.manualPizza=false;s.delivered++;s.cash+=total;
+ $('receiptTitle').textContent='Delivery complete · +$'+total;
+ $('receiptDetail').textContent=stop+' • '+Math.min(s.delivered,12)+'/12 neighborhood goal';
+ $('receipt').hidden=false;receiptUntil=performance.now()+4200;
+ tone(810,.11,'sine');
+ text(stop+' delivered! +$'+total+(goalCheck()||'. Return to the pizzeria for another order.'));hud(true);
+}
 function advance(dt){s.seconds+=dt/60;const day=1+Math.floor(s.seconds/220);if(day!==s.day){s.day=day;if(!s.weatherOverride)s.weather=['Clear','Rain','Heavy rain','Snow','Hail','Storm in the distance'][Math.floor(Math.random()*6)];if(s.fines.some(f=>f.day+30<=day)){s.failed=true;modal('<h2>Pizzeria foreclosed</h2><p>A collision fine went unpaid for a month.</p><button id="freshRun">Restart</button>');$('freshRun').onclick=()=>{s=seed();go();};}}
 if(!s.clockOverride)s.sky=s.seconds%220<140?'Daylight':'Night';
 }
@@ -30,94 +79,415 @@ const text=t=>$('status').textContent=t, modal=html=>{$('modalBody').innerHTML=h
 const px=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h);};
 const label=(x,y,val)=>{c.fillStyle='#ffedc8';c.font='bold 13px monospace';c.fillText(val,x,y)};
 const isIn=(p,x,y)=>x>p.x&&x<p.x+p.w&&y>p.y&&y<p.y+p.h;
-const roof=p=>false;const cap=v=>vehicles[v];const nearVehicle=()=>Object.keys(s.park).find(k=>s.vehicleOwned[k]&&Math.hypot(s.x-s.park[k][0],s.y-s.park[k][1])<31);
-function go(){playing=true;$('world').hidden=false;$('menu').hidden=true;$('modal').close();$('sky').value=s.sky||'Daylight';$('weather').value=s.weather||'Clear';text('Walk to the microwave and press E.');hud(true);}
-function configure(inGame=false){modal('<h2>Customize your character</h2><label>Hair <select id="hair"><option>Black</option><option>Brown</option><option>Blond</option></select></label><label> Facial hair <input id="beard" type="checkbox"></label><label> Height <input id="height" type="range" min="1" max="5" value="3"></label><label> Build <input id="build" type="range" min="1" max="5" value="3"></label><label> Skin color <input type="color" id="skin" value="#b87959"></label><p><button id="cut">Continue</button></p>');
- for(let k of ['hair','height','build','skin'])$(k).value=s.appearance[k];$('beard').checked=s.appearance.beard;$('cut').onclick=()=>{s.appearance={hair:$('hair').value,beard:$('beard').checked,height:+$('height').value,build:+$('build').value,skin:$('skin').value};if(inGame){go();return}modal('<h2>Two weeks later</h2><p>You’re 17. Your grandfather has passed away.</p><p>At the lawyer’s office, you find out that he left you his pizzeria on 2045 Pizza Street.</p><button id="begin">Unlock the pizzeria</button>');$('begin').onclick=go;}}
+function blockFoot(x,y){
+ if(sceneryBlocked(x,y))return true;
+ for(const p of spots){
+  const right=p.x+p.w,bottom=p.y+p.h;
+  if(x<p.x-3||x>right+3||y<p.y-3||y>bottom+3)continue;
+  if(isHouse(p))return true;
+  if(x<p.x+5||x>right-5||y<p.y+5)return true;
+  if(y>bottom-5&&(Math.abs(x-p.door)>19||(p.k==='hotel'&&s.floor)))return true;
+  if(p.k==='pizza'){
+   if(Math.abs(y-449)<4&&!(x>571&&x<607)&&!(x>758&&x<795))return true;
+   if(y<449&&Math.abs(x-694)<4&&!(y>391&&y<419))return true;
+   if(y>=449&&Math.abs(x-629)<4&&!(y>480&&y<512))return true;
+  }
+  if(p.k==='hotel'&&s.floor){
+   if(y<YH+3&&Math.abs(y-YH)<4&&!Array.from({length:4},(_,i)=>Math.abs(x-(roomLeft(i)+24))<11).some(Boolean))return true;
+   if(y<YH&&[961,1014,1067,1120,1173].some(l=>Math.abs(x-l)<4))return true;
+  }
+ }
+ return false;
+}
+function migratePosition(){
+ if(s.layout!==3){
+  if(s.x>=780&&s.x<1004&&s.y>=570&&s.y<736){s.x=1064;s.y=771;}else{s.floor=0;s.hotelRoom=-1;}
+  if(s.x>=510&&s.x<795&&s.y>=350&&s.y<516){s.x=592;s.y=405;}
+  if(s.vehicle&&spots.some(p=>isIn(p,s.x,s.y))){s.park[s.vehicle]=[595,533];s.vehicle='';s.x=595;s.y=534;}
+  for(const k in s.park)if(spots.some(p=>isIn(p,...s.park[k])))s.park[k]=[550+Object.keys(s.park).indexOf(k)*45,535];
+  s.layout=3;
+ }
+ if(!s.vehicle&&blockFoot(s.x,s.y)){s.x=595;s.y=536;}
+}
+function hotelLevel(method){
+ if(buildingHere()?.k!=='hotel'||s.hotelRoom>=0)return;
+ s.floor=s.floor?0:1;s.x=1064;s.y=771;
+ text((method==='stairs'?'Stairs':'Elevator')+' → '+(s.floor?'guest level.':'lobby: exit through the front doors.'));hud(true);
+}
+function hotelRoom(i){
+ if(!s.floor||buildingHere()?.k!=='hotel'||i<0||i>3)return;
+ s.hotelRoom=i;s.x=roomLeft(i)+24;s.y=697;keys.clear();text('Guest room '+(201+i)+'. Return to the hallway through the door or choose Leave room.');hud(true);
+}
+function leaveHotelRoom(){
+ if(s.hotelRoom<0||buildingHere()?.k!=='hotel')return;
+ s.x=roomLeft(s.hotelRoom)+24;s.y=740;s.hotelRoom=-1;keys.clear();text('Guest hall. Take the stairs or elevator to leave the hotel.');hud(true);
+}
+
+const cap=v=>vehicles[v];
+function nearVehicle(){
+ if(buildingHere())return '';
+ return Object.keys(s.park).filter(k=>s.vehicleOwned[k]).map(k=>[k,Math.hypot(s.x-s.park[k][0],s.y-s.park[k][1])]).filter(([,d])=>d<31).sort((a,b)=>a[1]-b[1])[0]?.[0]||'';
+}
+function atDelivery(){
+ const [x,y]=locOrder();return Math.hypot(s.x-x,s.y-y)<30&&s.y>=currentOrder().y+currentOrder().h-2;
+}
+function controls(target,n){
+ let label,hint;
+ if(s.vehicle){
+  label='Park and exit';hint='W/S accelerate or reverse • A/D steer'+(s.pizza?' • Park near the lit doorstep':'');
+ }else if(s.pizza&&atDelivery()){
+  label='Deliver pizza';hint='You’re at the drop-off. Leave the pizza at the marked doorstep.';
+ }else if(target==='kitchen'){
+  label=s.pizza?'Pizza ready':s.assets.Oven?'Make pizza':'Use microwave';hint=s.pizza?'Head south through the cashier area and out the front doors.':'Press E or use the button to open the pizza board.';
+ }else if(target==='counter'||target==='dining'){
+  label='Serve walk-in';hint=s.pizza?'Continue outside for a delivery, or serve a walk-in for a smaller payout.':'Serve a pizza here, or head to the back kitchen to make one.';
+ }else if(target==='office'){
+  label='Office help';hint='Hire or manage staff with the office controls below.';
+ }else if(target==='hotel'){
+  label=s.hotelRoom>=0?'Leave room':'Hotel help';hint=s.hotelRoom>=0?'Use the room’s doorway to reach the hall.':s.floor?'Take the stairs or elevator to the lobby before leaving.':'Stairs and elevator lead to the guest rooms.';
+ }else if(target==='factory'){
+  label='Topping help';hint='Park beside the loading bay before buying toppings at the order window.';
+ }else if(target==='shop'){
+  label='Talk to cashier';hint='Equipment and furniture are listed below.';
+ }else if(n){
+  label='Enter '+n;hint='Get in the nearest vehicle. Park before walking into a building or to a doorstep.';
+ }else if(s.pizza){
+  label='Delivery help';hint='Follow the arrow and look for the lit doorstep. The houses stay closed.';
+ }else{
+  label='Interact';hint='Head to the pizzeria’s front doors, or find a nearby parked vehicle.';
+ }
+ setText('interact',label+' [E]');setText('actionHint',hint);
+}
+function setText(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value;}
+function go(){playing=true;keys.clear();receiptUntil=0;$('receipt').hidden=true;$('world').hidden=false;$('menu').hidden=true;$('modal').close();$('sky').value=s.sky||'Daylight';$('weather').value=s.weather||'Clear';text('Walk to the microwave and press E.');hud(true);}
+function configure(inGame=false){
+ modal('<h2>Character workshop</h2><p>Pick the look you’ll wear in the pizzeria and around town.</p><div class="look-grid"><div class="dress-preview"><canvas id="avatar" width="128" height="136" aria-label="Live character preview"></canvas><small>Live preview</small></div><div><label>Hair <select id="hair"><option>Black</option><option>Brown</option><option>Blond</option><option>Red</option><option>Silver</option></select></label><label>Beard <input id="beard" type="checkbox"></label><label>Cap <input id="hat" type="checkbox"></label><label>Height <input id="height" type="range" min="1" max="5"></label><label>Build <input id="build" type="range" min="1" max="5"></label><label>Skin tone <input type="color" id="skin"></label><label>Shirt <input type="color" id="shirt"></label></div></div><div class="look-actions"><button id="resetLook">Default look</button><button class="primary" id="cut">'+(inGame?'Save appearance':'Continue')+'</button></div>');
+ const read=()=>({hair:$('hair').value,beard:$('beard').checked,hat:$('hat').checked,height:+$('height').value,build:+$('build').value,skin:$('skin').value,shirt:$('shirt').value});
+ function load(look){for(const k of ['hair','height','build','skin','shirt'])$(k).value=look[k];for(const k of ['beard','hat'])$(k).checked=look[k];preview();}
+ function preview(){const g=$('avatar').getContext('2d'),a=read();g.fillStyle='#273d38';g.fillRect(0,0,128,136);g.fillStyle='#35574a';g.fillRect(0,107,128,29);g.save();g.translate(64,107);g.scale(3,3);paintAvatar(0,0,a,0,g);g.restore();}
+ for(const k of ['hair','height','build','skin','shirt','beard','hat'])$(k).oninput=preview;
+ $('resetLook').onclick=()=>load(seed().appearance);load({...seed().appearance,...s.appearance});
+ $('cut').onclick=()=>{s.appearance=read();if(inGame){$('modal').close();hud(true);return;}modal('<h2>Two weeks later</h2><p>You’re 17. Your grandfather has passed away.</p><p>At the lawyer’s office, you find out that he left you his pizzeria on 2045 Pizza Street.</p><button class="primary" id="begin">Unlock the pizzeria</button>');$('begin').onclick=go;};
+}
 function hud(force=false){
- $('clock').textContent=(s.sky==='Night'?'☁ 🌙':'☀')+' '+(s.sky||'Daylight')+' • '+(s.weather||'Clear')+' • Day '+s.day;
- const p=spots.find(p=>isIn(p,s.x,s.y)), n=nearVehicle();
- const target=s.vehicle?'vehicle':p?.k||n||'street';$('place').textContent=p?.name||'PIZZA DISTRICT';
- const v=s.vehicle||n;$('pills').innerHTML='<span class="pill">$'+s.cash+' cash</span><span class="pill">Stock '+s.stock.length+'</span>'+(s.won?'<span class="pill">🏆 Neighborhood favorite</span>':'')+'<span class="pill">'+(s.pizza?'📦 Pizza ready':'Microwave kitchen')+'</span><span class="pill">Deliveries: '+s.delivered+'</span>'+(v?'<span class="pill">'+v+' cargo '+s.cargo[v].length+'/'+cap(v)+'</span>':'')+(s.fines.length?'<span class="pill">🧾 '+s.fines.length+' bills ($'+s.fines.reduce((n,f)=>n+f.cost,0)+' debt) • earliest day '+(s.fines[0].day+30)+'</span>':'');
- if(target===near&&!force)return;near=target;
+ setText('clock',(s.sky==='Night'?'☁ 🌙':'☀')+' '+(s.sky||'Daylight')+' • '+(s.weather||'Clear')+' • Day '+s.day);
+ const p=buildingHere(),n=nearVehicle(), region=p?.k==='pizza'?pizzaRoom():p?.k; const target=s.vehicle?'vehicle':region||n||'street';setText('place',p?.k==='pizza'?'PIZZERIA · '+roomLabels[region]:p?.k==='hotel'&&s.floor?'HOTEL · '+(s.hotelRoom>=0?'ROOM '+(201+s.hotelRoom):'GUEST LEVEL'):p?.name||townName());controls(target,n);
+ const v=s.vehicle||n,html='<span class="pill payout-pill">$'+s.cash+' cash</span><span class="pill location-pill">Stock '+s.stock.length+'</span>'+(s.won?'<span class="pill">🏆 Neighborhood favorite</span>':'')+(s.pizza?'<span class="pill">📦 Pizza ready</span>':'')+'<span class="pill location-pill">Deliveries: '+s.delivered+(s.delivered<12?' / 12':'')+'</span>'+(v?'<span class="pill location-pill">'+v+' cargo '+s.cargo[v].length+'/'+cap(v)+'</span>':'')+(s.fines.length?'<span class="pill">🧾 '+s.fines.length+' bills ($'+s.fines.reduce((n,f)=>n+f.cost,0)+' debt) • earliest day '+(s.fines[0].day+30)+'</span>':'');
+ if(pillsMarkup!==html){$('pills').innerHTML=html;pillsMarkup=html;}
+ const tag=target+(p?.k==='hotel'?':'+s.floor+':'+s.hotelRoom:'');if(tag===near&&!force)return;near=tag;
  const h={
- pizza:'<button data-action="bake">'+(s.assets.Oven?'Make pizza':'Use microwave')+'</button><button data-action="unload">Unload nearby vehicles</button><button data-action="counter">Serve walk-in</button><button data-action="mini">Rush-order mini game</button><button data-action="office">Rearrange the office</button><button data-action="buy" data-i="Cook">Hire cook • $70</button><button data-action="hire" data-i="Cashier">Hire cashier • $55</button><button data-action="hire" data-i="Waiter">Hire waiter • $65</button>',
+ kitchen:'<p>Prep, bake and unload factory stock in the back kitchen.</p><button data-action="bake">'+(s.assets.Oven?'Make pizza':'Use microwave')+'</button><button data-action="unload">Unload nearby vehicles</button><button data-action="mini">Rush-order mini game</button>',
+ counter:'<p>Cashier · Walk-in orders and checkout.</p><button data-action="counter">Serve walk-in</button>',
+ dining:'<p>Dining room · The installed tables and seats host walk-in customers.</p><button data-action="counter">Serve dining order</button>',
+ office:'<p>Manager’s office · Staff and furnishings.</p><button data-action="office">Rearrange the office</button><button data-action="buy" data-i="Cook">Hire cook • $70</button><button data-action="hire" data-i="Cashier">Hire cashier • $55</button><button data-action="hire" data-i="Waiter">Hire waiter • $65</button>',
  factory:'<p>Garage order window. Load factory ingredients into a parked vehicle for $3 each.</p>'+ingredients.map((it,i)=>'<button data-action="cargo" data-i="'+i+'">Load $3: '+it+'</button>').join(''),
  shop:'<p>Cashier: “Are you buying that or just studying the price tag?”</p>'+['Oven','Table','Seats','Register','Tools','Parts','Truck'].map(j=>'<button data-action="buy" data-i="'+j+'">'+j+' • $'+prices[j]+'</button>').join(''),
- hotel:'<p>'+(s.floor?'Guest level':'Hotel lobby')+' · No assigned room was specified.</p><button data-action="stairs">Take the stairs</button><button data-action="elevator">Take the elevator</button><button data-action="hotel">See room directory</button>',
+ hotel:s.hotelRoom>=0?'<p>Guest room '+(201+s.hotelRoom)+' · Use the door to return to the hall.</p><button data-action="roomExit">Leave room</button>':s.floor?'<p>Guest hall · Four rooms, stairs and lift.</p>'+[0,1,2,3].map(i=>'<button data-action="room" data-i="'+i+'">Enter room '+(201+i)+'</button>').join('')+'<button data-action="stairs">Stairs to lobby</button><button data-action="elevator">Elevator to lobby</button>':'<p>Reception · Stairwell and elevator lead to the guest floor.</p><button data-action="stairs">Take the stairs</button><button data-action="elevator">Take the elevator</button><button data-action="hotel">See room directory</button>',
  vehicle:'<button data-action="exit">Park and exit</button>'
  };
  $('nearby').innerHTML=h[target]||(n?'<button data-action="enter">Enter '+n+'</button>':'');if(s.fines.length)$('nearby').innerHTML+='<button data-action="settle">Pay oldest fine • $'+s.fines[0].cost+'</button>';
 }
-function driveToggle(){if(s.vehicle){enterFx=performance.now()+280;s.park[s.vehicle]=[s.x,s.y];s.vehicle='';s.vx=s.vy=0;text('Vehicle parked.');hud(true);return;}const n=nearVehicle();if(n){s.vehicle=n;enterFx=performance.now()+280;tone(95,.24,'sawtooth');text(n+' started. Capacity: '+cap(n)+'.');hud(true);}}
-function makePizza(){s.pizza=true;s.pizzaValue=12;if(s.assets.Oven&&s.stock.length){s.stock.shift();s.pizzaValue=s.assets.Tools?33:28;}}
+function driveToggle(){
+ if(s.vehicle){
+  const n=s.vehicle,px=s.x,py=s.y;
+  const candidates=[Math.PI/2,-Math.PI/2,0,Math.PI,Math.PI/4,-Math.PI/4,3*Math.PI/4,-3*Math.PI/4].map(off=>[px+Math.cos(s.a+off)*22,py+Math.sin(s.a+off)*22]);
+  candidates.push([px,py]);
+  const safe=candidates.filter(([x,y])=>x>=18&&y>=18&&x<=TOWN_W-18&&y<=TOWN_H-18&&!blockFoot(x,y)&&!spots.some(p=>isIn(p,x,y)));
+  if(!safe.length)return text('Move away from the wall before parking.');
+  const point=safe.find(([x,y])=>s.pizza&&Math.hypot(x-locOrder()[0],y-locOrder()[1])<26)||safe[0];
+  enterFx=performance.now()+280;s.park[n]=[px,py];s.parkHeading[n]=s.a;s.vehicle='';[s.x,s.y]=point;s.vx=s.vy=0;
+  text(s.pizza&&atDelivery()?'Vehicle parked. Press E again to deliver.':'Vehicle parked.');hud(true);return;
+ }
+ const n=nearVehicle();
+ if(n){s.vehicle=n;[s.x,s.y]=s.park[n];s.a=s.parkHeading[n]||0;s.vx=s.vy=0;enterFx=performance.now()+280;tone(95,.24,'sawtooth');text(n+' started. Capacity: '+cap(n)+'.');hud(true);}
+}
+function makePizza(){s.pizza=true;s.manualPizza=false;s.pizzaValue=12;if(s.assets.Oven&&s.stock.length){s.stock.shift();s.pizzaValue=s.assets.Tools?33:28;}}
 let draftToppings=[];
 const pantry=['Cheese','Tomato sauce'];
 const staffPrices={Cashier:55,Waiter:65};
 function hireStaff(role){let cost=staffPrices[role];if(s.assets[role])return text(role+' already hired.');if(s.cash<cost)return text('Need $'+cost+' to hire '+role+'.');s.cash-=cost;s.assets[role]=true;text(role+' clocked in.');hud(true);}
-function bake(){if(s.pizza)return text('Deliver the pizza you already baked.');draftToppings=[];
-modal('<h2>Build a pizza by hand</h2><p>Click the crust to place the selected topping. Use at least one topping. The oven works with factory ingredients; the microwave supplies basic cheese and sauce.</p><canvas id="pizzaArt" width="250" height="200" style="display:block;max-width:100%;cursor:crosshair"></canvas><label>Topping <select id="pizzaTop">'+[...new Set([...pantry,...s.stock])].map(n=>'<option>'+n+'</option>').join('')+'</select></label> <button id="pizzaUndo">Undo</button> <button id="pizzaBake">Bake pizza</button> <p id="pizzaMessage"></p>');
-let pc=$('pizzaArt'),g=pc.getContext('2d'),colors=['#d04a38','#b02a28','#8b6859','#f4d578','#ffb649','#f8f1da','#438236','#261a29','#956247','#e6aa65'];
-function draw(){g.clearRect(0,0,250,200);for(let [r,col] of [[88,'#b97132'],[78,'#f1bb66']]){g.fillStyle=col;g.beginPath();g.arc(125,99,r,0,Math.PI*2);g.fill()}for(let t of draftToppings){g.fillStyle=colors[ingredients.indexOf(t.name)]||'#fff';g.fillRect(t.x-5,t.y-5,10,10)}}
-draw();pc.onclick=e=>{let r=pc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*250,y=(e.clientY-r.top)/r.height*200;if(Math.hypot(x-125,y-99)>77||draftToppings.length>=50)return;draftToppings.push({x,y,name:$('pizzaTop').value});draw();};
-$('pizzaUndo').onclick=()=>{draftToppings.pop();draw()};
-$('pizzaBake').onclick=()=>{if(!draftToppings.length){$('pizzaMessage').textContent='Click the crust to place a topping first.';return}let extras=[...new Set(draftToppings.map(t=>t.name))].filter(t=>!pantry.includes(t));if(extras.length&&!s.assets.Oven){$('pizzaMessage').textContent='Install an oven to bake factory toppings.';return}for(let name of extras){let i=s.stock.indexOf(name);if(i>=0)s.stock.splice(i,1)}s.pizza=true;s.pizzaValue=s.assets.Oven&&extras.length?(s.assets.Tools?33:28):12;$('modal').close();text('Hand-made pizza ready. Head to the highlighted house or serve a customer.');hud(true);};
+function bake(){
+ if(s.pizza)return text('Deliver or serve the pizza you already baked.');
+ draftToppings=[];
+ modal('<h2>Build a pizza by hand</h2><p>Each click lays down a generous handful of the selected topping. Use the arrow keys and Space to place a topping with the keyboard.</p><canvas class="pizza-board" id="pizzaArt" width="320" height="250" tabindex="0" aria-label="Pizza preparation board"></canvas><label>Topping <select id="pizzaTop">'+[...new Set([...pantry,...s.stock])].map(n=>'<option>'+n+'</option>').join('')+'</select></label> <button id="pizzaUndo">Undo handful</button> <button class="primary" id="pizzaBake">Bake pizza</button> <p id="pizzaMessage" role="status"></p>');
+ const pc=$('pizzaArt'),g=pc.getContext('2d'),cx=160,cy=124;
+ const colors=['#be3327','#a51e26','#9b765d','#f6e68a','#ffb649','#fff0d6','#408c45','#35243d','#805032','#f9ba70'];
+ let pointer=[160,124];
+ function disc(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();}
+ function draw(){
+  g.clearRect(0,0,320,250);
+  disc(cx,cy+5,103,'#201717');disc(cx,cy,101,'#b96930');disc(cx,cy-3,94,'#efaa53');disc(cx,cy-1,87,'#ffd182');disc(cx,cy,83,'#efb15d');
+  for(let i=0;i<23;i++){const a=i*2.04,r=89+(i%2)*5;disc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2,'#bc7539');}
+  g.save();g.beginPath();g.arc(cx,cy,83,0,Math.PI*2);g.clip();
+  for(const h of draftToppings){
+   const j=ingredients.indexOf(h.name),co=colors[j]||'#fff',sauce=j===0||j===5;
+   if(sauce){for(let i=0;i<6;i++){const a=i*2.399;disc(h.x+Math.cos(a)*i*2.6,h.y+Math.sin(a)*i*2.6,15-(i%2)*3,co);}continue;}
+   const n=j===3?24:7;
+   for(let i=0;i<n;i++){
+    let a=i*2.399+h.spin,r=Math.sqrt((i+1)/n)*30,x=h.x+Math.cos(a)*r,y=h.y+Math.sin(a)*r;
+    g.save();g.translate(x,y);g.rotate(a);
+    if(j===1){disc(0,0,7,'#7a2321');disc(0,0,5.5,co);disc(2,-1,1.2,'#e88b59');}
+    else if(j===7||j===6){disc(0,0,5,co);disc(.8,-.5,2.1,'#e8b663');}
+    else if(j===2){g.fillStyle=co;g.fillRect(-2,-2,4,8);disc(0,-2,5,co);g.fillStyle='#cdaa8b';g.fillRect(-3,-2,6,2);}
+    else{g.fillStyle=co;g.fillRect(-4,-2,j===3?9:10,j===3?3:7);}
+    g.restore();
+   }
+  }
+  g.restore();
+  if(document.activeElement===pc){g.strokeStyle='#49362b';g.lineWidth=2;g.beginPath();g.arc(pointer[0],pointer[1],7,0,Math.PI*2);g.stroke();}
+ }
+ function add(x,y){
+  if(Math.hypot(x-cx,y-cy)>85){$('pizzaMessage').textContent='Place toppings on the dough inside the crust.';return;}
+  if(draftToppings.length>=16){$('pizzaMessage').textContent='This pizza is full. Undo a handful or bake it.';return;}
+  const name=$('pizzaTop').value;draftToppings.push({x,y,name,spin:draftToppings.length*1.7});$('pizzaMessage').textContent=name+' added • '+draftToppings.length+' handful'+(draftToppings.length===1?'':'s');draw();
+ }
+ draw();pc.onfocus=pc.onblur=draw;pc.onclick=e=>{const r=pc.getBoundingClientRect();pointer=[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*250];add(...pointer);};
+ pc.onkeydown=e=>{let d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(d){e.preventDefault();const nx=pointer[0]+d[0],ny=pointer[1]+d[1];if(Math.hypot(nx-cx,ny-cy)<=82)pointer=[nx,ny];draw();}else if(e.key===' '||e.key==='Enter'){e.preventDefault();add(...pointer);}};
+ $('pizzaUndo').onclick=()=>{draftToppings.pop();$('pizzaMessage').textContent='Handful removed.';draw();};
+ $('pizzaBake').onclick=()=>{if(!draftToppings.length){$('pizzaMessage').textContent='Place a topping first.';return;}const extras=[...new Set(draftToppings.map(t=>t.name))].filter(n=>!pantry.includes(n));if(extras.length&&!s.assets.Oven){$('pizzaMessage').textContent='Install an oven to bake factory toppings.';return;}for(const n of extras){const i=s.stock.indexOf(n);if(i>=0)s.stock.splice(i,1);}s.pizza=true;s.manualPizza=true;s.pizzaValue=s.assets.Oven&&extras.length?(s.assets.Tools?33:28):12;$('modal').close();text('Pizza ready for '+currentOrder().name+'. Follow the corner arrow or serve a walk-in.');hud(true);};
 }
-function interact(){if(s.vehicle)return driveToggle();const p=spots.find(p=>isIn(p,s.x,s.y));
- if(p?.k==='pizza')return localWaiters()?counterSale():bake();
- const [dx,dy]=locOrder();if(Math.hypot(s.x-dx,s.y-dy)<52)return deliver();
+function interact(){
+ if(s.vehicle)return driveToggle();
+ const p=buildingHere();
+ if(s.pizza&&atDelivery())return deliver();
+ if(p?.k==='pizza'){const room=pizzaRoom();if(room==='kitchen')return bake();if(room==='counter'||room==='dining')return counterSale();return text('Use the manager’s office controls below the map.');}
  if(nearVehicle())return driveToggle();
  if(p?.k==='factory')return text('Use the garage order window under the map.');
- if(p?.k==='hotel')return text('Room assignment was not specified. Explore the lobby.');
+ if(p?.k==='hotel'){
+  if(s.hotelRoom>=0)return leaveHotelRoom();
+  if(s.floor&&s.y<YH+35){let i=Math.max(0,Math.min(3,Math.floor((s.x-962)/53)));return hotelRoom(i);}
+  return text('Use the stairs or elevator controls below the map.');
+ }
  if(p?.k==='shop')return text('Cashier: “Are you buying that or just studying the price tag?”');
- text('Walk to the microwave, a parked vehicle, or the delivery marker.');
+ text(s.pizza?'Follow the corner arrow and deliver at the path outside the house.':'Walk to the pizzeria kitchen or a parked vehicle.');
 }
 function demoCargo(i){if(!spots.some(p=>p.k==='factory'&&isIn(p,s.x,s.y)))return;const v=Object.keys(s.park).find(k=>s.vehicleOwned[k]&&Math.hypot(s.park[k][0]-251,s.park[k][1]-255)<120);if(!v)return text('Drive a vehicle into the loading zone, park it, and walk to the order window.');if(s.cargo[v].length>=cap(v))return text(v+' at capacity: '+cap(v)+'.');if(s.cash<3)return text('Toppings cost $3 each. Make a delivery for more cash.');s.cash-=3;s.cargo[v].push(ingredients[i]);text(v+' cargo: '+s.cargo[v].join(', ')+'.');hud();}
 function step(dt){if(!playing||$('modal').open||s.failed)return;advance(dt);staffWork(dt);const a=keys.has('a')||keys.has('arrowleft'),d=keys.has('d')||keys.has('arrowright'),w=keys.has('w')||keys.has('arrowup'),b=keys.has('s')||keys.has('arrowdown');
  let nx=s.x,ny=s.y;
- if(s.vehicle){const mag=Math.hypot(s.vx,s.vy);if(mag>1&&w&&(a||d)&&performance.now()-lastDrift>330){lastDrift=performance.now();tone(190,.23,'sawtooth');}if(mag>.22||w||b)s.a+=((d?1:0)-(a?1:0))*.095*dt;let acc=(w?.175:0)-(b?.132:0);s.vx=(s.vx+Math.cos(s.a)*acc*dt)*Math.pow(.94,dt);s.vy=(s.vy+Math.sin(s.a)*acc*dt)*Math.pow(.94,dt);nx+=s.vx*dt;ny+=s.vy*dt;if(spots.some(p=>isIn(p,nx,ny))){nx=s.x;ny=s.y;s.vx*=-.32;s.vy*=-.32;if(mag>1&&performance.now()-lastCrash>1600){lastCrash=performance.now();s.fines.push({cost:s.assets.Parts?10:18,day:s.day});text('Collision: $'+s.fines.at(-1).cost+' payable within one game month.');hud(true);}}}else {const x=(d?1:0)-(a?1:0),y=(b?1:0)-(w?1:0),l=Math.hypot(x,y)||1;nx+=x/l*1.45*dt;ny+=y/l*1.45*dt;if(spots.some(p=>roof(p)&&isIn(p,nx,ny))){nx=s.x;ny=s.y;}}
- s.x=Math.max(18,Math.min(1510,nx));s.y=Math.max(18,Math.min(1210,ny));hud();}
+ if(s.vehicle){const mag=Math.hypot(s.vx,s.vy);if(mag>1&&w&&(a||d)&&performance.now()-lastDrift>330){lastDrift=performance.now();tone(190,.23,'sawtooth');}if(mag>.22||w||b)s.a+=((d?1:0)-(a?1:0))*.095*dt;let acc=(w?.175:0)-(b?.132:0);s.vx=(s.vx+Math.cos(s.a)*acc*dt)*Math.pow(.94,dt);s.vy=(s.vy+Math.sin(s.a)*acc*dt)*Math.pow(.94,dt);nx+=s.vx*dt;ny+=s.vy*dt;if(sceneryBlocked(nx,ny)||spots.some(p=>isIn(p,nx,ny))){nx=s.x;ny=s.y;s.vx*=-.32;s.vy*=-.32;if(mag>1&&performance.now()-lastCrash>1600){lastCrash=performance.now();s.fines.push({cost:s.assets.Parts?10:18,day:s.day});text('Collision: $'+s.fines.at(-1).cost+' payable within one game month.');hud(true);}}}else {const x=(d?1:0)-(a?1:0),y=(b?1:0)-(w?1:0),l=Math.hypot(x,y)||1;nx+=x/l*1.45*dt;ny+=y/l*1.45*dt;if(blockFoot(nx,s.y))nx=s.x;if(blockFoot(nx,ny))ny=s.y;}
+ s.x=Math.max(18,Math.min(TOWN_W-18,nx));s.y=Math.max(18,Math.min(TOWN_H-18,ny));if(!s.vehicle&&s.floor&&buildingHere()?.k==='hotel'){const room=s.y<YH-4?Math.max(0,Math.min(3,Math.floor((s.x-962)/53))):(s.y>YH+4?-1:s.hotelRoom);if(room!==s.hotelRoom){s.hotelRoom=room;hud(true);}}hud();}
 const chats=['Weather’s nice today.','Weather’s not nice today.','I’m hungry.','I hate pizza.','Pizza sounds good right now.','Lovely day.','Hello!','How’s it going?','AHHH!'];
 const walkers=[['NPC 1','#8b654e','#614536'],['NPC 2','#9f7359','#274782'],['Carl','#b77855','#703718'],['Jim','#efce54','#d88729'],['Mark','#aebdcb','#8193a6'],['Baller','#f3d24d','#c83027']];
 const walkRoutes=[[[46,307],[462,307],[462,540],[515,541],[550,472],[577,470],[552,531],[462,540],[46,540]],[[92,605],[1010,605],[1010,690],[1440,690],[1440,900],[100,900],[92,605]],[[74,217],[430,217],[430,310],[1210,310],[1210,533],[450,533],[450,310],[74,310]]];
 const chatState=walkers.map((_,i)=>({last:-10+i*1.4,until:-1,text:''}));
-const localWaiters=()=>s.pizza&&Math.abs(s.y-465)<30;
+
 let staffT=0;
-function staffWork(dt){staffT+=dt/60;if(staffT<18)return;staffT=0;if(s.assets.Cook&&!s.pizza)makePizza();if(s.assets.Cook&&s.assets.Cashier&&s.assets.Waiter&&s.assets.Table&&s.assets.Seats&&s.pizza){s.cash+=Math.round(s.pizzaValue*.65)+4;s.served++;s.pizza=false;text('Kitchen → cashier → waiter: table served.');}}
+function staffWork(dt){staffT+=dt/60;if(staffT<18)return;staffT=0;if(s.assets.Cook&&!s.pizza)makePizza();if(s.assets.Cook&&s.assets.Cashier&&s.assets.Waiter&&s.assets.Table&&s.assets.Seats&&s.pizza&&!s.manualPizza){s.cash+=Math.round(s.pizzaValue*.65)+4;s.served++;s.pizza=false;text('Kitchen → cashier → waiter: table served.');}}
 function routePoint(a,t){let dist=a.reduce((r,p,i)=>r+Math.hypot(a[(i+1)%a.length][0]-p[0],a[(i+1)%a.length][1]-p[1]),0);let d=((t%dist)+dist)%dist;for(let i=0;i<a.length;i++){let p=a[i],q=a[(i+1)%a.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<=l)return [p[0]+(q[0]-p[0])*d/l,p[1]+(q[1]-p[1])*d/l,Math.atan2(q[1]-p[1],q[0]-p[0])];d-=l;}return a[0];}
 function sprite(x,y,skin,shirt,hair='#33282d',height=3,build=3,beard=false,walking=0,hat=false){let w=8+build,h=11+height,sw=Math.round(Math.sin(walking)*2);px(x-w/2-3,y-1,w+6,4,'#26362c');px(x-w/2,y-h,w,h-5,shirt);px(x-w/2-3,y-h+1,3,h-7,skin);px(x+w/2,y-h+1,3,h-7,skin);px(x-w/2,y-5,w*.42,6+sw,'#302f3d');px(x+w*.08,y-5,w*.42,6-sw,'#302f3d');px(x-5,y-h-10,10,10,skin);px(x-5,y-h-12,10,4,hair);px(x-3,y-h-7,2,2,'#26202d');px(x+2,y-h-7,2,2,'#26202d');px(x-2,y-h-3,5,1,beard?'#52332a':'#a54446');if(hat)px(x-6,y-h-14,12,4,shirt);}
 function carArt(x,y,a,k,col){c.save();c.translate(x,y);c.rotate(a);if(k==='Motorcycle'){px(-11,-2,6,5,'#141721');px(10,-2,6,5,'#141721');px(-8,-3,19,7,col);px(-2,-4,8,8,'#dce1dc');px(3,-6,3,12,'#223444');}else{let w=k==='Truck'?35:28;px(-w/2+3,-10,6,20,'#181a23');px(w/2-9,-10,6,20,'#181a23');px(-w/2,-8,w,16,col);px(-4,-6,12,12,'#39566c');px(8,-5,3,10,'#739dbc');px(w/2-2,-6,2,4,'#fcf0b9');px(w/2-2,2,2,4,'#fcf0b9');}c.restore();}
 function bubble(x,y,t){c.font='10px monospace';const w=c.measureText(t).width+10;px(x-w/2,y-38,w,15,'#f8eacb');c.fillStyle='#222638';c.fillText(t,x-w/2+5,y-27);}
-function paint(){
- const ox=Math.round(s.x-300),oy=Math.round(s.y-165);c.fillStyle='#294d3c';c.fillRect(0,0,600,330);c.save();c.translate(-ox,-oy);
- for(let x=40;x<1530;x+=48)for(let y=32;y<1230;y+=48)if((x+y)%5<3){px(x,y,19,13,'#335d46');px(x+2,y-5,10,7,'#3a704c');}
- for(const Y of [265,552,913]){px(0,Y-35,1530,70,'#424952');for(let x=0;x<1530;x+=37)px(x,Y,19,2,'#f7cf82');}
- for(const X of [435,855,1110,1470]){px(X-30,0,60,1230,'#424952');for(let y=0;y<1230;y+=35)px(X,y,2,18,'#f7cf82');}
- for(let j=0;j<16;j++){const x=55+j%8*152,y=j<8?628:16;if(spots.some(p=>isIn(p,x+25,y+20)))continue;px(x,y,47,37,'#aa8a5a');px(x-3,y-4,53,14,['#8d5447','#51677b','#8a794e'][j%3]);px(x+17,y+18,13,19,'#51483d');} for(const p of spots){px(p.x-5,p.y-5,p.w+10,p.h+10,'#182b25');px(p.x,p.y,p.w,p.h,p.col);px(p.x+6,p.y+6,p.w-12,23,'#322b32');label(p.x+12,p.y+22,p.name+(p.k==='hotel'&&s.floor?' • GUEST LEVEL':''));if(p.k.startsWith('home')){px(p.x+p.w/2-17,p.y+p.h-13,34,13,'#4d4139');px(p.x+17,p.y+37,33,16,'#f6d2a4');px(p.x+p.w-55,p.y+38,32,14,'#9fb8be');}if(p.k==='hotel'&&s.floor){for(let i=0;i<4;i++){px(p.x+12+i*50,p.y+36,39,45,'#695060');px(p.x+22+i*50,p.y+42,18,26,'#cda89d');}label(p.x+18,p.y+121,'STAIRS  |  ELEVATOR');}else if(!roof(p)){for(let i=0;i<3;i++){px(p.x+20+i*48,p.y+45,32,23,'#d9b17b');px(p.x+24+i*48,p.y+51,20,12,'#b9855b');}if(p.k==='pizza'){px(p.x+55,p.y+79,25,13,'#b0c3b3');label(p.x+42,p.y+110,'MICROWAVE');px(p.x+(s.office?150:185),p.y+95,25,16,'#533834');}}}
- for(let i=0;i<5;i++){let [x,y,a]=routePoint([[435,265],[1110,265],[1110,915],[435,915]],s.seconds*66+i*293);carArt(x,y,a,'Car',['#75a7bb','#deb071','#ba6553'][i%3]);}
-for(let i=0;i<walkers.length;i++){let [n,skin,col]=walkers[i],[x,y]=routePoint(walkRoutes[i%3],s.seconds*(31+i)+i*176);sprite(x,y,skin,col,'#473529',2,4,false,s.seconds*8+i);let b=chatState[i];if(Math.hypot(x-s.x,y-s.y)<190&&s.seconds-b.last>=10&&Math.random()<.015){b.last=s.seconds;b.until=s.seconds+3;b.text=chats[Math.floor(Math.random()*chats.length)]}if(b.until>s.seconds)bubble(x,y,b.text);}
-sprite(961,175,'#ddbf89','#558365','#2f533e',3,4,false,0,true);if(Math.hypot(s.x-961,s.y-175)<88)bubble(961,175,'Buying something or browsing forever?');
-if(s.assets.Cook)sprite(595+Math.sin(s.seconds*2)*19,436,'#a87c65','#f4e7cf','#b12e32',2,4,false,s.seconds*5,true);
-if(s.assets.Cashier)sprite(696,464,'#cc995f','#679381','#49342b',2,3,false,0,true);
-if(s.assets.Waiter){let t=s.seconds%8;sprite(672+Math.sin(t*.79)*45,462+Math.cos(t*.79)*22,'#d2a678','#734e99','#3b2e43',2,3,false,s.seconds*7);px(671+Math.sin(t*.79)*45,447+Math.cos(t*.79)*22,10,3,'#efbd66');}
-px(217,236,68,22,'#597560');label(217,233,'CARGO');const [dx,dy]=locOrder();px(dx-12,dy-6,29,17,'#ebbb58');label(dx-46,dy+25,'DELIVER [E]');
- for(const [i,k] of Object.keys(s.park).entries())if(k!==s.vehicle&&s.vehicleOwned[k]){const [x,y]=s.park[k];carArt(x,y,0,k,['#e7e5db','#85a8c5','#df8e65'][i]);}
+function paintAvatar(x,y,a,walking,g=c){
+ const colors={Black:'#28212a',Brown:'#6b3824',Blond:'#f6c968',Red:'#973f29',Silver:'#c3c2c4'};
+ const hair=colors[a.hair]||colors.Black;
+ if(g===c){sprite(x,y,a.skin,a.shirt,hair,a.height,a.build,a.beard,walking,a.hat);return;}
+ const px=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h);};
+ const w=8+a.build,h=11+a.height;
+ px(x-w/2-3,y-1,w+6,4,'#172c26');px(x-w/2,y-h,w,h-5,a.shirt);px(x-w/2-3,y-h+1,3,h-7,a.skin);px(x+w/2,y-h+1,3,h-7,a.skin);px(x-w/2,y-5,w*.42,6,'#302f3d');px(x+w*.08,y-5,w*.42,6,'#302f3d');
+ px(x-5,y-h-10,10,10,a.skin);px(x-5,y-h-12,10,4,hair);px(x-3,y-h-7,2,2,'#26202d');px(x+2,y-h-7,2,2,'#26202d');px(x-2,y-h-3,5,a.beard?2:1,a.beard?'#52332a':'#a54446');if(a.hat)px(x-6,y-h-14,12,4,a.shirt);
+}
+const polygon=(points,fill)=>{c.beginPath();c.moveTo(...points[0]);for(const q of points.slice(1))c.lineTo(...q);c.closePath();c.fillStyle=fill;c.fill();};
+const roadW=64;
+const roofs=new Map();
+const inView=(x,y,w,h,ox,oy)=>x+w>ox-12&&x<ox+612&&y+h>oy-12&&y<oy+342;
+const trees=Array.from({length:160},(_,i)=>[30+(i*347)%2072,29+(i*227)%1452,i%3]);
+const sceneryLots=[
+ ['BAKERY',139,355,122,83,'#9f604e'],['FLOWERS',271,355,109,83,'#626c9e'],['BUS STOP',68,501,73,14,'#859e75'],
+ ['BOOKSHOP',1266,365,107,74,'#797394'],['CORNER MARKET',1486,110,141,81,'#c1835e'],['BIKE REPAIR',1688,423,133,68,'#628c86'],
+ ['ORCHARD PARK',438,1041,230,126,'#638052'],['COMMUNITY GARDEN',1531,1046,270,115,'#536c55']
+].filter(b=>!spots.some(p=>isIn(p,b[1]+b[3]/2,b[2]+b[4]/2)));
+const sceneryBlocked=(x,y)=>sceneryLots.some(([name,bx,by,bw,bh])=>!/(PARK|GARDEN|BUS STOP)$/.test(name)&&x>=bx-3&&x<=bx+bw+3&&y>=by-3&&y<=by+bh+3);
+function drawTree(x,y,style){
+ px(x-7,y+1,19,5,'#27423a');px(x-2,y-6,4,12,'#775c48');
+ px(x-9,y-16,17,13,['#5c884f','#6a9257','#779655'][style]);px(x-5,y-21,12,13,['#78a462','#7f9b56','#ad925e'][style]);px(x-9,y-14,6,4,'#94a45d');
+}
+function drawWorld(ox,oy){
+ px(0,0,TOWN_W,TOWN_H,'#365e43');
+ for(let x=Math.floor(ox/32)*32;x<ox+632;x+=32)for(let y=Math.floor(oy/32)*32;y<oy+366;y+=32){if(x<0||y<0||x>TOWN_W||y>TOWN_H)continue;const n=Math.abs(((x*31)^(y*13))%7);if(n>1){px(x+n,y+n*2,12+n,6,n>4?'#456e48':'#45664a');px(x+5,y+4,2,4,n>4?'#6a8556':'#3e714a');}}
+ for(const Y of roadY){px(0,Y-42,TOWN_W,84,'#a39b82');px(0,Y-roadW/2,TOWN_W,roadW,'#3d444b');px(0,Y-roadW/2,TOWN_W,2,'#585f66');for(let x=Math.max(0,Math.floor(ox/37)*37);x<Math.min(TOWN_W,ox+630);x+=37)if(roadX.every(k=>Math.abs(x-k)>49))px(x,Y,19,2,'#ead099');}
+ for(const X of roadX){px(X-39,0,78,TOWN_H,'#a39b82');px(X-30,0,60,TOWN_H,'#3d444b');for(let y=Math.max(0,Math.floor(oy/35)*35);y<Math.min(TOWN_H,oy+344);y+=35)if(roadY.every(k=>Math.abs(y-k)>47))px(X,y,2,18,'#e5c57c');}
+ for(const X of roadX)for(const Y of roadY){
+  px(X-30,Y-32,60,64,'#3d444b');
+  for(let n=-24;n<27;n+=9){px(X+n,Y-32,5,10,'#d5cdb3');px(X+n,Y+22,5,10,'#d5cdb3');}
+  px(X+35,Y-43,4,19,'#5b5346');px(X+33,Y-44,12,5,'#ead99c');
+ }
+ for(const [x,y,z] of trees)if(inView(x-15,y-24,28,34,ox,oy)&&roadX.every(v=>Math.abs(v-x)>48)&&roadY.every(v=>Math.abs(v-y)>47)&&!spots.some(p=>x>p.x-14&&x<p.x+p.w+19&&y>p.y-14&&y<p.y+p.h+34)&&!sceneryLots.some(([,bx,by,bw,bh])=>x>bx-8&&x<bx+bw+8&&y>by-10&&y<by+bh+13))drawTree(x,y,z);
+ for(const [name,x,y,w,h,col] of sceneryLots){
+  if(!inView(x-10,y-14,w+20,h+25,ox,oy))continue;
+  if(name.endsWith('PARK')||name.endsWith('GARDEN')){px(x,y,w,h,col);px(x+w/2-6,y,12,h,'#b8a17a');px(x,y+h/2,w,13,'#b8a17a');for(let i=0;i<5;i++){drawTree(x+18+i*45,y+25,i%3);px(x+9+i*44,y+91,23,7,'#83705a');}label(x+12,y+57,name);continue;}
+  px(x+5,y+9,w,h,'#294337');px(x,y,w,h,col);px(x-4,y-5,w+8,13,'#514049');for(let j=0;j<w;j+=15)px(x+j,y+18,9,10,'#d1ac73');px(x+w/2-10,y+h-20,20,20,'#4a3933');label(x,y+37,name);
+ }
+ for(const p of delivery){const x=p.x+p.w/2;px(x-7,p.y+p.h,14,32,'#c4ab80');px(x+11,p.y+p.h+14,3,10,'#735948');px(x+9,p.y+p.h+10,10,7,'#c4aa78');}
+ for(const p of spots.filter(p=>!isHouse(p))){px(p.door-14,p.y+p.h-3,28,27,'#b8a888');px(p.door-9,p.y+p.h+11,18,3,'#d6c094');}
+}
+function drawHouse(p){
+ const {x,y,w,h,design:d}=p,mid=x+w/2;
+ const wall=['#593f39','#d2b991','#e7a664','#dfb6a2','#b27855'][d],dark=['#35272c','#4f3535','#742d36','#733c41','#503033'][d],roof=['#70483e','#904b45','#a33254','#a9353c','#734539'][d],light=['#986950','#aa6455','#c74654','#d5544b','#a66f52'][d];
+ px(x+4,y+10,w+3,h,'#243c35');
+ px(x+4,y+h*.43,w-8,h*.57,dark);px(x+7,y+h*.42,w-14,h*.54,wall);
+ if(d===0){for(let q=y+h*.49;q<y+h-5;q+=6)px(x+8,q,w-16,1,'#352b30');}
+ if(d===2||d===3){for(let j=0;j<5;j++)for(let i=0;i<5;i++)if((i+j)%3===1)px(x+9+i*13+(j%2)*3,y+33+j*8,6,2,d===2?'#b65347':'#b97e70');}
+ if(d===4){for(let j=10;j<w-10;j+=11)px(x+j,y+37,2,30,'#98634c');}
+ const eave=y+h*(d===1?.60:d===4?.54:.45),top=y+(d===3?1:4);
+ let outline=d===0?[[x-3,eave-13],[mid-3,top],[x+w-14,eave-21],[x+w-3,eave-19],[x+w+4,eave],[x-3,eave]]:d===2?[[x-3,eave],[x+9,y+8],[x+w-9,y+8],[x+w+3,eave]]:[[x-3,eave],[mid,top],[x+w+3,eave]];
+ polygon(outline,dark);c.save();c.clip();px(x,y,w,h*.66,roof);
+ if(d===1||d===3||d===4){for(let i=0;i<w;i+=7)px(x+i,y,1,h*.65,light);polygon([[mid,top],[x+w,eave],[mid+5,eave]],'#24162326');}
+ else for(let j=y+5;j<eave;j+=6){px(x,j,w,1,light);if(d===2)for(let i=0;i<w;i+=9)px(x+i+((j%2)*4),j,1,6,dark);}
+ c.restore();
+ if(d===1||d===4){px(x+w-20,y+3,9,17,'#5a5555');px(x+w-22,y+3,13,4,'#8a8080');px(x+w-19,y+4,7,2,'#39343d');}
+ if(d===0||d===3){c.fillStyle=dark;c.beginPath();c.arc(mid,y+h*.52,8,0,Math.PI*2);c.fill();c.fillStyle='#d1d4bf';c.beginPath();c.arc(mid,y+h*.52,6,0,Math.PI*2);c.fill();px(mid-1,y+h*.52-5,2,10,dark);px(mid-5,y+h*.52-1,10,2,dark);}
+ px(mid-8,y+h-26,16,26,dark);px(mid-6,y+h-24,12,21,d===0?'#a66f55':'#74513c');px(mid+3,y+h-14,2,2,'#edd38f');px(mid-10,y+h,20,4,'#99806e');
+ for(const j of [x+12,x+w-28]){
+  px(j-2,y+h-23,20,12,dark);px(j,y+h-21,16,8,d===4?'#ecc484':'#c6d0ce');px(j+7,y+h-22,2,10,dark);px(j-1,y+h-18,18,1,dark);
+ }
+}
+function faintSign(x,y,t){c.font='10px monospace';c.fillStyle='#6a4539';c.fillText(t,x,y);}
+function table(x,y){
+ px(x+4,y+5,35,27,'#9b7759');px(x,y,34,19,'#bb7651');px(x+2,y+2,30,15,'#d79869');
+ px(x+8,y-7,17,6,'#994d48');px(x+8,y+21,17,6,'#994d48');px(x+14,y+5,6,6,'#f3d693');
+}
+function drawPizzaRooms(p){
+ const {x,y,w,h}=p;
+ px(x+7,y+7,194,96,'#deceb1');for(let i=0;i<19;i++)for(let j=0;j<10;j++)if((i+j)%2===0)px(x+7+i*10,y+7+j*10,10,10,'#cdbda2');
+ px(698,y+7,130,96,'#bd9268');for(let i=0;i<15;i++)px(699+i*9,y+7,1,96,'#a47456');
+ px(x+8,453,125,h-114,'#dbba8c');px(633,453,195,h-114,'#c59068');for(let i=0;i<20;i++)px(634+i*10,453,1,60,'#ac785a');
+ const wall='#564242';for(const [a,b] of [[497,571],[607,758],[795,830]])px(a,446,b-a,6,wall);
+ px(691,347,7,44,wall);px(691,419,7,30,wall);px(626,450,6,30,wall);px(626,512,6,5,wall);
+ for(const [x1,y1,t] of [[511,364,'BACK KITCHEN'],[706,365,'MANAGER OFFICE'],[512,469,'CASHIER'],[646,467,'DINING ROOM']])faintSign(x1,y1,t);
+ px(515,377,117,13,'#8a8278');px(522,375,40,18,'#bccac0');px(526,378,21,10,'#818e87');px(549,380,9,3,'#515566');px(591,378,29,8,'#d2bc9d');
+ if(s.assets.Oven){px(646,376,35,32,'#754a43');px(651,379,25,16,'#211f26');px(658,393,12,3,'#e7a761');}
+ px(525,410,43,10,'#aa7361');px(616,418,45,13,'#ae7c57');px(625,420,19,7,'#edbc78');
+ px(512,479,71,17,'#8b4d43');px(514,480,67,9,'#cb815d');px(547,474,13,10,s.assets.Register?'#364e49':'#a6886b');if(s.assets.Register)px(549,475,9,3,'#a8d786');
+ if(s.assets.Table||s.assets.Seats){[649,706,774].forEach(x=>table(x,484));}
+ else {px(650,478,31,30,'#a7795e');px(652,481,27,24,'#bc965e');faintSign(692,496,'FURNISH THIS ROOM');}
+ const dx=s.office?716:770;px(dx,386,42,20,'#82533c');px(dx+4,389,34,13,'#a66a4a');px(dx+12,381,19,8,'#4c4c46');px(dx+14,382,15,3,'#9da78b');px(dx+10,407,22,11,'#7a594b');
+ px(730,423,37,16,'#9d6e6b');px(731,423,35,4,'#cb9c9a');px(817,363,6,52,'#805142');
+}
+function drawHotelRooms(p){
+ const {x,y,w,h}=p;
+ px(x+6,y+6,w-12,h-12,s.floor?'#b9a29b':'#c8b39c');
+ for(let j=0;j<15;j++)px(x+7,y+10+j*13,w-14,1,'#ae9389');
+ if(!s.floor){
+  faintSign(x+13,y+24,'HOTEL RECEPTION');px(x+25,y+55,90,18,'#996c65');px(x+31,y+57,77,9,'#cf9b82');px(x+27,y+105,40,13,'#986a67');px(x+26,y+128,42,11,'#a17470');px(x+104,y+115,38,39,'#a7817a');px(x+109,y+121,28,24,'#bd9391');
+ }else{
+  for(let i=0;i<4;i++){
+   const x1=roomLeft(i);px(x1,632,3,94,'#694f56');px(x1+4,636,44,85,s.hotelRoom===i?'#d6b7a8':'#c5a99d');px(x1+7,646,27,34,'#876e72');px(x1+8,647,24,31,'#d6c5ae');px(x1+10,650,20,8,'#f0e2c7');px(x1+8,662,25,15,['#aa6c64','#b18f79','#7b887d','#8c8099'][i]);px(x1+39,650,8,14,'#85624d');
+   px(x1,721,14,7,'#674d53');px(x1+35,721,18,7,'#674d53');faintSign(x1+14,748,201+i);
+  }
+  px(1171,632,4,94,'#694f56');faintSign(x+17,795,'GUEST FLOOR');
+ }
+ px(x+w-69,y+h-56,25,35,'#8c675e');for(let i=0;i<6;i++)px(x+w-67,y+h-54+i*5,21,2,'#d5b592');px(x+w-36,y+h-56,23,35,'#7b7f87');px(x+w-25,y+h-55,1,34,'#bdc0c7');faintSign(x+w-71,y+h-9,'EXIT VIA LOBBY');
+}
+function drawOtherInterior(p){
+ const {x,y,w,h,k}=p;px(x+7,y+7,w-14,h-14,k==='factory'?'#a1adb0':'#be9b7d');
+ for(let i=0;i<4;i++){const sx=x+21+i*(w-24)/4;px(sx,y+39,29,54,'#534550');px(sx+3,y+43,23,12,k==='factory'?'#bf8c62':'#b99069');px(sx+3,y+67,23,18,k==='factory'?'#cdac73':'#b99069');}
+ faintSign(x+16,y+23,k==='factory'?'TOPPINGS WAREHOUSE':'FURNITURE & EQUIPMENT');
+ if(k==='factory'){px(x+76,y+h-53,147,20,'#526970');px(x+85,y+h-49,123,6,'#78939a');faintSign(x+91,y+h-14,'LOADING WINDOW');}
+ else{px(x+18,y+h-38,76,15,'#866246');px(x+20,y+h-38,72,8,'#bc855e');}
+}
+function drawInterior(p){
+ px(p.x-4,p.y-3,p.w+8,p.h+9,'#26352e');px(p.x,p.y,p.w,p.h,'#5c4541');
+ if(p.k==='pizza')drawPizzaRooms(p);else if(p.k==='hotel')drawHotelRooms(p);else drawOtherInterior(p);
+ px(p.door-16,p.y+p.h-7,32,7,'#af927d');
+}
+function drawRoof(p,alpha){
+ const {x,y,w,h,k}=p;if(alpha<.01)return;
+ c.save();c.globalAlpha=alpha;
+ px(x-6,y-5,w+12,h+9,'#342c35');
+ px(x-3,y-8,w+6,h+1,p.col);
+ px(x-4,y-7,w+7,7,p.trim);px(x-3,y+h-15,w+6,17,'#4f3540');
+ if(k==='factory'){
+  for(let i=0;i<h;i+=8)px(x+2,y+i,w-4,1,'#546876');
+  for(let i=0;i<4;i++){px(x+26+i*66,y+40,47,29,'#526a79');px(x+30+i*66,y+43,39,15,'#98b6b9');}
+ }else if(k==='hotel'){
+  px(x+12,y+11,w-24,h-43,'#a48184');px(x+22,y+21,w-44,h-62,'#746478');px(x+42,y+39,w-84,h-101,'#ad8989');
+  for(let i=0;i<4;i++){px(x+45+i*38,y+57,19,33,'#a8aa9e');px(x+47+i*38,y+59,15,29,'#635b6d');}
+ }else{
+  for(let i=0;i<w;i+=13)px(x+i,y,2,h-15,k==='pizza'?'#813f41':'#554f79');
+  px(x-3,y+Math.round(h*.42),w+6,5,k==='pizza'?'#d29066':'#9f90b7');
+  px(x+18,y+18,28,20,'#5b4547');px(x+22,y+20,20,11,'#826064');
+  if(k==='pizza'){c.fillStyle='#f0bc74';c.beginPath();c.arc(x+w/2,y+41,18,0,2*Math.PI);c.fill();c.fillStyle='#a94e42';for(const [a,b] of [[-5,4],[4,-6],[6,5]]){c.beginPath();c.arc(x+w/2+a,y+41+b,3,0,2*Math.PI);c.fill();}}
+ }
+ px(x+15,y+h-36,Math.min(w-34,22+p.name.length*8),24,'#49323b');label(x+23,y+h-19,p.name);
+ px(p.door-16,y+h-13,32,16,'#302830');
+ c.restore();
+}
+function routeHud(){
+ const ui=$('navigator'),receipt=$('receipt');
+ if(!receipt.hidden&&performance.now()>=receiptUntil)receipt.hidden=true;
+ ui.hidden=!s.pizza;
+ if(!s.pizza)return;
+ const p=buildingHere();let [dx,dy]=locOrder(),detail='';
+ if(p?.k==='pizza'){
+  const room=pizzaRoom();
+  if(room==='kitchen'){[dx,dy]=Math.abs(s.x-589)>13?[589,Math.min(s.y,436)]:[589,467];detail='Through the kitchen door';}
+  if(room==='office'){[dx,dy]=Math.abs(s.x-775)>13?[775,Math.min(s.y,436)]:[775,467];detail='Through the office door';}
+  if(room==='dining'){[dx,dy]=Math.abs(s.y-496)>12?[Math.max(s.x,645),496]:[610,496];detail='Through the cashier area';}
+  if(room==='counter'){[dx,dy]=Math.abs(s.x-p.door)>16?[p.door,Math.min(s.y,p.y+p.h-13)]:[p.door,p.y+p.h+12];detail='Out the front door';}
+ }else if(p?.k==='hotel'&&s.floor){dx=s.hotelRoom>=0?roomLeft(s.hotelRoom)+24:1117;dy=s.hotelRoom>=0?738:772;detail=s.hotelRoom>=0?'Exit into the guest hall':'Take the stairs to the lobby';}
+ else if(p){dx=p.door;dy=p.y+p.h+10;detail='Use the front door';}
+ if(!detail&&atDelivery())detail=s.vehicle?'Park and exit [E]':'Deliver at the doorstep [E]';
+ if(!detail)detail=Math.ceil(Math.hypot(dx-s.x,dy-s.y)/10)+' m away';
+ $('routeArrow').style.transform='rotate('+Math.atan2(dy-s.y,dx-s.x)+'rad)';
+ setText('routeName',currentOrder().name);setText('routeDistance',detail);
+}
+function paint(dt){
+ const ox=Math.round(s.x-300),oy=Math.round(s.y-165);c.fillStyle='#293e37';c.fillRect(0,0,600,330);c.save();c.translate(-ox,-oy);
+ drawWorld(ox,oy);
+ for(const p of spots){
+  if(!inView(p.x-8,p.y-12,p.w+16,p.h+30,ox,oy))continue;
+  if(isHouse(p))drawHouse(p);else drawInterior(p);
+ }
+ for(let i=0;i<6;i++){
+  const loop=i<3?[[428,268],[869,268],[869,913],[428,913]]:[[1436,268],[2013,268],[2013,1285],[1436,1285]];
+  const [x,y,a]=routePoint(loop,s.seconds*66+i*293);
+  carArt(x,y,a,'Car',['#75a7bb','#deb071','#ba6553'][i%3]);
+ }
+ for(let i=0;i<walkers.length+4;i++){
+  const [n,skin,col]=walkers[i%walkers.length];
+  const routes=i<walkers.length?walkRoutes:[[[1490,304],[1940,304],[1940,585],[1510,585]],[[100,949],[825,949],[825,1239],[90,1239]],[[913,590],[1415,590],[1415,868],[913,868]]];
+  const [x,y]=routePoint(routes[i%3],s.seconds*(31+i)+i*176);
+  if(!inView(x-20,y-40,40,60,ox,oy)||spots.some(p=>isIn(p,x,y)))continue;
+  sprite(x,y,skin,col,'#473529',2,4,false,s.seconds*8+i);
+  const b=chatState[i%chatState.length];if(i<walkers.length&&Math.hypot(x-s.x,y-s.y)<145&&s.seconds-b.last>=10&&Math.random()<.015){b.last=s.seconds;b.until=s.seconds+3;b.text=chats[Math.floor(Math.random()*chats.length)];}
+  if(i<walkers.length&&b.until>s.seconds)bubble(x,y,b.text);
+ }
+ sprite(976,209,'#ddbf89','#558365','#2f533e',3,4,false,0,true);if(Math.hypot(s.x-976,s.y-209)<52)bubble(976,209,'Buying something or browsing forever?');
+ if(s.assets.Cook)sprite(595+Math.sin(s.seconds*2)*19,411,'#a87c65','#f4e7cf','#b12e32',2,4,false,s.seconds*5,true);
+ if(s.assets.Cashier)sprite(550,481,'#cc995f','#679381','#49342b',2,3,false,0,true);
+ if(s.assets.Waiter){let t=s.seconds%8;const x=732+Math.sin(t*.79)*58,y=488+Math.cos(t*.79)*13;sprite(x,y,'#d2a678','#734e99','#3b2e43',2,3,false,s.seconds*7);px(x-4,y-16,10,3,'#efbd66');}
+ px(217,234,68,22,'#7b8b73');faintSign(217,245,'CARGO LOADING');
+ if(s.pizza){
+  const [dx,dy]=locOrder(),pulse=(1+Math.sin(s.seconds*5))/2;
+  px(dx-10,dy-5,20,11,'#ebc777');
+  c.strokeStyle='#ffe396';c.globalAlpha=.42+pulse*.58;c.strokeRect(dx-13-pulse*4,dy-8-pulse*4,26+pulse*8,16+pulse*8);c.globalAlpha=1;
+  label(dx-37,dy+24,'DELIVER [E]');
+ }
+ for(const [i,k] of Object.keys(s.park).entries())if(k!==s.vehicle&&s.vehicleOwned[k]){const [x,y]=s.park[k];carArt(x,y,s.parkHeading[k]||0,k,['#e7e5db','#85a8c5','#df8e65'][i]);}
  if(s.vehicle)carArt(s.x,s.y,s.a,s.vehicle,s.vehicle==='Motorcycle'?'#e7e5db':'#85a8c5');
- else {const {hair,skin,beard,build,height}=s.appearance;sprite(s.x,s.y,skin,'#c34237',{Black:'#28212a',Brown:'#6b3824',Blond:'#f6c968'}[hair],height,build,beard,keys.size?s.seconds*9:0,true);}
+ else paintAvatar(s.x,s.y,s.appearance,keys.size?s.seconds*9:0);
+ for(const p of spots){
+  if(isHouse(p))continue;
+  const target=!s.vehicle&&isIn(p,s.x,s.y)?0:1,prev=roofs.get(p.k)??1,alpha=target===0?Math.max(0,prev-dt/13):Math.min(1,prev+dt/13);
+  roofs.set(p.k,alpha);
+  if(inView(p.x-8,p.y-12,p.w+16,p.h+30,ox,oy))drawRoof(p,alpha);
+ }
  c.restore();
  if(enterFx>performance.now()){c.strokeStyle='#ffdb8d';c.globalAlpha=(enterFx-performance.now())/280;c.strokeRect(282,145,36,38);c.globalAlpha=1;}
  if(s.sky==='Night'){px(0,0,600,330,'#0c153c78');px(551,19,16,16,'#eee8c3');}
- if(s.weather&&s.weather!=='Clear'){let k=Math.floor(performance.now()/28),snow=s.weather==='Snow'||s.weather==='Hail';let count=s.weather==='Heavy rain'?88:38; for(let j=0;j<count;j++){let x=(j*157+k*(snow?1:4))%600,y=(j*83+k*(snow?2:12))%330;if(s.weather==='Storm in the distance'&&Math.hypot(x+ox-625,y+oy-422)<290)continue;px(x,y,snow?3:1,snow?3:10,snow?'#f4ebefa2':'#d4effaa2');}}
+ if(s.weather&&s.weather!=='Clear'){const k=Math.floor(performance.now()/28),snow=s.weather==='Snow'||s.weather==='Hail',count=s.weather==='Heavy rain'?88:38;for(let j=0;j<count;j++){const x=(j*157+k*(snow?1:4))%600,y=(j*83+k*(snow?2:12))%330;if(s.weather==='Storm in the distance'&&Math.hypot(x+ox-625,y+oy-422)<290)continue;px(x,y,snow?3:1,snow?3:10,snow?'#f4ebefa2':'#d4effaa2');}}
+ routeHud();
 }
-function frame(n){let dt=Math.min(2,(n-last)/16.67);last=n;if(playing){step(dt);paint();}requestAnimationFrame(frame);}requestAnimationFrame(frame);
+
+function frame(n){let dt=Math.min(2,(n-last)/16.67);last=n;if(playing){step(dt);paint(dt);}requestAnimationFrame(frame);}requestAnimationFrame(frame);
 function saves(){let a=[];try{a=JSON.parse(localStorage.getItem('pixel-pizzeria-v2'))||[]}catch{};return a;}
 function saveGroup(){const existing=saves();modal('<h2>Save / Find Save</h2><p>Three slots, stored on this device. The code finds the named save.</p><label>Slot <select id="slot"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></label><label>Name <input id="saveName" maxlength="35"></label><label>Code <input id="saveCode" maxlength="35"></label><button id="doSave">Save</button><button id="doLoad">Find save</button><p id="saveStatus"></p>');
  $('doSave').disabled=!playing;$('doSave').onclick=()=>{const name=$('saveName').value.trim(),code=$('saveCode').value.trim(),i=+$('slot').value;if(!name||!code)return $('saveStatus').textContent='Enter both a name and code.';if(existing.some((v,j)=>j!==i&&v?.code===code))return $('saveStatus').textContent='Use a different code for this slot.';existing[i]={name,code,state:JSON.parse(JSON.stringify(s))};try{localStorage.setItem('pixel-pizzeria-v2',JSON.stringify(existing));$('saveStatus').textContent='Saved: '+name;}catch{$('saveStatus').textContent='Storage unavailable.';}};
- $('doLoad').onclick=()=>{const v=existing.find(o=>o?.code===$('saveCode').value.trim());if(!v)return $('saveStatus').textContent='No save has that code.';s={...seed(),...JSON.parse(JSON.stringify(v.state))};go();text('Save loaded: '+v.name);};}
+ $('doLoad').onclick=()=>{const v=existing.find(o=>o?.code===$('saveCode').value.trim());if(!v)return $('saveStatus').textContent='No save has that code.';s={...seed(),...JSON.parse(JSON.stringify(v.state)),layout:v.state.layout??2};s.appearance={...seed().appearance,...s.appearance};migratePosition();go();text('Save loaded: '+v.name);};}
 $('sky').onchange=()=>{s.clockOverride=true;s.sky=$('sky').value;hud(true);};$('weather').onchange=()=>{s.weatherOverride=true;s.weather=$('weather').value;hud(true);};$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'Sound off':'Sound on';if(!muted)tone(240,.12);};$('looks').onclick=()=>configure(true);$('play').onclick=()=>configure(false);$('saveMenu').onclick=savesGroup;$('pause').onclick=savesGroup;$('interact').onclick=interact;
-$('nearby').onclick=e=>{const a=e.target.dataset.action;if(a==='bake')bake();if(a==='hire')hireStaff(e.target.dataset.i);if(a==='unload')unload();if(a==='counter')counterSale();if(a==='mini')toppingQuiz();if(a==='buy'){const it=e.target.dataset.i;if(confirm('Buy '+it+' for $'+prices[it]+'?'))priceBuy(it);}if(a==='settle')settle();if(a==='office'){s.office=!s.office;text('Manager’s office furniture moved.');}if(a==='cargo')demoCargo(+e.target.dataset.i);if(a==='stairs'||a==='elevator'){s.floor=s.floor?0:1;text((a==='stairs'?'Stairs':'Elevator')+' → '+(s.floor?'guest level':'lobby')+'.');hud(true);}if(a==='hotel')text('Hotel room assignment is not set in the workbook.');if(a==='enter'||a==='exit')driveToggle();};
+$('nearby').onclick=e=>{const a=e.target.dataset.action;if(a==='bake')bake();if(a==='hire')hireStaff(e.target.dataset.i);if(a==='unload')unload();if(a==='counter')counterSale();if(a==='mini')toppingQuiz();if(a==='buy'){const it=e.target.dataset.i;if(confirm('Buy '+it+' for $'+prices[it]+'?'))priceBuy(it);}if(a==='settle')settle();if(a==='office'){s.office=!s.office;text('Manager’s office furniture moved.');}if(a==='cargo')demoCargo(+e.target.dataset.i);if(a==='stairs'||a==='elevator')hotelLevel(a);if(a==='hotel')text('Guest rooms 201–204 are upstairs. Rooms open from the guest hall.');if(a==='room')hotelRoom(+e.target.dataset.i);if(a==='roomExit')leaveHotelRoom();if(a==='enter'||a==='exit')driveToggle();};
 function savesGroup(){saveGroup();}
 document.addEventListener('keydown',e=>{if(!playing||$('modal').open)return;const k=e.key.toLowerCase();if(!/^(w|a|s|d|e|arrowup|arrowdown|arrowleft|arrowright)$/.test(k))return;e.preventDefault();if(k==='e'&&!e.repeat)interact();else keys.add(k);});
 document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
-for(const [v,name] of [['w','↑'],['a','←'],['s','↓'],['d','→']]){const b=document.createElement('button');b.textContent=name;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(v)};b.onpointerup=b.onpointercancel=()=>keys.delete(v);$('arrows').append(b);}
+for(const [v,name] of [['w','↑'],['a','←'],['s','↓'],['d','→']]){const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-label',{w:'Up or accelerate',a:'Left',s:'Down or reverse',d:'Right'}[v]);b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(v);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(v);$('arrows').append(b);}
 </script></html>

@@ -1,28 +1,264 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>High Rise</title><style>
-*{box-sizing:border-box}body{margin:0;background:#0b1027;color:#f0f7ff;font:16px system-ui}button{font:700 15px system-ui;border:1px solid #3a5875;background:#15233f;color:#d9f9ff;border-radius:10px;padding:12px 18px;cursor:pointer}button:hover{border-color:#65f0ec;background:#19344b}button:focus-visible{outline:3px solid #fa75cb}button:disabled{opacity:.45;cursor:not-allowed}header{padding:20px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293654}h1{font-size:28px;letter-spacing:.14em;margin:0;color:#7ef7ee}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#cc91bd}.top{display:flex;gap:10px}.money{font:700 38px ui-monospace,monospace;color:#fa8bd1}.layout{display:grid;grid-template-columns:1fr 330px;max-width:1500px;margin:auto}.world{position:relative;min-height:610px;overflow:hidden;background:linear-gradient(#11162e,#2d2142 65%,#533050);border-bottom:10px solid #ff82c6}.skyline{position:absolute;inset:120px 0 90px;display:flex;align-items:end;gap:12px;padding:0 25px;opacity:.35}.tower{flex:1;background:repeating-linear-gradient(90deg,transparent 0 16px,#66849c33 17px 21px),repeating-linear-gradient(0deg,#142039 0 16px,#acd3ea 17px 20px);border-top:3px solid #be7cb3}.ground{position:absolute;bottom:0;width:100%;height:120px;background:repeating-linear-gradient(0deg,#171b31 0 28px,#426673 29px 30px);transform:perspective(130px) rotateX(15deg);transform-origin:bottom}.stall{position:absolute;bottom:60px;left:calc(50% - 110px);width:220px;height:170px;filter:drop-shadow(0 10px 12px #09091d)}.roof{height:30px;background:repeating-linear-gradient(90deg,#91f4ec 0 25px,#f59bcc 25px 50px);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}.counter{position:absolute;bottom:0;height:80px;width:100%;background:#b98a58;border:4px solid #d5b37d;box-shadow:inset 0 0 0 8px #b98a58,inset 0 0 0 9px #835e3a;text-align:center;padding-top:26px;color:#2e201f;font-weight:900;letter-spacing:.1em}.pole{position:absolute;top:25px;bottom:70px;width:8px;background:#bc9064}.pole.right{right:0}.baby{position:absolute;left:84px;top:35px;font-size:50px;z-index:1}.lollipop{position:absolute;left:135px;top:63px;font-size:32px}.customer{position:absolute;bottom:130px;left:-40px;font-size:50px;opacity:0}.customer.walk{animation:visit 3s linear infinite}@keyframes visit{0%{left:-40px;opacity:0}10%{opacity:1}45%,65%{left:calc(50% - 185px);opacity:1}100%{left:110%;opacity:0}}.float{position:absolute;left:50%;bottom:255px;color:#80ffde;font:900 54px system-ui;animation:earn 1.2s ease-out forwards;text-shadow:0 0 22px #57e7bc}@keyframes earn{0%{opacity:0;transform:translateY(20px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-100px) scale(1.2)}}.worldhead{position:absolute;top:25px;left:30px;right:30px;display:flex;justify-content:space-between}.progress{height:5px;background:#31425a;border-radius:5px;overflow:hidden;margin-top:12px}.progress span{height:100%;display:block;background:#fb84c8;width:0}.info{position:absolute;bottom:12px;left:20px;font-size:13px;background:#0a1226dd;padding:8px 12px;border-radius:20px}.panel{background:#101a30;padding:24px;border-left:1px solid #334261}.tabs{display:flex;gap:6px;margin-bottom:20px}.tabs button{padding:11px;font-size:13px;flex:1}.tabs button.active{background:#7be5df;color:#0b2536}.card{padding:22px;border:1px solid #3c4160;border-radius:15px;background:linear-gradient(130deg,#263050,#1b213d);margin:14px 0}.card h2{font-size:21px;margin:0 0 12px}.card p{font-size:14px;line-height:1.65;color:#bbcadf}.badge{font-size:12px;background:#2e273c;color:#ffa4d4;border:1px solid #674364;border-radius:6px;padding:7px 10px;display:inline-block}#status{line-height:1.5;font-size:14px;color:#b9e8e5;min-height:48px}.footer{padding:20px 30px;display:flex;gap:20px;justify-content:space-between;font-size:13px;color:#98a6c2}.start{position:absolute;inset:0;background:#080e25d9;z-index:5;display:grid;place-content:center;text-align:center;padding:25px}.start h2{font-size:60px;color:#86f8ed;margin:0;text-shadow:4px 4px #b93283}.start p{max-width:430px;line-height:1.8}.start button{background:#fc9cda;color:#29142c}.note{font-size:13px;padding:14px 30px;background:#241b33;color:#e3bdd7;line-height:1.5}@media(max-width:850px){.layout{grid-template-columns:1fr}.world{min-height:530px}.panel{border-left:0}.footer{display:block}header{padding:15px}.money{font-size:29px}}</style>
-<header><div><div class="tag">From cardboard to the skyline</div><h1>HIGH RISE</h1></div><div class="top"><button id="sound">Sound: off</button><button id="pause">Pause</button><button id="reset">Restart</button></div></header>
-<div class="note">Hire for bigger sales or build taller to multiply your crew’s output. Every sale takes 3 seconds; there is no designed money, building, or worker cap.</div>
-<main class="layout"><section class="world"><div class="skyline" aria-hidden="true"><div class="tower" style="height:40%"></div><div class="tower" style="height:80%"></div><div class="tower" style="height:53%"></div><div class="tower" style="height:100%"></div><div class="tower" style="height:65%"></div><div class="tower" style="height:85%"></div></div><div class="ground"></div><div class="worldhead"><div><div class="tag">Available cash</div><div class="money" id="cash">$0</div><div style="font-size:13px;color:#b1bdd1">Milestone: earn $5.02 trillion (keep playing after)</div></div><div style="text-align:right"><div class="tag">Next sale</div><div id="time">3.0 s</div><div class="progress" style="width:100px"><span id="bar"></span></div></div></div><div class="customer" id="customer" aria-hidden="true">🚶</div><div class="stall"><div class="roof"></div><div class="pole"></div><div class="pole right"></div><div class="baby">👶</div><div class="lollipop">🍭</div><div class="counter">CARDBOARD STAND</div></div><div class="info">1 free worker • $4 every 3 seconds</div><div class="start" id="start"><h2>HIGH RISE</h2><p>A cardboard stand. A baby with a lollipop. A company with very big ambitions.</p><button id="begin">Start business</button><p style="font-size:13px">This design does not save progress.</p></div></section>
-<aside class="panel"><nav class="tabs"><button class="active" data-tab="workers">Workers</button><button data-tab="buildings">Buildings</button><button data-tab="shop">Shop</button></nav><div id="workers" class="tab"><div class="card"><span class="badge">FREE • OWNED</span><h2 style="margin-top:16px">The first worker</h2><div style="font-size:65px">👶 🍭</div><p>Your baby worker sells an item every 3 seconds. Each sale earns $4.</p></div><div class="card"><h2>More workers</h2><p>Later workers should cost more and be better. Exact prices and production effects are missing from the plan.</p><button disabled>Hire • price needed</button></div></div><div id="buildings" class="tab" hidden><div class="card"><span class="badge">STARTING BUILDING</span><h2 style="margin-top:16px">Cardboard stand</h2><p>Start small. Later buildings become taller and more expensive.</p></div><div class="card"><h2>Build the skyline</h2><p>The building list, first price, price increases and benefits are still needed before construction can be enabled.</p><button disabled>Build • details needed</button></div></div><div id="shop" class="tab" hidden><div class="card"><h2>Sales ledger</h2><p>Items are sold automatically by your worker.</p><div class="money" id="sold">0</div><p>Sales completed</p><p>Revenue is paid per sale. Upgrade choices change the next payout.</p></div></div><p id="status" role="status" aria-live="polite">Start your business to begin selling.</p></aside></main><footer class="footer"><span>Keep building. Get money.</span><span>No saving • Touch or mouse • Holding Enter cannot generate cash</span></footer>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Rise</title>
+<style>
+:root{color-scheme:dark;--back:#090d16;--panel:#121a28;--edge:#354455;--text:#e6ebef;--muted:#a6b3c4;--amber:#ffc761;--green:#8fffc5;--pixel:ui-monospace,"Courier New",monospace}*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--text);font:15px system-ui,sans-serif}button{font:700 14px var(--pixel);border:1px solid #485871;background:#1c293b;color:#fff;padding:11px 14px;cursor:pointer;min-height:42px}button:hover:not(:disabled){background:#34455c;border-color:var(--amber)}button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.43;cursor:not-allowed}button[hidden],[hidden]{display:none!important}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px clamp(12px,3vw,35px);border-bottom:2px solid var(--edge)}h1{font:900 clamp(25px,4vw,39px)/1 var(--pixel);margin:0;color:var(--amber);letter-spacing:.10em}header p,.eyebrow{margin:5px 0 0;font:700 10px var(--pixel);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,320px);gap:14px;margin:auto;padding:14px;max-width:1450px;align-items:start}.world{min-width:0;border:2px solid var(--edge);background:#0e1724}.viewport{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#12111c}.viewport canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:pan-y}.view-hud{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:start;padding:clamp(5px,1.2vw,15px);gap:4px;font:700 clamp(8px,1.15vw,15px) var(--pixel);text-shadow:2px 2px #000}.view-hud>*{padding:.44em .65em;background:#111c28dd;border:1px solid #c2d3e166}.aim{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);color:#fff7;font:18px var(--pixel);pointer-events:none}.streak{color:var(--amber);min-width:12ch;text-align:center;position:relative;overflow:hidden}.streak::after{content:"";position:absolute;left:0;bottom:0;width:var(--streak-left,0%);height:2px;background:currentColor}.streak.rest{color:#bdcedd}.streak.urgent{color:#ff967c}.pay-tag{display:inline-block;margin-top:5px;color:#f8d69b;font:700 11px/1.2 var(--pixel)}.recenter{min-width:42px;padding-inline:8px}#sell:not(:disabled){border-color:#ffcb68}#sell:not(:disabled):hover{background:#885c30}.float.worker{top:48%;left:33%;font-size:clamp(14px,2vw,23px);color:#9fcef0}.streak.pop{animation:bounce .24s ease-out}.float{position:absolute;top:55%;left:50%;color:var(--green);transform:translateX(-50%);font:900 clamp(18px,3vw,35px) var(--pixel);text-shadow:2px 3px #000;pointer-events:none;white-space:nowrap;animation:earn .82s ease-out forwards}@keyframes earn{to{transform:translate(-50%,-55px);opacity:0}}@keyframes bounce{45%{transform:scale(1.16)}}.deck{padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:2px solid var(--edge)}.deck .controls{gap:5px}#sell{background:#67432b;border-color:#956739;color:#fff5dc}.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,220px);gap:9px;padding:13px;background:#101a28;border-bottom:1px solid var(--edge)}.cash{font:900 clamp(20px,3.7vw,39px) var(--pixel);color:var(--green);overflow-wrap:anywhere}.progress{height:7px;border:1px solid #66778c;background:#293445;margin:5px 0}.progress>span{display:block;height:100%;width:0;background:var(--amber)}.progress.goal>span{background:var(--green)}.small{font-size:12px;color:var(--muted);line-height:1.45}.panel{border:2px solid var(--edge);background:var(--panel);padding:12px}.tabs{display:flex;gap:4px}.tabs button{flex:1;padding:8px 4px}.tabs button.active{background:var(--amber);color:#232012;border-color:#ffd97d}.card{padding:12px;border:1px solid #3f4f64;margin-top:10px;background:linear-gradient(125deg,#23324a,#192434)}.card h2{font:900 17px var(--pixel);margin:8px 0}.card p{margin:6px 0 10px;font-size:13px;line-height:1.45}.badge{background:#142b2a;color:var(--green);border:1px solid #41635e;padding:3px 6px;font:700 10px var(--pixel)}#status{min-height:3em}.start{position:fixed;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 30%,#53322b 0,#241b29 38%,#10131d 78%);display:grid;place-items:center;overflow:hidden;isolation:isolate}.start::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#1010202e 0 2px,transparent 2px 5px);pointer-events:none}.intro-stage{position:relative;width:min(92vw,720px);height: min(78vh,400px);min-height:267px;text-align:center;margin:auto}.start h2{position:absolute;top:2%;left:0;right:0;margin:0;color:#ffb957;font:900 clamp(36px,12vw,100px)/1 var(--pixel);letter-spacing:.045em;text-shadow:0 .06em #992f33,0 .115em #1e0d15}.intro-guy{position:absolute;display:block;width:min(44%,285px);right:1%;top:26%;image-rendering:pixelated;opacity:0;pointer-events:none}.intro-click{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);min-width:202px;z-index:3}.intro-mute{position:absolute;top:67%;left:50%;transform:translate(-50%,-50%);background:#271c2a;color:#eac5a8;border-color:#775a52;min-width:202px;z-index:3}.intro-hint{position:absolute;left:0;right:0;top:77%;padding:0 10px;color:#eac5a8;font:700 12px/1.5 var(--pixel)}#begin{position:absolute;display:block;z-index:2;top:53%;left:50%;transform:translate(-50%,-50%) rotate(-7deg);font:900 clamp(27px,7vw,57px)/1 var(--pixel);padding:.23em .58em;background:#ffdf55;color:#2b1f19;border:5px dashed #2c2118;outline:4px solid #ffed9c;box-shadow:7px 9px #0009}#begin:focus-visible{outline:5px solid #fff}#begin:hover{background:#fff197}#start.in-motion .intro-guy{animation:slap .7s steps(9,end) forwards}#start.stuck #begin{animation:stamp .34s steps(5,end) both}.burst{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);width:49%;aspect-ratio:2/1;background:#ffe88c;clip-path:polygon(50% 23%,61% 11%,62% 30%,84% 18%,78% 37%,100% 30%,84% 50%,100% 75%,78% 64%,81% 91%,63% 75%,59% 97%,46% 76%,33% 94%,30% 71%,12% 82%,20% 60%,0 56%,20% 43%,6% 25%,31% 34%,33% 8%);pointer-events:none}#start.stuck .burst{animation:burst .5s steps(6,end) forwards}@keyframes slap{0%{opacity:0;transform:translateX(31%) rotate(10deg)}30%{opacity:1;transform:translateX(0)}75%{opacity:1;transform:translateX(-67%) rotate(-12deg)}100%{opacity:1;transform:translateX(-26%) rotate(5deg)}}@keyframes stamp{0%{transform:translate(-50%,-50%) rotate(-16deg) scale(1.8);opacity:0}57%{transform:translate(-50%,-50%) rotate(-9deg) scale(.86);opacity:1}100%{transform:translate(-50%,-50%) rotate(-7deg) scale(1)}}@keyframes burst{0%{opacity:.98;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.33)}}dialog{max-width:min(480px,90vw);border:3px solid var(--amber);background:#202538;color:var(--text);text-align:center;padding:24px}dialog::backdrop{background:#000b}dialog h2{font:900 25px var(--pixel);color:var(--amber)}footer{max-width:1450px;margin:auto;padding:4px 15px 12px;color:var(--muted);font-size:12px}@media(max-width:760px){header{padding:10px 12px}.layout{grid-template-columns:1fr;padding:7px}.tabs button{min-width:0}}@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.001s!important}.intro-guy{display:none}}
+</style>
+</head>
+<body>
+<header inert><div><h1>HIGH RISE</h1><p>From cardboard to the skyline</p></div><div class="controls"><button id="sound">Sound: on</button><button id="pause" disabled>Pause</button><button id="reset">Restart</button></div></header>
+<main class="layout" inert>
+<section class="world" aria-label="First-person shop">
+  <div class="stats"><div><div class="eyebrow">Available cash</div><div class="cash" id="cash">$0</div><span class="pay-tag" id="pay-tag">$4 / sale</span></div><div><div class="eyebrow" id="goal-title">Win goal: $1 quintillion lifetime</div><div class="progress goal" role="progressbar" aria-labelledby="goal-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goal"><span></span></div><div class="small" id="lifetime">$0 earned</div></div></div>
+  <div class="viewport" id="viewport">
+    <canvas id="camera" width="320" height="180" aria-label="Pixel-art shop. Aim left or right with the arrow keys or the controls below."></canvas>
+    <div class="view-hud"><span id="location">CARDBOARD STAND</span><span class="streak" id="streak">STREAK ×0</span><span id="heading">N · 000°</span></div><span class="aim" aria-hidden="true">+</span>
+  </div>
+  <div class="deck"><div class="controls"><button id="left" aria-label="Look left">← Look</button><button class="recenter" id="face-shop" aria-label="Face your shop" title="Face your shop (0)">⌂</button><button id="right" aria-label="Look right">Look →</button><button id="sell" disabled>Sell (E)</button></div><div class="small"><span id="auto-label">Worker sale in <strong id="time">3.0 s</strong></span><div class="progress" aria-hidden="true"><span id="bar"></span></div></div></div>
+</section>
+<aside class="panel"><nav class="tabs" aria-label="Business upgrades"><button class="active" data-tab="workers" aria-pressed="true">Workers</button><button data-tab="buildings" aria-pressed="false">Buildings</button><button data-tab="shop" aria-pressed="false">Shop</button></nav><div id="workers" class="tab"></div><div id="buildings" class="tab" hidden></div><div id="shop" class="tab" hidden><div class="card"><h2>Sales ledger</h2><p><strong id="sold">0</strong> lifetime sales</p><p><strong id="best">0</strong> best manual sale streak</p><p>Your worker keeps selling every 3 seconds. Sell by hand twice within 2 seconds to chain a streak. A streak ends if you wait too long.</p></div></div><p class="small" id="status" role="status">Start your business to begin selling.</p></aside>
+</main><footer inert>← / → or A / D to look; 0 or ⌂ faces your shop. Drag left or right to turn. E or Sell to make a manual sale. Progress saves in this browser.</footer>
+<div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="intro-name">
+  <div class="intro-stage"><h2 id="intro-name">HIGH RISE</h2><svg class="intro-guy" aria-hidden="true" viewBox="0 0 96 80" shape-rendering="crispEdges">
+  <path fill="#181627" d="M54 3h26v5h8v25h-5v8h11v35H49V63H20v-8H6v-9h12v-8h19v5h11V32h-5V12h11z"/><path fill="#713f42" d="M54 7h26v5h5v11H64v-5H49v-4h5z"/><path fill="#e0a46e" d="M50 18h14v6h19v9h-5v9H57v-8h-9V24h2z"/><path fill="#81e0c2" d="M50 22h30v8H53v-3h-3z"/><path fill="#25232a" d="M55 24h7v4h-7zm12 0h7v4h-7z"/><path fill="#b63c53" d="M56 42h25v4h9v25H51V58h-8v-9h13z"/><path fill="#f08d71" d="M58 44h19v4h-4v8h-8v-8h-7z"/><path fill="#eca673" d="M41 50V44H24v4H12v5h12v4h17z"/><path fill="#ffe286" d="M6 40h20v8H6z"/><path fill="#573a4d" d="M81 56h9v15h-9z"/></svg>
+  <span class="burst" id="burst" hidden aria-hidden="true"></span><button class="intro-click" id="arm">Start intro with sound</button><button class="intro-mute" id="mute-intro">Start muted</button><button id="begin" hidden>PLAY</button><p class="intro-hint" id="intro-hint">Tap to start the animated title and music.</p></div>
+</div>
+<dialog id="win"><h2>YOU WON!</h2><p>Your business earned <strong>$1 quintillion</strong> in lifetime sales. Your skyline is yours to keep building.</p><button id="continue">Continue in sandbox</button></dialog>
 <script>
-'use strict';const $=id=>document.getElementById(id);let wi=0,bi=0,won=false;const crew=["Baby worker","Clerk","Sales lead","Regional crew","National crew","Global team"], structures=["Cardboard stand","Corner shop","Market hall","Office block","High-rise","Skyline HQ"], wp=[0,12,3000,1800000,1100000000,130000000000], bp=[0,24,9000,6000000,2800000000,250000000000], base=[4,32,800,100000,12000000,95000000], mult=[1,5,45,450,4500,12000];const fmt=n=>{let raw=n.toString();return '$'+(raw.length<=24?n.toLocaleString('en-US'):raw[0]+'.'+raw.slice(1,4)+'e+'+(raw.length-1))};let cash=0n,sales=0n,elapsed=0,running=false,paused=false,sound=false,last=performance.now(),ac;
-function tone(f,t){if(!sound)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f/2,ac.currentTime+t);g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch{}}
+'use strict';
+const $=id=>document.getElementById(id);
+const SAVE='high-rise-progress-v3', WIN=10n**18n, AUTO=3, COOLDOWN=.65, CHAIN=2;const lessMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const crew=['Baby worker','Clerk','Sales lead','Regional crew','National crew','Global team'], structures=['Cardboard stand','Corner shop','Market hall','Office block','High-rise','Skyline HQ'];
+const wp=[0,12,3000,1800000,1100000000,130000000000],bp=[0,24,9000,6000000,2800000000,250000000000],base=[4,32,800,100000,12000000,95000000],mult=[1,5,45,450,4500,12000];
 const value=(n,list,growth)=>n<list.length?BigInt(list[n]):BigInt(list.at(-1))*BigInt(growth)**BigInt(n-list.length+1);
-const workerValue=i=>value(i,base,6), buildingValue=i=>value(i,mult,4);
-const workerCost=i=>value(i,wp,10), buildingCost=i=>value(i,bp,9), workerName=i=>crew[i]??'Global team '+(i-4), buildingName=i=>structures[i]??'Skyline HQ '+(i-4);
-function rate(){return workerValue(wi)*buildingValue(bi);}
-
-function render(){ $('cash').textContent=fmt(cash);$('sold').textContent=sales.toLocaleString('en-US');
- document.querySelector('.counter').textContent=buildingName(bi); document.querySelector('.baby').textContent=['👶','🧑','🧑‍💼','👥','🏢','🌐'][Math.min(wi,5)];document.querySelector('.lollipop').hidden=wi>0;
- document.querySelector('.stall').style.transform='scaleY('+(1+.095*Math.min(bi,12))+')';document.querySelector('.stall').style.transformOrigin='center bottom';
- document.querySelector('.info').textContent=workerName(wi)+' • '+fmt(rate())+' per sale';
- for(const [id,n,names,costs,effects] of [['workers',wi,workerName,workerCost,workerValue],['buildings',bi,buildingName,buildingCost,buildingValue]]){
-   const el=$(id),next=n+1, existing=el.querySelector('button');
-   if(!existing?.dataset.live){el.innerHTML='<div class="card"><span class="badge">OWNED</span><h2></h2><p></p></div><div class="card"><h2></h2><p></p><button data-live="1"></button></div>';el.querySelector('button').onclick=()=>upgrade(id)}
-   const [h1,h2]=el.querySelectorAll('h2'),[p1,p2]=el.querySelectorAll('p'),btn=el.querySelector('button'); h1.textContent=names(n);p1.textContent=id==='workers'?fmt(effects(n))+' base per sale':effects(n).toLocaleString('en-US')+'× multiplier';h2.textContent=names(next);const pay=id==='workers'?effects(next)*buildingValue(bi):workerValue(wi)*effects(next);p2.textContent=fmt(pay)+' per sale after upgrade';btn.textContent='Buy • '+fmt(costs(next));btn.disabled=!running||cash<costs(next);
- }}
-function upgrade(id){const worker=id==='workers',n=(worker?wi:bi)+1,cost=(worker?workerCost:buildingCost)(n);if(!running||cash<cost)return;cash-=cost;if(worker)wi++;else bi++;tone(500,.12);$('status').textContent='Upgrade complete.';render()}
-function sale(){const amount=rate();cash+=amount;sales++;let f=document.createElement('div');f.className='float';f.textContent='+'+fmt(amount);document.querySelector('.world').append(f);setTimeout(()=>f.remove(),1300);tone(900,.15);if(!won&&cash>=5020000000000n){won=true;$('status').textContent='Milestone reached: $5.02 trillion! Sales and upgrades continue.';}render()}
-function frame(t){let dt=Math.min((t-last)/1000,.25);last=t;if(running&&!paused&&!document.hidden){elapsed+=dt;while(elapsed>=3){elapsed-=3;sale()}}$('time').textContent=(3-elapsed).toFixed(1)+' s';$('bar').style.width=(elapsed/3*100)+'%';requestAnimationFrame(frame)}
-$('begin').onclick=()=>{if(running)return;running=true;$('start').style.display='none';$('customer').classList.add('walk');$('status').textContent='Your free worker is selling. The first $4 arrives in 3 seconds.';last=performance.now();render()};$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';$('customer').style.animationPlayState=paused?'paused':'running';$('status').textContent=paused?'Paused. Sales and the timer are stopped.':'Business resumed.'};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='Sound: '+(sound?'on':'off');tone(700,.1)};$('reset').onclick=()=>{if(confirm('Restart with $0, the cardboard stand and your free worker?'))location.reload()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!==b.dataset.tab);tone(500,.08)});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()});document.addEventListener('visibilitychange',()=>{last=performance.now();$('customer').style.animationPlayState=document.hidden||paused?'paused':'running'});const numeric=n=>n<=BigInt(Number.MAX_SAFE_INTEGER)?Number(n):n.toString();window.gameState=()=>({cash:numeric(cash),sales:numeric(sales),running,paused,elapsed,wi,bi,won,rate:numeric(rate())});render();requestAnimationFrame(frame);
-</script></html>
+const workerValue=i=>value(i,base,6),buildingValue=i=>value(i,mult,4),workerCost=i=>value(i,wp,10),buildingCost=i=>value(i,bp,9);
+const workerName=i=>crew[i]??'Global team '+(i-4),buildingName=i=>structures[i]??'Skyline HQ '+(i-4);
+const rate=()=>workerValue(wi)*buildingValue(bi);
+const fmt=n=>{const s=n.toString();return '$'+(s.length<=24?n.toLocaleString('en-US'):s[0]+'.'+s.slice(1,4)+'e+'+(s.length-1))};
+const numeric=n=>n<=BigInt(Number.MAX_SAFE_INTEGER)?Number(n):n.toString();
+let wi=0,bi=0,cash=0n,sales=0n,earned=0n,best=0,streak=0,won=false;
+let yaw=0,runClock=0,manualAt=-Infinity,elapsed=0,paused=false,running=false,sound=true,introReady=false,visualDirty=true;
+let last=performance.now(),ac,master,scoreStep=0,nextNote=0,salePulse=0,registerPulse=0,sceneBeat=-1;
+try{const s=JSON.parse(localStorage.getItem(SAVE)||'null');if(s){
+  const integer=v=>typeof v==='string'&&/^\d+$/.test(v)?BigInt(v):0n;
+  const index=v=>Number.isSafeInteger(v)&&v>=0&&v<=100000?v:0;
+  cash=integer(s.cash);sales=integer(s.sales);earned=integer(s.earned);if(earned<cash)earned=cash;
+  wi=index(s.wi);bi=index(s.bi);best=index(s.best);won=s.won===true&&earned>=WIN;sound=s.sound!==false;
+}}catch{}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({cash:String(cash),sales:String(sales),earned:String(earned),wi,bi,best,won,sound}))}catch{}}
+function status(t){$('status').textContent=t}
+function ensureAudio(){if(!sound)return;try{
+  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.32;master.connect(ac.destination)}
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+}catch{}}
+function playNote(freq,duration,volume,type='sine',time=ac?.currentTime,finish=freq){
+  if(!sound||!ac||!master||time==null)return;
+  const o=ac.createOscillator(),gain=ac.createGain();o.type=type;
+  o.frequency.setValueAtTime(freq,time);if(finish!==freq)o.frequency.exponentialRampToValueAtTime(finish,time+duration);
+  gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(volume,time+.008);
+  gain.gain.exponentialRampToValueAtTime(.0001,time+duration);o.connect(gain).connect(master);o.start(time);o.stop(time+duration+.015);
+}
+function score(){
+  if(!sound||!ac||ac.state!=='running'||paused||document.hidden||$('win').open||(!introReady&&!running))return;
+  if(nextNote<ac.currentTime)nextNote=ac.currentTime+.015;
+  const riff=[55,55,65.41,55,77.78,55,73.42,65.41,55,55,98,55,87.31,77.78,65.41,49];
+  while(nextNote<ac.currentTime+.12){
+    const p=scoreStep%16,n=riff[p];playNote(n,.117,.16,'sawtooth',nextNote);
+    if(p%2===0)playNote(p%4===0?124:190,.095,p%4===0?.31:.16,'sine',nextNote,p%4===0?39:77);
+    if([1,3,5,7,9,11,13,15].includes(p))playNote(3400+(p%3)*400,.041,.037,'square',nextNote);
+    if([0,4,6,8,10,12,14].includes(p))playNote(n*(p%4===0?4:3),.12,.036,'triangle',nextNote);
+    scoreStep++;nextNote+=.131;
+  }
+}
+function audioLabel(){$('sound').textContent='Sound: '+(sound?'on':'off');}
+const chainLabel=$('streak');
+function streakView(pop=false){chainLabel.textContent='STREAK ×'+streak;chainLabel.classList.toggle('rest',!streak);if(pop){chainLabel.classList.remove('pop');void chainLabel.offsetWidth;chainLabel.classList.add('pop')}}
+const view=$('camera'),ctx=view.getContext('2d',{alpha:false}),W=view.width,H=view.height,mid=87,F=187,PI2=Math.PI*2;
+ctx.imageSmoothingEnabled=false;
+const themes=[
+ ['#101321','#261c2b','#111621','#1e2931','#253238','#513b35','#9c7264'],
+ ['#182839','#4e4351','#202d38','#3b4c58','#597881','#735139','#f8af5f'],
+ ['#294055','#847080','#324453','#5b717a','#a0ad92','#785044','#e9bf69'],
+ ['#1e4d6e','#948292','#394f62','#658392','#9eafa7','#4c7690','#baf7b7'],
+ ['#276483','#efa6a1','#426177','#7c9ea2','#b7c5b8','#3e7f92','#ffe485'],
+ ['#394879','#ffad95','#393752','#796a93','#b2a2bd','#4963a2','#99f5ec']
+];
+function r(x,y,w,h,c){if(w<=0||h<=0)return;ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+function ang(a){return Math.atan2(Math.sin(a),Math.cos(a))}
+function yawBy(rad){yaw=(yaw+rad+PI2)%PI2;visualDirty=true;const deg=Math.round(yaw*180/Math.PI)%360;$('heading').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8]+' · '+String(deg).padStart(3,'0')+'°'}
+function backdrop(p){
+  r(0,0,W,H,p[0]);r(0,54,W,mid-54,p[1]);
+  const phase=yaw/PI2;const d=Math.floor(phase*640);
+  for(let j=0;j<59;j++){
+    let sx=(j*89+19-d+1200)%580-125;if(sx>=W)continue;
+    let sy=8+(j*13)%52; r(sx,sy,j%8===0?2:1,1,bi>=3?'#ffd39c':'#51485e');
+  }
+  const l=bi>=2?Math.round(((480-d)%640+640)%640)-100:Number.NaN;
+  if(Number.isFinite(l)&&l<W+30&&l>-30){r(l+5,45,22,15,'#ffc888');r(l,50,32,6,'#ffd49c');r(l+7,60,20,3,'#ffb88d')}
+  for(let j=-4;j<38;j++){
+    const x=((j*23+760-d)%690+690)%690-105;if(x<-24||x>W)continue;
+    let ht=8+(j*41%23+23)%23+Math.min(bi,5)*2;if(bi>=3&&j%5===0)ht+=20+bi*2;
+    r(x,mid-ht,18+(j%3+3)%3,ht,p[2]);
+    if(bi>0){for(let y=mid-ht+6;y<mid-3;y+=6){if((j+y)%3!==0)r(x+3,y,2,2,p[6]);if(bi>2&&(j+y)%4!==0)r(x+10,y,2,2,p[6])}}
+  }
+  r(0,mid,W,H-mid,p[2]);r(0,mid,W,2,p[4]);
+  for(let y=mid+4;y<H;y+=Math.max(1,Math.round((y-mid)*.17)))r(0,y,W,1,p[3]);
+  ctx.save();ctx.strokeStyle=p[3];ctx.lineWidth=1;ctx.beginPath();
+  const off=((yaw*57)%31+31)%31;
+  for(let x=-85;x<430;x+=31){ctx.moveTo(160+(x+off-160)*.035,mid);ctx.lineTo(x+off,H)}
+  ctx.stroke();ctx.restore();
+}
+function sprite(x,foot,w,h,kind,p){
+  if(x+w<0||x>W)return;
+  ctx.save();ctx.translate(Math.round(x),Math.round(foot-h));ctx.scale(w/48,h/52);const b=(x,y,w,h,c)=>r(x,y,w,h,c);
+  if(kind==='shop'){
+    b(-7,49,63,3,'#080e1c');
+    if(bi===0){
+      b(7,33,35,18,'#33231f');b(5,31,37,4,'#b1814f');b(9,35,29,14,'#79543a');b(12,39,23,8,'#9b7149');b(22,35,6,15,'#a98356');b(2,28,43,4,'#bb965f');b(5,29,4,2,'#dfbd7a');
+      b(20,17,10,9,'#a37959');b(22,15,7,2,'#805743');b(21,18,2,2,'#efb68b');b(24,23,5,2,'#d9bcbd');b(17,26,15,3,'#69747b');
+      b(35,21,2,9,'#d8be9e');b(32,17,6,5,'#c46170');b(34,18,2,2,'#ffb7aa');
+      b(4,20,2,8,'#4b382c');b(2,17,11,5,'#624a3b');b(4,18,7,2,'#b89262');
+    }else{
+      const roof=bi===1?16:bi===2?10:bi===3?4:0;
+      b(5,roof+6,39,46-roof,p[5]);b(9,roof+8,31,34-roof,p[2]);b(12,43,27,8,p[1]);b(1,roof+3,47,6,p[3]);b(2,roof+2,45,3,p[6]);
+      for(let i=0;i<8;i++)b(3+i*5,roof+7,3,4,i%2?p[4]:p[6]);
+      b(5,roof+10,3,41-roof,p[4]);b(41,roof+10,3,41-roof,p[4]);b(12,31,26,5,p[6]);b(13,38,24,3,p[3]);
+      if(bi>=2)for(let y=roof+13;y<34;y+=5){b(12,y,5,2,p[6]);b(32,y,5,2,p[6])}
+      if(bi>=5){b(23,0,2,9,p[6]);b(18,5,11,2,p[4]);b(43,13,3,16,p[6])}
+      b(20,22,7,6,wi>=3?'#f4c99c':'#dab192');b(19,28,10,3,'#8fffc5');
+    }
+  }else if(kind==='buyer'){
+    const step=lessMotion.matches?0:Math.floor(runClock*9)%4,waiting=elapsed>1.36&&elapsed<2.22;
+    const swing=waiting?0:[0,3,0,-3][step];
+    const shade=['#b66a56','#5a9a9b','#9173b3','#d5925b'][Number(sales%4n)];
+    const skin=['#e8b88f','#bf8e67','#996950'][Number(sales%3n)];
+    b(9,49,31,3,'#080e1c');b(14,32,8,17+swing,'#293346');b(25,32,8,17-swing,'#3b4c64');
+    b(13,47+swing,9,3,'#8591a6');b(25,47-swing,9,3,'#8591a6');b(11,18,26,17,shade);
+    b(8,21+swing,6,15,'#3a3543');b(34,21-swing,6,15,'#3a3543');
+    b(17,6,15,13,skin);b(16,4,17,5,'#242638');b(15,7,4,7,'#242638');b(26,10,3,2,'#2f2533');
+    b(11,33+swing,5,4,skin);b(35,33-swing,5,4,skin);
+    if(waiting){b(34,31,10,8,'#ba9159');b(38,33,4,4,'#d6bb80');}
+  }else if(kind==='lamp'){
+    b(22,11,3,40,p[4]);b(12,10,24,3,p[4]);b(14,13,4,4,p[6]);b(30,13,4,4,p[6]);b(18,49,11,3,p[4]);
+  }else{
+    b(6,25,36,26,p[3]);b(4,22,41,6,p[4]);for(let i=0;i<3;i++)b(11+i*11,30,6,3,p[6]);b(15,45,20,6,p[2]);
+  }
+  ctx.restore();
+}
+function draw(){
+  const p=themes[Math.min(5,bi)];backdrop(p);
+  const ob=[{a:-1.02,z:9,w:1.25,h:1.7,k:'lamp'},{a:1.02,z:9,w:1.25,h:1.7,k:'lamp'},{a:2.08,z:8,w:1.88,h:1.02,k:'crates'},{a:-2.25,z:7,w:1.42,h:1.1,k:'crates'},{a:Math.PI,z:12,w:1.4,h:2.2,k:'lamp'},{a:0,z:5.5,w:3.4+Math.min(bi,5)*.12,h:2.42+Math.min(bi,5)*.18,k:'shop'}];
+  if(running){
+    // A customer walks in, waits at the counter, and leaves as the worker completes the sale.
+    const t=lessMotion.matches?1.6:elapsed;
+    const arriving=1-Math.min(1,t/1.38),leaving=Math.max(0,(t-2.19)/.81);
+    ob.push({a:-.44-.58*arriving+.98*leaving,z:5.65+3.2*arriving+3.6*leaving,w:.91,h:1.83,k:'buyer'});
+  }
+  ob.map(o=>({o,rel:ang(o.a-yaw)})).filter(k=>Math.abs(k.rel)<1.15).sort((a,b)=>b.o.z-a.o.z).forEach(({o,rel})=>{
+    const z=o.z*Math.cos(rel),x=W/2+Math.tan(rel)*F,w=o.w*F/z,h=o.h*F/z,foot=mid+1.4*F/z;
+    sprite(x-w/2,foot,w,h,o.k,p);
+  });
+  // Kiosk controls stay at the bottom edge of the first-person view, not in the scene.
+  if(running){
+    const led=registerPulse>0?'#a4ffd2':p[4],dip=lessMotion.matches?0:Math.round(registerPulse*4);
+    r(129,H-12+dip,62,12,'#111a25');r(136,H-15+dip,48,12,'#273648');r(142,H-17+dip,36,7,'#425468');r(146,H-15+dip,27,3,led);
+    r(141,H-7+dip,13,2,'#55687b');r(161,H-7+dip,15,2,'#55687b');
+    r(119,H-8+dip,15,8,'#785041');r(186,H-8+dip,15,8,'#785041');
+  }
+  if(salePulse>0){const a=Math.min(.30,salePulse*.5);ctx.fillStyle='rgba(183,255,181,'+a+')';ctx.fillRect(0,0,W,2);ctx.fillRect(0,H-2,W,2)}
+  visualDirty=false;
+}
+function render(){
+  $('cash').textContent=fmt(cash);$('pay-tag').textContent=fmt(rate())+' / sale';$('sold').textContent=sales.toLocaleString('en-US');$('best').textContent=best;$('location').textContent=buildingName(bi).toUpperCase().slice(0,36);
+  $('goal-title').textContent=won?'SANDBOX • Goal cleared':'Win goal: $1 quintillion lifetime';
+  $('lifetime').textContent=fmt(earned)+' earned';const progress=earned>=WIN?100:Number(earned*1000n/WIN)/10;const goal=$('goal');goal.setAttribute('aria-valuenow',progress);goal.firstElementChild.style.width=progress+'%';
+  for(const [id,n,names,costs,effects] of [['workers',wi,workerName,workerCost,workerValue],['buildings',bi,buildingName,buildingCost,buildingValue]]){
+    const el=$(id),next=n+1;
+    if(!el.querySelector('button')){
+      el.innerHTML='<div class="card"><span class="badge">OWNED</span><h2></h2><p></p></div><div class="card"><h2></h2><p></p><button></button></div>';
+      el.querySelector('button').onclick=()=>upgrade(id)
+    }
+    const [h1,h2]=el.querySelectorAll('h2'),[p1,p2]=el.querySelectorAll('p'),btn=el.querySelector('button');
+    h1.textContent=names(n);p1.textContent=id==='workers'?fmt(effects(n))+' base per sale':effects(n).toLocaleString('en-US')+'× multiplier';h2.textContent=names(next);
+    const pay=id==='workers'?effects(next)*buildingValue(bi):workerValue(wi)*effects(next);p2.textContent=fmt(pay)+' per sale after upgrade';btn.textContent='Buy • '+fmt(costs(next));btn.disabled=!running||paused||$('win').open||cash<costs(next);
+  }
+}
+function upgrade(id){
+  const worker=id==='workers',n=(worker?wi:bi)+1,cost=(worker?workerCost:buildingCost)(n);
+  if(!running||paused||$('win').open||cash<cost)return;
+  cash-=cost;if(worker)wi++;else bi++;playNote(500,.14,.17,'triangle');status((worker?workerName(wi):buildingName(bi))+' is ready. New payout: '+fmt(rate())+' per sale.');visualDirty=true;save();render();
+}
+function sale(manual=false){
+  if(!running||paused||$('win').open)return;
+  if(manual){
+    if(runClock-manualAt<COOLDOWN)return;
+    streak=runClock-manualAt<=CHAIN?streak+1:1;manualAt=runClock;best=Math.max(best,streak);streakView(true);
+    const f=690+Math.min(10,streak)*67;playNote(f,.18,.25,'triangle');playNote(f*1.5,.24,.055,'sine');salePulse=.2;visualDirty=true;
+  }
+  const amount=rate();cash+=amount;earned+=amount;sales++;registerPulse=.32;visualDirty=true;
+  const flavor=manual?'manual':'worker',old=$('viewport').querySelector('.float.'+flavor);if(old)old.remove();
+  const f=document.createElement('span');f.className='float '+flavor;f.setAttribute('aria-hidden','true');f.textContent='+'+fmt(amount);$('viewport').append(f);setTimeout(()=>f.remove(),850);
+  if(!won&&earned>=WIN){won=true;$('win').showModal();status('Victory! You can keep building in sandbox mode.')}
+  save();render();
+}
+function frame(t){
+  const dt=Math.min(Math.max(0,(t-last)/1000),.25);last=t;
+  if(running&&!paused&&!document.hidden&&!$('win').open){
+    runClock+=dt;elapsed+=dt;if(elapsed>=AUTO){elapsed-=AUTO;sale();}
+    if(streak&&runClock-manualAt>CHAIN){streak=0;streakView();}
+    const beat=Math.floor(runClock*28);if(beat!==sceneBeat){sceneBeat=beat;if(!lessMotion.matches)visualDirty=true;}
+  }
+  const streakLeft=streak?Math.max(0,(CHAIN-(runClock-manualAt))/CHAIN):0;
+  chainLabel.style.setProperty('--streak-left',Math.round(100*streakLeft)+'%');
+  chainLabel.classList.toggle('urgent',streakLeft>0&&streakLeft<.28);
+  if(registerPulse>0){registerPulse=Math.max(0,registerPulse-dt);visualDirty=true;}
+  if(salePulse>0){salePulse=Math.max(0,salePulse-dt);visualDirty=true}
+  if(visualDirty)draw();
+  const wait=(AUTO-elapsed).toFixed(1)+' s';if($('time').textContent!==wait)$('time').textContent=wait;
+  $('bar').style.width=elapsed/AUTO*100+'%';
+  $('sell').disabled=!running||paused||$('win').open||runClock-manualAt<COOLDOWN;
+  score();requestAnimationFrame(frame);
+}
+function armIntro(withSound){
+  sound=withSound;ensureAudio();audioLabel();save();$('arm').hidden=$('mute-intro').hidden=true;$('start').classList.add('in-motion');$('intro-hint').textContent='A tiny shop. A ridiculous skyline.';
+  setTimeout(()=>{
+    introReady=true;$('start').classList.add('stuck');$('burst').hidden=false;$('begin').hidden=false;$('begin').focus();
+    if(ac){playNote(128,.23,.34,'sine',ac.currentTime,47);playNote(290,.12,.16,'triangle')}
+  },lessMotion.matches?30:510);
+}
+$('arm').onclick=()=>armIntro(true);$('mute-intro').onclick=()=>armIntro(false);
+$('begin').onclick=()=>{
+  if(!introReady||running)return;ensureAudio();running=true;$('start').hidden=true;document.querySelectorAll('header,main,footer').forEach(el=>el.inert=false);$('pause').disabled=false;
+  status(won?'Sandbox mode. Keep building and selling.':sales>0n?'Business resumed. Press E to sell.':'Your worker is selling. Press E to sell an item by hand.');
+  last=performance.now();visualDirty=true;render();$('sell').focus({preventScroll:true});
+};
+$('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'Resume':'Pause';status(paused?'Paused. Sales and the timer are stopped.':'Business resumed.');if(!paused)ensureAudio();render()};
+$('sound').onclick=()=>{sound=!sound;if(sound){ensureAudio();if(master)master.gain.setTargetAtTime(.32,ac.currentTime,.01)}else if(master)master.gain.setTargetAtTime(0,ac.currentTime,.01);audioLabel();save();};
+$('reset').onclick=()=>{if(!confirm('Restart at $0 with the cardboard stand? This clears your local progress.'))return;try{localStorage.removeItem(SAVE)}catch{}location.reload()};
+$('continue').onclick=()=>$('win').close();
+$('win').addEventListener('close',()=>{last=performance.now();status('Sandbox mode. Sales and upgrades continue without a cap.');render()});
+function faceShop(){if(running&&!paused){yaw=0;yawBy(0)}}
+$('face-shop').onclick=faceShop;
+$('left').onclick=()=>{if(running&&!paused)yawBy(-Math.PI/12)};
+$('right').onclick=()=>{if(running&&!paused)yawBy(Math.PI/12)};
+$('sell').onclick=()=>{ensureAudio();sale(true)};
+let dragX=null,dragId=null;
+view.addEventListener('pointerdown',e=>{if(!running||paused)return;dragX=e.clientX;dragId=e.pointerId;view.setPointerCapture(e.pointerId)});
+view.addEventListener('pointermove',e=>{if(dragX==null||e.pointerId!==dragId||paused)return;const dx=e.clientX-dragX;dragX=e.clientX;if(dx)yawBy(dx*.008)});
+for(const k of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(k,e=>{if(e.pointerId===dragId){dragX=null;dragId=null}});
+document.addEventListener('keydown',e=>{
+  if(!running||paused||$('win').open||e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('input,textarea,[contenteditable]'))return;
+  const k=e.key.toLowerCase();if(k==='e'){e.preventDefault();if(!e.repeat){ensureAudio();sale(true)}}
+  else if(['a','arrowleft','d','arrowright'].includes(k)){e.preventDefault();yawBy((k==='a'||k==='arrowleft')?-.126:.126)}
+  else if(k==='0'){e.preventDefault();faceShop();}
+  else if(k==='enter'&&e.repeat)e.preventDefault();
+});
+document.addEventListener('visibilitychange',()=>{last=performance.now();dragX=null;dragId=null;});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!==b.dataset.tab);});
+window.gameState=()=>({cash:numeric(cash),sales:numeric(sales),earned:numeric(earned),running,paused,elapsed,wi,bi,won,rate:numeric(rate()),yaw,pitch:0,streak,best,sound,introReady,musicStep:scoreStep,win:String(WIN)});
+audioLabel();streakView();yawBy(0);render();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

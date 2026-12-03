@@ -1,29 +1,29 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grocery Store Tycoon</title><style>
-*{box-sizing:border-box}body{margin:0;background:#e9ebe4;color:#263c35;font:16px system-ui}button{font:700 15px system-ui;padding:12px 18px;border:0;border-radius:8px;background:#275c46;color:white;cursor:pointer}button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:4px solid #edb544;outline-offset:2px}header{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:#fffdf5;border-bottom:3px solid #285c45;gap:15px}h1{margin:0;font:900 25px system-ui;letter-spacing:-1px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#69826e}.stats{display:flex;gap:28px}.stats strong{font-size:23px;display:block}.stage{position:relative;max-width:1200px;margin:20px auto;border:8px solid #fffdf5;box-shadow:0 8px 25px #18251b22;border-radius:18px;overflow:hidden}canvas{width:100%;display:block;aspect-ratio:1100/630;background:#d0d8c5;touch-action:none}.bottom{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:13px 18px;background:#fffdf5}.hud{position:absolute;top:15px;left:15px;background:#ffffffee;border:1px solid #bdd0bd;padding:12px 16px;border-radius:12px;max-width:340px;font-size:14px;line-height:1.5}.tools{display:flex;gap:8px}.alert{max-width:1200px;margin:18px auto 0;padding:12px 18px;background:#fff2d3;border-left:5px solid #d49a35;border-radius:8px;font-size:14px;line-height:1.5}.overlay{position:fixed;inset:0;background:#0a201ccc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}.modal{background:#f6f5e9;width:min(850px,95vw);max-height:90vh;overflow:auto;border-radius:20px;box-shadow:0 25px 60px #0008;padding:28px}.modal h2{font:700 28px Georgia;margin:0 0 15px}.menu{display:grid;grid-template-columns:180px 1fr;gap:20px}.nav{display:flex;flex-direction:column;gap:8px}.nav button{background:#dbe3d3;color:#375a45;text-align:left}.nav button.active{background:#2b6146;color:white}.card{padding:20px;border-radius:12px;border:1px solid #c9d2bf;background:#fffdf6;margin-bottom:12px}.card h3{margin:0 0 8px}.muted{color:#6a7d6b;line-height:1.6;font-size:14px}.close{float:right;background:#dfdfd2;color:#354436}.intro{background:linear-gradient(#12392ee0,#12392ee0);text-align:center;color:#fffef4}.intro .modal{background:#f5f2dd;color:#284e3c;max-width:560px}.intro h2{font-size:42px}.keys{font-family:monospace;background:#e6eddf;padding:4px 8px;border-radius:5px}textarea{width:100%;min-height:85px;font:13px monospace;padding:10px;border:1px solid #adbca7;border-radius:8px}#interact{background:#be7331}#open{background:#815032}.touch{position:absolute;bottom:80px;left:15px;display:grid;grid-template-columns:40px 40px 40px;gap:3px;opacity:.8}.touch button{padding:8px;background:#fff;color:#284e3c}.touch .up{grid-column:2}.touch .left{grid-column:1}.touch .down{grid-column:2}.touch .right{grid-column:3}.hidden{display:none!important}@media(max-width:700px){header{display:block}.stats{margin-top:10px;gap:20px}.stage{margin:10px;border-width:4px}.alert{margin:10px}.hud{max-width:230px;font-size:12px}.bottom{flex-wrap:wrap}.tools{flex-wrap:wrap}.menu{grid-template-columns:1fr}.nav{flex-direction:row;flex-wrap:wrap}.modal{padding:20px}canvas{aspect-ratio:1100/750}.touch{bottom:120px}}
+*{box-sizing:border-box}body{margin:0;background:#e9ebe4;color:#263c35;font:16px system-ui}button{font:700 15px system-ui;padding:12px 18px;border:0;border-radius:8px;background:#275c46;color:white;cursor:pointer}button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible{outline:4px solid #edb544;outline-offset:2px}header{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:#fffdf5;border-bottom:3px solid #285c45;gap:15px}h1{margin:0;font:900 25px system-ui;letter-spacing:-1px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#69826e}.stats{display:flex;gap:28px}.stats strong{font-size:23px;display:block}.stage{position:relative;max-width:1200px;margin:20px auto;border:8px solid #fffdf5;box-shadow:0 8px 25px #18251b22;border-radius:18px;overflow:hidden}canvas{width:100%;display:block;aspect-ratio:1100/740;background:#d0d8c5;touch-action:none}.bottom{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:13px 18px;background:#fffdf5}.hud{position:absolute;top:15px;left:15px;background:#ffffffee;border:1px solid #bdd0bd;padding:12px 16px;border-radius:12px;max-width:340px;font-size:14px;line-height:1.5}.tools{display:flex;gap:8px}.alert{max-width:1200px;margin:18px auto 0;padding:12px 18px;background:#fff2d3;border-left:5px solid #d49a35;border-radius:8px;font-size:14px;line-height:1.5}.overlay{position:fixed;inset:0;background:#0a201ccc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}.modal{background:#f6f5e9;width:min(850px,95vw);max-height:90vh;overflow:auto;border-radius:20px;box-shadow:0 25px 60px #0008;padding:28px}.modal h2{font:700 28px Georgia;margin:0 0 15px}.menu{display:grid;grid-template-columns:180px 1fr;gap:20px}.nav{display:flex;flex-direction:column;gap:8px}.nav button{background:#dbe3d3;color:#375a45;text-align:left}.nav button.active{background:#2b6146;color:white}.card{padding:20px;border-radius:12px;border:1px solid #c9d2bf;background:#fffdf6;margin-bottom:12px}.card h3{margin:0 0 8px}.muted{color:#6a7d6b;line-height:1.6;font-size:14px}.close{float:right;background:#dfdfd2;color:#354436}.intro{background:linear-gradient(#12392ee0,#12392ee0);text-align:center;color:#fffef4}.intro .modal{background:#f5f2dd;color:#284e3c;max-width:560px}.intro h2{font-size:42px}.keys{font-family:monospace;background:#e6eddf;padding:4px 8px;border-radius:5px}textarea{width:100%;min-height:85px;font:13px monospace;padding:10px;border:1px solid #adbca7;border-radius:8px}#interact{background:#be7331}#open{background:#815032}.stock-legend{display:block;font-size:.78rem;color:#45664e;margin-top:.18rem}.queue-light{display:inline-block}.savehelp{margin:.45rem 0}.touch button{touch-action:none}.touch button[data-key]{min-height:36px}.touch{position:absolute;bottom:80px;left:15px;display:grid;grid-template-columns:40px 40px 40px;gap:3px;opacity:.8}.touch button{padding:8px;background:#fff;color:#284e3c}.touch .up{grid-column:2}.touch .left{grid-column:1}.touch .down{grid-column:2}.touch .right{grid-column:3}.hidden{display:none!important}@media(max-width:700px){header{display:block}.stats{margin-top:10px;gap:20px}.stage{margin:10px;border-width:4px}.alert{margin:10px}.hud{max-width:230px;font-size:12px}.bottom{flex-wrap:wrap}.tools{flex-wrap:wrap}.menu{grid-template-columns:1fr}.nav{flex-direction:row;flex-wrap:wrap}.modal{padding:20px}canvas{aspect-ratio:1100/740}.touch{bottom:120px}}
 </style><header><div><div class="eyebrow">Your shop. Your next chapter.</div><h1>GROCERY STORE TYCOON</h1></div><div class="stats"><div><span class="eyebrow">Cash</span><strong>$100</strong></div><div><span class="eyebrow">Workers</span><strong>0</strong></div><div><span class="eyebrow">Shelves</span><strong>1</strong></div><div><span class="eyebrow">Store</span><strong id="storestate">Closed</strong></div></div></header>
 <div class="alert" id="ledger"></div>
-<main class="stage"><canvas id="world" width="1100" height="630" aria-label="Top-down grocery store. Move with WASD or arrow keys. Press E near the computer, shelves, delivery box, or a checkout lane." tabindex="0"></canvas><div class="hud" id="tip">Walk to your computer. Press E or click Interact when you are nearby.</div><div class="touch"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><button class="down" data-key="ArrowDown">↓</button><button class="right" data-key="ArrowRight">→</button></div><div class="bottom"><span id="where">WASD / arrows: move • E: interact</span><div class="tools"><button id="interact">Interact</button><button id="open">Open store</button><button id="invite">Invite passerby</button><button id="security" hidden>🚨 Call for help</button><button id="help">?</button><button id="save">Save code</button></div></div></main>
+<main class="stage"><canvas id="world" width="1100" height="740" aria-label="Top-down grocery store. Move with WASD or arrow keys. Press E near the computer, shelves, delivery box, or a checkout lane." tabindex="0"></canvas><div class="hud" id="tip">Walk to your computer. Press E or click Interact when you are nearby.</div><div class="touch"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><button class="down" data-key="ArrowDown">↓</button><button class="right" data-key="ArrowRight">→</button></div><div class="bottom"><span id="where">WASD / arrows: move • E: interact</span><div class="tools"><button id="interact">Interact</button><button id="open">Open store</button><button id="invite" title="Walk to the entrance to invite a passerby">Invite passerby</button><button id="security" hidden>🚨 Call for help</button><button id="help">?</button><button id="save">Save code</button></div></div></main>
 <div id="intro" class="overlay intro"><div class="modal"><div style="font-size:64px">🏪</div><h2>Your store starts here.</h2><p class="muted">You own a shop, one empty shelf and $100. Explore the space and use your store computer.</p><button id="start">Go to your store</button></div></div>
 <div id="computer" class="overlay hidden"><section class="modal"><button class="close" data-close>Close ×</button><div class="eyebrow">Store computer</div><h2>Make room for what comes next.</h2><div class="menu"><nav class="nav"><button class="active" data-panel="stock">Order stock</button><button data-panel="staff">Workers</button><button data-panel="space">Store space</button><button data-panel="ads">Advertising</button><button data-panel="finance">Finances</button></nav><div id="catalog"></div></div></section></div>
 <div id="helpbox" class="overlay hidden"><section class="modal"><button class="close" data-close>Close ×</button><h2>Your first steps</h2><ol class="muted"><li>Move with WASD or the arrow keys.</li><li>Walk close to the computer at the back left. Press E or Interact.</li><li>Order food, collect the delivery, and stock the shelf at the shelf.</li><li>Open the store for customers after stocking.</li></ol><p class="muted">At first you ring up customers yourself. Use Store space on the computer to add checkout lanes. Customers choose the shortest line, and each cashier covers one lane. Hire multiple stockers or renovators to move deliveries faster or lower expansion costs. Ads make customers arrive faster.</p></section></div>
-<div id="savebox" class="overlay hidden"><section class="modal"><button class="close" data-close>Close ×</button><h2>Your save code</h2><p class="muted">Keep this code to restore your store and inventory.</p><textarea id="code" aria-label="Save code"></textarea><div style="display:flex;gap:10px;margin-top:14px"><button id="copy">Copy code</button><button id="load">Load code</button></div><p id="savestatus" role="status"></p></section></div>
+<div id="savebox" class="overlay hidden"><section class="modal"><button class="close" data-close>Close ×</button><h2>Your save code</h2><p class="muted">Keep this code to restore your store and inventory.</p><label for="code" class="muted savehelp">To continue on another browser, paste the whole code here and click Load code.</label><textarea id="code" aria-label="Save code" spellcheck="false" autocapitalize="off"></textarea><div style="display:flex;gap:10px;margin-top:14px"><button id="copy">Copy code</button><button id="load">Load code</button></div><p id="savestatus" role="status"></p></section></div>
 <script>
 
 'use strict';
 const $=id=>document.getElementById(id),c=$('world'),ctx=c.getContext('2d');
-const goods=[['Food',24,10,6],['Games',54,24,6],['Furniture',90,43,6]], roles=['Cashier','Stocker','Renovator'], costs=[85,110,150], tillPrice=[0,135,225,335];
+const goods=[['Food',24,10,6],['Games',54,24,6],['Furniture',90,43,6],['Bakery boxes',30,14,6],['Produce crates',36,17,6],['Cold drinks',48,22,6],['Houseplants',73,34,6],['School supplies',63,29,6],['Pet supplies',84,39,6]], roles=['Cashier','Stocker','Renovator'], costs=[85,110,150], tillPrice=[0,135,225,335,475,630], emptyGoods=()=>goods.map(()=>0), maxRegisters=tillPrice.length;
 const office={x:170,y:135,w:95,h:65,kind:'computer',label:'computer'}, delivery={x:310,y:395,w:90,h:60,kind:'delivery',label:'delivery box'};
 const shelves=[
  {x:485,y:230,w:170,h:65},{x:465,y:340,w:94,h:36},{x:399,y:230,w:68,h:65},{x:570,y:340,w:85,h:36},{x:298,y:230,w:84,h:65}
 ].map((o,i)=>({...o,kind:'shelf',label:'shelf '+(i+1)}));
-const tills=[802,690,900,590].map((x,i)=>({x,y:391,w:70,h:41,kind:'register',index:i,label:'register '+(i+1)})); // First register deliberately retains its original coordinates.
-const fresh=()=>({cash:100,stock:[0,0,0],boxes:[0,0,0],carry:[0,0,0],workers:[0,0,0],shelves:1,space:1,ads:0,loan:0,sold:0,registers:1,rebirths:0});
+const tills=[802,690,900,590,487,176].map((x,i)=>({x,y:391,w:70,h:41,kind:'register',index:i,label:'register '+(i+1)})); // First register deliberately retains its original coordinates.
+const fresh=()=>({cash:100,stock:emptyGoods(),boxes:emptyGoods(),carry:emptyGoods(),workers:[0,0,0],shelves:1,space:1,ads:0,loan:0,sold:0,registers:1,rebirths:0});
 let d=fresh(),p={x:555,y:485},opened=false,started=false,keys={},near=null,last=performance.now(),activePanel='stock';
-let lanes=[[]],workers=[],departing=[],clock=0,invite=0,weatherClock=0,weather=0,theft=0,hudClock=0,menuDirty=false,cid=0,lastLane=-1;
+let lanes=[[]],workers=[],departing=[],clock=0,invite=0,weatherClock=0,weather=0,theft=0,hudClock=0,menuDirty=false,cid=0,lastLane=-1,lastSale=null,walkers=Array.from({length:13},(_,i)=>({x:(i*103+41)%1100,y:i%3===0?551:i%3===1?637:658,id:i+1000,color:['#627cbd','#a65367','#b67b39','#467b5e'][i%4],moving:true,v:(i%2?1:-1)*(29+(i%5)*7)}));
 const total=a=>a.reduce((x,y)=>x+y,0), carts=()=>workers.filter(w=>w.role===1).reduce((n,w)=>n+total(w.cart),0), onOrder=()=>total(d.stock)+total(d.boxes)+total(d.carry)+carts(), queued=()=>lanes.reduce((n,q)=>n+q.length,0), msg=t=>$('tip').textContent=t;
 const storeObjects=()=>[office,delivery,...shelves.slice(0,d.shelves),...tills.slice(0,d.registers)];
 function collide(x,y){
- if(x<118||x>982||y<117||y>519)return true;
+ if(x<26||x>1075||y<117||y>557)return true;if(y>=512&&y<542&&(x<492||x>608))return true;if(y>=542)return false;if(x<118||x>982)return true;
  return storeObjects().some(o=>x>o.x-12&&x<o.x+o.w+12&&y>o.y-12&&y<o.y+o.h+12);
 }
 function around(){
@@ -51,17 +51,17 @@ function person(a,t,isPlayer=false){
  if(isPlayer)label('YOU',x,y+28,'bold 10px system-ui','#285f43');
 }
 function draw(t){
- ctx.clearRect(0,0,1100,630);ctx.fillStyle='#a6b696';ctx.fillRect(0,0,1100,630);
+ ctx.clearRect(0,0,1100,740);ctx.fillStyle='#a6b696';ctx.fillRect(0,0,1100,740);
  round(85,55,930,500,9,'#526b55');round(97,67,906,476,6,'#dce1d0');
  ctx.strokeStyle='#c5cdbb';ctx.lineWidth=1;
  for(let x=105;x<1000;x+=44){ctx.beginPath();ctx.moveTo(x,70);ctx.lineTo(x,540);ctx.stroke()}
  for(let y=70;y<540;y+=44){ctx.beginPath();ctx.moveTo(100,y);ctx.lineTo(1000,y);ctx.stroke()}
  round(110,72,880,30,3,'#f8f5df');label('GROCERY STORE',550,94,'bold 17px system-ui');
  round(170,135,95,65,6,'#b99163');round(181,140,70,39,3,'#273b37');round(186,145,60,28,2,'#83ada4');label('STORE OS',216,163,'10px monospace');round(194,182,45,8,2,'#383f39');
- const fillColors=['#d5a24e','#729a84','#a27c6f'];
+ const fillColors=['#d5a24e','#729a84','#a27c6f','#d17d50','#629357','#659bb1','#a38ad4','#edd066','#c5846f'],productColors=d.stock.flatMap((n,i)=>Array(n).fill(fillColors[i]));
  shelves.slice(0,d.shelves).forEach((o,i)=>{
   round(o.x,o.y,o.w,o.h,5,'#b6c4b0');round(o.x+5,o.y+7,o.w-10,7,2,'#536c54');round(o.x+5,o.y+(o.h>40?34:20),o.w-10,6,2,'#536c54');
-  for(let j=0;j<Math.min(8,Math.max(0,total(d.stock)-i*6));j++){const size=(o.w-14)/8;round(o.x+8+j*size,o.y+10,Math.max(3,size-3),Math.min(o.h-15,17+j%3),2,fillColors[j%3])}
+  for(let j=0;j<Math.min(8,Math.max(0,total(d.stock)-i*6));j++){const size=(o.w-14)/8;round(o.x+8+j*size,o.y+10,Math.max(3,size-3),Math.min(o.h-15,17+j%3),2,productColors[i*6+j])}
   label(i===0?total(d.stock)+' / '+d.shelves*12+' stocked':'Shelf '+(i+1),o.x+o.w/2,o.y+o.h-3,'11px system-ui');
  });
  round(310,395,90,60,8,total(d.boxes)?'#d19a52':'#c2c8b6');
@@ -71,18 +71,19 @@ function draw(t){
   ctx.strokeRect(x-18,440,36,74);ctx.setLineDash([]);
   round(o.x,o.y,o.w,o.h,7,'#b19a75');round(o.x+8,o.y+7,29,19,3,'#45654e');round(o.x+12,o.y+11,21,8,2,'#99d2b0');round(o.x+43,o.y+26,20,6,2,'#7a5840');
   label('LANE '+(i+1),x,o.y+30,'bold 9px system-ui');
-  label(lanes[i].length+' in lane',x,529,'11px system-ui');
+  label(lanes[i].length+' in lane',x,505,'11px system-ui');round(o.x+47,o.y+7,14,4,2,cashier(i)?'#a2edba':'#e7ad61');label(cashier(i)?'STAFFED':'E TO RING UP',x,538,'bold 8px system-ui',cashier(i)?'#295c44':'#795327');
  }
  ctx.fillStyle='#9bbab2';ctx.fillRect(480,533,140,22);ctx.strokeStyle='#d9f3e8';ctx.lineWidth=4;ctx.strokeRect(482,532,136,24);
- ctx.fillStyle='#5b6557';ctx.fillRect(0,570,1100,60);ctx.strokeStyle='#efdf9c';ctx.setLineDash([28,20]);ctx.beginPath();ctx.moveTo(0,604);ctx.lineTo(1100,604);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#a99e89';ctx.fillRect(0,543,1100,197);ctx.fillStyle='#d9d5bc';ctx.fillRect(0,544,1100,25);ctx.fillStyle='#515b58';ctx.fillRect(0,570,1100,60);ctx.fillStyle='#d9d5bc';ctx.fillRect(0,630,1100,45);for(let x=0;x<1100;x+=33){ctx.fillStyle='#b7b4a0';ctx.fillRect(x,548,1,19);ctx.fillRect(x,630,1,45)}ctx.strokeStyle='#efdf9c';ctx.setLineDash([28,20]);ctx.beginPath();ctx.moveTo(0,604);ctx.lineTo(1100,604);ctx.stroke();ctx.setLineDash([]);
+ const facades=[['CORNER BAKERY','#c78957','#e3a658'],['PAGES BOOKSHOP','#5e7087','#b3c7c9'],['FLOWER MARKET','#607b58','#d6a6ac'],['BIKE REPAIR','#776389','#d7c76b'],['MAPLE COFFEE','#ad6550','#cf9f79']];for(let i=0;i<facades.length;i++){const [name,wall,awning]=facades[i],x=20+i*220;round(x+5,673,199,68,5,'#706857');round(x,663,195,74,4,wall);round(x+9,670,177,17,2,'#f5efdb');label(name,x+97,682,'bold 11px system-ui');for(let j=0;j<6;j++)round(x+9+j*29,691,28,9,3,j%2?awning:'#f2e8db');round(x+12,703,104,27,3,'#dbe1d4');round(x+121,701,47,36,3,'#293b39');for(let j=0;j<5;j++)round(x+18+19*j,714,9,9,1,awning);round(x+182,715,12,8,1,'#486742')}
  const carx=(t/9)%1300-100;round(carx,585,70,29,7,'#d18a55');round(carx+20,588,30,22,5,'#adc1bc');
  if(near){ctx.strokeStyle='#d28d29';ctx.lineWidth=3;ctx.strokeRect(near.x-5,near.y-5,near.w+10,near.h+10)}
- const figures=[...workers,...lanes.flat(),...departing,{...p,id:0,color:'#2e7155',player:true}].sort((a,b)=>a.y-b.y);
+ const figures=[...workers,...lanes.flat(),...departing,...walkers,{...p,id:0,color:'#2e7155',player:true}].sort((a,b)=>a.y-b.y);
  for(const a of figures){person(a,t,!!a.player);if(a.working)label(roles[a.role],a.x,a.y-24,'bold 9px system-ui','#375043')}
 }
 function cashier(i){return workers.find(w=>w.role===0&&w.index===i)}
 function hireWorker(role,index){
- const data={role,index,id:7+role*5+index,x:288,y:170+index*30,color:['#407e61','#466b99','#ae7440'][role],working:true,step:0,cart:[0,0,0],phase:'idle',t:0};
+ const data={role,index,id:7+role*5+index,x:288,y:170+index*30,color:['#407e61','#466b99','#ae7440'][role],working:true,step:0,cart:emptyGoods(),phase:'idle',t:0};
  if(role===0&&index<d.registers){data.x=tills[index].x+35;data.y=363}
  workers.push(data);
 }
@@ -94,7 +95,7 @@ function addCustomer(fast=false){
  if(!opened||!total(d.stock))return false;
  let i=lanes.map((lane,j)=>[j,lane.length]).filter(([,len])=>len<3).sort(([a,x],[b,y])=>x-y||((a-lastLane-1+lanes.length)%lanes.length)-((b-lastLane-1+lanes.length)%lanes.length))[0]?.[0];
  if(i===undefined)return false;lastLane=i;
- const x=tills[i].x+35,id=cid++;lanes[i].push({x:fast?550:cid%2?441:662,y:548,id,color:colors[id%colors.length],step:0,phase:'enter',targetX:x});
+ const x=tills[i].x+35,id=cid++,available=d.stock.flatMap((n,k)=>n>0?[k]:[]),wanted=available[id%available.length],walker=fast?walkers.filter(w=>w.y<570).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]:null;lanes[i].push({x:walker?.x??(cid%2?441:662),y:548,id,color:walker?.color??colors[id%colors.length],step:0,phase:'enter',targetX:x,wanted});if(walker)walker.x=walker.v>0?-15:1115;
  return true;
 }
 function exitCustomer(a){
@@ -107,12 +108,12 @@ function updateCustomers(dt){
  });
  departing=departing.filter(a=>!along(a,[[a.exitX,a.exitY],[a.exitX,531],[550,531],[550,559],[(a.id%2)?450:650,562]],148,dt));
 }
-function stockFrom(a,max=Infinity){let room=d.shelves*12-total(d.stock),n=0;for(let i=0;i<3;i++){let moved=Math.min(a[i],room,max-n);a[i]-=moved;d.stock[i]+=moved;n+=moved;room-=moved}return n}
-function collect(){for(let i=0;i<3;i++){d.carry[i]+=d.boxes[i];d.boxes[i]=0}}
+function stockFrom(a,max=Infinity){let room=d.shelves*12-total(d.stock),n=0;for(let i=0;i<goods.length;i++){let moved=Math.min(a[i],room,max-n);a[i]-=moved;d.stock[i]+=moved;n+=moved;room-=moved}return n}
+function collect(){for(let i=0;i<goods.length;i++){d.carry[i]+=d.boxes[i];d.boxes[i]=0}}
 function sell(i){
- const item=d.stock.findIndex(x=>x>0),q=lanes[i],front=q?.[0];
+ const q=lanes[i],front=q?.[0],item=d.stock[front?.wanted]>0?front.wanted:d.stock.findIndex(x=>x>0);
  if(!opened||!front||item<0||front.phase!=='line'||front.y>455)return false;
- d.stock[item]--;exitCustomer(q.shift());d.cash+=goods[item][2];d.sold++;menuDirty=true;return true;
+ d.stock[item]--;exitCustomer(q.shift());d.cash+=goods[item][2];d.sold++;lastSale=goods[item][0]+' +$'+goods[item][2];menuDirty=true;return true;
 }
 function updateWorkers(dt){
  for(const w of workers){
@@ -121,9 +122,9 @@ function updateWorkers(dt){
    const o=tills[w.index];moveToward(w,o.x+35,363,155,dt);w.t+=dt;
    if(w.t>=1&&Math.abs(w.x-(o.x+35))<4&&Math.abs(w.y-363)<4&&sell(w.index))w.t=0;
   }else if(w.role===1){
-   if(w.phase==='idle'&&total(d.boxes)>0){w.step=0;w.phase='pickup'}
+   if(w.phase==='idle'&&d.shelves*12>total(d.stock)){if(total(w.cart)>0){w.step=0;w.phase='stock'}else if(total(d.boxes)>0){w.step=0;w.phase='pickup'}}
    if(w.phase==='pickup'&&along(w,[[268+w.index*5,324],[292+w.index*3,373],[327+w.index*15,379]],135,dt)){
-    let n=3;for(let j=0;j<3&&n;j++){const moved=Math.min(d.boxes[j],n);d.boxes[j]-=moved;w.cart[j]+=moved;n-=moved}w.step=0;w.phase=total(w.cart)?'stock':'return';menuDirty=true;
+    let n=3;for(let j=0;j<goods.length&&n;j++){const moved=Math.min(d.boxes[j],n);d.boxes[j]-=moved;w.cart[j]+=moved;n-=moved}w.step=0;w.phase=total(w.cart)?'stock':'return';menuDirty=true;
    }
    if(w.phase==='stock'&&along(w,[[409,382+w.index*8],[436,312+w.index*5],[505+w.index*37,309]],135,dt)){stockFrom(w.cart);w.phase='return';w.step=0;menuDirty=true}
    if(w.phase==='return'&&along(w,[[431,318+w.index*4],[268+w.index*5,325],[268+w.index*5,206+w.index*17]],135,dt)){w.phase='idle';w.step=0}
@@ -136,8 +137,8 @@ function updateWorkers(dt){
 function hud(){
  $('security').hidden=!theft;$('invite').disabled=p.y<460||invite>0||!opened||!total(d.stock)||queued()>=d.registers*3;
  const [cash,staff,shelf]=document.querySelectorAll('.stats strong');cash.textContent='$'+d.cash;staff.textContent=total(d.workers);shelf.textContent=d.shelves;
- $('ledger').textContent=['Sunny','Rainy','Cloudy'][weather]+' • Delivery: '+total(d.boxes)+' • Carrying: '+total(d.carry)+' • Stocked: '+total(d.stock)+' / '+d.shelves*12+' • Lanes: '+lanes.map((q,i)=>(i+1)+': '+q.length).join(' | ')+' • Sold: '+d.sold+(d.shelves>=4&&d.sold>=60?' • Big retailer achieved!':' • Big retailer: 4 shelves and 60 sales');
- $('storestate').textContent=opened?'Open':'Closed';$('open').textContent=opened?'Close store':'Open store';
+ $('ledger').textContent=['Sunny','Rainy','Cloudy'][weather]+' • Delivery: '+total(d.boxes)+' • Carrying: '+total(d.carry)+' • Stocked: '+total(d.stock)+' / '+d.shelves*12+' • Lanes: '+lanes.map((q,i)=>(i+1)+': '+q.length).join(' | ')+' • Sold: '+d.sold+(lastSale?' • Last sale: '+lastSale:'')+(d.shelves>=4&&d.sold>=60?' • Big retailer achieved!':' • Big retailer: 4 shelves and 60 sales');
+ $('storestate').textContent=opened?'Open':'Closed';$('open').textContent=opened?'Close store':'Open store';$('open').setAttribute('aria-pressed',String(opened));
 }
 function interact(){
  if(activeModal())return;near=around();
@@ -158,14 +159,14 @@ function panel(k){
  if(k==='stock')goods.forEach(([name,buy,sell,n],i)=>a(name,n+' units • sells for $'+sell+' each','Order • $'+buy,buy,()=>{d.boxes[i]+=n;msg(name+' delivered to the pickup box.');},onOrder()+n>d.shelves*12));
  if(k==='staff'){
   roles.forEach((name,i)=>{
-   const count=d.workers[i],cost=costs[i]+count*[35,40,55][i],max=4,
+   const count=d.workers[i],cost=costs[i]+count*[35,40,55][i],max=i===0?maxRegisters:4,
     desc=['One cashier per lane. Each works an assigned register while you cover unstaffed lanes.','Each stocker walks to the delivery box and shelves up to three units per trip.','Renovators work in the shop. The first discounts shelves and expansions by 25%; the next three increase the discount to 30%, 35% and 40%.'][i];
    a(name+' · '+count+' hired',desc+(i===0&&count>d.registers?' '+(count-d.registers)+' waiting for another register.':''),count>=max?'Fully staffed':'Hire another '+name.toLowerCase()+' • $'+cost,cost,()=>{hireWorker(i,count);d.workers[i]++;msg(name+' '+(count+1)+' joined your store.');},count>=max);
   });
  }
  if(k==='space'){
   const discount=n=>Math.ceil(n*(1-(d.workers[2]?(.2+d.workers[2]*.05):0))),z=discount(120*d.space),x=discount(55*d.shelves),r=tillPrice[d.registers]??0;
-  a('Checkout lanes · '+d.registers+'/4','Customers pick the shortest line. Each lane holds three people and can be worked by you or a hired cashier.',d.registers>=4?'All lanes installed':'Install register '+(d.registers+1)+' • $'+r,r,()=>{d.registers++;lanes.push([]);msg('Lane '+d.registers+' is available. Customers will use it automatically.');},d.registers>=4);
+  a('Checkout lanes · '+d.registers+'/'+maxRegisters,'Customers pick the shortest line. Each lane holds three people and can be worked by you or a hired cashier.',d.registers>=maxRegisters?'All lanes installed':'Install register '+(d.registers+1)+' • $'+r,r,()=>{d.registers++;lanes.push([]);msg('Lane '+d.registers+' is available. Customers will use it automatically.');},d.registers>=maxRegisters);
   a('Expand store','Room for two more shelves per expansion.','Expand • $'+z,z,()=>d.space++,d.space>=3);
   a('Add shelf','Adds room for 12 items.','Install • $'+x,x,()=>d.shelves++,d.shelves>=d.space*2||d.shelves>=5);
  }
@@ -178,7 +179,7 @@ function panel(k){
  }
 }
 function restart(rebirth){
- const n=d.rebirths;d=fresh();if(rebirth){d.rebirths=n+1;d.workers[0]=1}opened=false;p={x:555,y:485};clock=0;theft=0;invite=0;weather=0;weatherClock=0;rebuildCrew();hud();
+ const n=d.rebirths;d=fresh();if(rebirth){d.rebirths=n+1;d.workers[0]=1}opened=false;p={x:555,y:485};clock=0;theft=0;invite=0;weather=0;lastSale=null;weatherClock=0;rebuildCrew();hud();
 }
 function frame(t){
  const dt=Math.min((t-last)/1000,.05);last=t;
@@ -187,9 +188,9 @@ function frame(t){
   if(!modal){
    const dx=Number(!!(keys.ArrowRight||keys.d))-Number(!!(keys.ArrowLeft||keys.a)),dy=Number(!!(keys.ArrowDown||keys.s))-Number(!!(keys.ArrowUp||keys.w)),norm=Math.hypot(dx,dy)||1,nx=p.x+dx/norm*185*dt,ny=p.y+dy/norm*185*dt;
    if(!collide(nx,p.y))p.x=nx;if(!collide(p.x,ny))p.y=ny;p.moving=!!(dx||dy);near=around();
-   $('where').textContent=near?'Nearby: '+near.label+' • E to interact':'WASD / arrows: move • E: interact';
+   $('where').textContent=near?'Nearby: '+near.label+' • E to interact':p.y>=542?'Sidewalk • invite a passerby while the store is open':'WASD / arrows: move • E: interact';
   }else p.moving=false;
-  invite=Math.max(0,invite-dt);
+  invite=Math.max(0,invite-dt);for(const w of walkers){w.x+=w.v*dt;if(w.x<-21)w.x=1120;if(w.x>1121)w.x=-20;}
   if(opened){
    if(!modal){weatherClock+=dt;if(weatherClock>=75){weatherClock-=75;weather=(weather+1)%3;if(total(d.stock)>0){theft=9;msg('🚨 Attempted theft! Interact at a register or call for help.');}}if(theft>0){theft=Math.max(0,theft-dt);if(!theft){const i=d.stock.findIndex(n=>n>0);if(i>=0)d.stock[i]--;msg('The thief got away. Check your inventory.');}}}
    if(total(d.stock)&&queued()<d.registers*3){clock+=dt;if(clock>=Math.max(1.15,3.65-d.ads*.72+(weather===1?.8:0)-(d.registers-1)*.22)){clock=0;addCustomer()}}
@@ -200,32 +201,33 @@ function frame(t){
  draw(t);requestAnimationFrame(frame);
 }
 $('start').onclick=()=>{started=true;$('intro').classList.add('hidden');c.focus()};$('interact').onclick=interact;
-$('open').onclick=()=>{opened=!opened;if(!opened){lanes.forEach(q=>q.splice(0).forEach(exitCustomer));theft=0;}msg(opened?'The store is open. Customers will choose the shortest line.':'Store closed; customers left the store.');hud()};
+$('open').onclick=()=>{opened=!opened;if(!opened){lanes.forEach(q=>q.splice(0).forEach(exitCustomer));theft=0;}msg(opened?'The store is open. Customers will choose the shortest line.':'Store closed; customers left the store.');$('open').setAttribute('aria-pressed',String(opened));hud()};
 $('invite').onclick=()=>{if(p.y<460||invite||!opened||!total(d.stock)||!addCustomer(true))return;invite=12;msg('A passerby joined the shortest line.');hud()};
 $('security').onclick=()=>{if(theft){theft=0;msg('You called for help. Your stock is safe.');hud()}};
 $('help').onclick=()=>show('helpbox');document.querySelectorAll('[data-close]').forEach(b=>b.onclick=hide);document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));
 window.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='Escape'){hide();return}const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(k)){e.preventDefault();keys[k]=true}if(k==='e'&&!e.repeat)interact()});
 window.addEventListener('keyup',e=>delete keys[e.key.length===1?e.key.toLowerCase():e.key]);window.addEventListener('blur',()=>keys={});document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true};b.onpointerup=b.onpointercancel=()=>delete keys[b.dataset.key]});
 function storeSnapshot(){
- const state=JSON.parse(JSON.stringify(d));for(const w of workers)if(w.role===1)for(let i=0;i<3;i++)state.boxes[i]+=w.cart[i];
- return {v:4,x:p.x,y:p.y,open:opened,d:state,lanes:lanes.map(q=>q.length)};
+ const state=JSON.parse(JSON.stringify(d));for(const w of workers)if(w.role===1)for(let i=0;i<goods.length;i++)state.boxes[i]+=w.cart[i];
+ return {v:5,x:p.x,y:p.y,open:opened,d:state,lanes:lanes.map(q=>q.length),weather};
 }
-$('save').onclick=()=>{$('code').value=btoa(JSON.stringify(storeSnapshot()));$('savestatus').textContent='';show('savebox')};
+$('save').onclick=()=>{$('code').value='GST5:'+btoa(JSON.stringify(storeSnapshot())).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');$('savestatus').textContent='';show('savebox')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('savestatus').textContent='Copied.'}catch{$('code').select();$('savestatus').textContent='Press Ctrl+C to copy the selected code.'}};
 $('load').onclick=()=>{
  try{
-  const v=JSON.parse(atob($('code').value.trim())),nn=(n,max=1e9)=>Number.isInteger(n)&&n>=0&&n<=max,items=a=>Array.isArray(a)&&a.length===3&&a.every(x=>nn(x,60));
-  if(![2,3,4].includes(v.v)||!Number.isFinite(v.x)||!Number.isFinite(v.y)||typeof v.open!=='boolean')throw Error();
+  const raw=$('code').value.trim().replace(/\s+/g,'').replace(/^GST5:/i,'').replace(/-/g,'+').replace(/_/g,'/');const v=JSON.parse(atob(raw)),nn=(n,max=1e9)=>Number.isInteger(n)&&n>=0&&n<=max,items=a=>Array.isArray(a)&&a.length===goods.length&&a.every(x=>nn(x,60));
+  if(![2,3,4,5].includes(v.v)||!Number.isFinite(v.x)||!Number.isFinite(v.y)||typeof v.open!=='boolean')throw Error();
   let q=v.v===2?fresh():v.d;if(!q)throw Error();
   let restored;
   if(v.v===3){
    if(!Array.isArray(q.workers)||q.workers.length!==3||!q.workers.every(x=>typeof x==='boolean')||!nn(q.queue,5))throw Error();
    restored=[q.queue];q={...q,workers:q.workers.map(Number),registers:1};delete q.queue;
   }else restored=v.v===2?[0]:v.lanes;
-  if(!nn(q.cash)||!nn(q.space,3)||q.space<1||!nn(q.shelves,5)||q.shelves<1||q.shelves>q.space*2||!items(q.stock)||!items(q.carry)||!items(q.boxes)||total(q.stock)+total(q.carry)+total(q.boxes)>q.shelves*12||!Array.isArray(q.workers)||q.workers.length!==3||!q.workers.every(x=>nn(x,4))||!nn(q.registers,4)||q.registers<1||!nn(q.ads,3)||![0,72].includes(q.loan)||!nn(q.sold)||!nn(q.rebirths)||!Array.isArray(restored)||restored.length!==q.registers||!restored.every(n=>nn(n,5)))throw Error();
-  d=q;opened=v.open;p=collide(v.x,v.y)?{x:555,y:485}:{x:v.x,y:v.y};clock=0;invite=0;theft=0;rebuildCrew();
+  if(v.v<5){q={...q};for(const field of ['stock','boxes','carry']){if(!Array.isArray(q[field])||![3,goods.length].includes(q[field].length))throw Error();q[field]=emptyGoods().map((_,i)=>q[field][i]??0);}}
+  if(!nn(q.cash)||!nn(q.space,3)||q.space<1||!nn(q.shelves,5)||q.shelves<1||q.shelves>q.space*2||!items(q.stock)||!items(q.carry)||!items(q.boxes)||total(q.stock)+total(q.carry)+total(q.boxes)>q.shelves*12||!Array.isArray(q.workers)||q.workers.length!==3||!q.workers.every((x,i)=>nn(x,i===0?maxRegisters:4))||!nn(q.registers,maxRegisters)||q.registers<1||!nn(q.ads,3)||![0,72].includes(q.loan)||!nn(q.sold)||!nn(q.rebirths)||!Array.isArray(restored)||restored.length!==q.registers||!restored.every(n=>nn(n,5)))throw Error();
+  d=q;opened=v.open;p=collide(v.x,v.y)?{x:555,y:485}:{x:v.x,y:v.y};clock=0;invite=0;theft=0;weather=nn(v.weather,2)?v.weather:0;lastSale=null;rebuildCrew();
   if(opened)restored.forEach((n,i)=>{for(let j=0;j<n;j++){const id=cid++,x=tills[i].x+35;lanes[i].push({x:x+Math.max(0,j-2)*13,y:449+Math.min(j,2)*25,id,color:colors[id%colors.length],step:0,phase:'line',targetX:x})}});
-  hud();$('savestatus').textContent='Code restored.';
+  hud();$('savestatus').textContent='Code restored: $'+d.cash+' and '+d.registers+' checkout lane(s).';
  }catch{$('savestatus').textContent='Invalid save code. Nothing changed.'}
 };
 window.gameState=()=>({...JSON.parse(JSON.stringify(d)),queue:queued(),laneQueues:lanes.map(q=>q.length),positions:workers.map(({role,index,x,y,phase})=>({role,index,x,y,phase})),position:{...p},opened,near:near?.kind??''});

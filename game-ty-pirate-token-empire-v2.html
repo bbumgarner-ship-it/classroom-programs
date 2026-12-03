@@ -9,10 +9,11 @@ main{width:min(1160px,100%);margin:auto;padding:clamp(12px,3vw,36px)}.header{dis
 .svgspot{cursor:pointer;outline:none}.svgspot .hot{fill:#181827;stroke:#626284;stroke-width:2}.svgspot:hover .hot,.svgspot:focus-visible .hot{stroke:var(--gold);stroke-width:4}.svgspot text{fill:var(--ink);font-size:17px;text-anchor:middle;font-weight:750;pointer-events:none}
 #avatar{transition:transform .48s cubic-bezier(.28,.62,.37,1);pointer-events:none}#avatar.walking #legs{animation:step .2s ease-in-out infinite alternate;transform-origin:center}@keyframes step{to{transform:scaleX(.6)}}.actionstrip{display:flex;gap:.4rem;align-items:center;padding:.65rem;flex-wrap:wrap;background:#1c2035}.actionstrip b{font-size:.8rem;color:var(--dim);margin-right:.3rem}.action{font-size:.86rem}.action.primary{border-color:var(--gold);color:var(--gold)}.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:12px}.console,.ledger{background:var(--panel);border:1px solid #414968;border-radius:14px;padding:.8rem 1rem;min-width:0}h2,h3,p{margin-top:0}h2{font-size:1.12rem;margin-bottom:.3rem}.console p,.ledger p{color:var(--dim);margin-bottom:.4rem}.loot{display:flex;align-items:center;gap:.9rem;min-height:100px}.loot svg{width:108px;flex:0 0 108px}.loot #lid{transform-origin:29px 48px;transition:transform .24s}.loot.ready #lid{transform:rotate(-27deg)}.loot #token{opacity:0;transform-origin:70px 42px}.loot.win #token{opacity:1;animation:spin .52s ease-out}.loot.win #chestbody{filter:drop-shadow(0 0 7px #ffd274)}@keyframes spin{from{transform:translateY(14px) scale(.4) rotate(-140deg)}to{transform:none}}
 dialog{width:min(650px,94vw);max-height:90vh;background:#20243a;color:var(--ink);border:1px solid #72658d;border-radius:16px;padding:1.1rem;box-shadow:0 14px 70px #000a}dialog::backdrop{background:#0a0a18cf}.dlghead{display:flex;justify-content:space-between;gap:8px;align-items:start}.shopgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.card{background:#282f48;border:1px solid #4f5a7d;border-radius:11px;padding:.65rem}.card svg{width:52px;height:38px;float:left;margin-right:10px}.card h3{font-size:1rem;margin:0}.card p{font-size:.83rem;color:var(--dim);margin-bottom:.3rem}.card small{color:var(--gold)}label[for=saveurl]{display:block}#saveurl{width:100%;padding:.5rem;background:#111627;border:1px solid #65708d;border-radius:6px;margin:.35rem 0}.note{font-size:.85rem;color:var(--dim)}@media(max-width:590px){.stage{grid-template-columns:1fr}.tools,.actionstrip{gap:.35rem}.action{padding:.4em .55em}.rooms{padding:4px}.room{font-size:.62rem}.statusbar .stat{padding:.35rem .5rem}.stat span{font-size:.68rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-.shoptools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.wear-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wear-swatch{display:block;width:32px;height:17px;border:1px solid #fff5;box-shadow:0 2px 7px #0008;border-radius:4px;margin:.3rem 0}.preview-flag{border-radius:5px;color:#171830;background:#ffc581;padding:3px 7px;font-size:.75rem;font-weight:850}.preview-flag[hidden]{display:none}.field-label{display:block;margin:.5em 0}.textentry{display:block;background:#0f1527;border:1px solid #65708d;border-radius:6px;color:var(--ink);padding:7px;width:100%}#monitorChest{transform-origin:156px 154px}.stat span.preview-flag{color:#21160d}.stat #money{max-height:4.25em;overflow:auto}#monitorChest.opening{animation:screenShake .1s ease-in-out infinite alternate}#monitorChest .screen-top{transform-origin:135px 148px;transition:transform .25s}#monitorChest.open .screen-top{transform:rotate(-28deg)}#monitorChest .screen-token{opacity:0}#monitorChest.found .screen-token{opacity:1;animation:screenToken .36s ease-out}@keyframes screenShake{to{transform:translateX(3px)}}@keyframes screenToken{from{transform:translateY(8px);opacity:0}}.seat-avatar{filter:drop-shadow(0 2px 2px #1b1727)}.navselect{font:inherit;background:#232940;border:1px solid #59688c;color:#fff;border-radius:6px;padding:7px}@media(max-width:560px){.wear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main>
+.shoptools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.wear-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wear-swatch{display:block;width:32px;height:17px;border:1px solid #fff5;box-shadow:0 2px 7px #0008;border-radius:4px;margin:.3rem 0}.preview-flag{border-radius:5px;color:#171830;background:#ffc581;padding:3px 7px;font-size:.75rem;font-weight:850}.preview-flag[hidden]{display:none}.field-label{display:block;margin:.5em 0}.textentry{display:block;background:#0f1527;border:1px solid #65708d;border-radius:6px;color:var(--ink);padding:7px;width:100%}#monitorChest{transform-origin:156px 154px}.stat span.preview-flag{color:#21160d}.stat #money{max-height:4.25em;overflow:auto}#monitorChest.opening{animation:screenShake .1s ease-in-out infinite alternate}#monitorChest .screen-top{transform-origin:135px 148px;transition:transform .25s}#monitorChest.open .screen-top{transform:rotate(-28deg)}#monitorChest .screen-token{opacity:0}#monitorChest.found .screen-token{opacity:1;animation:screenToken .36s ease-out}@keyframes screenShake{to{transform:translateX(3px)}}@keyframes screenToken{from{transform:translateY(8px);opacity:0}}.seat-avatar{filter:drop-shadow(0 2px 2px #1b1727)}.navselect{font:inherit;background:#232940;border:1px solid #59688c;color:#fff;border-radius:6px;padding:7px}@media(max-width:560px){.wear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[hidden]{display:none!important}#room3d{display:block;width:100%;height:auto;aspect-ratio:2.34;touch-action:none;cursor:grab;background:#181c29}#room3d:active{cursor:grabbing}.stamina-track{height:5px;margin-top:6px;border-radius:9px;background:#111626;overflow:hidden}.stamina-track i{height:100%;display:block;border-radius:9px;background:#88dab9}.stamina-track.low i{background:#f4a17d}#choreinfo{min-height:1.35em;margin:.55rem 0 0} .floorplan{display:none} .statusbar{grid-template-columns:repeat(4,1fr)}.health-low{color:#ef987f!important}.equation{display:block;font:800 2.8rem system-ui;margin:.5rem 0}.chorefield{height:clamp(160px,45vw,260px);position:relative;touch-action:none;overflow:hidden;border-radius:9px;border:1px solid #87776b;background:repeating-linear-gradient(0deg,#79634d 0 23px,#7c6955 24px 26px,#886f56 27px 47px)}.laundryfield{background:repeating-conic-gradient(#7c8b81 0 25%,#6c7d75 0 50%) 0 0/35px 35px}.washer-target{position:absolute;right:10%;top:11%;height:77%;aspect-ratio:.78;border:2px solid #b4bab2;border-radius:7%;background:linear-gradient(120deg,#d0d6c9,#98a6a2);display:grid;place-items:center;box-shadow:9px 9px 13px #2024298f}.washer-controls{width:86%;height:15%;border-radius:3px;background:linear-gradient(90deg,#576c67 0 63%,#cfefc8 64% 69%,#7f8d84 70%);position:absolute;top:6%;left:7%}.washer-drum{border:8px solid #586e73;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 35%,#43647a,#243c50);width:72%;aspect-ratio:1;text-align:center;font-size:.68rem;font-weight:bold}.washing .washer-drum{background:repeating-conic-gradient(#608496 0 30deg,#45677d 30deg 75deg);animation:spinwasher .45s linear infinite}@keyframes spinwasher{to{transform:rotate(360deg)}}.cloth,.dust,.broom{position:absolute;transform:translate(-50%,-50%)}.cloth{background:var(--cloth);border:1px solid #ccc7;color:#fff;font-weight:700;text-shadow:0 1px 2px #000;padding:6px 9px;border-radius:7px;touch-action:none;cursor:grab;box-shadow:4px 6px 7px #2b30396a}.dust{background:#dfcbb0;color:#3d3124;border:0;padding:3px 7px;font-size:.72rem;transform:translate(-50%,-50%) rotate(-13deg)}.broom{pointer-events:none;width:40px;height:17px;background:#d9ae60;border-radius:2px;box-shadow:inset 0 -7px 0 #b98747;z-index:2}.broom:before{content:"";position:absolute;bottom:14px;left:18px;width:4px;height:43px;background:#e3bd82;transform:rotate(18deg);transform-origin:bottom}.chorefallback{display:flex;gap:.36rem;flex-wrap:wrap;margin-top:.5rem}.chorefallback .btn{font-size:.75rem}.setup-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.setup-controls select{width:100%;display:block}.view-note{position:absolute;top:5px;right:9px;background:#191925e8;color:#e4d8c7;font-size:.65rem;padding:3px 7px;border-radius:4px}@media(max-width:640px){.view-note{display:none}.statusbar{grid-template-columns:repeat(2,1fr)}}</style></head><body><main>
 <header class="header"><div><div class="kicker">BEDROOM QUEST / CHEST HUNT</div><h1>The Pirate Token <em>Empire</em></h1><p class="desc">Find the pirate token on your gaming PC, then get up and deal with real life.</p></div><nav class="tools" aria-label="Game controls"><button class="btn" id="mute" aria-pressed="false">Sound on</button><button class="btn" id="save">Save link</button><button class="btn" id="wardrobe">Wardrobe</button><button class="btn gold" id="shop">Room shop</button><button class="btn" id="dev">Test money</button></nav></header>
-<section class="statusbar" aria-label="Progress"><div class="stat"><b id="money">$10,000</b><span>Cash</span> <span id="testbadge" class="preview-flag" hidden>TEST MODE</span></div><div class="stat"><b id="opened">0</b><span>Chests opened</span></div><div class="stat"><b id="found">Not yet</b><span>Pirate token found</span></div></section>
-<section class="house" aria-label="Two-room floor plan">
+<section class="statusbar" aria-label="Progress"><div class="stat"><b id="money">$10,000</b><span>Cash</span> <span id="testbadge" class="preview-flag" hidden>TEST MODE</span></div><div class="stat"><b id="opened">0</b><span>Chests opened</span></div><div class="stat"><b id="found">Not yet</b><span>Pirate token found</span></div><div class="stat"><b id="health">100%</b><span>Health · sleep to recover</span><div class="stamina-track" id="healthTrack" aria-hidden="true"><i id="healthFill"></i></div></div></section>
+<section class="house" aria-label="Two-room 3D house"><canvas id="room3d" width="1060" height="453" aria-label="3D house. Drag to rotate; choose actions from the controls below."></canvas><span class="view-note">Drag to look around</span>
 <svg class="floorplan" viewBox="0 0 1060 400" xmlns="http://www.w3.org/2000/svg" aria-label="Bedroom with gaming setup and bed, next to the chores and homework room">
 <defs>
 <linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#3d2c62"/><stop offset="1" stop-color="#272241"/></linearGradient>
@@ -65,7 +66,7 @@ dialog{width:min(650px,94vw);max-height:90vh;background:#20243a;color:var(--ink)
 <section class="ledger"><h2>What you're doing</h2><p id="activity">In your bedroom. Choose the PC, go to bed, or head next door.</p><p class="note">Finding the token is the goal, not the end. Keep playing after you find it.</p><p class="note" id="payout"></p></section></div>
 <div role="status" id="announce" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </main>
-<dialog id="shopdlg" aria-labelledby="shophead"><div class="dlghead"><h2 id="shophead">Room &amp; PC shop</h2><button class="btn" data-close>Close</button></div><p class="note">Earn cash by helping around the house. Upgrade the PC to open more chests or improve your odds, or use your cash to decorate.</p><p class="note" id="shopstatus" role="status"></p><div class="shopgrid" id="shopgrid"></div></dialog>
+<dialog id="choredlg" aria-labelledby="chorehead"><div class="dlghead"><h2 id="chorehead"></h2><button id="cancelchore" class="btn">Cancel</button></div><p id="chorehint" class="note"></p><div id="choreplay"></div><p id="choreinfo" class="note" role="status"></p></dialog><dialog id="shopdlg" aria-labelledby="shophead"><div class="dlghead"><h2 id="shophead">Room &amp; PC shop</h2><button class="btn" data-close>Close</button></div><p class="note">Earn cash by helping around the house. Upgrade the PC to open more chests or improve your odds, or use your cash to decorate.</p><p class="note" id="shopstatus" role="status"></p><div class="shopgrid" id="shopgrid"></div></dialog>
 <dialog id="warddlg" aria-labelledby="wardhead"><div class="dlghead"><h2 id="wardhead">Clothing shop &amp; fitting room</h2><button class="btn" data-close>Close</button></div><div class="shoptools"><label>Category <select id="wearCategory" class="navselect"><option value="pants">Pants (20)</option><option value="shirts">Shirts (20)</option><option value="shoes">Shoes (20)</option><option value="accessories">Hats, hoodies &amp; accessories</option></select></label><button id="clearWear" class="btn">Remove category items</button></div><p class="note" id="wearstatus" role="status"></p><div class="shopgrid wear-grid" id="weargrid"></div></dialog>
 <dialog id="devdlg" aria-labelledby="devhead"><div class="dlghead"><h2 id="devhead">Local test-money tools</h2><button class="btn" data-close>Close</button></div><p class="note">For testing this game’s upgrades. Works only on this browser’s game state. Pick a new game-only code; do not use a real password.</p><form id="devUnlock"><label class="field-label"><span id="devPrompt">Choose a local game code</span><input class="textentry" id="devCode" type="password" minlength="4" maxlength="48" autocomplete="off" required></label><button class="btn gold">Unlock local tools</button></form><form id="devGrant" hidden><label class="field-label">Add cash to this test save<input class="textentry" id="gift" inputmode="numeric" pattern="[0-9]+" placeholder="Any positive whole-dollar amount" required></label><button class="btn gold">Add test cash</button></form><p class="note" id="devstatus" role="status"></p></dialog>
 <dialog id="savedlg" aria-labelledby="savehead"><div class="dlghead"><h2 id="savehead">Save your game link</h2><button class="btn" data-close>Close</button></div><p>Copy this link into a Doc or Slides. Open it again to return to this exact save. Save a new link when your progress changes.</p><label for="saveurl">Your progress link</label><input id="saveurl" readonly><button class="btn gold" id="copy">Copy link</button><p class="note" id="copymsg"></p><p class="note" id="localnote" hidden>A link to this local file only works where the same file is available.</p></dialog>
@@ -96,19 +97,28 @@ const gear=[
  ['Gaming mouse','Set a light-up mouse beside the keyboard.','rgbMouse',500],
  ['Homework desk','Replace the desk, and earn $650 from homework.','betterStudy',1850],
  ['Efficient washer','Upgrade the washer; laundry earns $125 more.','betterWasher',1550],
- ['Matching dryer','Upgrade the separate dryer; laundry earns $125 more.','dryerFace',1650]
+ ['Matching dryer','Upgrade the separate dryer; laundry earns $125 more.','dryerFace',1650],
+ ['Mesh gaming chair','Equip a breathable teal gaming chair.','meshChair',950],
+ ['Racing gaming chair','Equip a red high-back racing chair.','raceChair',2200],
+ ['Lightweight mouse','Equip the low-profile shell.','lightMouse',750],
+ ['Ergonomic mouse','Equip a taller matte mouse.','ergoMouse',1250],
+ ['Mechanical keyboard','Equip a warm-toned compact keyboard.','typeKeys',1150],
+ ['Split keyboard','Equip a wide split layout.','splitKeys',1750],
+ ['Oak desktop','Equip a solid oak top.','oakDesk',1400],
+ ['Standing gaming desk','Equip a graphite lift desk.','liftDesk',2800]
 ];
+const setups={chair:['meshChair','raceChair'],mouse:['rgbMouse','lightMouse','ergoMouse'],keys:['rgbKeys','typeKeys','splitKeys'],desk:['oakDesk','liftDesk']};
 const palettes=[['Slate','#596680'],['Teal','#4c9e9c'],['Olive','#778950'],['Brick','#a95b55'],['Indigo','#645ba3'],['Sand','#c1a775'],['Merlot','#893e5f'],['Forest','#4b6f58'],['Ocean','#497eae'],['Plum','#936d9a'],['Smoke','#85838b'],['Coral','#d18273'],['Night','#30364b'],['Sky','#6fc1d1'],['Sunset','#c68d56'],['Frost','#d1d6de'],['Moss','#91a06a'],['Cocoa','#8d6855'],['Lilac','#a68fc7'],['Gold','#bf9d53']];
 const wear={};for(const [c,styles,base] of [['pants',['Cargos','Denim','Joggers','Slacks'],540],['shirts',['Tee','Rugby','Button-up','Sweater'],470],['shoes',['Sneakers','Canvas','High-tops','Trainers'],400]])palettes.forEach(([n,col],i)=>{wear[c+i]={group:c,label:n+' '+styles[i%styles.length],color:col,price:base+(i%5)*45,style:i%4,slot:c}});
 for(const [id,label,c,slot,price] of [['cap','Indigo cap','#5062aa','head',320],['sunhat','Sand brim hat','#b58f59','head',450],['beanie','Amber knit beanie','#c47444','head',290],['bluebeanie','Ocean knit beanie','#4a90a5','head',310],['glasses','Square glasses','#89bedc','eyes',330],['shades','Smoked shades','#483a4e','eyes',410],['chain','Gold chain','#ffc960','neck',560],['silver','Silver chain','#dad8e1','neck',475],['hoodie','Pine hoodie','#556f66','hood',700],['berryhood','Berry hoodie','#925875','hood',725]])wear[id]={group:'accessories',label,color:c,price,style:id,slot};
 const slots=['pants','shirts','shoes','head','eyes','neck','hood'];
 const prices=[[2000,3500,5000,6500,8000,9500,11000],[2500,4000,5500,7000,8500,10000,11500],[1000],[2200],[750],[1400]];
-const initial=()=>({v:3,opened:0,misses:0,found:false,room:'bedroom',at:null,mute:false,cash:10000n,shop:[0,0,0,0,0,0],gear:[],owned:[],equipped:{},paint:'plum',test:false});
+const initial=()=>({v:4,opened:0,misses:0,found:false,room:'bedroom',at:null,mute:false,cash:10000n,shop:[0,0,0,0,0,0],gear:[],owned:[],equipped:{},paint:'plum',test:false,health:100,fatigue:0,setup:{}});
 const dollars=n=>"$"+fmt(n);
 const speed=()=>1+state.shop[0]+Number(state.gear.includes('betterPC')), chance=()=>.50+.05*state.shop[1];
 const $shop=$("shopgrid");
 $shop.innerHTML=catalog.map(([name,desc,art],i)=>'<div class="card"><svg viewBox="0 0 52 38" aria-hidden="true">'+art+'</svg><h3>'+name+'</h3><p>'+desc+'</p><button class="btn" data-buy="'+i+'"></button></div>').join('')+gear.map(([n,d,id,cost])=>'<div class="card"><h3>'+n+'</h3><p>'+d+'</p><button class="btn" data-gear="'+id+'"></button></div>').join('')+
- '<div class="card" id="paintChoices"><h3>Paint samples</h3><p>Pick a shade after buying Wall paint.</p><div class="shoptools"><button type="button" class="btn" data-shade="plum">Plum</button><button type="button" class="btn" data-shade="teal">Deep teal</button><button type="button" class="btn" data-shade="umber">Warm umber</button></div></div>';
+ '<div class="card" id="paintChoices"><h3>Paint samples</h3><p>Pick a shade after buying Wall paint.</p><div class="shoptools"><button type="button" class="btn" data-shade="plum">Plum</button><button type="button" class="btn" data-shade="teal">Deep teal</button><button type="button" class="btn" data-shade="umber">Warm umber</button><label>Custom paint <input id="customPaint" type="color" value="#66506e"></label></div></div><div class="card"><h3>Equipped setup</h3><div class="setup-controls" id="setupControls"></div></div>';
 const buyButtons=[...$shop.querySelectorAll("[data-buy]")];
 function renderStore(){
  buyButtons.forEach((button,i)=>{
@@ -119,6 +129,10 @@ function renderStore(){
  });
  gear.forEach(([name,,id,cost])=>{const btn=$shop.querySelector('[data-gear="'+id+'"]'),owned=state.gear.includes(id);btn.disabled=owned||state.cash<BigInt(cost);btn.textContent=owned?'Installed':(state.cash<BigInt(cost)?'Need ':'Buy · ')+dollars(cost);btn.setAttribute('aria-label',name+': '+btn.textContent)});
  $('paintChoices').hidden=!state.shop[5];
+ const host=$('setupControls');if(!host.children.length)for(const [group,ids] of Object.entries(setups)){const label=document.createElement('label'), select=document.createElement('select');label.textContent={chair:'Chair',mouse:'Mouse',keys:'Keyboard',desk:'Desk'}[group];select.className='navselect';select.dataset.setup=group;select.onchange=()=>{state.setup[group]=select.value;view()};label.append(select);host.append(label)}
+ if(document.activeElement!==$('customPaint'))$('customPaint').value=equippedPaint();
+ for(const select of host.querySelectorAll('select')){const group=select.dataset.setup, choices=setups[group].filter(id=>state.gear.includes(id));if(select.dataset.choices!==choices.join(',')){select.replaceChildren(new Option('Original setup','original'),...choices.map(id=>new Option(gear.find(g=>g[2]===id)[0],id)));select.dataset.choices=choices.join(',');}select.value=state.setup[group]||choices[0]||'original';}
+
 }
 function buy(i){
  const price=prices[i]?.[state.shop[i]];
@@ -132,11 +146,11 @@ let state=initial(), busy=false, ac=null, saveError="", devOpen=false;let sessio
 const devKey='pirate-token-local-debug-v1';
 function savedSecret(){try{return localStorage.getItem(devKey)||sessionSecret}catch{return sessionSecret}}
 const assertVec=(x,possible)=>Array.isArray(x)&&x.length<=possible.length&&new Set(x).size===x.length&&x.every(v=>possible.includes(v));
-function seat(on){$('avatar').style.display=on?'none':'';$('seatedAvatar').style.display=on?'':'none';}
+function seat(on){setSeated(on);$('avatar').style.display=on?'none':'';$('seatedAvatar').style.display=on?'':'none';}
 try{
  if(location.hash.startsWith("#save=")){
    const saved=JSON.parse(atob(decodeURIComponent(location.hash.slice(6))));
-   if(!saved || ![1,2,3].includes(saved.v) || !Number.isSafeInteger(saved.opened) || saved.opened<0 ||
+   if(!saved || ![1,2,3,4].includes(saved.v) || !Number.isSafeInteger(saved.opened) || saved.opened<0 ||
     !Number.isSafeInteger(saved.misses) || saved.misses<0 || saved.misses>saved.opened || saved.misses>1000004 ||
     typeof saved.found!=="boolean" || typeof saved.mute!=="boolean" ||
     !["bedroom","chores"].includes(saved.room) ||
@@ -144,32 +158,181 @@ try{
     (!saved.found&&saved.misses!==saved.opened) || (saved.found&&(saved.misses!==0||saved.opened===0))) throw Error("Invalid save");
    if(saved.v>=2&&(!Array.isArray(saved.shop)||saved.shop.length!==prices.length||saved.shop.some((n,i)=>!Number.isInteger(n)||n<0||n>prices[i].length)))throw Error('Invalid shop save');
    if(saved.v===2&&(!Number.isSafeInteger(saved.cash)||saved.cash<0))throw Error('Invalid cash');
-   if(saved.v===3&&(typeof saved.cash!=='string'||!/^\d+$/.test(saved.cash)||!assertVec(saved.gear,gear.map(x=>x[2]))||!assertVec(saved.owned,Object.keys(wear))||!saved.equipped||Array.isArray(saved.equipped)||!Object.entries(saved.equipped).every(([k,id])=>slots.includes(k)&&saved.owned.includes(id)&&wear[id].slot===k)||!['plum','teal','umber'].includes(saved.paint)||typeof saved.test!=='boolean'))throw Error('Invalid customization');
+   if(saved.v>=3&&(typeof saved.cash!=='string'||!/^\d+$/.test(saved.cash)||!assertVec(saved.gear,gear.map(x=>x[2]))||!assertVec(saved.owned,Object.keys(wear))||!saved.equipped||Array.isArray(saved.equipped)||!Object.entries(saved.equipped).every(([k,id])=>slots.includes(k)&&saved.owned.includes(id)&&wear[id].slot===k)||!(['plum','teal','umber'].includes(saved.paint)||(saved.v===4&&/^#[0-9a-f]{6}$/i.test(saved.paint)))||typeof saved.test!=='boolean'))throw Error('Invalid customization');
+   if(saved.v===4&&(!Number.isFinite(saved.health)||saved.health<0||saved.health>100||!Number.isInteger(saved.fatigue)||saved.fatigue<0||saved.fatigue>10000||!saved.setup||Array.isArray(saved.setup)||!Object.entries(saved.setup).every(([group,id])=>setups[group]&&(id==='original'||setups[group].includes(id)&&saved.gear.includes(id)))))throw Error('Invalid health or setup');
    state={...initial(),opened:saved.opened,misses:saved.misses,found:saved.found,room:saved.room,at:saved.at,mute:saved.mute,
-    ...(saved.v>=2?{cash:BigInt(saved.cash),shop:saved.shop.slice()}: {}),...(saved.v===3?{gear:saved.gear,owned:saved.owned,equipped:saved.equipped,paint:saved.paint,test:saved.test}:{})};
+    ...(saved.v>=2?{cash:BigInt(saved.cash),shop:saved.shop.slice()}: {}),...(saved.v>=3?{gear:saved.gear,owned:saved.owned,equipped:saved.equipped,paint:saved.paint,test:saved.test}:{}),...(saved.v===4?{health:saved.health,fatigue:saved.fatigue,setup:saved.setup}:{})};
  }
 }catch{saveError="That save link is invalid. A new game is available."}
+const roomCanvas=$('room3d'), rctx=roomCanvas.getContext('2d');
+let viewX=5.2, yaw=.08, modelX=2.76, modelZ=3.5, walking=false,seated=false;
+let targetX=2.76,targetZ=3.5,hitSpots=[],lastRoomT=0;
+function go3(x,y){targetX=x/100;targetZ=Math.max(1.15,(y-190)/50)}
+function setSeated(v){seated=v}
+function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
+function tint(hex,scale){let n=parseInt(hex.slice(1),16);return 'rgb('+[n>>16&255,n>>8&255,n&255].map(v=>clamp(Math.round(v*scale),0,255)).join(',')+')'}
+function equippedPaint(){return {plum:'#66506e',teal:'#386365',umber:'#795b49'}[state.paint]||state.paint}
+const roomSpots=[['chest',1.65,1.16,'Gaming PC'],['sleep',4.37,2.3,'Bed'],['trash',6.57,1.84,'Trash'],['sweep',7.37,2.9,'Broom'],['laundry',8.19,1.55,'Washer'],['homework',9.77,1.55,'Homework']];
+let roomDrag=null;
+roomCanvas.addEventListener('pointerdown',e=>{roomDrag={x:e.clientX,y:e.clientY,from:yaw,moved:false};roomCanvas.setPointerCapture(e.pointerId);});
+roomCanvas.addEventListener('pointermove',e=>{if(!roomDrag)return;if(Math.hypot(e.clientX-roomDrag.x,e.clientY-roomDrag.y)>7)roomDrag.moved=true;if(roomDrag.moved)yaw=clamp(roomDrag.from+(e.clientX-roomDrag.x)*.003,-.53,.53)});
+roomCanvas.addEventListener('pointercancel',()=>roomDrag=null);
+roomCanvas.addEventListener('pointerup',e=>{if(!roomDrag)return;const active=!roomDrag.moved;roomDrag=null;if(!active)return;let b=roomCanvas.getBoundingClientRect(),x=(e.clientX-b.left)*roomCanvas.width/b.width,y=(e.clientY-b.top)*roomCanvas.height/b.height;const o=hitSpots.find(o=>Math.abs(x-o.x)<o.w/2&&Math.abs(y-o.y)<14);if(o)act(o.id)});
+function paintRoom(t){
+  if(document.hidden||lastRoomT&&t-lastRoomT<28){requestAnimationFrame(paintRoom);return;}const dt=Math.min(.075,(t-lastRoomT)/1000||0);lastRoomT=t;
+  if(rctx&&roomCanvas.clientWidth){
+    const W=roomCanvas.width,H=roomCanvas.height;
+    const center=state.room==='bedroom'?3.4:7.25;viewX+=(center-viewX)*Math.min(1,dt*3.7);
+    modelX+=(targetX-modelX)*Math.min(1,dt*9);modelZ+=(targetZ-modelZ)*Math.min(1,dt*9);
+    const eye=[viewX+Math.sin(yaw)*6,4.5,8.4], focus=[viewX,1.15,1.9];
+    const unit=(x,y,z)=>{let d=Math.hypot(x,y,z)||1;return [x/d,y/d,z/d]};
+    const [fx,fy,fz]=unit(focus[0]-eye[0],focus[1]-eye[1],focus[2]-eye[2]);
+    const [rx,ry,rz]=unit(-fz,0,fx), ux=ry*fz-rz*fy,uy=rz*fx-rx*fz,uz=rx*fy-ry*fx;
+    const project=([x,y,z])=>{x-=eye[0];y-=eye[1];z-=eye[2];const d=x*fx+y*fy+z*fz,k=695/Math.max(.3,d);return [W/2+(x*rx+y*ry+z*rz)*k,H/2-(x*ux+y*uy+z*uz)*k,d]};
+    const faces=[];
+    const face=(vs,color,f=1,edge=false)=>{const q=vs.map(project);if(q.every(p=>p[2]>.3))faces.push([q,tint(color,f),q.reduce((a,p)=>a+p[2],0)/q.length,edge])};
+    const box=(x,y,z,w,h,d,c,edge=true)=>{
+      let a=[x,y,z],b=[x+w,y,z],v=[x+w,y,z+d],f=[x,y,z+d],A=[x,y+h,z],B=[x+w,y+h,z],V=[x+w,y+h,z+d],F=[x,y+h,z+d];
+      // Draw the camera-facing planes of each individual cuboid.
+      face([A,B,V,F],c,1.13,edge);
+      if(eye[2]>=z+d)face([f,v,V,F],c,.93,edge);
+      if(eye[2]<=z)face([a,b,B,A],c,.69,edge);
+      if(eye[0]<=x)face([a,f,F,A],c,.82,edge);
+      if(eye[0]>=x+w)face([b,v,V,B],c,.71,edge);
+    };
+    const roofColor=state.shop[5]?equippedPaint():'#5d526c';
+    const colors=['#77604e','#735844','#845f47','#8d6951','#735745'];
+    for(let n=0;n<15;n++)for(let j=0;j<7;j++){
+      const x=n*.72,z=j*.57;
+      face([[x,0,z],[x+.715,0,z],[x+.715,0,z+.564],[x,0,z+.564]],n<8?colors[(n+j*3)%5]:((n+j)%2?'#87958d':'#798881'),.84+(j%4)*.022,true);
+    }
+    box(0,0,-.12,5.75,2.85,.12,roofColor);box(5.77,0,-.12,5.03,2.85,.12,'#536668');
+    box(0,.05,.02,.12,2.8,1.2,roofColor);box(0,0,1.2,.12,.34,2.7,roofColor);box(5.71,0,0,.12,2.8,1.88,'#7b6b63');
+    box(0,0,.012,10.8,.12,.06,'#a68d75');
+    box(3.42,1.49,.03,1.69,1.01,.09,'#5a5859');box(3.49,1.58,.13,1.53,.83,.03,'#191e33');
+    for(let i=0;i<18;i++)box(3.62+(i%6)*.23,1.64+(i>11?.19:0),.17,.14,.16+(i%5)*.13,.04,'#343c58',false);
+    box(4.21,1.55,.2,.045,.91,.06,'#6d6863');box(3.45,1.98,.2,1.62,.04,.06,'#6d6863');
+    for(let i=0;i<7;i++)box(.55+i*.6,2.3,.08,.53,.036,.055,state.shop[2]?'#68c4ae':'#9d84bf',false);
+    // Desk, chair, PC, fitted accessories, bed, and living plants.
+    const equip=(group,choices)=>state.setup[group]||choices.find(x=>state.gear.includes(x));
+    const dk=equip('desk',['oakDesk','liftDesk']),ky=equip('keys',['rgbKeys','typeKeys','splitKeys']),ms=equip('mouse',['rgbMouse','lightMouse','ergoMouse']),ch=equip('chair',['meshChair','raceChair']);
+    const desk=dk==='liftDesk'?'#464851':dk==='oakDesk'?'#b7845a':'#7c6655', chair=ch==='raceChair'?'#85434e':ch==='meshChair'?'#3b6870':'#555a60';
+    box(.43,1,.35,2.62,.1,.96,desk);for(const x of [.49,2.86]){box(x,0,.42,.11,1,.12,'#46494e');box(x,0,1.18,.11,1,.12,'#46494e')}
+    box(.62,1.1,.53,.51,.44,.11,'#34343d');box(1.21,1.1,.49,.81,.57,.12,'#282a32');box(2.08,1.1,.53,.51,.44,.11,'#34343d');
+    box(1.26,1.18,.615,.71,.43,.035,$('loot').classList.contains('win')?'#827343':'#425473');box(1.44,1.29,.652,.34,.17,.024,'#997348');box(1.57,1.33,.68,.07,.07,.02,'#d3b378');
+    box(.675,1.15,.644,.4,.32,.025,'#38415f');box(2.14,1.15,.644,.39,.32,.025,'#434261');
+    box(2.68,1.11,.54,.29,.64,.5,state.gear.includes('betterPC')?'#565f7e':'#363942');for(let i=0;i<3;i++)box(2.727,1.22+i*.143,1.05,.2,.1,.028,state.gear.includes('betterPC')?'#92c7d1':'#647585');
+    box(1.19,1.103,1.03,ky==='splitKeys'?.63:.46,.035,.15,ky==='rgbKeys'?'#8b7ded':ky==='typeKeys'?'#b59776':'#353a40');
+    for(let i=0;i<8;i++)box(1.2+i*.049,1.14,1.05,.035,.008,.087,ky==='rgbKeys'?(i%2?'#c3a3e9':'#92d2df'):'#aaafaa',false);
+    box(1.78,1.106,1.05,ms==='ergoMouse'?.19:.14,ms==='lightMouse'?.048:.074,.14,ms==='rgbMouse'?'#a073be':ms==='lightMouse'?'#d1bdb2':'#30383e');
+    if(state.gear.includes('deskMic')){box(2.39,1.11,1.11,.09,.37,.07,'#56877f');box(2.35,1.45,1.08,.16,.13,.15,'#4a5c62')}
+    box(1.43,0,1.85,.55,.08,.51,'#46494d');box(1.68,.08,2.08,.09,.48,.08,'#44484b');box(1.42,.56,1.82,.59,.14,.56,chair);box(1.42,.67,2.30,.59,ch==='raceChair'?.78:.56,.105,chair);
+    box(3.65,.10,.89,1.61,.46,2.07,'#655449');box(3.59,0,.81,1.73,1.03,.13,'#826855');box(3.70,.56,.95,1.51,.23,1.89,'#ded5c9');box(3.73,.77,1.49,1.45,.12,1.4,state.shop[3]?'#53999a':'#89719c');box(3.84,.78,1,1.19,.17,.42,'#e3ded4');
+    if(state.shop[4]){box(5.23,.02,1.13,.35,.4,.37,'#ad7c56');for(let i=0;i<5;i++)box(5.22+i*.075,.42,1.15+(i%2)*.09,.085,.42+(i%3)*.15,.17,'#56815f')}
+    // Utility storage, broom, washer and its round inset door, and study area.
+    box(6.12,1.95,.05,4.18,.09,.45,'#7b6a55');for(let i=0;i<7;i++)box(6.27+i*.46,2.04,.05,.31,.28+(i%3)*.12,.27,i%2?'#a28d74':'#6b8b89');
+    box(6.31,.05,1.21,.47,.73,.43,'#536967');box(6.28,.77,1.18,.54,.08,.49,'#77908c');
+    box(7.25,.04,1.46,.35,.12,.14,'#b38e56');box(7.42,.12,1.48,.055,1.12,.05,'#9f7f59');
+    box(7.79,0,.59,.82,1.14,.82,state.gear.includes('betterWasher')?'#9caab4':'#c5c2b7');
+    box(7.79,1.15,.6,.82,.63,.80,state.gear.includes('dryerFace')?'#9593a8':'#aead9f');
+    for(const [r,z,c] of [[.32,1.483,'#465e62'],[.26,1.491,'#304b61'],[.19,1.503,'#4f7288']])face(Array.from({length:36},(_,i)=>{let a=i*Math.PI/18;return [8.2+r*Math.cos(a),.54+r*Math.sin(a),z]}),c,1,true);
+    box(8.33,.96,1.425,.18,.08,.035,'#5b7478');box(8.56,.98,1.43,.025,.024,.028,'#91c793');
+    box(9.03,.98,.48,1.44,.11,.69,state.gear.includes('betterStudy')?'#a6886a':'#846650');
+    for(const x of [9.07,10.31])box(x,0,.56,.09,.98,.42,'#765847');
+    box(9.35,1.09,.63,.51,.024,.26,'#dfd5bf');box(10.08,1.09,.60,.18,.37,.17,'#b8a174');
+    // Torso, articulated limbs, and outfit colors in the game's existing wardrobe.
+    const skin='#b68667', cloth=slot=>wear[state.equipped[slot]]?.color;
+    const ax=seated?1.72:modelX,az=seated?2.06:modelZ,step=walking&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?Math.sin(t*.024)*.2:0, ay=seated?.54:0;
+    for(const [i,x] of [[0,ax-.17],[1,ax+.04]]){const stride=(i?step:-step);box(x,ay+.02,az+stride,.15,seated?.19:.47,.18,cloth('pants')||'#475465');box(x-.01,ay,az+stride+.02,.18,.11,.24,cloth('shoes')||'#aaa9a4')}
+    box(ax-.22,ay+(seated?.18:.45),az-.03,.45,.43,.30,cloth('hood')||cloth('shirts')||'#529087');
+    box(ax-.31,ay+(seated?.16:.46),az+.05+step*.5,.095,.35,.12,skin);box(ax+.234,ay+(seated?.16:.46),az+.05-step*.5,.095,.35,.12,skin);
+    const head=ay+(seated?.60:.88);box(ax-.145,head,az-.016,.295,.31,.25,skin);
+    box(ax-.163,head+.233,az-.035,.327,.115,.272,cloth('head')||'#473632');
+    if(cloth('eyes'))box(ax-.137,head+.157,az+.236,.276,.045,.032,cloth('eyes'));
+    const bg=rctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#151924');bg.addColorStop(1,'#272933');rctx.fillStyle=bg;rctx.fillRect(0,0,W,H);
+    faces.sort((a,b)=>b[2]-a[2]);
+    for(const [q,fill,,edge] of faces){rctx.beginPath();for(let i=0;i<q.length;i++)i?rctx.lineTo(q[i][0],q[i][1]):rctx.moveTo(q[i][0],q[i][1]);rctx.closePath();rctx.fillStyle=fill;rctx.fill();if(edge){rctx.strokeStyle='#10141529';rctx.lineWidth=.7;rctx.stroke()}}
+    rctx.font='bold 13px system-ui';rctx.textBaseline='middle';rctx.textAlign='center';hitSpots=[];
+    for(const [id,x,z,name] of roomSpots){
+      if(state.room!==plan[id].room)continue;const [u,v]=project([x,.08,z+.83]),w=rctx.measureText(name).width+23;hitSpots.push({id,x:u,y:v,w});rctx.fillStyle='#171a25e8';rctx.beginPath();rctx.roundRect(u-w/2,v-12,w,24,7);rctx.fill();rctx.strokeStyle='#aa9f83';rctx.stroke();rctx.fillStyle='#faf2d9';rctx.fillText(name,u,v);
+    }
+  }
+  requestAnimationFrame(paintRoom);
+}
+requestAnimationFrame(paintRoom);
+const chore=$('choredlg'), work=$('choreplay');
+function pointOf(e,el){const r=el.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100}}
+function gameButton(text,click){const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=text;b.onclick=click;return b}
+function task(id){
+ return new Promise(resolve=>{
+  $('chorehead').textContent={homework:'Multiplication homework',laundry:'Load the washing machine',sweep:'Sweep the utility room'}[id];
+  $('chorehint').textContent={homework:'Solve three equations correctly to finish the assignment.',laundry:'Drag each piece of clothing into the open washer. You can also use the Load buttons.',sweep:'Hold and drag across the floor until the last piece of trash is gone. Keyboard players can focus and clear each patch.'}[id];
+  work.replaceChildren();$('choreinfo').textContent='';chore.returnValue='cancel';
+  const close=ok=>chore.close(ok?'paid':'cancel');
+  chore.addEventListener('close',()=>resolve(chore.returnValue==='paid'),{once:true});
+  if(id==='homework'){
+   let done=0, a=0,b=0;const form=document.createElement('form'), label=document.createElement('label'), question=document.createElement('strong'), input=document.createElement('input'),submit=gameButton('Check answer');
+   question.className='equation';input.type='number';input.inputMode='numeric';input.required=true;input.className='textentry';input.setAttribute('aria-label','Multiplication answer');submit.type='submit';label.append(question,input);form.append(label,submit);work.append(form);
+   const next=()=>{let x=2+Math.floor(Math.random()*10),y=2+Math.floor(Math.random()*10);a=x===a&&y===b?(x%10)+2:x;b=y;question.textContent=a+' × '+b+' = ?';input.value='';input.focus()};
+   form.onsubmit=e=>{e.preventDefault();if(input.value.trim()===''||+input.value!==a*b){$('choreinfo').textContent='Not yet. Try the same equation again.';input.select();return}done++;if(done===3){close(true);return}$('choreinfo').textContent=done+' of 3 correct.';next()};
+   chore.showModal();next();return;
+  }
+  const field=document.createElement('div');field.className=id==='laundry'?'chorefield laundryfield':'chorefield sweepfield';work.append(field);
+  const set=(el,x,y)=>{el.style.left=x+'%';el.style.top=y+'%'};
+  if(id==='laundry'){
+   const machine=document.createElement('div');machine.className='washer-target';machine.innerHTML='<span class="washer-controls"></span><span class="washer-drum">DROP HERE</span>';field.append(machine);
+   const nav=document.createElement('div');nav.className='chorefallback';work.append(nav);
+   const colors=['#c25e62','#647db5','#79a87e','#dda56b'], names=['shirt','socks','towel','hoodie'];let done=0;
+   names.forEach((name,i)=>{
+    const x=15+(i%2)*24,y=39+Math.floor(i/2)*28, item=document.createElement('button');item.className='cloth';item.type='button';item.dataset.cloth=name;item.style.setProperty('--cloth',colors[i]);item.textContent=name;item.setAttribute('aria-label','Drag '+name+' to washer');field.append(item);set(item,x,y);
+    const add=gameButton('Load '+name,()=>load());nav.append(add);
+    let drag=false;
+    function load(){if(item.disabled)return;item.disabled=true;item.hidden=true;add.disabled=true;done++;$('choreinfo').textContent=done+' / 4 items loaded';if(done===4){machine.classList.add('washing');$('choreinfo').textContent='Washing…';$('cancelchore').disabled=true;setTimeout(()=>{$('cancelchore').disabled=false;if(chore.open)close(true)},500)}}
+    item.onpointerdown=e=>{drag=true;item.setPointerCapture(e.pointerId);e.preventDefault()};item.onpointermove=e=>{if(!drag)return;const pt=pointOf(e,field);set(item,pt.x,pt.y)};
+    item.onpointerup=e=>{if(!drag)return;drag=false;const r=machine.querySelector('.washer-drum').getBoundingClientRect();if(e.clientX>=r.left-10&&e.clientX<=r.right+10&&e.clientY>=r.top-10&&e.clientY<=r.bottom+10)load();else set(item,x,y)};
+    item.onpointercancel=()=>{drag=false;set(item,x,y)};item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load()}};
+   });
+  }else{
+   let pressed=false,prev=null,left=8;const points=[[12,28],[24,70],[34,40],[43,72],[57,26],[68,58],[81,36],[89,72]];
+   const dust=points.map(([x,y],i)=>{const item=gameButton(['Paper','Crumbs','Dust'][i%3]);item.className='dust';item.dataset.sweep=i;item.setAttribute('aria-label','Clear patch '+(i+1));field.append(item);set(item,x,y);item.onclick=e=>{if(e.detail===0)clear(i)};return item});
+   const broom=document.createElement('i');broom.className='broom';broom.hidden=true;field.append(broom);
+   const clear=i=>{if(dust[i].hidden)return;dust[i].hidden=true;left--;$('choreinfo').textContent=left+' patches left';if(left===0)close(true)};
+   const sweep=e=>{const pt=pointOf(e,field),start=prev||pt,bx=pt.x-start.x,by=pt.y-start.y;set(broom,pt.x,pt.y);points.forEach(([x,y],i)=>{const u=clamp(((x-start.x)*bx+(y-start.y)*by)/(bx*bx+by*by||1),0,1);if(Math.hypot(x-(start.x+u*bx),y-(start.y+u*by))<6)clear(i)});prev=pt};
+   field.onpointerdown=e=>{pressed=true;prev=null;field.setPointerCapture(e.pointerId);broom.hidden=false;sweep(e)};field.onpointermove=e=>{if(pressed)sweep(e)};field.onpointerup=field.onpointercancel=()=>{pressed=false;prev=null;broom.hidden=true};$('choreinfo').textContent=left+' patches left';
+  }
+  chore.showModal();
+ });
+}
+$('cancelchore').onclick=()=>chore.close('cancel');
+
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function jobIncome(id){return id==='homework'&&state.gear.includes('betterStudy')?650:jobPay[id]+(id==='laundry'?125*(Number(state.gear.includes('betterWasher'))+Number(state.gear.includes('dryerFace'))):0)}
+function fatigueStep(){
+ state.fatigue++;if(state.fatigue>=4)state.health=Math.max(0,state.health-5-Math.min(7,Math.floor((state.fatigue-4)/3)));updateHealth();
+}
+function updateHealth(){
+ $('health').textContent=state.health+'%';$('healthFill').style.width=state.health+'%';$('healthTrack').classList.toggle('low',state.health<45);$('health').classList.toggle('health-low',state.health<45);$('health').title='Sleep replenishes health. Repeated actions without sleep drain it.';
+}
 function view(){
+ updateHealth();
  $('money').textContent=dollars(state.cash);$('money').title=dollars(state.cash);
  $('payout').textContent='Earn cash: trash $150, sweeping $225, laundry '+dollars(jobIncome('laundry'))+', homework '+dollars(jobIncome('homework'))+'. Sleep is free.';
  $("odds").textContent=(state.shop[1]?Math.round(chance()*100)+"% chance per chest.":"Base odds: 1 in 2 per chest.")+" "+speed()+" per click.";
  document.querySelector('button[data-action="chest"]').textContent=speed()>1?"Open "+speed()+" chests":"Open chest";
  $('testbadge').hidden=!state.test;
- for(const [,,id] of gear){if(id!=='dryerFace')$(id).style.display=state.gear.includes(id)?'':'none'}
+ for(const [,,id] of gear){if(id!=='dryerFace'&&$(id))$(id).style.display=state.gear.includes(id)?'':'none'}
  $('dryerFace').setAttribute('fill',state.gear.includes('dryerFace')?'#916fba':'#5c7880');
  $('roomLed').setAttribute('stroke',state.shop[2]?'#82ffd0':'url(#led)');
  $("roomBed").setAttribute("fill",state.shop[3]?"#42acb1":"#9c67ba");
  $("roomPlant").style.display=state.shop[4]?"":"none";
-  $('bedroomWall').setAttribute('fill',state.shop[5]?({plum:'#563552',teal:'#244c54',umber:'#694c3a'})[state.paint]:'url(#wall)');drawWear();
+  $('bedroomWall').setAttribute('fill',state.shop[5]?equippedPaint():'url(#wall)');drawWear();
  renderStore();
  $("opened").textContent=fmt(state.opened);
  $("found").textContent=state.found?"Found!":"Not yet";
  $("mute").setAttribute("aria-pressed",String(state.mute));$("mute").textContent=state.mute?"Sound off":"Sound on";
  document.querySelectorAll("[data-room]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.room===state.room)));
 }
-function place(xy){$("avatar").style.transform="translate("+xy[0]+"px,"+xy[1]+"px)"}
+function place(xy){go3(...xy);$("avatar").style.transform="translate("+xy[0]+"px,"+xy[1]+"px)"}
 function activity(message){$("activity").textContent=message;$("announce").textContent=message}
 function lock(on){
  busy=on; document.querySelectorAll("button[data-room],button[data-action],#save").forEach(b=>b.disabled=on);
@@ -190,9 +353,9 @@ function chestSound(){
  }catch{}
 }
 async function walk(room,xy){
- seat(false);$('prop').replaceChildren();$('avatar').classList.add('walking');
+ walking=true;seat(false);$('prop').replaceChildren();$('avatar').classList.add('walking');
  if(state.room!==room){place([575,345]);await pause(460)}
- place(xy);await pause(500);$("avatar").classList.remove("walking");state.room=room;view();
+ place(xy);await pause(500);$("avatar").classList.remove("walking");state.room=room;walking=false;view();
 }
 async function moveRoom(room){
  if(busy||state.room===room)return;lock(true);
@@ -201,18 +364,21 @@ async function moveRoom(room){
 }
 async function act(id){
  if(busy||!Object.hasOwn(plan,id))return;
+ if(id!=='sleep'&&state.health===0){activity('You are exhausted. Sleep before doing another task.');return;}
  const item=plan[id];if(id==="chest")enableAudio();lock(true);
  try{
   activity("Walking to "+(id==="chest"?"the gaming PC":id==="sleep"?"bed":"the "+({trash:"trash can",sweep:"broom",laundry:"washing machine",homework:"study desk"})[id])+"…");
   await walk(item.room,item.xy);state.at=id;activity(item.label+'…');if(id==='chest')seat(true);
   if(id!=="chest"){
    $("prop").innerHTML=item.prop;
+   if(id==='sleep'){state.health=100;state.fatigue=0;activity('Well rested. Health restored to 100%.');view();return}
+   if(['homework','laundry','sweep'].includes(id)&&!await task(id)){activity('Task set aside. No cash earned.');return;}
    if(jobPay[id]){
-     const inc=jobIncome(id);state.cash+=BigInt(inc);activity(item.label+' complete. +'+dollars(inc)+'.');view();
+     const inc=jobIncome(id);state.cash+=BigInt(inc);fatigueStep();activity(item.label+' complete. +'+dollars(inc)+'.'+(state.health<45?' Low health: sleep to recover.':''));view();
    }
    return;
   }
-  $('result').textContent='Opening…';$('loot').className='loot';$('monitorChest').setAttribute('class','opening');chestSound();await pause(340);
+  fatigueStep();$('result').textContent='Opening…';$('loot').className='loot';$('monitorChest').setAttribute('class','opening');chestSound();await pause(340);
   // Each chest resolves independently. The guarantee applies only before the first token.
   let wins=0, guaranteed=false;
   const count=speed();
@@ -226,7 +392,7 @@ async function act(id){
   let result=wins?(guaranteed?"Guaranteed pirate token found!":"Pirate token found!"):"No pirate token in this chest.";
   if(count>1)result=count+" chests opened · "+wins+(wins===1?" token":" tokens")+(guaranteed?" · guarantee triggered":"");
   $("result").textContent=result;
-  activity(wins?"Found the pirate token! Keep going or do something else.":"Try again or take a break.");view();
+  activity((wins?"Found the pirate token! Keep going or do something else.":"Try again or take a break.")+(state.health<45?' Low health: sleep to recover.':''));view();
  }finally{lock(false)}
 }
 function drawWear(){
@@ -252,8 +418,9 @@ function renderWard(){
 $('wardrobe').onclick=()=>{$('wearstatus').textContent='Buy a new item or equip one you own. Cash: '+dollars(state.cash);renderWard();$('warddlg').showModal()};
 $('wearCategory').onchange=renderWard;
 $('clearWear').onclick=()=>{const group=$('wearCategory').value;for(const slot of slots){const item=wear[state.equipped[slot]];if(item?.group===group)delete state.equipped[slot]}$('wearstatus').textContent='Removed equipped items from this category.';view();renderWard()};
-$shop.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{const [name,,id,cost]=gear.find(row=>row[2]===b.dataset.gear);if(state.gear.includes(id)||state.cash<BigInt(cost))return;state.cash-=BigInt(cost);state.gear.push(id);$('shopstatus').textContent=name+' installed. Cash available: '+dollars(state.cash);view()});
+$shop.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{const [name,,id,cost]=gear.find(row=>row[2]===b.dataset.gear);if(state.gear.includes(id)||state.cash<BigInt(cost))return;state.cash-=BigInt(cost);state.gear.push(id);for(const [group,ids] of Object.entries(setups))if(ids.includes(id))state.setup[group]=id;$('shopstatus').textContent=name+' installed. Cash available: '+dollars(state.cash);view()});
 $shop.querySelectorAll('[data-shade]').forEach(b=>b.onclick=()=>{if(!state.shop[5])return;state.paint=b.dataset.shade;view();$('shopstatus').textContent='Room paint changed.'});
+$('customPaint').oninput=e=>{if(!state.shop[5])return;state.paint=e.target.value;view();$('shopstatus').textContent='Custom wall color applied.'};
 $('dev').onclick=()=>{$('devstatus').textContent='';$('devCode').value='';$('gift').value='';$('devUnlock').hidden=devOpen;$('devGrant').hidden=!devOpen;$('devPrompt').textContent=savedSecret()?'Enter your local game code':'Choose a local game code (4+ characters)';$('devdlg').showModal()};
 $('devUnlock').onsubmit=async evt=>{evt.preventDefault();const raw=$('devCode').value;if(raw.length<4)return;const existing=savedSecret();let sum;
  try{const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));sum=Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')}catch{sum=raw.split('').map(c=>c.charCodeAt(0).toString(16)).join('.')};
@@ -261,6 +428,7 @@ $('devUnlock').onsubmit=async evt=>{evt.preventDefault();const raw=$('devCode').
  devOpen=true;$('devCode').value='';$('devUnlock').hidden=true;$('devGrant').hidden=false;$('devstatus').textContent='Local test tools unlocked.';$('gift').focus();
 };
 $('devGrant').onsubmit=evt=>{evt.preventDefault();if(!devOpen)return;const amt=$('gift').value.trim();if(!/^\d+$/.test(amt)||BigInt(amt)<=0n){$('devstatus').textContent='Use a positive whole-dollar amount.';return}state.cash+=BigInt(amt);state.test=true;$('gift').value='';$('devstatus').textContent='Test cash added to this game.';view()};
+window.pirateGame={getSnapshot:()=>JSON.parse(JSON.stringify({...state,cash:String(state.cash)}))};
 view();
 if(state.at){const item=plan[state.at];place(item.xy);if(state.at==='chest')seat(true);if(item.prop)$("prop").innerHTML=item.prop}
 else if(state.room==="chores")place([826,359]);
