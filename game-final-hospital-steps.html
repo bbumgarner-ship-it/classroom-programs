@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hospital Steps</title><style>
+*{box-sizing:border-box}body{background:#101417;color:#d2e9d9;font:15px ui-monospace,monospace;margin:0}main{max-width:970px;margin:auto;padding:15px}h1{font-size:clamp(2rem,6vw,3.7rem);color:#96c8a4;letter-spacing:.02em;margin:.13em 0}small{letter-spacing:.18em;color:#d4e4ae}canvas{width:100%;display:block;background:#111912;border:2px solid #527263;image-rendering:pixelated}button{background:#1c2e26;color:#d8f6d5;border:1px solid #78a085;border-radius:4px;padding:.6em .8em;margin:3px;font:inherit;cursor:pointer}button:disabled{color:#8da59a;opacity:.65}#msg{padding:.55em 0;min-height:2.1em;color:#f1e2a2}p{margin:.6em 0}</style>
+<main><small>PIXEL HORROR / FIRST DRAFT</small><h1>Hospital Steps</h1><div id=menu></div><p id=hud></p><canvas id=view width=440 height=232 aria-label="First-person dark hospital corridor"></canvas><div id=msg role=status>Choose Baby to start. Find two keys, wire cutters, and a keycard, then reach the exit.</div><p>WASD move · ←/→ turn · E interact · F camera flash · Shift sprint · C crouch. The creature can hear you run, open doors, and flash. In Hell, use matches instead of a camera.</p><div><button data-k=w>Forward</button><button data-k=a>Strafe L</button><button data-k=s>Back</button><button data-k=d>Strafe R</button><button data-k=arrowleft>Turn L</button><button data-k=arrowright>Turn R</button><button id=int>Interact</button><button id=fl>Flash</button><button id=cr>Crouch</button></div></main>
+<script>
+const g=view.getContext('2d'),K={},raw=[
+'############',
+'#..........#',
+'#.##.##.##.#',
+'#.#..#.....#',
+'#.#.D#.#.#.#',
+'#...#..#.#.#',
+'###.#D##...#',
+'#...#....#.#',
+'#.###.##.#.#',
+'#.......#..#',
+'############'], levels=['Baby','Easy','Medium','Hard','Hell'];
+let p,z,angle,walls,items,charges,flash,stam,crouch,noise,mTarget,stun,stage=0,open=0,active=false,last=0,map=[],clock=0,caught=false;
+try{open=Math.max(0,Math.min(4,Number(localStorage.getItem('hs-open'))||0));}catch{}
+const near=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function btns(){menu.replaceChildren();levels.forEach((l,i)=>{const b=document.createElement('button');b.textContent=i<=open?l:l+' · locked';b.disabled=i>open;b.onclick=()=>start(i,true);menu.append(b);});}
+function start(i,run){stage=i;active=run;clock=0;caught=false;angle=0;p={x:1.5,y:1.5};z={x:10.5,y:9.5};mTarget=null;stun=flash=noise=0;stam=100;crouch=false;charges=stage===4?5:7;map=raw.map(r=>r.split(''));
+items=[{x:4.5,y:3.5,n:'Key A',c:'#fac465'},{x:8.5,y:3.5,n:'Key B',c:'#fac465'},{x:1.5,y:7.5,n:'Wire cutters',c:'#fb8f7b'},{x:7.5,y:9.5,n:'Keycard',c:'#86e8e0'},{x:7.5,y:1.5,n:stage===4?'Matches':'Batteries',c:'#b7df78',extra:true},{x:10.5,y:1.5,n:'Exit',c:'#a9fab7',exit:true}];if(run)msg.textContent='Find the four tools. Walk or crouch to stay quiet.';}
+function cell(x,y){return map[Math.floor(y)]?.[Math.floor(x)]??'#';}
+function disturb(v){noise=Math.min(1,noise+v);if(near(p,z)<4+v*9)mTarget={x:p.x,y:p.y};}
+function interact(){if(!active)return;const f={x:p.x+Math.cos(angle)*.77,y:p.y+Math.sin(angle)*.77};if(cell(f.x,f.y)==='D'){map[Math.floor(f.y)][Math.floor(f.x)]='.';disturb(.82);msg.textContent='Door opened. It heard that.';return;}
+const obj=items.filter(o=>!o.got).sort((a,b)=>near(p,a)-near(p,b))[0];if(!obj||near(p,obj)>1.06){msg.textContent='Nothing within reach. Get closer, or face a door.';return;}
+if(obj.exit){if(items.some(o=>!o.exit&&!o.extra&&!o.got)){msg.textContent='Exit locked: collect both keys, cutters and the card.';return;}active=false;open=Math.min(4,Math.max(open,stage+1));try{localStorage.setItem('hs-open',open);}catch{}btns();msg.textContent=stage===4?'Escaped on Hell. All levels cleared.':`Escaped on ${levels[stage]} · ${levels[stage+1]} unlocked.`;return;}
+obj.got=true;if(obj.extra)charges+=3;msg.textContent=obj.n+' collected.';}
+function light(){if(!active||flash>.13)return;if(!charges){msg.textContent='No charges left.';return;}charges--;flash=stage===4?1.9:.62;if(stage!==4){const a=Math.atan2(z.y-p.y,z.x-p.x), delta=Math.atan2(Math.sin(a-angle),Math.cos(a-angle));if(Math.abs(delta)<.59&&near(p,z)<4.5&&ray(a).d>near(p,z))stun=1.2;disturb(1);}}
+int.onclick=interact;fl.onclick=light;cr.onclick=()=>{crouch=!crouch;}; onkeydown=e=>{const k=e.key.toLowerCase();if(['w','a','s','d','e','f','c','shift','arrowleft','arrowright'].includes(k)){e.preventDefault();K[k]=true;}if(e.repeat)return;if(k==='e')interact();if(k==='f')light();if(k==='c')cr.click();};onkeyup=e=>K[e.key.toLowerCase()]=false;onblur=()=>Object.keys(K).forEach(k=>K[k]=false);
+document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);K[b.dataset.k]=true;};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>K[b.dataset.k]=false;});
+function move(o,dx,dy){const ok=(x,y)=>cell(x-.13,y)==='.'&&cell(x+.13,y)==='.'&&cell(x,y-.13)==='.'&&cell(x,y+.13)==='.';if(ok(o.x+dx,o.y))o.x+=dx;if(ok(o.x,o.y+dy))o.y+=dy;}
+function toward(target){const sx=Math.floor(z.x),sy=Math.floor(z.y),tx=Math.floor(target.x),ty=Math.floor(target.y);if(sx===tx&&sy===ty)return target;const q=[[sx,sy,null]],seen=new Set([sx+','+sy]);for(let i=0;i<q.length;i++){const [x,y,first]=q[i];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,id=nx+','+ny;if(seen.has(id)||cell(nx,ny)!=='.')continue;seen.add(id);const f=first??{x:nx+.5,y:ny+.5};if(nx===tx&&ny===ty)return f;q.push([nx,ny,f]);}}return z;}
+function update(dt){if(!active)return;clock+=dt;flash=Math.max(0,flash-dt);noise=Math.max(0,noise-dt*.65);stun-=dt;angle+=(+!!K.arrowright-+!!K.arrowleft)*dt*2.4;
+const fr=+!!K.w-+!!K.s,side=+!!K.d-+!!K.a,moving=fr||side,running=!!moving&&!crouch&&K.shift&&stam>1;stam=Math.max(0,Math.min(100,stam+dt*(running?-27:18)));
+const speed=(crouch?.91:running?3.65:1.93)*dt/(fr&&side?1.414:1);move(p,(Math.cos(angle)*fr-Math.sin(angle)*side)*speed,(Math.sin(angle)*fr+Math.cos(angle)*side)*speed);
+if(moving&&!crouch){if(running)disturb(dt*2);else if(near(p,z)<1.45)disturb(dt);}
+if(stun<=0){if(near(p,z)<(crouch?.85:1.55))mTarget={x:p.x,y:p.y};if(!mTarget||near(mTarget,z)<.35)mTarget=[{x:9.5,y:7.5},{x:10.5,y:3.5},{x:7.5,y:5.5},{x:7.5,y:9.5}][Math.floor(clock/7)%4];const f=toward(mTarget),a=Math.atan2(f.y-z.y,f.x-z.x),v=(.69+stage*.29+(noise>.6?.22:0))*dt;if(near(f,z)>.07)move(z,Math.cos(a)*v,Math.sin(a)*v);}
+if(near(p,z)<.42){active=false;caught=true;msg.textContent='Caught. Select '+levels[stage]+' to retry.';}}
+function ray(a){let d=.02,c='.';for(;d<16;d+=.042){c=cell(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d);if(c!=='.')break;}return{d,c};}
+function draw(){const w=440,h=232,mid=crouch?128:111;g.fillStyle='#101a16';g.fillRect(0,0,w,mid);g.fillStyle='#282e26';g.fillRect(0,mid,w,h-mid);let ds=[];
+for(let i=0;i<w;i+=2){const a=angle+(i/w-.5)*1.08,r=ray(a),d=r.d*Math.cos(a-angle);ds[i>>1]=d;const wall=Math.min(465,h/(d+.10)),light=Math.max(.10,Math.min(1.2,(flash>.02?2.9:1.02)/(d+.45)))*(stage===4?.65:1),shade=(Math.floor((p.x+Math.cos(a)*d)*4)+Math.floor((p.y+Math.sin(a)*d)*4))%2?.92:1;g.fillStyle=r.c==='D'?`rgb(${99*light},${66*light},${35*light})`:`rgb(${83*light*shade},${123*light*shade},${110*light*shade})`;g.fillRect(i,mid-wall/2,2,wall);}
+const sprites=[...items.filter(o=>!o.got),{...z,n:'Creature',c:stun>0?'#e8e8c4':'#818b60',creature:true}].sort((a,b)=>near(p,b)-near(p,a));for(const o of sprites){const d=near(p,o),a=Math.atan2(o.y-p.y,o.x-p.x)-angle,delta=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(delta)>.69||d<.09)continue;const x=Math.floor(w*(.5+delta/1.08)),col=ds[Math.max(0,Math.min(219,x>>1))];if(col<d*Math.cos(delta)-.08)continue;const size=Math.min(240,h/(d+.05)*(o.creature?.72:o.exit?.6:.20)),base=mid+(h/(d+.1))*.29;g.fillStyle=o.c;g.fillRect(x-size*.28,base-size,size*.56,size);if(o.creature){g.fillStyle='#d1ee89';g.fillRect(x-size*.19,base-size*.88,size*.11,size*.06);g.fillRect(x+size*.08,base-size*.88,size*.11,size*.06);}else if(d<1.1){g.fillStyle='#f4ffeb';g.font='9px monospace';g.fillText(o.n+' [E]',Math.max(5,x-25),base+11);}}
+if(caught){g.fillStyle='#090b0dc0';g.fillRect(0,0,w,h);g.font='22px monospace';g.fillStyle='#e59983';g.fillText('CAUGHT',176,121);}
+g.fillStyle=flash>.02?'#e7ffba28':'#0000';g.fillRect(0,0,w,h);g.fillStyle='#bdd3bd';g.fillRect(219,mid-2,3,5);hud.textContent=`${levels[stage]} · Tools ${items.filter(o=>o.got&&!o.extra).length}/4 · ${stage===4?'Matches':'Flashes'} ${charges} · Stamina ${Math.floor(stam)}% · ${crouch?'crouched':noise>.52?'loud':'quiet'}`;}
+function loop(ts){const dt=last?Math.min(.034,(ts-last)/1000):0;last=ts;update(dt);draw();requestAnimationFrame(loop)}start(0,false);btns();requestAnimationFrame(loop);
+</script></html>

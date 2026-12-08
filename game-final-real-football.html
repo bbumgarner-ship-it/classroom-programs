@@ -1,0 +1,32 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Real Football</title><style>
+body{margin:0;background:#eff4ed;color:#152b24;font:16px system-ui}main{max-width:1010px;margin:20px auto;padding:0 15px}header{display:flex;justify-content:space-between;gap:.7em;align-items:end;flex-wrap:wrap}h1{font-size:clamp(2rem,6vw,4rem);margin:.1em 0;letter-spacing:-.04em}small{letter-spacing:.14em;color:#526258}canvas{width:100%;border:3px solid #365747;border-radius:8px;box-sizing:border-box;display:block}button{cursor:pointer;background:#17483d;color:#f3ffea;border:0;border-radius:5px;padding:.55em .75em;font:700 1rem system-ui;margin:4px 3px}#panel{font-size:1.18rem;font-weight:800;color:#163668}#playCall{font-weight:650}.muted{color:#44554b}</style>
+<main><header><div><small>DRIVE SIMULATOR / FIRST DRAFT</small><h1>Real Football</h1></div><span id=panel></span></header><canvas id=turf width=960 height=455></canvas><p id=playCall role=status>Drive the length of the field against the computer defense.</p><button id=snap>Snap</button><button id=pass>Pass to receiver</button><button id=newDrive>New drive</button><div class=muted>WASD moves the ball carrier. Space passes to the receiver, then you control the receiver after the catch. Reach the yellow first-down marker to reset your downs.</div><div><button data-key=w>↑</button><button data-key=a>←</button><button data-key=s>↓</button><button data-key=d>→</button></div></main>
+<script>
+const g=turf.getContext('2d'),K={},minX=80,goal=880,maxY=406,minY=49;let spot,down,to,points,play=false,end=false,quarterback,receiver,carrier,ball,foes,t,last=0,age,throwUsed;
+function initial(){spot=173;down=1;to=253;points=0;end=false;play=false;setup();playCall.textContent='Drive the length of the field against the computer defense.';}
+function setup(){age=0;throwUsed=false;quarterback={x:spot-7,y:230};receiver={x:spot-11,y:104};carrier=quarterback;ball=null;foes=[{x:Math.min(917,spot+76),y:202},{x:Math.min(917,spot+132),y:128},{x:Math.min(917,spot+131),y:318},{x:Math.min(929,spot+195),y:250}];snap.disabled=play||end;pass.disabled=true;}
+function start(){if(play||end)return;setup();play=true;snap.disabled=true;pass.disabled=false;playCall.textContent='Play live. Run through the gap or pass.';}
+function send(){if(!play||ball||throwUsed)return;throwUsed=true;ball={x:carrier.x,y:carrier.y,x0:carrier.x,y0:carrier.y,u:0};pass.disabled=true;playCall.textContent='Pass in the air…';}
+function finish(tag,incomplete=false){play=false;const gained=incomplete?0:Math.round((carrier.x-spot)/8);if(carrier.x>=goal&&!incomplete){points+=7;end=true;playCall.textContent='Touchdown! Drive complete.';}else{
+if(!incomplete)spot=Math.max(minX,carrier.x);if(spot>=to){to=Math.min(goal,spot+80);down=1;playCall.textContent='First down! '+tag;}else{down++;if(down>4){end=true;playCall.textContent='Turnover on downs. Start a new drive.';}else playCall.textContent=tag+(gained?' · '+gained+' yd.':'');}}
+setup();}
+snap.onclick=start;pass.onclick=send;newDrive.onclick=initial;onkeydown=e=>{const k=e.key.toLowerCase();if(['w','a','s','d',' '].includes(k)){e.preventDefault();K[k]=true;}if(k===' '&&!e.repeat){if(play)send();else start();}};onkeyup=e=>K[e.key.toLowerCase()]=false;onblur=()=>Object.keys(K).forEach(k=>K[k]=false);
+document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);K[b.dataset.key]=true;};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>K[b.dataset.key]=false;});
+function limit(q){q.x=Math.max(minX-25,Math.min(925,q.x));q.y=Math.max(minY,Math.min(maxY,q.y));}
+function chase(b,a,dt,sp){let dis=Math.hypot(a.x-b.x,a.y-b.y);if(dis>1){b.x+=(a.x-b.x)/dis*sp*dt;b.y+=(a.y-b.y)/dis*sp*dt;}limit(b);}
+function step(dt){if(!play)return;age+=dt;
+if(carrier!==receiver){receiver.x+=dt*118;receiver.y+=dt*(age<1.3?0:age<2.15?110:-22);limit(receiver);}
+if(!ball){const dx=+!!K.d-+!!K.a,dy=+!!K.s-+!!K.w,s=(carrier===receiver?183:172)*dt/(dx&&dy?1.414:1);carrier.x+=dx*s;carrier.y+=dy*s;limit(carrier);}
+foes.forEach((f,i)=>chase(f,(i===1&&!throwUsed&&age<2.5)?receiver:(ball&&ball.u>.35)?receiver:carrier,dt,i===1?115:103+i*9));
+if(ball){ball.u+=dt*2.18;let q=Math.min(1,ball.u);ball.x=ball.x0*(1-q)+receiver.x*q;ball.y=ball.y0*(1-q)+receiver.y*q-Math.sin(q*Math.PI)*19;
+if(foes.some(f=>Math.hypot(ball.x-f.x,ball.y-f.y)<14)&&q>.32){finish('Pass broken up.',true);return;}if(q>=1){carrier=receiver;ball=null;playCall.textContent='Caught! Run after the catch.';}}
+if(!ball&&carrier.x>=goal){finish('Touchdown.');return;}if(!ball&&age>.32&&foes.some(f=>Math.hypot(carrier.x-f.x,carrier.y-f.y)<23)){finish('Tackled.');return;}}
+function draw(){g.fillStyle='#287357';g.fillRect(0,0,960,455);g.fillStyle='#154d64';g.fillRect(0,37,80,383);g.fillRect(880,37,80,383);
+for(let n=0;n<=10;n++){let x=80+n*80;if(n%2===0){g.fillStyle='#397f60';g.fillRect(x,38,80,382);}g.fillStyle='#c8e4c8';g.fillRect(x,38,2,382);if(n>0&&n<10){g.font='15px system-ui';g.fillText(10*Math.min(n,10-n),x-9,83);g.fillText(10*Math.min(n,10-n),x-9,391);}}
+g.strokeStyle='#f4eacd';g.lineWidth=3;g.strokeRect(5,37,950,383);g.fillStyle='#e0c44d';g.fillRect(to,38,3,383);g.fillStyle='#79ceff';g.fillRect(spot,38,3,383);
+function person(q,c,ring){if(ring){g.strokeStyle='#fff7b6';g.lineWidth=3;g.beginPath();g.arc(q.x,q.y,17,0,7);g.stroke();}g.fillStyle=c;g.beginPath();g.arc(q.x,q.y,12,0,7);g.fill();g.fillStyle='#f5f6e8';g.fillRect(q.x-3,q.y-7,6,4);}
+person(quarterback,'#3999ff',carrier===quarterback);person(receiver,'#3999ff',carrier===receiver);foes.forEach(q=>person(q,'#ad2e3e',false));
+let q=ball||carrier;g.fillStyle='#f6b36c';g.beginPath();g.ellipse(q.x+9,q.y-4,7,4,-.4,0,7);g.fill();
+panel.textContent=`${points} PTS  ·  ${end?'Drive ended':'Down '+down+' / 4'}  ·  ${Math.ceil(Math.max(0,to-spot)/8)} yards to first`;}
+function frame(ms){t=last?Math.min(.035,(ms-last)/1000):0;last=ms;step(t);draw();requestAnimationFrame(frame);}initial();requestAnimationFrame(frame);
+</script></html>

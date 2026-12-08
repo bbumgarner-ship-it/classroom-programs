@@ -1,0 +1,25 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Temple Run</title><style>
+body{margin:0;background:#1a2116;color:#fff1cb;font:16px Georgia,serif}main{max-width:970px;margin:18px auto;padding:0 14px}h1{font-size:clamp(2rem,6vw,3.8rem);margin:.1em 0;color:#f0c775}small{letter-spacing:.2em}label,button,select{font:700 1rem system-ui}button,select{background:#e8c47d;color:#1f2219;border:0;border-radius:3px;padding:.6em .85em;margin:4px 5px 4px 0;cursor:pointer}canvas{display:block;width:100%;border:2px solid #7d7d49;box-sizing:border-box}#status{color:#f8d888;min-height:1.4em}</style>
+<main><small>THE TEMPLE PATH / FIRST DRAFT</small><h1>Temple Run</h1><div><button id=start>Start</button><button id=load>Load Game</button><label>Difficulty <select id=level><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label></div><p><strong id=info></strong></p><canvas id=pathView width=940 height=395></canvas><p id=status role=status>Hold W to run from the monster. Press Space to jump and collect coins.</p><button id=run>Hold to run</button><button id=jump>Jump</button></main>
+<script>
+const status=document.getElementById('status'),g=pathView.getContext('2d'),base=323,settings={Easy:[244,5,385],Medium:[269,10,340],Hard:[310,14,300]};let active=false,held=false,tick=0,d=0,y=0,vy=0,coins=0,gap=180,blocks=[],pick=[],next=0,saveAt=6,ts=0,hit=0,mode='Medium';const seed=n=>(Math.sin(n*137.1)*4358)%1;
+function build(){const [s,k,spacing]=settings[mode];while(next<d+1120){const x=next;blocks.push({x,a:28+(Math.abs(seed(x))*20|0)});for(let j=0;j<3;j++)pick.push({x:x-52+j*44,y:48+(1-Math.abs(j-1))*42});next+=spacing;}}
+function reset(resume){let p=null;if(resume)try{p=JSON.parse(localStorage.getItem('temple-first-save'));}catch{}if(resume&&!p){status.textContent='No checkpoint saved yet. Run far enough to reach the first checkpoint.';return;}mode=p&&settings[p.mode]?p.mode:level.value;level.value=mode;active=true;d=p?.d??0;coins=p?.coins??0;gap=180;y=vy=hit=0;blocks=[];pick=[];next=d+640;saveAt=(Math.floor(d/1600)+1)*1600;status.textContent=p?'Checkpoint loaded. Run!':'The monster is coming. Run!';build();}
+start.onclick=()=>reset(false);load.onclick=()=>reset(true);
+function up(){if(active&&y<=.04){vy=355;y=.05;}}
+jump.onclick=up;onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key.toLowerCase()==='w'){held=true;e.preventDefault();}if(e.key===' '){e.preventDefault();if(!e.repeat)up();}};onkeyup=e=>{if(e.key.toLowerCase()==='w')held=false;};onblur=()=>held=false;
+run.onpointerdown=e=>{run.setPointerCapture(e.pointerId);held=true;};run.onpointerup=run.onpointercancel=run.onlostpointercapture=()=>held=false;
+function update(dt){if(!active)return;const [s,k]=settings[mode],move=held?s:0;d+=move*dt;gap=Math.min(220,gap+dt*(held?k*.6:-28-k));if(y>0||vy>0){y+=vy*dt;vy-=760*dt;if(y<=0)y=vy=0;}hit=Math.max(0,hit-dt);
+for(const b of blocks){if(!b.used&&Math.abs(b.x-d)<23&&y<b.a){b.used=true;gap-=74;hit=.5;status.textContent='You clipped a stone. Jump earlier!';}}
+for(const p of pick)if(!p.got&&Math.abs(p.x-d)<25&&Math.abs(p.y-(y+25))<32){p.got=true;coins++;}blocks=blocks.filter(b=>b.x>d-450);pick=pick.filter(p=>p.x>d-450);build();
+if(d>=saveAt){try{localStorage.setItem('temple-first-save',JSON.stringify({d,coins,mode}));status.textContent='Checkpoint saved.';}catch{status.textContent='Checkpoint storage unavailable.';}saveAt+=1600;}
+if(gap<=17){active=false;status.textContent='Caught! '+coins+' coins. Start again or load your checkpoint.';}}
+function draw(){g.fillStyle='#1d382a';g.fillRect(0,0,940,395);g.fillStyle='#b9bd79';for(let i=0;i<4;i++){let x=((i*284-d*.17)%1136+1136)%1136-115;g.fillRect(x,67,73,254);g.fillStyle='#71815d';g.fillRect(x+9,70,55,230);g.fillStyle='#b9bd79';}
+g.fillStyle='#354838';g.fillRect(0,base,940,72);g.strokeStyle='#708063';for(let x=-(d%78);x<940;x+=78)g.strokeRect(x,base,78,44);
+for(const b of blocks){g.fillStyle=b.used?'#69694b':'#989262';g.fillRect(196+b.x-d-15,base-b.a,31,b.a);g.fillStyle='#b8b480';g.fillRect(196+b.x-d-15,base-b.a,30,7);}
+for(const p of pick)if(!p.got){g.fillStyle='#facb51';g.beginPath();g.arc(196+p.x-d,base-p.y,8,0,7);g.fill();g.fillStyle='#fff5a5';g.fillRect(193+p.x-d,base-p.y-4,2,8);}
+const mx=196-gap;g.fillStyle='#2e161d';g.beginPath();g.ellipse(mx,base-37,37,38,0,0,7);g.fill();g.fillStyle='#fb8c51';for(const j of [-10,10])g.fillRect(mx+j,base-49,5,5);
+g.fillStyle=hit?'#ffe2a6':'#e89667';g.fillRect(183,base-y-45,24,28);g.fillStyle='#ffcaa3';g.fillRect(188,base-y-61,15,14);let leg=held&&active?Math.sin(tick*.018)*8:0;g.fillRect(184+leg,base-y-22,7,21);g.fillRect(201-leg,base-y-22,7,21);
+info.textContent=`${coins} coins · ${Math.floor(d/10)} m · Lead ${Math.max(0,Math.round(gap/2))}`;}
+function loop(t){const dt=ts?Math.min(.032,(t-ts)/1000):0;ts=t;tick=t;update(dt);draw();requestAnimationFrame(loop);}build();requestAnimationFrame(loop);
+</script></html>

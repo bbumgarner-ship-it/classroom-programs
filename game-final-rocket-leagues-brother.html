@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Rocket League’s Brother</title><style>
+body{margin:0;background:#150e26;color:#fff;font:16px system-ui}main{max-width:1020px;margin:auto;padding:20px}h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.05em;margin:.18em 0;color:#b2dfff}small{color:#ecbafa;letter-spacing:.22em}canvas{display:block;width:100%;border-radius:10px;border:1px solid #906cb5}button,select{font:600 1em system-ui;padding:.55em .8em;color:#fff;background:#392556;border:1px solid #a47bce;border-radius:5px;margin:.25em;cursor:pointer}button:disabled{opacity:.5}#box,#score{padding:.5em 0}#score{font-size:1.16rem;font-weight:800}p{color:#e1d5ff}</style>
+<main><small>SIDE-VIEW CAR SOCCER / FIRST DRAFT</small><h1>The Rocket League’s Brother</h1><div><button id=play>Play</button><button id=custom>Customize Car</button><button id=shop>Shop</button><button id=settings>Settings</button><span id=wallet></span></div><div id=box hidden></div><div id=score></div><canvas id=arena width=960 height=456 aria-label="Side-on car soccer arena"></canvas><p id=say role=status>First to 3. Hold ← or → to steer, then press Space to hop into the ball.</p><button data-key=ArrowLeft>←</button><button data-key=ArrowRight>→</button><button id=hop>Hop</button></main>
+<script>
+const g=arena.getContext('2d'),K={}; let active=false,you=0,ai=0,money=0,ground=392,color='#51c9ff',wrap='Solid',unlocked=false,flash=true,p,b,opp,parts=[],delay=0,last=0,reason='';try{money=+localStorage.getItem('rlb-money')||0;unlocked=localStorage.getItem('rlb-wrap')==='1';}catch{}
+function save(){try{localStorage.setItem('rlb-money',money);localStorage.setItem('rlb-wrap',+unlocked);}catch{}}
+function bodies(){p={x:233,y:ground-22,vx:0,vy:0,dir:1};opp={x:730,y:ground-22,vx:0,vy:0,dir:-1};b={x:480,y:250,vx:0,vy:0};}
+function menu(t){box.hidden=false;box.replaceChildren();const title=document.createElement('strong');title.textContent=t;box.append(title);const btn=(txt,f)=>{const a=document.createElement('button');a.textContent=txt;a.onclick=f;box.append(a);return a;};return btn;}
+function pause(){active=false;delay=0;}
+custom.onclick=()=>{pause();const btn=menu('Garage ');for(const [n,c] of [['Ice','#51c9ff'],['Rose','#ff729d'],['Lime','#b9ff7a']])btn(n,()=>{color=c;say.textContent=n+' paint equipped.'});btn(wrap==='Solid'?'Equip stripe':'Equip solid',()=>{wrap=wrap==='Solid'?'Stripe':'Solid';custom.click();}).disabled=!unlocked;};
+shop.onclick=()=>{pause();menu('Wrap shop ')(unlocked?'Stripe wrap owned':'Buy stripe wrap · 2 tokens',()=>{money-=2;unlocked=true;wrap='Stripe';save();shop.click();}).disabled=unlocked||money<2;};
+settings.onclick=()=>{pause();menu('Settings ')('Goal effects: '+(flash?'on':'off'),()=>{flash=!flash;settings.click();});};
+play.onclick=()=>{box.hidden=true;active=true;you=ai=0;delay=0;reason='';parts=[];bodies();say.textContent='Press into the ball or jump for a high shot.'};
+function hopCar(c){if(c.y>=ground-22){c.vy=-405;}}
+hop.onclick=()=>{if(active)hopCar(p)};
+onkeydown=e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();K[e.key]=true;if(e.key===' '&&!e.repeat)hop.click();}};onkeyup=e=>K[e.key]=false;onblur=()=>Object.keys(K).forEach(k=>K[k]=false);
+document.querySelectorAll('[data-key]').forEach(a=>{a.onpointerdown=e=>{a.setPointerCapture(e.pointerId);K[a.dataset.key]=true;};a.onpointerup=a.onpointercancel=a.onlostpointercapture=()=>K[a.dataset.key]=false;});
+function award(side){if(side==='you'){you++;money++;save();}else ai++;reason=side==='you'?'GOAL!':'RIVAL GOAL';say.textContent=you===3?'You win! Tokens can buy a wrap in the shop.':ai===3?'Rival wins. Hit Play for another match.':reason;delay=1.5;if(flash)for(let i=0;i<56;i++){const a=i*2.399,sp=60+(i%11)*29;parts.push({x:b.x,y:b.y,u:Math.cos(a)*sp,v:Math.sin(a)*sp,life:.7+(i%5)*.11});}}
+function step(dt){for(const q of parts){q.x+=q.u*dt;q.y+=q.v*dt;q.life-=dt;}parts=parts.filter(q=>q.life>0);if(!active)return;if(delay>0){delay-=dt;if(delay<=0){if(you===3||ai===3)active=false;else{bodies();reason='';say.textContent='Kickoff!';}}return;}
+const x=(+!!K.ArrowRight)-(+!!K.ArrowLeft),bot=Math.sign(Math.max(80,Math.min(895,b.x+33))-opp.x);
+if(b.y<opp.y-30&&b.y>opp.y-120&&Math.abs(b.x-opp.x)<67)hopCar(opp);
+for(const [c,d,s] of [[p,x,345],[opp,bot,220]]){c.vx+=(d*s-c.vx)*Math.min(1,dt*7);if(d)c.dir=d;c.x=Math.min(917,Math.max(43,c.x+c.vx*dt));c.y+=c.vy*dt;c.vy+=760*dt;if(c.y>ground-22){c.y=ground-22;c.vy=0;}
+const dx=b.x-c.x,dy=b.y-c.y,dist=Math.hypot(dx,dy);if(dist<49){const ax=dx/(dist||1),ay=dy/(dist||1);b.x=c.x+ax*49;b.y=c.y+ay*49;b.vx=ax*170+c.vx*.91;b.vy=Math.min(-120,ay*140+c.vy*.7);}}
+b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.pow(.93,dt);b.vy+=570*dt;
+if(b.y>ground-15){b.y=ground-15;b.vy=-Math.abs(b.vy)*.63;}if(b.y<25){b.y=25;b.vy=Math.abs(b.vy)*.85;}
+if(b.x<28||b.x>932){if(b.y>ground-111){award(b.x>480?'you':'rival');return;}b.x=b.x<28?28:932;b.vx*=-.86;}}
+function draw(){const grd=g.createLinearGradient(0,0,0,456);grd.addColorStop(0,'#201146');grd.addColorStop(1,'#591955');g.fillStyle=grd;g.fillRect(0,0,960,456);g.fillStyle='#754f93';for(let i=0;i<90;i++)g.fillRect(i*12,(i*29)%72+90,4,4);g.strokeStyle='#e2a0ff60';g.lineWidth=2;g.beginPath();g.moveTo(480,100);g.lineTo(480,392);g.stroke();g.fillStyle='#b38ae3';g.fillRect(0,392,960,4);
+for(const [x,col] of [[26,'#51cbfd'],[934,'#f776a7']]){g.strokeStyle=col;g.lineWidth=4;g.strokeRect(x-20,281,40,111);for(let i=1;i<4;i++){g.lineWidth=1;g.strokeRect(x-20,281+i*24,40,1);}}
+for(const [car,col] of [[p,color],[opp,'#ff7a9e']]){g.fillStyle=col;g.fillRect(car.x-32,car.y-9,64,17);g.beginPath();g.moveTo(car.x-22,car.y-9);g.lineTo(car.x-10,car.y-22);g.lineTo(car.x+11,car.y-22);g.lineTo(car.x+23,car.y-9);g.fill();if(car===p&&wrap==='Stripe'){g.fillStyle='#fff';g.fillRect(car.x-31,car.y-4,62,3);}for(const x of [-19,19]){g.fillStyle='#130d21';g.beginPath();g.arc(car.x+x,car.y+10,9,0,7);g.fill();}}
+g.beginPath();g.fillStyle='#ffedb6';g.arc(b.x,b.y,15,0,7);g.fill();g.beginPath();g.strokeStyle='#9472b3';g.arc(b.x+1,b.y-2,7,0,7);g.stroke();
+for(const q of parts){g.fillStyle=q.life>.5?'#ffe3a1':'#ff9fdb';g.fillRect(q.x,q.y,5,5);}if(reason){g.font='900 54px system-ui';g.textAlign='center';g.fillStyle='#fff';g.fillText(reason,480,205);}
+score.textContent='YOU '+you+'  :  '+ai+' RIVAL';wallet.textContent=money+' tokens';}
+function loop(ms){const dt=last?Math.min(.03,(ms-last)/1000):0;last=ms;step(dt);draw();requestAnimationFrame(loop);}bodies();requestAnimationFrame(loop);
+</script></html>

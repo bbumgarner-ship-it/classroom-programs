@@ -13,7 +13,7 @@ for (const [index, button] of [...weekTabs.querySelectorAll("button")].entries()
   button.dataset.week = String(index + 1);
 }
 function weekLabel(week, heading = false) {
-  return week === 1 ? `Week one ${heading ? "·" : "—"} Clicker games` : week === 2 ? `Week 2 ${heading ? "·" : "—"} Tower defense` : week === 3 ? `Week 3 ${heading ? "·" : "—"} Tycoon games` : `Week ${week}`;
+  return week === 1 ? `Week one ${heading ? "·" : "—"} Clicker games` : week === 2 ? `Week 2 ${heading ? "·" : "—"} Tower defense` : week === 3 ? `Week 3 ${heading ? "·" : "—"} Tycoon games` : week === 4 ? `Week 4 ${heading ? "·" : "—"} Final game first drafts` : `Week ${week}`;
 }
 function renderWeeks() {
   const available = new Set(games.filter(g => g.week > 0).map(g => g.week));
@@ -86,8 +86,8 @@ function render() {
     standalone.title = "Standalone play supports browser saves and dialogs when the game provides them.";
     standalone.rel = "noopener noreferrer";
     standalone.style.cssText = "display:block;margin-top:12px;font-size:.82rem;color:inherit;text-decoration:underline;text-underline-offset:3px";
-    // Week 3 rebuilds use full pages so local save, code export and dialogs work.
-    if (game.week === 3 && game.version >= 2) {
+    // Recent builds use full pages so browser saves and dialogs work.
+    if ((game.week === 3 && game.version >= 2) || game.week === 4) {
       const direct = text("a", "", "play");
       direct.href = standaloneURL.href;
       direct.target = "_blank";

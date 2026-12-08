@@ -796,6 +796,162 @@
       "version": 4,
       "generator": "ASSISTANT",
       "week": 3
+    },
+    {
+      "id": "week4-lawyer-simulator",
+      "title": "Lawyer Simulator",
+      "description": "Pick courtroom dialogue, build accuracy, and earn a better suit.",
+      "tags": [
+        "management",
+        "dialogue"
+      ],
+      "path": "game-final-lawyer-simulator.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-gather-defend-survie",
+      "title": "Gather, Defend, Survie",
+      "description": "Mine beneath the dome, then aim a light ray to repel creatures that hate light.",
+      "tags": [
+        "defense",
+        "mining"
+      ],
+      "path": "game-final-gather-defend-survie.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-goal-line",
+      "title": "Goal Line",
+      "description": "Run through gaps in a first-person football defense and lower the coach’s mood meter.",
+      "tags": [
+        "sports",
+        "first-person"
+      ],
+      "path": "game-final-goal-line.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-rocket-leagues-brother",
+      "title": "The Rocket League’s Brother",
+      "description": "Hop into the ball in side-view car soccer, then spend tokens on a wrap.",
+      "tags": [
+        "sports",
+        "cars"
+      ],
+      "path": "game-final-rocket-leagues-brother.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-e-bike-life",
+      "title": "E-bike life",
+      "description": "Balance wheelies and seat stands on a boardwalk and unlock the 120 mph bonus bike.",
+      "tags": [
+        "bikes",
+        "tricks"
+      ],
+      "path": "game-final-e-bike-life.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-motocross-life",
+      "title": "Motocross Life",
+      "description": "Pick an unlocked dirt bike, practice the closed course, or race three laps.",
+      "tags": [
+        "bikes",
+        "racing"
+      ],
+      "path": "game-final-motocross-life.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-hospital-steps",
+      "title": "Hospital Steps",
+      "description": "Find the escape tools in a pixel hospital and use noise and light carefully.",
+      "tags": [
+        "horror",
+        "exploration"
+      ],
+      "path": "game-final-hospital-steps.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-temple-run",
+      "title": "Temple Run",
+      "description": "Run from a monster, jump over stone blocks, collect coins, and reach checkpoints.",
+      "tags": [
+        "runner",
+        "platforming"
+      ],
+      "path": "game-final-temple-run.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-real-football",
+      "title": "Real Football",
+      "description": "Run or pass against an AI defense in a top-down football drive.",
+      "tags": [
+        "sports",
+        "passing"
+      ],
+      "path": "game-final-real-football.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-race-cat",
+      "title": "Race Cat",
+      "description": "Race cat cars, dodge hairballs, and work toward the level 10 final.",
+      "tags": [
+        "racing",
+        "cats"
+      ],
+      "path": "game-final-race-cat.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-subway-runner",
+      "title": "Subway Surfers",
+      "description": "An independent classroom prototype: switch tracks, jump, duck, and collect coins.",
+      "tags": [
+        "runner",
+        "arcade"
+      ],
+      "path": "game-final-subway-runner.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-cute-anime-verity",
+      "title": "Cute anime verity",
+      "description": "Talk with three yellow smiley-faced characters and see how your choices change the afternoon.",
+      "tags": [
+        "visual novel",
+        "dialogue"
+      ],
+      "path": "game-final-cute-anime-verity.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
     }
   ]
 }

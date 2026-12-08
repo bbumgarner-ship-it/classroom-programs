@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Subway Surfers — Classroom Draft</title><style>
+body{margin:0;background:#161333;color:#fff7e5;font:16px system-ui}main{max-width:1010px;margin:0 auto;padding:15px}small{color:#bcadff;text-transform:uppercase;letter-spacing:.17em}h1{font-size:clamp(2.2rem,7vw,4.2rem);font-style:italic;letter-spacing:-.065em;color:#ffc03f;margin:.13em 0}canvas{width:100%;display:block;border-radius:8px;border:2px solid #9273ff;box-sizing:border-box}button{font:800 1rem system-ui;color:#201439;background:#ffcb54;border:0;border-radius:6px;padding:.57em .8em;margin:4px;cursor:pointer}button:disabled{opacity:.5}#shopPanel{background:#2d2455;padding:10px;border-radius:8px;margin:6px 0}#meter{font-weight:800;color:#c8eaff}p{margin:.55em 0}</style>
+<main><small>Independent classroom runner / first draft</small><h1>Subway Surfers</h1><button id=start>Start</button><button id=shop>Shop</button><button id=custom>Customize</button><span id=meter></span><div id=shopPanel hidden></div><canvas id=sub width=950 height=445></canvas><p id=eventMsg role=status>Outrun the guard and collect coins. ←/→ change lanes, ↑ jump, ↓ duck.</p><button data-k=ArrowLeft>←</button><button data-k=ArrowRight>→</button><button data-k=ArrowUp>Jump</button><button data-k=ArrowDown>Duck</button></main>
+<script>
+const g=sub.getContext('2d');let mode=false,dist=0,lane=0,sx=0,y=0,vy=0,duck=0,objects=[],next=0,ts=0,runCoin=0,saved=0,topRun=0,unlocked=false,fit=0,bump=0,chase=0;
+try{const q=JSON.parse(localStorage.getItem('subway-classroom'));if(q){saved=q.saved||0;topRun=q.topRun||0;unlocked=!!q.unlocked;fit=q.fit||0;}}catch{}
+function save(){try{localStorage.setItem('subway-classroom',JSON.stringify({saved,topRun,unlocked,fit}));}catch{}}
+function startRun(){mode=true;dist=0;lane=sx=y=vy=duck=runCoin=bump=0;chase=100;objects=[];next=138;shopPanel.hidden=true;eventMsg.textContent='Keep moving. Trains block a lane; jump barriers and duck overhead signs.';}
+start.onclick=startRun;
+function menu(which){if(mode){eventMsg.textContent='Finish your run before opening the '+which.toLowerCase()+'.';return;}
+shopPanel.hidden=false;shopPanel.replaceChildren();const d=document.createElement('strong');d.textContent=which+' ';shopPanel.append(d);const add=(n,fn,off=false)=>{let b=document.createElement('button');b.textContent=n;b.disabled=off;b.onclick=fn;shopPanel.append(b);};
+if(which==='Shop')add(unlocked?'Neon vest owned':'Buy neon vest · 15 coins',()=>{saved-=15;unlocked=true;fit=1;save();menu(which);},unlocked||saved<15);else{add('Orange jacket',()=>{fit=0;save();menu(which);},fit===0);add('Neon vest',()=>{fit=1;save();menu(which);},fit===1||!unlocked);}}
+shop.onclick=()=>menu('Shop');custom.onclick=()=>menu('Customize');
+function act(k){if(!mode)return;if(k==='ArrowLeft')lane=Math.max(-1,lane-1);if(k==='ArrowRight')lane=Math.min(1,lane+1);if(k==='ArrowUp'&&y<.05){vy=265;y=.1;duck=0;}if(k==='ArrowDown'){duck=.55;if(y>0)vy=-225;}}
+onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();if(!e.repeat)act(e.key);}};document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act(b.dataset.k));
+function spawn(){const n=Math.floor((next-138)/86),block=[-1,1,0,1,-1,0][n%6],type=['train','barrier','sign','train'][n%4];objects.push({z:next,l:block,t:type});const safe=(block+2)%3-1;const branch=safe===block?Math.max(-1,block-1):safe;for(let i=0;i<4;i++)objects.push({z:next-48+i*15,l:branch,t:'coin'});next+=86;}
+function sim(dt){if(!mode)return;dist+=dt*(44+Math.min(42,dist*.055));sx+=(lane-sx)*Math.min(1,dt*11);duck=Math.max(0,duck-dt);bump=Math.max(0,bump-dt);chase=Math.min(100,chase+dt*1.38);
+if(y>0||vy>0){y+=vy*dt;vy-=650*dt;if(y<=0)y=vy=0;}
+while(next<dist+425)spawn();
+for(const o of objects){let q=o.z-dist;if(o.got||q>6||q< -12||Math.abs(o.l-sx)>.41)continue;o.got=true;if(o.t==='coin'){runCoin++;saved++;save();}else if((o.t==='train'||(o.t==='barrier'&&y<33)||(o.t==='sign'&&duck<=.02))&&bump<=0){chase-=36;bump=.55;eventMsg.textContent='Stumbled! The guard is getting closer.';}}
+objects=objects.filter(o=>o.z-dist> -18);
+if(chase<=0){mode=false;topRun=Math.max(topRun,Math.floor(dist));save();eventMsg.textContent=`Caught! ${runCoin} coins this run · best distance ${topRun}m. Hit Start to try again.`;}}
+function pos(x,z){const a=1/(1+z*.013);return {x:475+x*164*a,y:117+282*a,a};}
+function paint(){g.fillStyle='#564089';g.fillRect(0,0,950,445);g.fillStyle='#f3ab80';g.fillRect(0,73,950,143);for(let i=0;i<19;i++){const h=28+i%5*18;g.fillStyle=i%2?'#40265b':'#683b69';g.fillRect(i*59,173-h,56,h);g.fillStyle='#ffc98c';g.fillRect(i*59+6,178-h,4,6);}
+const poly=(arr,col)=>{g.fillStyle=col;g.beginPath();arr.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.fill();};
+poly([pos(-1.8,390),pos(1.8,390),pos(3.4,-7),pos(-3.4,-7)],'#3c3550');
+for(let n=400;n>=0;n-=12){const z=n-dist%12;if(z<0)continue;const p=pos(-1.56,z),q=pos(1.56,z);g.fillStyle='#68576a';g.fillRect(p.x,p.y,q.x-p.x,3*p.a+1);}
+for(const x of [-1.38,-.64,-.37,.37,.63,1.38]){const a=pos(x,410),b=pos(x,0);g.strokeStyle='#b9aeba';g.lineWidth=2;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}
+for(const o of [...objects].reverse()){if(o.got)continue;let z=o.z-dist;if(z<-.1)continue;const p=pos(o.l,z);const a=p.a;
+if(o.t==='coin'){g.beginPath();g.fillStyle='#ffdc5c';g.arc(p.x,p.y-26*a,10*a,0,7);g.fill();}
+else if(o.t==='train'){g.fillStyle='#7958ba';g.fillRect(p.x-63*a,p.y-110*a,126*a,110*a);g.fillStyle='#c4e7ff';g.fillRect(p.x-42*a,p.y-87*a,84*a,27*a);g.fillStyle='#ffa7ad';g.fillRect(p.x-47*a,p.y-20*a,94*a,9*a);}
+else if(o.t==='barrier'){g.fillStyle='#e38d52';g.fillRect(p.x-53*a,p.y-32*a,106*a,30*a);g.fillStyle='#fff0b4';g.fillRect(p.x-45*a,p.y-24*a,90*a,7*a);}
+else{g.fillStyle='#ba455e';g.fillRect(p.x-60*a,p.y-75*a,120*a,31*a);g.fillStyle='#f9d8d1';g.fillRect(p.x-42*a,p.y-63*a,84*a,5*a);}}
+const me=pos(sx,0),py=me.y-y,low=duck>.05;g.fillStyle=fit?'#83f1d3':'#fa923e';g.fillRect(me.x-20,py-(low?32:60),40,low?25:36);g.fillStyle='#ffcba7';g.beginPath();g.arc(me.x,py-(low?32:69),13,0,7);g.fill();g.fillStyle='#262243';g.fillRect(me.x-14,py-24,9,25);g.fillRect(me.x+5,py-24,9,25);
+if(chase<75&&mode){g.fillStyle='#242c49';g.beginPath();g.ellipse(me.x,496-(75-chase)*.78,36,45,0,0,7);g.fill();}
+meter.textContent=`${Math.floor(dist)} m · ${saved} coins banked · Lead ${Math.max(0,Math.round(chase))}%`;}
+function frame(t){const dt=ts?Math.min(.032,(t-ts)/1000):0;ts=t;sim(dt);paint();requestAnimationFrame(frame);}
+chase=100;requestAnimationFrame(frame);
+</script></html>
