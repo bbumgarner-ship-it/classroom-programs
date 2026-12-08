@@ -952,6 +952,19 @@
       "week": 4,
       "version": 1,
       "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-south-park-simulator",
+      "title": "South Park Simulator",
+      "description": "You’re the new kid. Explore a snowy 3D campus, meet four paper-cutout friends, and make it through five school days.",
+      "tags": [
+        "adventure",
+        "school sim"
+      ],
+      "path": "game-final-south-park-simulator.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
     }
   ]
 }

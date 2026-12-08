@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>South Park Simulator • A New Kid’s Week</title>
+<style>
+:root{color-scheme:dark;--paper:#fff4da;--ink:#192936;--navy:#152c3f;--sun:#f9ca64;--mint:#a1dfc7}*{box-sizing:border-box}body{margin:0;background:#101d2a;color:var(--paper);font:600 16px system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer;color:var(--ink);background:var(--paper);border:2px solid #182d3c;border-radius:10px;padding:.62em .85em;box-shadow:0 3px 0 #182d3c}button:hover{background:var(--mint)}button:active{transform:translateY(2px);box-shadow:0 1px 0 #182d3c}button:focus-visible,a:focus-visible{outline:3px solid #ffdc81;outline-offset:3px}button.primary{background:var(--sun)}a{color:#bfe8da;text-underline-offset:4px}header,footer{max-width:1150px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}header small,footer{color:#b4c8ce;letter-spacing:.09em;font-size:.72rem;text-transform:uppercase}main{width:min(1150px,100%);margin:auto;padding:0 12px}.frame{position:relative;border:1px solid #648994;border-radius:16px;overflow:hidden;background:#b4d8e2;min-height:420px;height:min(68vh,640px)}canvas{display:block;width:100%;height:100%}.hud{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}.hud>*{pointer-events:auto}.card{background:#102b3eeb;border:1px solid #7aa2aa;color:#fff4da;padding:9px 13px;border-radius:10px;box-shadow:0 3px 0 #0c223d77}.card small{display:block;color:#b9e1d9;margin-top:3px;font-size:.77rem;max-width:40ch}.state{display:flex;gap:6px;align-items:center}.panel{position:absolute;inset:0;display:grid;place-items:center;padding:15px;background:#0f233b38}.panel.talk{align-items:end;background:#10203040}.box{width:min(100%,540px);max-height:100%;overflow:auto;padding:clamp(14px,3vw,26px);border:3px solid #152b3b;border-radius:15px;background:var(--paper);color:var(--ink);box-shadow:7px 8px 0 #102638b8}.box.win{border-color:#c79429}.box h1{margin:4px 0;font-size:clamp(2rem,6vw,4rem);line-height:.93;font-weight:1000;letter-spacing:-.06em;text-wrap:balance}.box h2{margin:.22em 0}.box p{margin:.5em 0 .9em;line-height:1.36}.kicker{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:900;color:#3c625b}.actions{display:flex;flex-wrap:wrap;gap:9px}.choices{display:grid;gap:7px}.choices button{text-align:left}.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);margin:0;max-width:68%;text-align:center;pointer-events:none}.hint button{pointer-events:auto}.toast{position:absolute;top:80px;left:50%;transform:translateX(-50%);max-width:94%;width:max-content;background:#ffefbc;color:#172b40;border:2px solid #253a43;border-radius:9px;padding:6px 11px;text-align:center;pointer-events:none}.controls{display:none;position:absolute;bottom:10px;left:9px;grid-template-columns:repeat(3,34px);gap:4px;touch-action:none}.controls button{padding:0;height:31px}.controls button:first-child{grid-column:2}.controls button:nth-child(2){grid-column:1}.swatches{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 17px}.swatches button{border:2px solid #172e3d;width:36px;height:34px;padding:0}.swatches button[aria-pressed=true]{outline:3px solid #192936;outline-offset:2px}.friend{display:inline-block;margin-right:5px;padding:3px 7px;font-size:.73rem;background:#d0e9df;border-radius:20px}.progress{display:inline-flex;gap:4px;margin-top:6px}.progress i{width:12px;height:5px;border-radius:5px;background:#587781}.progress i.on{background:#fed46d}.box input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:7px}.receipt{border-top:2px dashed #a98857;padding-top:9px}.quiet *{scroll-behavior:auto!important}@media(pointer:coarse),(max-width:600px){.controls:not([hidden]){display:grid}.frame{height:66vh;min-height:420px}.hint{bottom:17px;left:auto;right:10px;transform:none;max-width:53%}.hud .card{padding:7px 9px;font-size:.85rem}.hud .card small{max-width:28ch}.box{padding:14px}.toast{top:102px}footer{font-size:.64rem}}[hidden]{display:none!important}
+</style>
+<header><a href="./#week-4">← Actis Arcade</a><small>Week 04 / Student game lab</small></header>
+<main><div class="frame" id="frame" aria-label="Snowy school campus">
+<canvas id="view" tabindex="-1" aria-label="Campus. Use WASD or arrows to move and E to interact."></canvas>
+<div class="hud" id="hud" hidden><div class="card"><span id="day"></span><small id="task"></small><div class="progress" id="progress" aria-hidden="true"></div></div><div class="state"><span class="card" id="stars"></span><button id="pause">Ⅱ Pause</button></div></div>
+<div class="controls" id="pad" hidden aria-label="Movement"><button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button><button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button></div>
+<p class="hint" id="hint" hidden><button id="interact" aria-keyshortcuts="E">Talk</button></p>
+<div class="toast" id="toast" role="status" hidden></div><div class="panel" id="panel"></div>
+</div></main><footer><span>Unofficial classroom fan game · Original artwork</span><span>WASD / arrows · E interact · Esc pause</span></footer>
+<script>
+"use strict";
+const $=x=>document.getElementById(x),can=$("view"),ctx=can.getContext("2d"),panel=$("panel");
+const people=[
+ {id:"stan",name:"Stan",x:-5,z:10.8,body:"#aa744c",hat:"#2b528e",trim:"#bf504c",type:0},
+ {id:"kyle",name:"Kyle",x:-6.2,z:1.7,body:"#cf7b43",hat:"#6d9d60",trim:"#315e53",type:1},
+ {id:"cartman",name:"Cartman",x:5.9,z:5.5,body:"#b65153",hat:"#4b9caa",trim:"#f3cc66",type:2},
+ {id:"kenny",name:"Kenny",x:6.0,z:12.2,body:"#da8745",hat:"#da8745",trim:"#9b5339",type:3}];
+const days=[
+ {label:"Monday",name:"The new kid",lead:"stan",open:"Hey, new kid! We can show you around. First thing: you’ll need a hall pass. Check the lockers by the entrance.",items:["lockers"],to:"stan",end:"You found it! Now you can get around without looking like you’re trying to escape. See you tomorrow.",badge:"Found your hall pass"},
+ {label:"Tuesday",name:"Lunchroom diplomacy",lead:"cartman",open:"I saved a table. The cafeteria mixed up our trays, though. Kyle has the vegetarian one and Kenny has the soup. Bring both here and we can sort this out.",items:["kyle","kenny"],to:"cartman",end:"Two trays recovered and nobody had to eat mystery lunch. Pretty good for day two.",badge:"Earned a lunch-table seat"},
+ {label:"Wednesday",name:"An especially weird group project",lead:"kyle",open:"We’re making a paper mountain for science. Find the three pieces around campus. Order matters: the base goes down first, then the slope, then the snowy summit.",items:["library","lockers","bus"],to:"kyle",end:"It held! And you actually read the instructions. You’re officially on the science team.",badge:"Built a mountain with Kyle"},
+ {label:"Thursday",name:"Snow-day practice",lead:"kenny",open:"(Muffled.) Three pennants are stuck in the snowy yard. Grab them and come back before the practice bell. If the bell beats you, we’ll start the run over.",items:["flag1","flag2","flag3"],to:"kenny",end:"(Muffled cheers.) All three! You know this campus better than some of the people who started here.",badge:"Finished Kenny’s snow run"},
+ {label:"Friday",name:"One last bell",lead:"stan",open:"You made it to Friday. Find Kyle, Cartman and Kenny for their signatures, then bring your pass to the doors for one last group photo.",items:["kyle","cartman","kenny"],to:"door",end:"Five days, four friends, one very full hall pass. You did it, new kid!",badge:"Survived the first week"}
+];
+const spots=[
+ {id:"lockers",name:"Lockers",x:-3,z:12.1,col:"#416c91",glyph:"▤"},
+ {id:"library",name:"Library cart",x:-8,z:9,col:"#8b6452",glyph:"▥"},
+ {id:"bus",name:"Bus stop",x:7.6,z:-3.9,col:"#526b92",glyph:"▣"},
+ {id:"door",name:"School doors",x:0,z:12.1,col:"#aa665a",glyph:"★"},
+ {id:"flag1",name:"Red pennant",x:2.4,z:-3.4,col:"#ef7365",glyph:"⚑"},
+ {id:"flag2",name:"Blue pennant",x:7.4,z:0.2,col:"#50a5e1",glyph:"⚑"},
+ {id:"flag3",name:"Gold pennant",x:-3.0,z:0.7,col:"#f4ca64",glyph:"⚑"}];
+const entities=[...people,...spots];const palette=["#8c5478","#3c8177","#355584","#bc573c","#9c7144","#58687a"], skins=["#eab58d","#bd825d","#945a41","#f0c9a8"];let look={coat:0,hat:2,skin:0,reduced:matchMedia("(prefers-reduced-motion: reduce)").matches};
+try{let saved=JSON.parse(localStorage.getItem("schoolSpriteV1"));if(saved){for(const k of ["coat","hat","skin"])if(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<(k==="skin"?skins:palette).length)look[k]=saved[k];if(typeof saved.reduced==="boolean")look.reduced=saved.reduced}}catch{}
+let mode="menu",i=0,phase="intro",collected=new Set(),pos={x:0,z:1},face=1,last=0,near=null,deadline=0,toastUntil=0,clock=0,held=new Set(),badges=[],menuBack="menu",goals=[];
+const save=()=>{try{localStorage.setItem("schoolSpriteV1",JSON.stringify(look))}catch{}};
+function node(tag,txt,cl){let n=document.createElement(tag);if(txt)n.textContent=txt;if(cl)n.className=cl;return n}
+function button(label,fn,primary=false){let n=node("button",label,primary?"primary":"");n.onclick=fn;return n}
+function card(k,title,body,talk=false,win=false){panel.hidden=false;panel.className="panel"+(talk?" talk":"");panel.replaceChildren();const box=node("section","","box"+(win?" win":""));box.append(node("div",k,"kicker"),node(mode==="menu"?"h1":"h2",title),node("p",body));panel.append(box);return box}
+function actions(box,...buttons){const d=node("div","","actions");d.append(...buttons);box.append(d);return d}
+function openMode(m){mode=m;held.clear();if(m!=="play"){$("hint").hidden=true;$("pad").hidden=true}if(m!=="play")$("toast").hidden=true;updateHUD()}
+function menu(){openMode("menu");const b=card("A NEW KID’S WEEK","South Park Simulator","Five school days. Four familiar faces. Make friends and survive your first week.");actions(b,button("Play",()=>{i=0;badges=[];startDay()},true),button("Customize",()=>settings("menu")),button("Settings",()=>settings("menu",true)),button("Credits",credits));b.append(node("p","Unofficial fan game · School-friendly dialogue · 3D campus / 2D paper characters","receipt"))}
+function credits(){openMode("credits");const b=card("STUDENT GAME LAB","Credits","Made from a Graphic Design student’s plan. Character drawings, campus artwork, and dialogue were created for this unofficial classroom fan game.");actions(b,button("Back",menu,true))}
+function settings(back,only=false){menuBack=back;openMode("settings");const b=card("THE NEW KID",only?"Settings":"Customize your character",only?"Choose how the campus animates.":"Pick a coat, hat, and skin tone. Your new kid updates in the scene behind this card.");
+ if(!only)for(const [k,title,p] of [["coat","Coat",palette],["hat","Hat",palette],["skin","Skin tone",skins]]){b.append(node("strong",title));const s=node("div","","swatches");p.forEach((c,j)=>{const n=button("",()=>{look[k]=j;save();for(const [n,i] of Array.from(s.children).map((n,i)=>[n,i]))n.setAttribute("aria-pressed",i===j?"true":"false")});n.style.background=c;n.setAttribute("aria-label",title+" option "+(j+1));n.setAttribute("aria-pressed",j===look[k]?"true":"false");s.append(n)});b.append(s)}
+ const l=node("label");const cb=node("input");cb.type="checkbox";cb.checked=look.reduced;cb.onchange=()=>{look.reduced=cb.checked;save()};l.append(cb,"Reduce motion");b.append(l);actions(b,button("Done",()=>back==="paused"?pauseCard():menu(),true));}
+function play(){openMode("play");panel.hidden=true;can.focus({preventScroll:true});updateHUD()}
+function pauseCard(){openMode("paused");const b=card(days[i].label.toUpperCase(),"Paused","Take a breath. Nothing moves while you’re paused.");actions(b,button("Resume",play,true),button("Restart day",startDay),button("Customize",()=>settings("paused")),button("Title screen",()=>{openMode("confirm");const c=card("START OVER?","Return to title","This will end your current week.");actions(c,button("Keep playing",pauseCard,true),button("Return to title",menu))}));}
+function startDay(){phase="intro";collected=new Set();pos={x:0,z:1};deadline=0;near=null;toastUntil=0;play();announce(days[i].label+" • "+days[i].name)}
+function announce(t){$("toast").textContent=t;$("toast").hidden=false;toastUntil=clock+2.45}
+function updateHUD(){const active=["play","talk","paused","confirm"].includes(mode);$("hud").hidden=!active;$("pause").hidden=mode!=="play";const d=days[i];$("day").textContent="DAY "+(i+1)+"/5 · "+d.label;$("stars").textContent=deadline?"⏱ "+Math.max(0,Math.ceil(deadline-clock))+"s":"★ "+badges.length+"/5";
+ const target=id=>entities.find(e=>e.id===id)?.name||id;
+ goals=phase==="intro"?[d.lead]:phase==="hunt"?d.items.filter(x=>!collected.has(x)):[d.to];
+ $("task").textContent=phase==="intro"?"Find "+target(d.lead):phase==="hunt"?({1:"Collect both lunch trays",2:"Recover the three mountain pieces",3:"Grab the pennants before the bell",4:"Collect three signatures"}[i]||"Search the lockers")+" · "+collected.size+"/"+d.items.length:"Return to "+target(d.to);
+ if($("progress").childElementCount!==5)for(let n=0;n<5;n++)$("progress").append(node("i"));
+ [...$("progress").children].forEach((a,n)=>a.className=n<=i?"on":"");
+}
+function dialog(who,msg,options){openMode("talk");const b=card(days[i].label.toUpperCase()+" / "+days[i].name,who,msg,true);const c=node("div","","choices");for(const [label,fn] of options)c.append(button(label,fn));b.append(c);c.querySelector("button")?.focus()}
+function afterDay(){badges[i]=days[i].badge;deadline=0;openMode("result");const b=card((days[i].label+" · 3:05 PM").toUpperCase(),i===4?"You survived the week!":"Day "+(i+1)+" survived!",i===4?"The new kid isn’t so new anymore.":"Hall pass stamp: "+days[i].badge+".",false,true);for(let n=0;n<=i;n++)b.append(node("span",n<4?people[[0,2,1,3][n]].name:"Week complete","friend"));b.append(node("p",badges.join(" · "),"receipt"));actions(b,i===4?button("Play again",()=>{i=0;badges=[];startDay()},true):button("On to "+days[i+1].label,()=>{i++;startDay()},true),button("Title screen",menu))}
+function interact(e=near){if(mode!=="play"||!e)return;const d=days[i],name=e.name;
+ if(phase==="intro"&&e.id===d.lead){dialog(name,d.open,i===0?[["Where are the lockers?",()=>{phase="hunt";play()}],["I’m trying to learn the school.",()=>{phase="hunt";play();announce("Look for the gold marker at the lockers.")}]]:[["Let’s do it.",()=>{phase="hunt";if(i===3)deadline=clock+26;play()}]]);return}
+ if(phase==="hunt"&&d.items.includes(e.id)&&!collected.has(e.id)){
+ const collect=(show)=>{collected.add(e.id);if(collected.size===d.items.length){phase="return";if(i!==3)deadline=0}play();announce(show)};
+ if(i===3){collect(e.name+" recovered");return}
+ const msgs={lockers:i===0?"A paper pass fell behind a locker door. Your classroom number is on it.":"The snowy summit piece is tucked on top of the lockers.",library:"The cardboard base is wedged under the library cart.",bus:"The folded slope was left at the bus stop.",kyle:i===1?"Here’s the vegetarian tray. Keep it away from the soup.":"Here’s my signature. Good job surviving Wednesday.",kenny:i===1?"(Muffled.) Here’s the soup. Keep the lid on.":"(Muffled.) I signed, too. Check the orange pen.",cartman:"I signed BIG so nobody could miss it."};
+ dialog(name,msgs[e.id]||"Found it!",[[i===4?"Get signature":i===1?"Take tray":i===2?"Collect mountain piece":"Pick up hall pass",()=>collect(i===4?"Signature added":e.name+" checked")]]);return}
+ if(phase==="return"&&e.id===d.to){
+ if(i===2){const wrong=()=>dialog(name,"That stack would fold in half. The snow belongs on top, not underneath.",[["Try the stack again",()=>{play();interact(e)}]]);dialog(name,"We have the pieces. How do we stack the model from bottom to top?",[["Snowy summit → slope → base",wrong],["Base → slope → snowy summit",()=>dialog(name,d.end,[["Finish Wednesday",afterDay]])],["Slope → base → snowy summit",wrong]]);return}
+ deadline=0;dialog(name,d.end,[[i===4?"Take the group photo":"Finish "+d.label,afterDay]]);return}
+ if(i===3&&phase==="hunt"){announce("Follow the marked pennants. Save the talking for after the clock.");return}
+ const line={stan:"The school’s easier to learn if you stick to the path.",kyle:"Follow the gold markers. They show where you need to go next.",cartman:"I claim the good seat on every bench.",kenny:"(Muffled hello.)",door:"Everyone will meet here for the Friday photo.",lockers:"The locker doors rattle in the cold.",library:"There’s a library cart just outside the school.",bus:"The next bus isn’t until the last bell."};
+ dialog(name,line[e.id]||"Nothing to collect here yet.",[["Keep exploring",play]]);
+}
+$("pause").onclick=()=>{if(mode==="play")pauseCard();else if(mode==="paused")play()};$("interact").onclick=()=>interact();
+addEventListener("keydown",ev=>{const k=ev.key.length===1?ev.key.toLowerCase():ev.key;if(k==="Escape"){if(mode==="play")pauseCard();else if(mode==="paused")play();else if(mode==="settings")menuBack==="paused"?pauseCard():menu();else if(mode==="credits")menu();return}if(mode!=="play")return;if(["w","a","s","d","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","e"].includes(k)){ev.preventDefault();if(k==="e"){if(!ev.repeat)interact()}else{held.add(k)}}});
+addEventListener("keyup",ev=>held.delete(ev.key.length===1?ev.key.toLowerCase():ev.key));addEventListener("blur",()=>{held.clear();if(mode==="play")pauseCard()});document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="play")pauseCard()});
+for(const b of document.querySelectorAll("[data-key]")){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(b.dataset.key)};for(const event of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(event,()=>held.delete(b.dataset.key));}
+let W=960,H=540,scale=1;
+const resize=()=>{let q=can.getBoundingClientRect(),r=Math.min(devicePixelRatio||1,2);can.width=Math.round(q.width*r);can.height=Math.round(q.height*r);W=q.width;H=q.height;scale=Math.min(Math.max(W/825,H/980),H/600);ctx.setTransform(r,0,0,r,0,0)};new ResizeObserver(resize).observe(can);
+const cx=()=>W*.50-(pos.x*(W<650?.77:.44))*103*scale, cy=()=>H*.64+(pos.z-4)*3.5*scale;
+function P(x,y,z){const depth=1/(1+(z+5)*.044);return [cx()+x*127*scale*depth,cy()-(z-3)*48*scale*depth-y*117*scale*depth,depth*scale]}
+function poly(points,fill,stroke=null,w=2){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.lineJoin="round";ctx.stroke()}}
+function ellipse(x,y,rx,ry,c,edge){ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.stroke()}}
+function quad(x,z,a,b,y,col){poly([P(x,y,z),P(x+a,y,z),P(x+a,y,z+b),P(x,y,z+b)],col)}
+function box(x,z,a,b,h,c1,c2,c3){poly([P(x,0,z),P(x+a,0,z),P(x+a,h,z),P(x,h,z)],c1,"#334b5b",1);const sx=x<0?x+a:x;poly([P(sx,0,z),P(sx,0,z+b),P(sx,h,z+b),P(sx,h,z)],c2,"#334b5b",1);quad(x,z,a,b,h,c3)}
+function textAt(s,x,y,col,size=14){ctx.fillStyle=col;ctx.font="800 "+size+"px system-ui";ctx.textAlign="center";ctx.fillText(s,x,y)}
+function tree(x,z,h){const [a,b,f]=P(x,0,z);const s=f*42*h;ellipse(a,b,s*.52,s*.16,"#79a2ae80");ctx.fillStyle="#725849";ctx.fillRect(a-s*.10,b-s*.47,s*.2,s*.47);for(let j=0;j<3;j++){let y=b-s*(.31+j*.39),w=s*(.58-j*.09);poly([[a-w,y],[a+w,y],[a,y-s*.89]],j%2?"#47766f":"#3c6767","#2e5858",1);poly([[a-w*.42,y-s*.54],[a,y-s*.89],[a+w*.42,y-s*.54],[a+w*.13,y-s*.58],[a-w*.11,y-s*.49]],"#ebf9f4")}}
+function school(){box(-9.8,13.6,19.6,3,2.5,"#b77662","#875c59","#e2eeeb");poly([P(-10,2.49,13.35),P(10,2.49,13.35),P(10,2.92,13.7),P(-10,2.92,13.7)],"#e7f6f4","#547a85",1);for(let x of [-8,-5.7,-3.45,2.4,4.7,7]){poly([P(x,.93,13.57),P(x+1.1,.93,13.57),P(x+1.1,1.76,13.57),P(x,1.76,13.57)],"#6f9aa5","#ffdaac",2);poly([P(x,.99,13.56),P(x+.9,1.66,13.56),P(x+.63,1.66,13.56),P(x,1.15,13.56)],"#a1bec0")}poly([P(-1.45,0,13.48),P(1.45,0,13.48),P(1.45,1.62,13.48),P(-1.45,1.62,13.48)],"#49666d","#f0bb87",2);poly([P(-2,1.84,13.47),P(2,1.84,13.47),P(2,2.30,13.47),P(-2,2.30,13.47)],"#f2cc88","#4b4b45",1);const [x,y]=P(0,1.98,13.46);textAt("SOUTH PARK ELEMENTARY",x,y,"#282f37",Math.max(7,Math.round(scale*13)))}
+function sprite(e,x,z,player=false,st=0){const [a,b,f]=P(x,0,z);const s=f*55,w=e.type===2?1.20:1;
+ const skin=player?skins[look.skin]:"#f3c49e";ctx.save();ctx.translate(a,b);ctx.scale(s,s);ctx.lineWidth=.036;const ink="#222e3a";ellipse(0,.025,.49*w,.105,"#294e5960");
+ const step=look.reduced?0:st;
+ ellipse(-.19*w,-.055-step,.23*w,.10,"#242f38",ink);ellipse(.19*w,-.055+step,.23*w,.10,"#242f38",ink);
+ ellipse(0,-.40,.405*w,.38,e.body,ink);ellipse(-.38*w,-.34,.14,.15,e.trim,ink);ellipse(.38*w,-.34,.14,.15,e.trim,ink);
+ ctx.strokeStyle=ink;ctx.beginPath();ctx.moveTo(0,-.68);ctx.lineTo(0,-.12);ctx.stroke();for(let n=0;n<2;n++)ellipse(.07,-.32-n*.13,.026,.026,ink);
+ ellipse(0,-.89,.48*w,.42,e.type===3?e.hat:skin,ink);
+ if(e.type===3){ellipse(0,-.88,.355,.335,e.trim,ink);ellipse(0,-.88,.235,.229,skin,ink)}
+ else if(e.type===1){poly([[-.49,-1.04],[-.48,-1.30],[.46,-1.30],[.50,-1.04],[.48,-.77],[.34,-.79],[.32,-1.03],[-.31,-1.03],[-.34,-.78],[-.49,-.80]],e.hat,ink,.036);poly([[-.37,-1.15],[.36,-1.15],[.36,-1.03],[-.37,-1.03]],e.trim)}
+ else {ctx.beginPath();ctx.ellipse(0,-.99,.48*w,.36,0,Math.PI,Math.PI*2);ctx.lineTo(.48*w,-.97);ctx.lineTo(-.48*w,-.97);ctx.closePath();ctx.fillStyle=e.hat;ctx.fill();ctx.strokeStyle=ink;ctx.stroke();poly([[-.47*w,-1.04],[.47*w,-1.04],[.46*w,-.97],[-.46*w,-.97]],e.trim);ellipse(0,-1.33,.12,.078,e.trim,ink)}
+ ellipse(-.103,-.884,.123,.121,"#fffdf0");ellipse(.103,-.884,.123,.121,"#fffdf0");const off=player?face*.025:0;ellipse(-.053+off,-.87,.025,.028,ink);ellipse(.052+off,-.87,.025,.028,ink);
+ if(e.type!==3){ctx.beginPath();ctx.arc(.01,-.765,.085,.10,Math.PI-.27);ctx.strokeStyle=ink;ctx.stroke()}ctx.restore();
+ if(goals.includes(e.id)&&mode==="play")marker(a,b-s*1.63,e.name);
+ if(player&&mode==="play"){poly([[a-6,b+4],[a+6,b+4],[a,b+10]],"#ffda74");}
+}
+function marker(x,y,name){const ss=Math.max(10,Math.min(13,scale*14));ctx.font="800 "+ss+"px system-ui";const w=ctx.measureText(name).width+15;ctx.fillStyle="#283943";ctx.beginPath();ctx.roundRect(x-w/2,y-24,w,19,5);ctx.fill();textAt(name,x,y-10,"#ffe489",ss);poly([[x-5,y-3],[x+5,y-3],[x,y+3]],"#ffc85d")}
+function prop(e){if(e.id==="door"){if(goals.includes(e.id)&&mode==="play"){const a=P(e.x,1,e.z);marker(a[0],a[1]-18,e.name)}return}if(e.id.startsWith("flag")&&(i!==3||phase==="intro"||collected.has(e.id)))return;
+ const [a,b,f]=P(e.x,0,e.z);const s=f*44;ellipse(a,b,s*.6,s*.17,"#54889455");
+ if(e.id.startsWith("flag")){ctx.strokeStyle="#6d5151";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(a,b-s);ctx.stroke();poly([[a,b-s],[a+s*.62,b-s*.87],[a,b-s*.72]],e.col,"#354859",1)}
+ else{box(e.x-.49,e.z-.1,.98,.32,.6,e.col,"#42616a","#eff2e5");textAt(e.glyph,a,b-s*.41,"#faf0d7",Math.max(9,s*.49))}
+ if(goals.includes(e.id)&&mode==="play")marker(a,b-s*1.16,e.name);
+}
+function background(t){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,["#74a8bf","#91aec3","#94a9be","#a4b3cc","#e3a88c"][i]);g.addColorStop(.64,"#e6efeb");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let j=0;j<2;j++){let p=[[0,H*.45]];for(let k=0;k<=8;k++)p.push([W*k/8,H*(.31-j*.036)-Math.sin(k*5+j)*H*.09]);p.push([W,H*.50],[0,H*.50]);poly(p,j?"#83aeba":"#9fc4ca");}
+ ctx.fillStyle="#d4e5e9";ctx.fillRect(0,H*.388,W,H);
+ // Projected quads give the campus real depth while the characters stay flat.
+ for(let z=18;z>=-5;z--)for(let x=-11;x<11;x++)quad(x,z,1,1,0,(x>=-2&&x<2)||(z===9||z===10)?((x+z)%2?"#a8bcc5":"#b2c3ca"):((x+z)%3===0?"#e1ebea":"#edf3ef"));
+ if(!look.reduced){ctx.fillStyle="#ffffffa5";for(let j=0;j<26;j++){let x=(j*89+t*(8+j%5))%W,y=(j*61+t*(9+j%8))%H;ctx.fillRect(x,y,2,2)}}
+ school();for(const [x,z,h] of [[-9,13,1.6],[10,13,1.7],[-9,11,1.38],[9.3,9,1.5],[-9.5,3,1.4],[9.5,1,1.44],[-8,-2,1.42],[10,-3,1.5]])tree(x,z,h);
+ for(const [x,z] of [[-4,5.8],[4,8.2]]){box(x,z,1.5,.48,.27,"#987459","#675752","#b99072")}
+}
+function frame(t){const dt=Math.min(.045,(t-(last||t))/1000);last=t;
+ if(mode==="play"){clock+=dt;if(deadline&&clock>=deadline){deadline=0;phase="intro";collected.clear();pos={x:0,z:1};announce("Bell! Talk to Kenny to try again.");}
+ let dx=+([...held].some(k=>k==="d"||k==="ArrowRight"))-+([...held].some(k=>k==="a"||k==="ArrowLeft"));let dz=+([...held].some(k=>k==="w"||k==="ArrowUp"))-+([...held].some(k=>k==="s"||k==="ArrowDown"));let len=Math.hypot(dx,dz);
+ if(len){pos.x=Math.max(-9.2,Math.min(9.2,pos.x+dx/len*dt*5));pos.z=Math.max(-4.8,Math.min(12.7,pos.z+dz/len*dt*5));if(dx)face=Math.sign(dx)}
+ const es=entities.filter(e=>!e.id.startsWith("flag")||(i===3&&phase==="hunt"&&!collected.has(e.id)));near=es.map(e=>[e,Math.hypot(e.x-pos.x,e.z-pos.z)]).filter(x=>x[1]<1.37).sort((a,b)=>a[1]-b[1])[0]?.[0]||null;
+ $("hint").hidden=!near;if(near)$("interact").textContent=(people.includes(near)?"Talk: ":"Check: ")+near.name+" [E]";$("pad").hidden=false;
+ if(toastUntil&&clock>=toastUntil){$("toast").hidden=true;toastUntil=0}updateHUD();
+ }
+ background(t/1000);
+ const show=["menu","settings","credits"].includes(mode),result=mode==="result";
+ let list=[...spots.map(e=>({z:e.z,fn:()=>prop(e)})),...people.map(e=>({z:e.z,fn:()=>sprite(e,e.x,e.z)}))];
+ const newKid={body:palette[look.coat],hat:palette[look.hat],trim:"#eec779",type:0};
+ if(show){list.push(...people.map((e,n)=>({z:-2.8,fn:()=>sprite(e,(n-1.5)*1.75,-2.8)})));list.push({z:-3.9,fn:()=>sprite(newKid,Math.min(2.8, W/235),-3.9,true)});}
+ else if(result){list.push({z:-3.2,fn:()=>sprite(newKid,0,-3.2,true)})}
+ else list.push({z:pos.z,fn:()=>sprite(newKid,pos.x,pos.z,true,held.size?Math.sin(t*.018)*.042:0)});
+ list.sort((a,b)=>b.z-a.z).forEach(e=>e.fn());requestAnimationFrame(frame)
+}
+menu();requestAnimationFrame(frame);
+</script></html>
