@@ -807,8 +807,8 @@
       ],
       "path": "game-final-lawyer-simulator.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-gather-defend-survie",
@@ -820,8 +820,8 @@
       ],
       "path": "game-final-gather-defend-survie.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-goal-line",
@@ -846,8 +846,8 @@
       ],
       "path": "game-final-rocket-leagues-brother.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-e-bike-life",
@@ -859,8 +859,8 @@
       ],
       "path": "game-final-e-bike-life.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-motocross-life",
@@ -872,8 +872,8 @@
       ],
       "path": "game-final-motocross-life.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-hospital-steps",
@@ -885,8 +885,8 @@
       ],
       "path": "game-final-hospital-steps.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-temple-run",
@@ -898,8 +898,8 @@
       ],
       "path": "game-final-temple-run.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-real-football",
@@ -911,8 +911,8 @@
       ],
       "path": "game-final-real-football.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-race-cat",
@@ -924,8 +924,8 @@
       ],
       "path": "game-final-race-cat.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-subway-runner",
@@ -937,8 +937,8 @@
       ],
       "path": "game-final-subway-runner.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-cute-anime-verity",
@@ -950,8 +950,8 @@
       ],
       "path": "game-final-cute-anime-verity.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-south-park-simulator",
@@ -963,8 +963,8 @@
       ],
       "path": "game-final-south-park-simulator.html",
       "week": 4,
-      "version": 1,
-      "generator": "FIRST DRAFT"
+      "version": 2,
+      "generator": "ROUND 2"
     },
     {
       "id": "week4-monster-mon",
@@ -975,6 +975,20 @@
         "adventure"
       ],
       "path": "game-final-monster-mon.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-football-fusion",
+      "title": "Football Fusion",
+      "description": "Customize your jersey, race for first draft pick, then pass and tackle in a solo 3D football exhibition.",
+      "tags": [
+        "football",
+        "sports",
+        "single-player"
+      ],
+      "path": "game-final-football-fusion.html",
       "week": 4,
       "version": 1,
       "generator": "FIRST DRAFT"

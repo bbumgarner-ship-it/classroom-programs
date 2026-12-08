@@ -18,6 +18,8 @@ const people=[
  {id:"kyle",name:"Kyle",x:-6.2,z:1.7,body:"#cf7b43",hat:"#6d9d60",trim:"#315e53",type:1},
  {id:"cartman",name:"Cartman",x:5.9,z:5.5,body:"#b65153",hat:"#4b9caa",trim:"#f3cc66",type:2},
  {id:"kenny",name:"Kenny",x:6.0,z:12.2,body:"#da8745",hat:"#da8745",trim:"#9b5339",type:3}];
+const walkers=Array.from({length:8},(_,j)=>({id:'walker'+j,name:['Hall monitor','Book club student','Band student','Classmate'][j%4],body:['#828bc7','#bc806b','#85ad99','#bf9b58'][j%4],hat:['#675da1','#864f66','#416d66','#9a5948'][j%4],trim:'#e8ac83',type:j%4,route:j%4}));
+const hallRoutes=[[[-8,8],[-4,8],[-1,11],[-1,12.2]],[[8.4,8.2],[3,8.2],[1,11],[.8,12.3]],[[-7,2],[-7,6],[-3,9],[-1.3,12]],[[6,2],[7.7,6],[4,10],[1.4,12.3]]];
 const days=[
  {label:"Monday",name:"The new kid",lead:"stan",open:"Hey, new kid! We can show you around. First thing: you’ll need a hall pass. Check the lockers by the entrance.",items:["lockers"],to:"stan",end:"You found it! Now you can get around without looking like you’re trying to escape. See you tomorrow.",badge:"Found your hall pass"},
  {label:"Tuesday",name:"Lunchroom diplomacy",lead:"cartman",open:"I saved a table. The cafeteria mixed up our trays, though. Kyle has the vegetarian one and Kenny has the soup. Bring both here and we can sort this out.",items:["kyle","kenny"],to:"cartman",end:"Two trays recovered and nobody had to eat mystery lunch. Pretty good for day two.",badge:"Earned a lunch-table seat"},
@@ -35,7 +37,7 @@ const spots=[
  {id:"flag3",name:"Gold pennant",x:-3.0,z:0.7,col:"#f4ca64",glyph:"⚑"}];
 const entities=[...people,...spots];const palette=["#8c5478","#3c8177","#355584","#bc573c","#9c7144","#58687a"], skins=["#eab58d","#bd825d","#945a41","#f0c9a8"];let look={coat:0,hat:2,skin:0,reduced:matchMedia("(prefers-reduced-motion: reduce)").matches};
 try{let saved=JSON.parse(localStorage.getItem("schoolSpriteV1"));if(saved){for(const k of ["coat","hat","skin"])if(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<(k==="skin"?skins:palette).length)look[k]=saved[k];if(typeof saved.reduced==="boolean")look.reduced=saved.reduced}}catch{}
-let mode="menu",i=0,phase="intro",collected=new Set(),pos={x:0,z:1},face=1,last=0,near=null,deadline=0,toastUntil=0,clock=0,held=new Set(),badges=[],menuBack="menu",goals=[];
+let mode="menu",i=0,phase="intro",collected=new Set(),pos={x:0,z:1},face=1,facing='front',last=0,near=null,deadline=0,toastUntil=0,clock=0,held=new Set(),badges=[],menuBack="menu",goals=[];
 const save=()=>{try{localStorage.setItem("schoolSpriteV1",JSON.stringify(look))}catch{}};
 function node(tag,txt,cl){let n=document.createElement(tag);if(txt)n.textContent=txt;if(cl)n.className=cl;return n}
 function button(label,fn,primary=false){let n=node("button",label,primary?"primary":"");n.onclick=fn;return n}
@@ -49,7 +51,7 @@ function settings(back,only=false){menuBack=back;openMode("settings");const b=ca
  const l=node("label");const cb=node("input");cb.type="checkbox";cb.checked=look.reduced;cb.onchange=()=>{look.reduced=cb.checked;save()};l.append(cb,"Reduce motion");b.append(l);actions(b,button("Done",()=>back==="paused"?pauseCard():menu(),true));}
 function play(){openMode("play");panel.hidden=true;can.focus({preventScroll:true});updateHUD()}
 function pauseCard(){openMode("paused");const b=card(days[i].label.toUpperCase(),"Paused","Take a breath. Nothing moves while you’re paused.");actions(b,button("Resume",play,true),button("Restart day",startDay),button("Customize",()=>settings("paused")),button("Title screen",()=>{openMode("confirm");const c=card("START OVER?","Return to title","This will end your current week.");actions(c,button("Keep playing",pauseCard,true),button("Return to title",menu))}));}
-function startDay(){phase="intro";collected=new Set();pos={x:0,z:1};deadline=0;near=null;toastUntil=0;play();announce(days[i].label+" • "+days[i].name)}
+function startDay(){phase="intro";collected=new Set();pos={x:0,z:1};deadline=0;near=null;facing='front';toastUntil=0;play();announce(days[i].label+" • "+days[i].name)}
 function announce(t){$("toast").textContent=t;$("toast").hidden=false;toastUntil=clock+2.45}
 function updateHUD(){const active=["play","talk","paused","confirm"].includes(mode);$("hud").hidden=!active;$("pause").hidden=mode!=="play";const d=days[i];$("day").textContent="DAY "+(i+1)+"/5 · "+d.label;$("stars").textContent=deadline?"⏱ "+Math.max(0,Math.ceil(deadline-clock))+"s":"★ "+badges.length+"/5";
  const target=id=>entities.find(e=>e.id===id)?.name||id;
@@ -71,7 +73,7 @@ function interact(e=near){if(mode!=="play"||!e)return;const d=days[i],name=e.nam
  if(i===2){const wrong=()=>dialog(name,"That stack would fold in half. The snow belongs on top, not underneath.",[["Try the stack again",()=>{play();interact(e)}]]);dialog(name,"We have the pieces. How do we stack the model from bottom to top?",[["Snowy summit → slope → base",wrong],["Base → slope → snowy summit",()=>dialog(name,d.end,[["Finish Wednesday",afterDay]])],["Slope → base → snowy summit",wrong]]);return}
  deadline=0;dialog(name,d.end,[[i===4?"Take the group photo":"Finish "+d.label,afterDay]]);return}
  if(i===3&&phase==="hunt"){announce("Follow the marked pennants. Save the talking for after the clock.");return}
- const line={stan:"The school’s easier to learn if you stick to the path.",kyle:"Follow the gold markers. They show where you need to go next.",cartman:"I claim the good seat on every bench.",kenny:"(Muffled hello.)",door:"Everyone will meet here for the Friday photo.",lockers:"The locker doors rattle in the cold.",library:"There’s a library cart just outside the school.",bus:"The next bus isn’t until the last bell."};
+ const line={stan:"If you get lost, look for the gold markers. I wandered into band practice on my first day and they handed me a trombone.",kyle:"I marked the important places for you. Trust me, it’s better than the map by the lockers. That one still says there’s a nap room.",cartman:"I got us the good lunch table. You know it’s the good one because every other table is sticky.",kenny:"(Muffled.) The shortcuts around the benches are faster if you don’t mind snow in your boots.",door:"Everyone will meet here for the Friday photo.",lockers:"The locker doors rattle in the cold.",library:"There’s a library cart just outside the school.",bus:"The next bus isn’t until the last bell."};
  dialog(name,line[e.id]||"Nothing to collect here yet.",[["Keep exploring",play]]);
 }
 $("pause").onclick=()=>{if(mode==="play")pauseCard();else if(mode==="paused")play()};$("interact").onclick=()=>interact();
@@ -89,18 +91,21 @@ function box(x,z,a,b,h,c1,c2,c3){poly([P(x,0,z),P(x+a,0,z),P(x+a,h,z),P(x,h,z)],
 function textAt(s,x,y,col,size=14){ctx.fillStyle=col;ctx.font="800 "+size+"px system-ui";ctx.textAlign="center";ctx.fillText(s,x,y)}
 function tree(x,z,h){const [a,b,f]=P(x,0,z);const s=f*42*h;ellipse(a,b,s*.52,s*.16,"#79a2ae80");ctx.fillStyle="#725849";ctx.fillRect(a-s*.10,b-s*.47,s*.2,s*.47);for(let j=0;j<3;j++){let y=b-s*(.31+j*.39),w=s*(.58-j*.09);poly([[a-w,y],[a+w,y],[a,y-s*.89]],j%2?"#47766f":"#3c6767","#2e5858",1);poly([[a-w*.42,y-s*.54],[a,y-s*.89],[a+w*.42,y-s*.54],[a+w*.13,y-s*.58],[a-w*.11,y-s*.49]],"#ebf9f4")}}
 function school(){box(-9.8,13.6,19.6,3,2.5,"#b77662","#875c59","#e2eeeb");poly([P(-10,2.49,13.35),P(10,2.49,13.35),P(10,2.92,13.7),P(-10,2.92,13.7)],"#e7f6f4","#547a85",1);for(let x of [-8,-5.7,-3.45,2.4,4.7,7]){poly([P(x,.93,13.57),P(x+1.1,.93,13.57),P(x+1.1,1.76,13.57),P(x,1.76,13.57)],"#6f9aa5","#ffdaac",2);poly([P(x,.99,13.56),P(x+.9,1.66,13.56),P(x+.63,1.66,13.56),P(x,1.15,13.56)],"#a1bec0")}poly([P(-1.45,0,13.48),P(1.45,0,13.48),P(1.45,1.62,13.48),P(-1.45,1.62,13.48)],"#49666d","#f0bb87",2);poly([P(-2,1.84,13.47),P(2,1.84,13.47),P(2,2.30,13.47),P(-2,2.30,13.47)],"#f2cc88","#4b4b45",1);const [x,y]=P(0,1.98,13.46);textAt("SOUTH PARK ELEMENTARY",x,y,"#282f37",Math.max(7,Math.round(scale*13)))}
-function sprite(e,x,z,player=false,st=0){const [a,b,f]=P(x,0,z);const s=f*55,w=e.type===2?1.20:1;
+function sprite(e,x,z,player=false,st=0,view='front'){const [a,b,f]=P(x,0,z);const s=f*55,w=e.type===2?1.20:1;
  const skin=player?skins[look.skin]:"#f3c49e";ctx.save();ctx.translate(a,b);ctx.scale(s,s);ctx.lineWidth=.036;const ink="#222e3a";ellipse(0,.025,.49*w,.105,"#294e5960");
  const step=look.reduced?0:st;
  ellipse(-.19*w,-.055-step,.23*w,.10,"#242f38",ink);ellipse(.19*w,-.055+step,.23*w,.10,"#242f38",ink);
  ellipse(0,-.40,.405*w,.38,e.body,ink);ellipse(-.38*w,-.34,.14,.15,e.trim,ink);ellipse(.38*w,-.34,.14,.15,e.trim,ink);
  ctx.strokeStyle=ink;ctx.beginPath();ctx.moveTo(0,-.68);ctx.lineTo(0,-.12);ctx.stroke();for(let n=0;n<2;n++)ellipse(.07,-.32-n*.13,.026,.026,ink);
+ if(view==='back'){ellipse(0,-.9,.48*w,.42,e.hat,ink);ellipse(0,-1.33,.12,.078,e.trim,ink);poly([[-.46*w,-1.05],[.46*w,-1.05],[.46*w,-.97],[-.46*w,-.97]],e.trim);}
+ else if(view==='left'||view==='right'){const dir=view==='left'?-1:1;ellipse(0,-.89,.42*w,.40,skin,ink);ellipse(-dir*.07,-1.08,.38*w,.23,e.hat,ink);ellipse(dir*.18,-.876,.125,.123,'#fffdf0');ellipse(dir*.235,-.862,.025,.027,ink);ellipse(-dir*.27,-.86,.12,.21,e.hat,ink);ellipse(0,-1.3,.09,.06,e.trim,ink);}
+ else {
  ellipse(0,-.89,.48*w,.42,e.type===3?e.hat:skin,ink);
  if(e.type===3){ellipse(0,-.88,.355,.335,e.trim,ink);ellipse(0,-.88,.235,.229,skin,ink)}
  else if(e.type===1){poly([[-.49,-1.04],[-.48,-1.30],[.46,-1.30],[.50,-1.04],[.48,-.77],[.34,-.79],[.32,-1.03],[-.31,-1.03],[-.34,-.78],[-.49,-.80]],e.hat,ink,.036);poly([[-.37,-1.15],[.36,-1.15],[.36,-1.03],[-.37,-1.03]],e.trim)}
  else {ctx.beginPath();ctx.ellipse(0,-.99,.48*w,.36,0,Math.PI,Math.PI*2);ctx.lineTo(.48*w,-.97);ctx.lineTo(-.48*w,-.97);ctx.closePath();ctx.fillStyle=e.hat;ctx.fill();ctx.strokeStyle=ink;ctx.stroke();poly([[-.47*w,-1.04],[.47*w,-1.04],[.46*w,-.97],[-.46*w,-.97]],e.trim);ellipse(0,-1.33,.12,.078,e.trim,ink)}
  ellipse(-.103,-.884,.123,.121,"#fffdf0");ellipse(.103,-.884,.123,.121,"#fffdf0");const off=player?face*.025:0;ellipse(-.053+off,-.87,.025,.028,ink);ellipse(.052+off,-.87,.025,.028,ink);
- if(e.type!==3){ctx.beginPath();ctx.arc(.01,-.765,.085,.10,Math.PI-.27);ctx.strokeStyle=ink;ctx.stroke()}ctx.restore();
+ if(e.type!==3){ctx.beginPath();ctx.arc(.01,-.765,.085,.10,Math.PI-.27);ctx.strokeStyle=ink;ctx.stroke()}}ctx.restore();
  if(goals.includes(e.id)&&mode==="play")marker(a,b-s*1.63,e.name);
  if(player&&mode==="play"){poly([[a-6,b+4],[a+6,b+4],[a,b+10]],"#ffda74");}
 }
@@ -124,18 +129,20 @@ function background(t){
 function frame(t){const dt=Math.min(.045,(t-(last||t))/1000);last=t;
  if(mode==="play"){clock+=dt;if(deadline&&clock>=deadline){deadline=0;phase="intro";collected.clear();pos={x:0,z:1};announce("Bell! Talk to Kenny to try again.");}
  let dx=+([...held].some(k=>k==="d"||k==="ArrowRight"))-+([...held].some(k=>k==="a"||k==="ArrowLeft"));let dz=+([...held].some(k=>k==="w"||k==="ArrowUp"))-+([...held].some(k=>k==="s"||k==="ArrowDown"));let len=Math.hypot(dx,dz);
- if(len){pos.x=Math.max(-9.2,Math.min(9.2,pos.x+dx/len*dt*5));pos.z=Math.max(-4.8,Math.min(12.7,pos.z+dz/len*dt*5));if(dx)face=Math.sign(dx)}
+ if(len){pos.x=Math.max(-9.2,Math.min(9.2,pos.x+dx/len*dt*5));pos.z=Math.max(-4.8,Math.min(12.7,pos.z+dz/len*dt*5));if(dx)face=Math.sign(dx);facing=Math.abs(dx)>=Math.abs(dz)?(dx<0?'left':'right'):(dz>0?'back':'front')}
  const es=entities.filter(e=>!e.id.startsWith("flag")||(i===3&&phase==="hunt"&&!collected.has(e.id)));near=es.map(e=>[e,Math.hypot(e.x-pos.x,e.z-pos.z)]).filter(x=>x[1]<1.37).sort((a,b)=>a[1]-b[1])[0]?.[0]||null;
  $("hint").hidden=!near;if(near)$("interact").textContent=(people.includes(near)?"Talk: ":"Check: ")+near.name+" [E]";$("pad").hidden=false;
  if(toastUntil&&clock>=toastUntil){$("toast").hidden=true;toastUntil=0}updateHUD();
  }
  background(t/1000);
  const show=["menu","settings","credits"].includes(mode),result=mode==="result";
- let list=[...spots.map(e=>({z:e.z,fn:()=>prop(e)})),...people.map(e=>({z:e.z,fn:()=>sprite(e,e.x,e.z)}))];
+ let list=[...spots.map(e=>({z:e.z,fn:()=>prop(e)})),...people.map(e=>({z:e.z,fn:()=>sprite(e,e.x,e.z,false,0,mode==='play'&&Math.hypot(e.x-pos.x,e.z-pos.z)<4?(Math.abs(e.x-pos.x)>Math.abs(e.z-pos.z)?(pos.x<e.x?'left':'right'):(pos.z>e.z?'back':'front')):'front')}))];
+ if(!show&&!result){for(const [j,e] of walkers.entries()){const route=hallRoutes[e.route],u=((clock*.54+j*.87+i*.48)%7),rev=u>3.5,r=rev?7-u:u,leg=Math.min(2,Math.floor(r)),f=Math.min(1,r-leg),[a,b]=route[leg],[c,d]=route[leg+1],x=a+(c-a)*f,z=b+(d-b)*f,dx=(c-a)*(rev?-1:1),dz=(d-b)*(rev?-1:1),dir=Math.abs(dx)>Math.abs(dz)?(dx<0?'left':'right'):(dz>0?'back':'front');list.push({z,fn:()=>sprite(e,x,z,false,Math.sin(clock*14+j)*.045,dir)});}}
+
  const newKid={body:palette[look.coat],hat:palette[look.hat],trim:"#eec779",type:0};
  if(show){list.push(...people.map((e,n)=>({z:-2.8,fn:()=>sprite(e,(n-1.5)*1.75,-2.8)})));list.push({z:-3.9,fn:()=>sprite(newKid,Math.min(2.8, W/235),-3.9,true)});}
  else if(result){list.push({z:-3.2,fn:()=>sprite(newKid,0,-3.2,true)})}
- else list.push({z:pos.z,fn:()=>sprite(newKid,pos.x,pos.z,true,held.size?Math.sin(t*.018)*.042:0)});
+ else list.push({z:pos.z,fn:()=>sprite(newKid,pos.x,pos.z,true,held.size?Math.sin(clock*19)*.055:0,facing)});
  list.sort((a,b)=>b.z-a.z).forEach(e=>e.fn());requestAnimationFrame(frame)
 }
 menu();requestAnimationFrame(frame);
