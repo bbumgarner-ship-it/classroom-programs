@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monster Mon • Route 1</title>
+<style>
+:root{color-scheme:dark;--ink:#172925;--night:#122822;--leaf:#a9e39c;--paper:#fff3d4;--amber:#f3ce73}*{box-sizing:border-box}body{background:#102620;margin:0;color:#edf4d3;font:600 16px system-ui,sans-serif}header,main,footer{width:min(1050px,100%);margin:auto;padding:11px 13px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:9px}a{color:#c1eac2;text-underline-offset:4px}header small,footer{font-size:.74rem;letter-spacing:.13em;color:#adc7b2;text-transform:uppercase}button{touch-action:manipulation;font:800 inherit;font-family:inherit;font-weight:850;background:var(--paper);color:#1b2c24;border:2px solid #1b352b;border-radius:9px;padding:.55rem .72rem;box-shadow:0 3px 0 #112b21;cursor:pointer}button:hover{background:#ccecb4}button:active{transform:translateY(2px)}button.primary{background:var(--amber)}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}button[disabled]{opacity:.55;cursor:default}.frame{position:relative;isolation:isolate;min-height:435px;height:min(71vh,660px);background:#385e47;border:1px solid #719a72;border-radius:17px;overflow:hidden;box-shadow:0 16px 65px #0b1813}canvas{display:block;width:100%;height:100%;object-fit:contain;outline:none}#over{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:14px;background:#16271c80;backdrop-filter:blur(2px)}#over.capture{background:#132a2970;backdrop-filter:none}.box{width:min(100%,620px);background:var(--paper);color:var(--ink);border:3px solid #213224;border-radius:18px;box-shadow:7px 8px 0 #0e2f238c;padding:clamp(13px,3vw,27px);max-height:100%;overflow:auto}.box.start{display:grid;grid-template-columns:1.1fr .8fr;align-items:center;gap:8px}.kicker{font-size:.72rem;color:#4b6756;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.box h1{font-size:clamp(2.55rem,8vw,5.5rem);line-height:.82;text-transform:uppercase;letter-spacing:-.075em;margin:.14em 0 .25em;font-weight:1000}.box h2{font-size:clamp(1.3rem,4vw,2rem);margin:.25em 0}.box p{line-height:1.35;margin:.4em 0 .8em}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sheet{display:flex;gap:6px;flex-wrap:wrap;margin:.65em 0}.pill{font-size:.77rem;padding:5px 8px;border-radius:18px;background:#e0e9c5;border:1px solid #8ba175}.muted{color:#52705c;font-size:.88rem}.stack{display:grid;gap:7px}.hud{position:absolute;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:start;gap:7px;pointer-events:none}.hud>*{pointer-events:auto}.label{background:#153627e8;padding:8px 11px;border:1px solid #b1d7a0;border-radius:10px;line-height:1.16;font-size:.92rem}.label small{display:block;font-size:.75rem;font-weight:680;color:#c1e8bf;margin-top:4px}.tools{display:flex;gap:5px}.foot{position:absolute;bottom:10px;right:10px;max-width:68%;text-align:right}.foot button{font-size:.9rem}.notice{position:absolute;bottom:48px;right:10px;background:#17362de8;color:#e8f5cf;padding:7px 9px;border-radius:8px;font-size:.85rem;max-width:70%}.touch{position:absolute;bottom:8px;left:8px;display:none;grid-template-columns:repeat(3,34px);gap:4px;touch-action:none}.touch button{padding:0;height:33px}.touch button:first-child{grid-column:2}.touch button:nth-child(2){grid-column:1}.art{max-width:100%;display:block;width:100%;max-height:205px;margin:auto}.artline{stroke:#183226;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.arena{display:grid;grid-template-columns:1fr .8fr;gap:8px;align-items:center}.arena svg{max-height:130px}.meter{height:31px;border:2px solid #263d33;position:relative;border-radius:9px;background:#25483f;margin:6px 0 8px;overflow:hidden}.meter .zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#bafa9e 0 8px,#9ee5a0 8px 15px);border-inline:2px solid white}.meter .needle{position:absolute;width:5px;height:100%;top:0;background:#ffcf59;box-shadow:0 0 0 1px #142a23;transform:translateX(-50%)}.throwing{animation:pop .45s ease-out}@keyframes pop{0%{transform:translate(28px,36px) rotate(30deg);opacity:.35}60%{transform:translate(0,-11px) rotate(-7deg)}100%{transform:none;opacity:1}}[hidden]{display:none!important}.rank{color:#455c33}.spark{fill:#ffe894}.chart{font-variant-numeric:tabular-nums}.box .details{margin-top:10px}.spacer{margin-top:10px}
+@media(max-width:635px),(pointer:coarse){.touch:not([hidden]){display:grid}.frame{height:67vh;min-height:440px}.hud .label{font-size:.8rem;max-width:53%}.hud button{font-size:.78rem;padding:.42rem .53rem}.foot{max-width:53%}.notice{bottom:53px;max-width:57%}.box.start{grid-template-columns:1fr .56fr}.box .art{max-height:145px}.arena svg{max-height:99px}footer{font-size:.62rem}}@media(prefers-reduced-motion:reduce){.throwing{animation:none}}
+</style>
+<header><a href="./#week-4">← Actis Arcade</a><small>Week 04 / Field notebook</small></header>
+<main><div class="frame" id="frame">
+<canvas id="map" tabindex="-1" aria-label="Route 1. Use the arrow keys to move. Press C by a monster to catch."></canvas>
+<div class="hud" id="hud" hidden><div class="label"><b>ROUTE 1</b><small id="objective"></small></div><div class="tools"><button id="journal">Field Guide</button><button id="pause">Pause</button></div></div>
+<div class="touch" id="touch" aria-label="Movement" hidden><button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button><button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button></div>
+<div class="foot" id="foot" hidden><button id="action" class="primary">Catch [C]</button></div><div class="notice" id="notice" role="status" hidden></div>
+<div id="over"></div></div></main>
+<footer><span>Walk → find a monster → time your catch</span><span>Arrow keys · C catch · Esc pause</span></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), canvas=$("map"), g=canvas.getContext("2d"), over=$("over");
+const W=900,H=560,tile=50, rows=11,cols=18, start={x:2,y:8};
+const mons=[
+ {name:"Mushmunch",zone:"Fern Patch",desc:"Shuffles under a coral mushroom cap. A steady catch rhythm.",x:5,y:4,c:"#d76a52",accent:"#ffdd9e",type:"mushroom",speed:1.26,band:.25},
+ {name:"Pebblit",zone:"Stone Bend",desc:"A round little rock that loves the edge of the path. Quick feints.",x:9,y:8,c:"#9fa5ae",accent:"#eab776",type:"rock",speed:1.62,band:.23},
+ {name:"Rivertuft",zone:"Brook Bank",desc:"Bobs beside the footbridge. A wider opening, but the sweet spot drifts.",x:13,y:6,c:"#78cfc4",accent:"#f0d593",type:"water",speed:1.47,band:.25},
+ {name:"Glowcap",zone:"Lantern Glade",desc:"A rare cousin of Mushmunch. Watch for the small, wandering opening.",x:15,y:3,c:"#a68bdb",accent:"#eaffae",type:"mushroom",speed:1.78,band:.19}
+];
+const guard={x:16,y:1,name:"Route Keeper"};
+const trees=new Set(), key=(x,y)=>x+","+y;
+for(let x=0;x<cols;x++){trees.add(key(x,0));trees.add(key(x,rows-1))}
+for(let y=0;y<rows;y++){trees.add(key(0,y));trees.add(key(cols-1,y))}
+for(const [x,y] of [[2,1],[3,1],[2,2],[7,1],[8,1],[7,2],[8,2],[8,3],[7,7],[10,9],[16,7],[16,8],[15,8],[2,9],[3,9],[1,5],[1,6],[16,4]])trees.add(key(x,y));
+const rocks=new Set([[7,9],[10,6],[8,6],[10,8],[14,8]].map(v=>key(...v)));
+const water=new Set(Array.from({length:rows-2},(_,a)=>a+1).filter(y=>y!==5&&y!==7).map(y=>key(11,y)));
+const grass=[[2,3,4,3],[7,7,4,2],[12,5,4,2],[13,2,3,2]], paths=[[1,7,10,1],[3,4,1,4],[4,5,12,1],[12,1,5,1],[15,1,1,4]];
+const xml=(t,a,inside="")=>"<"+t+" "+a+">"+inside+"</"+t+">";
+const svg=(body)=>xml("svg",'class="art" viewBox="0 0 250 200" aria-hidden="true"',body);
+const oval=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>';
+const shape=(d,c)=>'<path class="artline" d="'+d+'" fill="'+c+'"/>';
+function trainer(isKeeper=false){
+ let c=isKeeper?"#8585ad":"#568d76",b=isKeeper?"#ded4eb":"#ec8458";
+ return svg(oval(129,174,51,10,"#c7cca7")+
+ shape("M112 136l-10 29-18 4q-6 8 3 11h27l18-26 18 21q17 8 22-3l-17-16-6-25Z","#4b666a")+
+ shape("M101 101l-25 18 12 17 13-8-1 17q24 12 54-3l-3-20 13 7 10-19-25-12-10-18h-27Z",c)+
+ shape("M104 100l19 27 26-30-15-6-12 7-10-5Z",b)+
+ shape("M99 58q-1 28 12 36 18 11 35-3 12-13 10-34l-13-17-35 2Z","#eab78c")+
+ (isKeeper?shape("M88 56q4-11 14-12l8-17h33l9 15q16-1 21 10-7 12-35 11-28 2-50-7Z","#d5cead")+oval(129,34,8,7,"#f7d87d"):
+ shape("M99 65q-16-11-10-22-4-12 11-12 0-14 19-8 14-17 25 1 21-3 23 14 11 12-5 22-13-7-26-18-22 7-37 23Z","#534139"))+
+ oval(116,72,3.8,4.6,"#233b30")+oval(139,71,3.8,4.6,"#233b30")+shape("M121 82q9 8 16-1","none")+
+ (isKeeper?oval(67,91,9,9,"#f7cf73")+oval(179,84,9,9,"#f7cf73"):""));
+}
+function monster(m){
+ let body=oval(129,160,63,10,"#c0cba3");
+ if(m.type==="mushroom"){body+=shape("M107 91q-30 15-15 46l-7 11q-3 13 14 12l19-9 25 1 17 10q16 1 14-13l-10-13q12-25-14-45Z","#f0c497")+shape("M58 101q6-57 48-70 48-13 75 33l16 38q-25 20-60 10-45 13-79-11Z",m.c)+oval(102,58,13,9,m.accent)+oval(140,50,9,7,m.accent)+oval(166,78,13,8,m.accent)+oval(76,88,8,5,m.accent)}
+ else if(m.type==="rock"){body+=shape("M61 120l8-47 43-26 47 9 29 38-3 40-43 22-53-6Z",m.c)+shape("M69 73l43-26 47 9 29 38-47 3-25-25-43 3Z","#bfc1bb")+shape("M73 136l40-6 24 22-48-2Z","#797f90")+oval(164,112,11,8,m.accent)}
+ else {body+=shape("M78 134q-20-17-7-37 8-14 25-21-1-27 28-40-4 21 19 33 43 15 44 51-9 33-45 35-41 5-65-21Z",m.c)+shape("M73 112q-19-11-24 12l25 14m109-25q25-13 28 10l-28 16","#66b2b7")+oval(151,87,17,7,m.accent)}
+ return svg(body+oval(113,121,4.2,5,"#1c332b")+oval(140,120,4.2,5,"#1c332b")+shape("M119 132q8 6 15-1","none")+
+ oval(75,42,4,4,m.accent)+oval(178,47,4,4,m.accent)+oval(202,73,5,5,m.accent));
+}
+const capsule='<svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#fef2d2" stroke="#294138" stroke-width="3"/><path d="M4 15a11 11 0 0 1 22 0Z" fill="#eb8863" stroke="#294138" stroke-width="2"/><circle cx="15" cy="15" r="3" fill="#fff8dd" stroke="#294138" stroke-width="2"/></svg>';
+function el(t,s,c){const a=document.createElement(t);if(s)a.textContent=s;if(c)a.className=c;return a}
+function btn(s,fn,primary=false){let b=el("button",s,primary?"primary":"");b.onclick=fn;return b}
+let scene="title", pos={...start},caught=[],attempts=0, totalTime=0, effect=[],keys=new Set(),held=null, previous=0, movedAt=0, noteUntil=0;
+let duel=null,difficulty="normal",ranked=false,finishTimer=0, paused=false, layout={x:0,y:0,s:1};
+const modes={normal:{factor:1,width:0},calm:{factor:.67,width:.06}};
+let previousBest=null;
+try{let q=JSON.parse(localStorage.getItem("monsterMonRoute1Best"));if(q&&Number.isInteger(q.attempts)&&q.attempts>0) previousBest=q}catch{}
+const closeScene=()=>{keys.clear();held=null};
+function setMode(s){closeScene();scene=s;$("hud").hidden=s!=="map";$("touch").hidden=s!=="map";$("foot").hidden=true;$("notice").hidden=true;over.hidden=s==="map";over.className=s==="duel"?"capture":""}
+function card(k,title,body,kind=""){over.replaceChildren();let box=el("section","","box"+(kind?" "+kind:"")),text=kind==="start"?el("div"):box;if(kind==="start")box.append(text);text.append(el("div",k,"kicker"),el(kind==="start"?"h1":"h2",title),el("p",body));over.append(box);return [box,text]}
+function row(box,...nodes){let r=el("div","","row");r.append(...nodes);box.append(r);return r}
+function art(box,svgText){let a=el("div");a.innerHTML=svgText;box.append(a);return a}
+function title(){setMode("title");paused=false;const [box,t]=card("Route 1 · Monster catching","Monster Mon","Find the creatures hiding along Route 1. Time each catch and prove yourself to the Route Keeper.","start");row(t,btn("Start",reset,true),btn("Controls",controls));if(previousBest)t.append(el("p","Best clear: "+previousBest.attempts+" throws","muted"));art(box,trainer());}
+function controls(){setMode("controls");let [b]=card("Field training","How to play","Use the arrow keys (or WASD) to explore. Stand next to a monster and press C, then press C again when the yellow marker is inside the green band. Missed throws can be retried without losing your catches.");
+ const level=btn(difficulty==="normal"?"Timing: Standard":"Timing: Relaxed",()=>{difficulty=difficulty==="normal"?"calm":"normal";controls()});row(b,level,btn("Back",title,true));}
+function reset(){pos={...start};caught=[];attempts=0;ranked=false;totalTime=0;effect=[];duel=null;paused=false;movedAt=0;map();toast("Look for the striped markers in the grass.")}
+function map(){setMode("map");canvas.focus({preventScroll:true});hud();}
+function toast(s){$("notice").textContent=s;$("notice").hidden=false;noteUntil=totalTime+2.8}
+function hud(){let o=caught.length<mons.length?caught.length+" / "+mons.length+" caught · Find the wild monsters":ranked?"Route Champion!":"Collection complete · Find the Route Keeper";if($("objective").textContent!==o)$("objective").textContent=o;
+ let target=near();$("foot").hidden=!target;if(target){$("action").textContent=(target===guard?(ranked?"View rank":"Challenge"):("Catch "+target.name))+" [C]"}}
+function journal(){setMode("guide");let [b]=card("Route 1 / collection","Field Guide",caught.length+" of "+mons.length+" monsters caught. All four must be found before the Route Keeper will challenge you.");
+ const d=el("div","","stack");mons.forEach(m=>d.append(el("span",(caught.includes(m.name)?"✓ ":"◇ ")+m.name+" · "+m.zone+(caught.includes(m.name)?" — "+m.desc:""),"pill")));b.append(d);row(b,btn("Back to Route 1",map,true));}
+function pause(){setMode("pause");let [b]=card("On the trail","Paused","Take your time. Your catches stay with you until you restart.");row(b,btn("Resume",map,true),btn("Field Guide",journal),btn("Back to title",confirmReset));}
+function confirmReset(){setMode("confirm");let [b]=card("Back to title?","Leave this run","Your current catches will be cleared when you start again.");row(b,btn("Keep playing",map,true),btn("Leave run",title))}
+const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+function near(){return [...mons.filter(m=>!caught.includes(m.name)),guard].filter(m=>dist(m,pos)<=1).sort((a,b)=>dist(a,pos)-dist(b,pos))[0]}
+function walk(k){const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[k]; if(!d||scene!=="map")return;const x=pos.x+d[0],y=pos.y+d[1];if(x<1||y<1||x>=cols-1||y>=rows-1||trees.has(key(x,y))||rocks.has(key(x,y))||water.has(key(x,y))||guard.x===x&&guard.y===y)return;pos={x,y};movedAt=totalTime;hud()}
+function act(){if(scene==="duel"){throwOrb();return}if(scene!=="map")return;let m=near();if(!m){toast("Walk beside a monster before pressing C.");return}
+ if(m!==guard){begin(m);return}
+ if(ranked){victory();return}
+ if(caught.length<mons.length){toast("Route Keeper: Catch all four first. Check the Field Guide.");return}
+ setMode("keeper");let [b]=card("Challenge / Route Keeper","Earn the Route Champion badge","Nice work completing your guide. Now hit three timing windows with your team. A miss resets the streak, not your collection.");row(b,btn("Start challenge",()=>begin(guard),true),btn("Not yet",map));art(b,trainer(true));
+}
+function begin(m){duel={m,t:0,throws:3,streak:0,lock:0,center:.5,half:.12,val:0,resolve:"",done:false};duelUI()}
+function duelUI(){
+ const d=duel,keeper=d.m===guard;setMode("duel");
+ let [b]=card(keeper?"Route Keeper / Final challenge":d.m.zone+" / Wild encounter",keeper?"Three catches in a row":d.m.name,keeper?"Press C in the green band. Each hit makes the next window tighter.":"Let the marker swing into the green band, then press C to throw.");
+ const p=el("div","","arena");const q=el("div");q.append(el("strong",keeper?"Streak: "+d.streak+" / 3":"Capsules: "+d.throws+" / 3"),el("p",keeper?"Your collected team is cheering you on.":d.m.desc,"muted"));p.append(q);const a=art(p,keeper?trainer(true):monster(d.m));a.id="subject";b.append(p);
+ const meter=el("div","","meter");meter.setAttribute("aria-hidden","true");const z=el("div","","zone"),k=el("div","","needle");z.id="zone"; k.id="needle";meter.append(z,k);b.append(meter);
+ const read=el("p",d.resolve||"Wait for the green band.","muted chart");read.id="read";read.setAttribute("role","status");b.append(read);
+ const wrap=el("span","","row"); wrap.innerHTML=capsule;row(b,wrap,btn(keeper?"Time it [C]":"Throw [C]",throwOrb,true),btn("Back to route",()=>{duel=null;map()}));
+ drawMeter();
+}
+function drawMeter(){
+ if(!duel||scene!=="duel")return;const d=duel,keeper=d.m===guard, rule=modes[difficulty];
+ const pace=(keeper?1.58+d.streak*.32:d.m.speed)*rule.factor;
+ const move=keeper?.13+d.streak*.03:((d.m.type==="water"||d.m.name==="Glowcap")?.16:0);
+ d.center=.5+Math.sin(d.t*2.25+(.52*d.streak))*move;d.half=((keeper?.25-d.streak*.04:d.m.band)+rule.width)/2;
+ d.val=.5-.47*Math.cos(d.t*Math.PI*2*pace/1.9);
+ if($("zone")){$("zone").style.left=(100*(d.center-d.half))+"%";$("zone").style.width=(200*d.half)+"%";$("needle").style.left=(100*d.val)+"%";}
+}
+function throwOrb(){
+ if(scene!=="duel"||!duel||duel.done||duel.lock>0)return;
+ const d=duel,keeper=d.m===guard,hit=Math.abs(d.val-d.center)<=d.half;
+ attempts++;d.lock=.44;
+ if(hit){if(keeper){d.streak++;d.resolve=d.streak===3?"Perfect streak!":"Right on time!";if(d.streak>=3)d.done=true;}
+ else{caught.push(d.m.name);d.resolve=d.m.name+" joined your team!";d.done=true;}}
+ else if(keeper){d.streak=0;d.resolve="Out of the green band. Streak reset."}
+ else{d.throws--;d.resolve=d.throws?"Missed! Try the next swing.":"It slipped away. You can try again." ;if(!d.throws)d.done=true}
+ if($("read"))$("read").textContent=d.resolve;if($("subject"))$("subject").classList.add("throwing");
+}
+function resolveThrow(){
+ const d=duel;
+ if(!d.done){duelUI();return}
+ if(d.m===guard){ranked=true;if(!previousBest||attempts<previousBest.attempts){previousBest={attempts};try{localStorage.setItem("monsterMonRoute1Best",JSON.stringify(previousBest))}catch{}}duel=null;victory();return}
+ const hit=caught.includes(d.m.name);setMode("catchResult");let [b]=card("Route 1 / Field report",hit?d.m.name+" caught!":"It slipped away",hit?d.m.desc:"Return to its patch and try again. Your other catches are safe.");art(b,monster(d.m));
+ row(b,btn("Continue exploring",()=>{if(hit)effect.push({x:d.m.x,y:d.m.y,t:totalTime});duel=null;map();if(hit&&caught.length===mons.length)toast("All four caught! Find the Route Keeper at the north gate.");},true),btn("Field Guide",journal));
+}
+function victory(){setMode("victory");let [b]=card("Route 1 / Best of the route","Route Champion!","You caught all four monsters and passed the Route Keeper’s challenge.", "start");let t=b.children[0];t.append(el("p","Throws: "+attempts+(previousBest?" · Best: "+previousBest.attempts:""),"rank"));row(t,btn("Explore again",map,true),btn("New run",reset));art(b,trainer(true));}
+$("action").onclick=act;$("journal").onclick=journal;$("pause").onclick=pause;
+function back(){if(scene==="map")pause();else if(scene==="duel"){duel=null;map()}else if(["pause","guide","keeper","confirm","victory","catchResult"].includes(scene))map();else if(scene==="controls")title()}
+const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d"];
+addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Escape"){e.preventDefault();if(!e.repeat)back();return}if(k==="c"&&["map","duel"].includes(scene)){e.preventDefault();if(!e.repeat)act();return}if(scene==="map"&&arrows.includes(k)){e.preventDefault();if(!keys.has(k)){walk(k);finishTimer=totalTime+.19;}keys.add(k);held=k}});
+addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);if(held===k)held=[...keys].at(-1)||null});addEventListener("blur",closeScene);
+for(const a of document.querySelectorAll("[data-key]")){a.onpointerdown=e=>{e.preventDefault();a.setPointerCapture(e.pointerId);held=a.dataset.key;walk(held);finishTimer=totalTime+.19};for(const n of ["pointercancel","pointerup","lostpointercapture"])a.addEventListener(n,()=>{held=null});}
+const resize=()=>{const b=canvas.getBoundingClientRect(),p=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(b.width*p);canvas.height=Math.round(b.height*p);const s=Math.min(b.width/W,b.height/H);layout={x:(b.width-W*s)*.5,y:(b.height-H*s)*.5,s,p};};
+new ResizeObserver(resize).observe(canvas);resize();
+const colors=["#79956a","#809d70","#779665","#789b67"];
+const fill=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(x,y,a,b)};
+function round(c,x,y,a,b,r){g.beginPath();g.roundRect(x,y,a,b,r);g.fillStyle=c;g.fill()}
+function dot(c,x,y,rx,ry=rx){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fillStyle=c;g.fill();}
+function line(c,pts,w){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=c;g.lineWidth=w;g.lineCap="round";g.stroke();}
+const region=(arr,x,y)=>arr.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);
+function paintTiles(t){
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+ const a=x*tile,b=y*tile, path=region(paths,x,y), lawn=region(grass,x,y), k=key(x,y);
+ fill(path?"#ebd49b":lawn?"#537d53":colors[(x*7+y*13+x*y)%4],a,b,50,50);
+ if(x===11){fill(water.has(k)?"#548e97":"#8b7152",a+4,b,42,50);if(water.has(k))for(let i=0;i<3;i++)fill("#84bdad",a+8+i*6,b+((i*13+t*15)%42),19,2);else for(let i=0;i<5;i++)fill("#b08e62",a+3,b+i*10,44,6)}
+ else if(lawn){for(let i=0;i<8;i++){let u=a+5+(i*11+x*3)%42,v=b+7+(i*17+y*5)%39;line(i%2?"#90b65e":"#769e59",[[u-3,v-6],[u,v],[u+4,v-7]],2)}}
+ else if(!path){for(let i=0;i<4;i++)fill("#92af75",a+5+(i*13+x*3)%40,b+9+(i*11+y*5)%38,3,2)}
+ else for(let i=0;i<3;i++)fill("#cdb47e",a+6+(i*15+x*3)%41,b+5+(i*17+y*6)%41,3,2);
+ if(rocks.has(k)){dot("#496e60",a+27,b+35,17,7);round("#777d78",a+14,b+14,25,23,7);round("#a2a69c",a+15,b+14,19,12,5)}
+ }
+ for(const k of trees){let [x,y]=k.split(",").map(Number),a=x*50+25,b=y*50+29;dot("#335b46",a,b+12,23,10);fill("#6c5e3e",a-5,b-2,10,24);for(let i=0;i<3;i++)dot(["#365f48","#487b51","#61955b"][i],a+(i===1?-10:i===2?7:0), b-i*5,21-i*4,20-i*3);}
+}
+function mapNpc(m,t){
+ const x=m.x*50+25,y=m.y*50+24,hop=Math.sin(t*5+m.x)*2;
+ dot("#2f554383",x,y+16,18,6);dot("#fbecae",x,y+hop-2,17,17);
+ if(m.type==="mushroom"){round("#e9bc98",x-6,y-3+hop,12,14,4);dot(m.c,x,y-6+hop,14,9);dot(m.accent,x-5,y-9+hop,3)}
+ if(m.type==="rock"){round(m.c,x-12,y-11+hop,24,21,7);dot(m.accent,x+4,y-8+hop,4,3)}
+ if(m.type==="water"){dot(m.c,x,y+hop,12,10);round(m.c,x-4,y-15+hop,9,13,3);dot(m.accent,x+5,y-6+hop,4,3)}
+ dot("#1c362b",x-3,y+2+hop,1.4);dot("#1c362b",x+5,y+2+hop,1.4);
+ line("#fff2ab",[[x-5,y-25],[x,y-21],[x+5,y-25]],2);
+}
+function player(x,y,t,keeper=false){
+ const a=x*tile+25,b=y*tile+31, sw=(!keeper&&totalTime-movedAt<.14?Math.sin(t*50)*2:0);
+ dot("#244b427d",a,b+12,16,6);round("#263c35",a-11,b+6+sw,9,7,3);round("#263c35",a+2,b+6-sw,9,7,3);
+ round(keeper?"#77769d":"#4b7769",a-12,b-11,24,20,6);round(keeper?"#dad1b3":"#e68458",a-10,b-12,20,6,3);
+ dot("#edb68a",a,b-15,10,10);if(keeper){round("#eae4b2",a-14,b-24,28,6,3);round("#eae4b2",a-9,b-28,18,9,4)}else{dot("#553f36",a,b-24,11,6);dot("#553f36",a-7,b-24,6,5);dot("#553f36",a+8,b-23,6,5)}
+ dot("#263c35",a-3,b-15,1.45);dot("#263c35",a+4,b-15,1.45);
+}
+function sign(x,y,s){
+ round("#554b37",x-6,y-8,12,33,4);round("#3b5038",x-44,y-22,88,31,7);round("#f2d998",x-41,y-20,82,26,6);
+ g.fillStyle="#302f23";g.font="900 13px system-ui";g.textAlign="center";g.fillText(s,x,y-2)
+}
+function render(t){
+ const b=layout;g.setTransform(1,0,0,1,0,0);fill("#325643",0,0,canvas.width,canvas.height);g.setTransform(b.s*b.p,0,0,b.s*b.p,b.x*b.p,b.y*b.p);
+ paintTiles(t);sign(123,382,"ROUTE 1");sign(727,117,"TRAIL GATE");sign(476,196,"BROOK →");
+ [432,468].forEach(x=>{dot("#365845",x,220,7,5);dot("#c4d0a5",x,220,4,2)});
+ mons.filter(m=>!caught.includes(m.name)).forEach(m=>mapNpc(m,t));
+ player(guard.x,guard.y,t,true);
+ if(caught.length===mons.length){const x=guard.x*50+25,y=guard.y*50;line("#fff1a4",[[x-5,y+10],[x,y+14],[x+5,y+10]],3);}
+ player(pos.x,pos.y,t);
+ for(const f of effect){const d=(totalTime-f.t)*20,x=f.x*50+25,y=f.y*50+25;for(let j=0;j<7;j++)dot("#fff1a8",x+Math.sin(j)*d,y+Math.cos(j)*d,2);}
+ effect=effect.filter(f=>totalTime-f.t<.7)
+}
+function tick(time){
+ const d=Math.min(.06,(time-(previous||time))/1000);previous=time;
+ if(scene==="map"){totalTime+=d;if(held&&totalTime>=finishTimer){finishTimer=totalTime+.114;walk(held);}if(noteUntil&&totalTime>=noteUntil){noteUntil=0;$("notice").hidden=true;}}
+ if(scene==="duel"&&duel){if(duel.lock>0){duel.lock-=d;if(duel.lock<=0)resolveThrow()}else{duel.t+=d;drawMeter()}}
+ render(time/1000);requestAnimationFrame(tick);
+}
+title();requestAnimationFrame(tick);
+</script>
+</html>

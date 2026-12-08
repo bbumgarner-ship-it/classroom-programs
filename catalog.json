@@ -965,6 +965,19 @@
       "week": 4,
       "version": 1,
       "generator": "FIRST DRAFT"
+    },
+    {
+      "id": "week4-monster-mon",
+      "title": "Monster Mon",
+      "description": "Explore Route 1, time your capsule throws to catch four wild monsters, and challenge the Route Keeper.",
+      "tags": [
+        "monster catching",
+        "adventure"
+      ],
+      "path": "game-final-monster-mon.html",
+      "week": 4,
+      "version": 1,
+      "generator": "FIRST DRAFT"
     }
   ]
 }
