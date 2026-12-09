@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monster Mon • Route 1</title>
+<title>Monster Mon • Expanded Field Guide</title>
 <style>
 :root{color-scheme:dark;--ink:#172925;--night:#122822;--leaf:#a9e39c;--paper:#fff3d4;--amber:#f3ce73}*{box-sizing:border-box}body{background:#102620;margin:0;color:#edf4d3;font:600 16px system-ui,sans-serif}header,main,footer{width:min(1050px,100%);margin:auto;padding:11px 13px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:9px}a{color:#c1eac2;text-underline-offset:4px}header small,footer{font-size:.74rem;letter-spacing:.13em;color:#adc7b2;text-transform:uppercase}button{touch-action:manipulation;font:800 inherit;font-family:inherit;font-weight:850;background:var(--paper);color:#1b2c24;border:2px solid #1b352b;border-radius:9px;padding:.55rem .72rem;box-shadow:0 3px 0 #112b21;cursor:pointer}button:hover{background:#ccecb4}button:active{transform:translateY(2px)}button.primary{background:var(--amber)}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}button[disabled]{opacity:.55;cursor:default}.frame{position:relative;isolation:isolate;min-height:435px;height:min(71vh,660px);background:#385e47;border:1px solid #719a72;border-radius:17px;overflow:hidden;box-shadow:0 16px 65px #0b1813}canvas{display:block;width:100%;height:100%;object-fit:contain;outline:none}#over{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:14px;background:#16271c80;backdrop-filter:blur(2px)}#over.capture{background:#132a2970;backdrop-filter:none}.box{width:min(100%,620px);background:var(--paper);color:var(--ink);border:3px solid #213224;border-radius:18px;box-shadow:7px 8px 0 #0e2f238c;padding:clamp(13px,3vw,27px);max-height:100%;overflow:auto}.box.start{display:grid;grid-template-columns:1.1fr .8fr;align-items:center;gap:8px}.kicker{font-size:.72rem;color:#4b6756;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.box h1{font-size:clamp(2.55rem,8vw,5.5rem);line-height:.82;text-transform:uppercase;letter-spacing:-.075em;margin:.14em 0 .25em;font-weight:1000}.box h2{font-size:clamp(1.3rem,4vw,2rem);margin:.25em 0}.box p{line-height:1.35;margin:.4em 0 .8em}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sheet{display:flex;gap:6px;flex-wrap:wrap;margin:.65em 0}.pill{font-size:.77rem;padding:5px 8px;border-radius:18px;background:#e0e9c5;border:1px solid #8ba175}.muted{color:#52705c;font-size:.88rem}.stack{display:grid;gap:7px}.hud{position:absolute;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:start;gap:7px;pointer-events:none}.hud>*{pointer-events:auto}.label{background:#153627e8;padding:8px 11px;border:1px solid #b1d7a0;border-radius:10px;line-height:1.16;font-size:.92rem}.label small{display:block;font-size:.75rem;font-weight:680;color:#c1e8bf;margin-top:4px}.tools{display:flex;gap:5px}.foot{position:absolute;bottom:10px;right:10px;max-width:68%;text-align:right}.foot button{font-size:.9rem}.notice{position:absolute;bottom:48px;right:10px;background:#17362de8;color:#e8f5cf;padding:7px 9px;border-radius:8px;font-size:.85rem;max-width:70%}.touch{position:absolute;bottom:8px;left:8px;display:none;grid-template-columns:repeat(3,34px);gap:4px;touch-action:none}.touch button{padding:0;height:33px}.touch button:first-child{grid-column:2}.touch button:nth-child(2){grid-column:1}.art{max-width:100%;display:block;width:100%;max-height:205px;margin:auto}.artline{stroke:#183226;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.arena{display:grid;grid-template-columns:1fr .8fr;gap:8px;align-items:center}.arena svg{max-height:130px}.meter{height:31px;border:2px solid #263d33;position:relative;border-radius:9px;background:#25483f;margin:6px 0 8px;overflow:hidden}.meter .zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#bafa9e 0 8px,#9ee5a0 8px 15px);border-inline:2px solid white}.meter .needle{position:absolute;width:5px;height:100%;top:0;background:#ffcf59;box-shadow:0 0 0 1px #142a23;transform:translateX(-50%)}.throwing{animation:pop .45s ease-out}@keyframes pop{0%{transform:translate(28px,36px) rotate(30deg);opacity:.35}60%{transform:translate(0,-11px) rotate(-7deg)}100%{transform:none;opacity:1}}[hidden]{display:none!important}.rank{color:#455c33}.spark{fill:#ffe894}.chart{font-variant-numeric:tabular-nums}.box .details{margin-top:10px}.spacer{margin-top:10px}
 @media(max-width:635px),(pointer:coarse){.touch:not([hidden]){display:grid}.frame{height:67vh;min-height:440px}.hud .label{font-size:.8rem;max-width:53%}.hud button{font-size:.78rem;padding:.42rem .53rem}.foot{max-width:53%}.notice{bottom:53px;max-width:57%}.box.start{grid-template-columns:1fr .56fr}.box .art{max-height:145px}.arena svg{max-height:99px}footer{font-size:.62rem}}@media(prefers-reduced-motion:reduce){.throwing{animation:none}}
-</style>
+ .guideBar{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin:.65rem 0}.guideBar input,.guideBar select{min-width:0;padding:.52rem;border-radius:7px;background:#fff9ec;color:#213428;border:1px solid #8ba175;font:inherit}.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:220px;overflow:auto;padding:.18rem}.species{display:grid;grid-template-columns:63px 1fr;align-items:center;border-radius:8px;border:1px solid #a0af82;background:#f9edc6;padding:3px 5px}.species svg{max-height:52px}.species b,.species small{display:block}.species small{font-size:.68rem;color:#415c4b}.species.locked{opacity:.73}.routelist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px}.route-card{color:#213529;padding:7px 4px}.route-card small{display:block;color:#49604e;font-weight:600}.route-card strong{display:block}.guide-count{margin:.15rem .25rem;color:#48634d;font-size:.80rem}@media(max-width:610px){.guideBar{grid-template-columns:1fr 1fr}.guideBar input{grid-column:1/-1}.guide-list{grid-template-columns:1fr}.hud .tools{flex-wrap:wrap;justify-content:flex-end;max-width:54%}} </style>
 <header><a href="./#week-4">← Actis Arcade</a><small>Week 04 / Field notebook</small></header>
 <main><div class="frame" id="frame">
 <canvas id="map" tabindex="-1" aria-label="Route 1. Use the arrow keys to move. Press C by a monster to catch."></canvas>
-<div class="hud" id="hud" hidden><div class="label"><b>ROUTE 1</b><small id="objective"></small></div><div class="tools"><button id="journal">Field Guide</button><button id="pause">Pause</button></div></div>
+<div class="hud" id="hud" hidden><div class="label"><b id="routeName">ROUTE 1</b><small id="objective"></small></div><div class="tools"><button id="routes">Routes</button><button id="journal">Field Guide</button><button id="pause">Pause</button></div></div>
 <div class="touch" id="touch" aria-label="Movement" hidden><button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button><button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button></div>
 <div class="foot" id="foot" hidden><button id="action" class="primary">Catch [C]</button></div><div class="notice" id="notice" role="status" hidden></div>
 <div id="over"></div></div></main>
@@ -18,20 +18,73 @@
 "use strict";
 const $=id=>document.getElementById(id), canvas=$("map"), g=canvas.getContext("2d"), over=$("over");
 const W=900,H=560,tile=50, rows=11,cols=18, start={x:2,y:8};
-const mons=[
+const firstFour=[
  {name:"Mushmunch",zone:"Fern Patch",desc:"Shuffles under a coral mushroom cap. A steady catch rhythm.",x:5,y:4,c:"#d76a52",accent:"#ffdd9e",type:"mushroom",speed:1.26,band:.25},
  {name:"Pebblit",zone:"Stone Bend",desc:"A round little rock that loves the edge of the path. Quick feints.",x:9,y:8,c:"#9fa5ae",accent:"#eab776",type:"rock",speed:1.62,band:.23},
  {name:"Rivertuft",zone:"Brook Bank",desc:"Bobs beside the footbridge. A wider opening, but the sweet spot drifts.",x:13,y:6,c:"#78cfc4",accent:"#f0d593",type:"water",speed:1.47,band:.25},
  {name:"Glowcap",zone:"Lantern Glade",desc:"A rare cousin of Mushmunch. Watch for the small, wandering opening.",x:15,y:3,c:"#a68bdb",accent:"#eaffae",type:"mushroom",speed:1.78,band:.19}
 ];
-const guard={x:16,y:1,name:"Route Keeper"};
-const trees=new Set(), key=(x,y)=>x+","+y;
-for(let x=0;x<cols;x++){trees.add(key(x,0));trees.add(key(x,rows-1))}
-for(let y=0;y<rows;y++){trees.add(key(0,y));trees.add(key(cols-1,y))}
-for(const [x,y] of [[2,1],[3,1],[2,2],[7,1],[8,1],[7,2],[8,2],[8,3],[7,7],[10,9],[16,7],[16,8],[15,8],[2,9],[3,9],[1,5],[1,6],[16,4]])trees.add(key(x,y));
-const rocks=new Set([[7,9],[10,6],[8,6],[10,8],[14,8]].map(v=>key(...v)));
-const water=new Set(Array.from({length:rows-2},(_,a)=>a+1).filter(y=>y!==5&&y!==7).map(y=>key(11,y)));
-const grass=[[2,3,4,3],[7,7,4,2],[12,5,4,2],[13,2,3,2]], paths=[[1,7,10,1],[3,4,1,4],[4,5,12,1],[12,1,5,1],[15,1,1,4]];
+const key=(x,y)=>x+","+y;
+const list=(a)=>new Set(a.map(v=>key(...v)));
+const rec=(name,zone,desc,x,y,c,accent,type,speed,band,behavior="steady")=>({name,zone,desc,x,y,c,accent,type,speed,band,behavior});
+const routes=[
+ {name:"Fernbrook Trail",badge:"Brook Badge",feature:"BROOK →",start, gate:[16,1],mons:firstFour,trees:[[2,1],[3,1],[2,2],[7,1],[8,1],[7,2],[8,2],[8,3],[7,7],[10,9],[16,7],[16,8],[15,8],[2,9],[3,9],[1,5],[1,6],[16,4]],rocks:[[7,9],[10,6],[8,6],[10,8],[14,8]],water:Array.from({length:rows-2},(_,a)=>a+1).filter(y=>y!==5&&y!==7).map(y=>[11,y]),bridge:[[11,5],[11,7]],grass:[[2,3,4,3],[7,7,4,2],[12,5,4,2],[13,2,3,2]],paths:[[1,7,10,1],[3,4,1,4],[4,5,12,1],[12,1,5,1],[15,1,1,4]],skin:["#79956a","#809d70","#779665","#789b67","#537d53","#ebd49b","#548e97","#365f48","#487b51","#61955b"]},
+ {name:"Amber Quarry",badge:"Quartz Badge",feature:"CUT STONE",start:{x:2,y:8},gate:[16,2],trees:[[1,2],[2,2],[1,3],[15,8],[15,9],[16,9],[12,1]],rocks:[[4,5],[5,5],[6,5],[7,5],[8,5],[10,5],[11,5],[12,5],[13,5],[15,5],[5,7],[8,7],[10,3],[12,8],[16,6]],water:[[3,1],[3,2],[4,1],[4,2],[13,7],[13,8],[14,8]],bridge:[],grass:[[2,3,5,2],[9,6,3,3],[14,2,3,3]],paths:[[2,8,10,1],[9,3,1,6],[9,3,8,1],[14,5,1,4]],skin:["#ad8e66","#b69b70","#a68c6b","#ad9775","#947757","#d6b97e","#49747c","#5a5838","#776746","#907853"],
+ mons:[
+ rec("Chiselfin","Rain Pit","Skims the quarry pool before diving beneath the flat stones.",5,3,"#779ec2","#fdd690","water",1.6,.26,"drift"),
+ rec("Flintling","Flint Shelf","Taps sparks from its little stone claws in pairs.",6,8,"#a37462","#ffba63","claw",1.71,.23,"double"),
+ rec("Dunehopper","Scree Slope","Uses its oversized ears to listen through loose sand.",4,7,"#d79b61","#f3e1ab","hare",1.41,.25),
+ rec("Quartzle","Pink Vein","Bright facets mark where a quartz crystal pokes through its back.",11,7,"#c17b9d","#ffd6d5","crystal",1.63,.24,"drift"),
+ rec("Slateback","Split Ridge","Sits absolutely still until its shadow crosses the trail.",12,3,"#7a8490","#f0c27a","rock",1.56,.22),
+ rec("Coppercoil","North Cut","A copper tail catches the sun each time it changes direction.",15,2,"#b87747","#f8ce7d","coil",1.78,.22,"drift")
+ ]},
+ {name:"Tidemirror Marsh",badge:"Tide Badge",feature:"BOARDWALK",start:{x:2,y:8},gate:[16,2],trees:[[1,1],[1,2],[6,1],[8,2],[12,9],[15,1],[16,8],[14,8]],rocks:[[3,7],[8,6],[12,2],[16,4]],water:[[3,4],[4,4],[5,4],[6,4],[7,4],[9,4],[10,4],[11,4],[12,4],[14,4],[15,4],[16,4],[3,3],[4,3],[6,5],[7,5],[10,5],[11,5],[15,5]],bridge:[[8,4],[13,4]],grass:[[2,5,3,3],[6,1,5,2],[10,6,5,3],[15,2,2,2]],paths:[[1,8,14,1],[8,2,1,7],[8,2,9,1],[13,2,1,7]],skin:["#527d76","#5a8579","#567d70","#5e8a7e","#3e6a63","#d0b688","#3b727c","#2d554e","#456f56","#67916f"],
+ mons:[
+ rec("Reedleap","Reed Margin","Bends the reeds as it springs over the shallows.",3,6,"#98b369","#f2df8c","frog",1.61,.24,"double"),
+ rec("Shellwink","Boardwalk Pool","Peeks from a spiral shell when footsteps pass overhead.",9,7,"#d7837d","#ffdfb8","shell",1.33,.26),
+ rec("Ripplewing","Upper Reach","Its pale wings leave shadows that ripple like water.",6,2,"#78bdb1","#dcf7cc","bird",1.72,.23,"drift"),
+ rec("Siltfin","Tide Channel","Floats just under the surface like a scrap of blue ribbon.",12,3,"#658aab","#bce9dd","water",1.56,.25,"drift"),
+ rec("Lanternmidge","Flooded Reeds","One soft light blinks twice, then goes out.",14,6,"#8aa46f","#fff19a","moth",1.87,.20,"double"),
+ rec("Mudsnip","East Mudflat","Its claws are so broad it walks sideways around the stones.",15,3,"#a87d6a","#e8bc72","claw",1.67,.22)
+ ]},
+ {name:"Frostbell Pass",badge:"Rime Badge",feature:"SNOWLINE",start:{x:2,y:8},gate:[16,1],trees:[[1,1],[2,1],[4,1],[9,1],[12,1],[14,2],[14,3],[3,5],[3,6],[4,6],[7,8],[8,8],[14,8],[15,8]],rocks:[[5,4],[6,4],[7,4],[8,4],[10,4],[11,4],[12,4],[13,4],[15,4]],water:[[6,6],[7,6],[8,6],[12,6],[13,6],[14,6]],bridge:[[9,4],[14,4]],grass:[[2,3,3,2],[8,2,4,2],[10,7,4,2],[13,1,3,2]],paths:[[1,8,6,1],[5,7,8,1],[9,2,1,6],[9,2,8,1],[14,4,1,4]],skin:["#a3b9bd","#b1c3c6","#a9bdc5","#a4bcc4","#89abb7","#e0ddc9","#6692ab","#315663","#658a94","#c2d9dc"],
+ mons:[
+ rec("Bristlefrost","Low Drift","Frost gathers at the tips of its shovel-shaped ears.",4,8,"#b4cbd8","#edf3e6","hare",1.54,.24),
+ rec("Snowcap","Ice Orchard","The cap looks like a soft mound of snow until it coughs.",5,3,"#8ba8d3","#f4f0e2","mushroom",1.82,.23,"drift"),
+ rec("Glasstalon","White Ledge","It twists sideways to hide bright, glassy feathers.",11,3,"#92bedd","#f6eab7","bird",1.81,.20,"double"),
+ rec("Iceprism","Frozen Runoff","A cold crystal refracts sunlight into yellow bands.",10,6,"#a3c8e0","#f8e6b1","crystal",1.6,.21,"drift"),
+ rec("Tuftyak","Wind Shelter","A thick coat stands straight out when the wind gusts.",13,8,"#887b99","#eef2e7","yak",1.45,.26,"double"),
+ rec("Hushowl","High Notch","Its pale wings flash once moving from branch to branch.",15,2,"#a2aac4","#ffeac7","moth",1.87,.21)
+ ]},
+ {name:"Emberglass Basin",badge:"Cinder Badge",feature:"BASALT",start:{x:2,y:8},gate:[16,2],trees:[[1,1],[1,2],[15,6],[15,7],[16,7],[13,1],[9,1],[10,1]],rocks:[[5,8],[6,8],[11,5],[12,5],[13,5],[14,5],[6,3],[6,4],[6,5],[3,6],[16,5]],water:[[9,2],[9,3],[9,4],[9,6],[9,7],[9,8],[9,9],[10,8],[10,9]],bridge:[[9,5],[9,1]],grass:[[2,3,4,2],[11,2,4,3],[12,6,5,3]],paths:[[1,8,3,1],[4,5,6,1],[4,5,1,4],[9,3,1,3],[9,3,8,1],[15,4,1,3]],skin:["#785a52","#8a6457","#81615c","#7b584f","#74504a","#cb9e7d","#cf7049","#4e3839","#754747","#86564b"],
+ mons:[
+ rec("Scorchimp","Ash Garden","A zippy little climber darts between bare stumps.",3,4,"#c67356","#ffe2a0","flame",1.82,.21,"double"),
+ rec("Coalcrab","Warm Sink","Black ends of its pincers hold heat long into the evening.",7,6,"#5f626f","#e5a04f","claw",1.64,.23),
+ rec("Glasskite","Cinder Bridge","A bright ribbon of tail trails it over the glowing cracks.",8,3,"#a95c84","#ffe075","bird",1.87,.21,"drift"),
+ rec("Obsidianite","Basalt Bench","Its shiny shell looks black from one side and plum from the other.",12,4,"#695878","#fab887","shell",1.65,.23,"double"),
+ rec("Ashwyrm","Lower Vent","Rears from the warm ground and uncoils into the draft.",14,7,"#bb745e","#ffe29a","coil",1.93,.21,"drift"),
+ rec("Sunspike","Sunset Rise","Catches its dinner by glinting in a narrow patch of light.",15,3,"#c58950","#f9ee92","crystal",1.77,.20,"double")
+ ]},
+ {name:"Starbloom Canopy",badge:"Aurora Badge",feature:"SKY GARDEN",start:{x:2,y:8},gate:[16,1],trees:[[1,1],[2,1],[3,1],[6,1],[7,1],[7,2],[7,3],[12,1],[12,2],[16,4],[16,7],[11,8],[4,8],[4,9],[9,8]],rocks:[[5,4],[6,4],[10,4],[11,4],[12,4],[13,4],[14,4],[6,7],[7,7]],water:[[9,1],[9,2],[9,5],[9,6],[9,7],[9,9],[10,9]],bridge:[[9,3],[9,4],[9,8]],grass:[[2,2,4,4],[10,2,5,2],[11,6,5,3]],paths:[[1,8,3,1],[3,5,1,4],[3,5,6,1],[8,3,1,3],[8,3,8,1],[15,1,1,6]],skin:["#546185","#606e91","#64688c","#54678e","#554e80","#a4a6cc","#355d84","#384368","#515d8f","#7a71ac"],
+ mons:[
+ rec("Orchidlume","Tall Orchard","Its luminous petals fold up when heavy footsteps approach.",4,3,"#b283db","#f8df99","bloom",1.79,.23,"drift"),
+ rec("Nightflutter","Hollow Bough","Streaked wings mimic the stars behind the canopy.",3,6,"#7d6bb4","#e9dd9d","moth",1.84,.22,"double"),
+ rec("Cometcoil","Hanging Garden","Drifts headfirst, then folds its tail into a tiny ring.",8,3,"#8c81d5","#dbefff","coil",1.92,.19,"drift"),
+ rec("Starhopper","East Terrace","Leaps between blossoms and lands without a sound.",12,6,"#859ac5","#f5eeb5","frog",1.65,.23),
+ rec("Auraling","Celestial Shelf","Its little mane changes color with the light overhead.",13,3,"#9e84bd","#ccf0da","yak",1.74,.22,"double"),
+ rec("Novaheart","Aurora Gate","A rare blazing fleck gathers light in the space between its horns.",15,2,"#d2959b","#fff0a4","flame",2.02,.19,"drift")
+ ]}
+];
+const typeNames={mushroom:"Spore",rock:"Stone",water:"Water",claw:"Claw",hare:"Dash",crystal:"Crystal",coil:"Coil",frog:"Marsh",shell:"Shell",bird:"Wing",moth:"Glow",yak:"Frost",flame:"Ember",bloom:"Bloom"};
+routes.forEach((r,i)=>r.mons.forEach(m=>{m.route=i;m.id="mon-"+m.name.toLowerCase()}));
+const allMons=routes.flatMap(r=>r.mons);
+function terrain(index){
+ const r=routes[index],trees=list(r.trees);
+ for(let x=0;x<cols;x++){trees.add(key(x,0));trees.add(key(x,rows-1))}
+ for(let y=0;y<rows;y++){trees.add(key(0,y));trees.add(key(cols-1,y))}
+ const rocks=list(r.rocks),water=list(r.water),bridge=list(r.bridge);for(const k of bridge){trees.delete(k);rocks.delete(k);water.delete(k);}return {trees,rocks,water,bridge,grass:r.grass,paths:r.paths,colors:r.skin};
+}
+let current=0, mons=firstFour, guard={x:16,y:1,name:"Route Keeper"}, terrainNow=terrain(0);
 const xml=(t,a,inside="")=>"<"+t+" "+a+">"+inside+"</"+t+">";
 const svg=(body)=>xml("svg",'class="art" viewBox="0 0 250 200" aria-hidden="true"',body);
 const oval=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>';
@@ -49,11 +102,22 @@ function trainer(isKeeper=false){
  (isKeeper?oval(67,91,9,9,"#f7cf73")+oval(179,84,9,9,"#f7cf73"):""));
 }
 function monster(m){
- let body=oval(129,160,63,10,"#c0cba3");
- if(m.type==="mushroom"){body+=shape("M107 91q-30 15-15 46l-7 11q-3 13 14 12l19-9 25 1 17 10q16 1 14-13l-10-13q12-25-14-45Z","#f0c497")+shape("M58 101q6-57 48-70 48-13 75 33l16 38q-25 20-60 10-45 13-79-11Z",m.c)+oval(102,58,13,9,m.accent)+oval(140,50,9,7,m.accent)+oval(166,78,13,8,m.accent)+oval(76,88,8,5,m.accent)}
- else if(m.type==="rock"){body+=shape("M61 120l8-47 43-26 47 9 29 38-3 40-43 22-53-6Z",m.c)+shape("M69 73l43-26 47 9 29 38-47 3-25-25-43 3Z","#bfc1bb")+shape("M73 136l40-6 24 22-48-2Z","#797f90")+oval(164,112,11,8,m.accent)}
- else {body+=shape("M78 134q-20-17-7-37 8-14 25-21-1-27 28-40-4 21 19 33 43 15 44 51-9 33-45 35-41 5-65-21Z",m.c)+shape("M73 112q-19-11-24 12l25 14m109-25q25-13 28 10l-28 16","#66b2b7")+oval(151,87,17,7,m.accent)}
- return svg(body+oval(113,121,4.2,5,"#1c332b")+oval(140,120,4.2,5,"#1c332b")+shape("M119 132q8 6 15-1","none")+
+ let body=oval(129,160,63,10,"#c0cba3"), bx=113,by=121,rx=140,ry=120;
+ if(m.type==="mushroom"){body+=shape("M107 91q-30 15-15 46l-7 11q-3 13 14 12l19-9 25 1 17 10q16 1 14-13l-10-13q12-25-14-45Z","#f0c497")+shape("M58 101q6-57 48-70 48-13 75 33l16 38q-25 20-60 10-45 13-79-11Z",m.c)+oval(102,58,13,9,m.accent)+oval(140,50,9,7,m.accent)+oval(166,78,13,8,m.accent)+oval(76,88,8,5,m.accent);}
+ else if(m.type==="rock"){body+=shape("M61 120l8-47 43-26 47 9 29 38-3 40-43 22-53-6Z",m.c)+shape("M69 73l43-26 47 9 29 38-47 3-25-25-43 3Z","#bfc1bb")+shape("M73 136l40-6 24 22-48-2Z","#797f90")+oval(164,112,11,8,m.accent);}
+ else if(m.type==="water"){body+=shape("M78 134q-20-17-7-37 8-14 25-21-1-27 28-40-4 21 19 33 43 15 44 51-9 33-45 35-41 5-65-21Z",m.c)+shape("M73 112q-19-11-24 12l25 14m109-25q25-13 28 10l-28 16","#66b2b7")+oval(151,87,17,7,m.accent);}
+ else if(m.type==="hare"){body+=shape("M87 105Q62 71 80 27q12-9 27 53q16-53 43-49 15 16-10 58 33 13 36 38 0 28-45 29-62 10-60-21 0-20 16-30Z",m.c)+shape("M89 76Q78 48 83 39l12 38m26 1 23-37-14 40",m.accent)+oval(113,141,22,12,m.accent);}
+ else if(m.type==="crystal"){body+=shape("M64 133l12-34 25-9-3-45 27-19 18 51 17-24 24 25-8 25 17 28-37 30-62-1Z",m.c)+shape("M98 45l27-19 18 51-22-10-20 23Zm62 8 24 25-17 14-12-16Z",m.accent)+shape("M65 133l26-5 21 31-18 1Z",m.accent);}
+ else if(m.type==="coil"){body+=shape("M72 126Q59 97 92 82q-10-24 5-42 19 3 38 20 29-8 44 14 31 48-13 72-67 27-84-19 27-17 57-12 14-12-2-19-12 22-41 16Z",m.c)+shape("M128 85q28-12 37 11 7 24-30 28l-16-9q30-3 9-30Z",m.accent)+oval(152,78,9,4,m.accent);bx=111;rx=134;by=ry=91;}
+ else if(m.type==="frog"){body+=shape("M60 135q-10-28 30-37 0-39 27-30 11-8 21 1 27-10 34 30 32-3 37 27 0 22-37 21l-21 10-48-2-23-12Z",m.c)+oval(128,132,31,14,m.accent)+oval(109,98,12,11,"#f7edbc")+oval(144,98,12,11,"#f7edbc");bx=109;rx=144;by=ry=98;}
+ else if(m.type==="shell"){body+=shape("M68 138q13-21 51-22l33-18 30 19 26 4-5 24-87 13Z",m.c)+shape("M62 128q-15-39 17-63 46-41 82 3 13 24-7 55-34 21-92 5Z",m.accent)+shape("M84 120q-19-25 10-43 30-12 41 10 4 19-14 21-15 1-18-9","none");bx=174;rx=192;by=ry=122;}
+ else if(m.type==="bird"||m.type==="moth"){const moth=m.type==="moth";body+=shape(moth?"M121 93Q84 36 43 55q-18 43 23 62-12 28 17 35l43-27 41 27q40-10 22-39 35-7 25-58-47-25-86 38Z":"M114 102Q69 64 42 60q0 39 35 59l19 5-24 24 40-7 16 16 19-16 40 7-18-25 30-17 20-47q-51 21-78 42Z",m.c)+shape("M62 76q35 5 50 35-27-6-50-35m112 27q15-24 31-25-5 16-31 25Z",m.accent)+oval(128,112,26,31,m.c)+(moth?oval(80,102,9,13,m.accent)+oval(177,102,9,13,m.accent):shape("M124 124l16 1-9 10Z",m.accent));bx=117;rx=137;by=ry=112;}
+ else if(m.type==="yak"){body+=shape("M73 103q-21-34 15-46l14 28 16-16 23 8 20-17 13 18 15-9 1 31 1 41-17-2-5 18-24-11-26 11-28-14-18 2Z",m.c)+shape("M73 96Q50 86 55 65l26 6m104 32q22-16 19-44l-25 18",m.accent)+oval(125,136,30,17,m.accent);}
+ else if(m.type==="claw"){body+=shape("M72 114Q46 116 47 91l16-14 10 19 11-24 16 14q3 18-18 35 37-33 85-12l-2-21 14-13 15 20 9-20 14 17q3 27-35 32l-26 28-48 1Z",m.c)+shape("M86 122l-19 19m27-9-11 25m71-26 10 22m11-31 21 16",m.accent)+oval(122,105,22,10,m.accent);}
+ else if(m.type==="flame"){body+=shape("M83 141q-18-25-5-48 4-9 10-22l15 15 16-32 2-26Q148 47 149 81l17-16 3 29 24 24q8 28-42 39-40 13-68-16Z",m.c)+shape("M88 135q11-33 28-35l9-34 12 27 20 8 13 38q-28 22-66 4Z",m.accent);}
+ else {body+=shape("M83 127q-9-22 18-40-31-10-24-35 30-22 48 16 13-41 38-31 22 17-5 47 34 8 37 32-17 25-54 24-20 25-48 14Z",m.c)+oval(128,95,23,20,m.accent)+shape("M100 129 76 140l17 13m52-18 30 2-19 15",m.accent);}
+ const grinX=(bx+rx)/2;
+ return svg(body+oval(bx,by,4.2,5,"#1c332b")+oval(rx,ry,4.2,5,"#1c332b")+shape("M"+(grinX-8)+" "+(by+10)+"q8 6 15-1","none")+
  oval(75,42,4,4,m.accent)+oval(178,47,4,4,m.accent)+oval(202,73,5,5,m.accent));
 }
 const capsule='<svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#fef2d2" stroke="#294138" stroke-width="3"/><path d="M4 15a11 11 0 0 1 22 0Z" fill="#eb8863" stroke="#294138" stroke-width="2"/><circle cx="15" cy="15" r="3" fill="#fff8dd" stroke="#294138" stroke-width="2"/></svg>';
@@ -64,31 +128,65 @@ let duel=null,difficulty="normal",ranked=false,finishTimer=0, paused=false, layo
 const modes={normal:{factor:1,width:0},calm:{factor:.67,width:.06}};
 let previousBest=null;
 try{let q=JSON.parse(localStorage.getItem("monsterMonRoute1Best"));if(q&&Number.isInteger(q.attempts)&&q.attempts>0) previousBest=q}catch{}
+const SAVE="monsterMonExpeditionV2";
+let cleared=[],routeAttempts=Array(routes.length).fill(0),routeRecords={},restored=false;
+try{const q=JSON.parse(localStorage.getItem(SAVE));if(q&&Array.isArray(q.caught)&&Array.isArray(q.cleared)){
+ caught=[...new Set(q.caught.filter(v=>allMons.some(m=>m.name===v)))];
+ cleared=[...new Set(q.cleared.filter(a=>Number.isInteger(a)&&a>=0&&a<routes.length))].sort((a,b)=>a-b).filter((v,i)=>v===i);
+ if(Array.isArray(q.routeAttempts))routeAttempts=routeAttempts.map((_,i)=>Number.isSafeInteger(q.routeAttempts[i])&&q.routeAttempts[i]>=0?q.routeAttempts[i]:0);
+ if(q.routeRecords&&typeof q.routeRecords==="object")routeRecords=q.routeRecords;
+ current=Math.max(0,Math.min(cleared.length,routes.length-1,Number.isInteger(q.current)?q.current:0));restored=!!(caught.length||cleared.length||routeAttempts.some(x=>x));
+}}catch{}
+function saveProgress(){try{routeAttempts[current]=attempts;localStorage.setItem(SAVE,JSON.stringify({current,caught,cleared,routeAttempts,routeRecords}));}catch{}}
+function townName(i=current){return "Route "+(i+1)+" · "+routes[i].name}
+function routeCount(i=current){return routes[i].mons.filter(m=>caught.includes(m.name)).length}
 const closeScene=()=>{keys.clear();held=null};
 function setMode(s){closeScene();scene=s;$("hud").hidden=s!=="map";$("touch").hidden=s!=="map";$("foot").hidden=true;$("notice").hidden=true;over.hidden=s==="map";over.className=s==="duel"?"capture":""}
 function card(k,title,body,kind=""){over.replaceChildren();let box=el("section","","box"+(kind?" "+kind:"")),text=kind==="start"?el("div"):box;if(kind==="start")box.append(text);text.append(el("div",k,"kicker"),el(kind==="start"?"h1":"h2",title),el("p",body));over.append(box);return [box,text]}
 function row(box,...nodes){let r=el("div","","row");r.append(...nodes);box.append(r);return r}
 function art(box,svgText){let a=el("div");a.innerHTML=svgText;box.append(a);return a}
-function title(){setMode("title");paused=false;const [box,t]=card("Route 1 · Monster catching","Monster Mon","Find the creatures hiding along Route 1. Time each catch and prove yourself to the Route Keeper.","start");row(t,btn("Start",reset,true),btn("Controls",controls));if(previousBest)t.append(el("p","Best clear: "+previousBest.attempts+" throws","muted"));art(box,trainer());}
-function controls(){setMode("controls");let [b]=card("Field training","How to play","Use the arrow keys (or WASD) to explore. Stand next to a monster and press C, then press C again when the yellow marker is inside the green band. Missed throws can be retried without losing your catches.");
- const level=btn(difficulty==="normal"?"Timing: Standard":"Timing: Relaxed",()=>{difficulty=difficulty==="normal"?"calm":"normal";controls()});row(b,level,btn("Back",title,true));}
-function reset(){pos={...start};caught=[];attempts=0;ranked=false;totalTime=0;effect=[];duel=null;paused=false;movedAt=0;map();toast("Look for the striped markers in the grass.")}
+function title(){setMode("title");paused=false;const [box,t]=card("Field notebook · Expanded expedition","Monster Mon","Explore six routes. Time each catch, complete the local collection and earn a badge from its Route Keeper.","start");row(t,btn(restored?"Continue expedition":"Start",()=>go(current),true),btn("Controls",controls));if(restored)t.append(el("p",caught.length+" of "+allMons.length+" discovered · "+cleared.length+"/"+routes.length+" badges","muted"));else if(previousBest)t.append(el("p","Original Route 1 best: "+previousBest.attempts+" throws","muted"));art(box,trainer());}
+function controls(){setMode("controls");let [b]=card("Field training","How to play","Use arrows or WASD to explore. Stand beside a monster and press C. Then press C again as the yellow marker enters the green band. Fill a route’s page and beat the Keeper to open the next habitat. Earlier routes stay open.");const level=btn(difficulty==="normal"?"Timing: Standard":"Timing: Relaxed",()=>{difficulty=difficulty==="normal"?"calm":"normal";controls()});row(b,level,btn("Back",title,true));}
+function loadRoute(i){
+ current=i;mons=routes[i].mons;const [x,y]=routes[i].gate;guard={x,y,name:"Route Keeper"};terrainNow=terrain(i);
+ pos={...routes[i].start};ranked=cleared.includes(i);attempts=routeAttempts[i];totalTime=0;effect=[];duel=null;paused=false;movedAt=0;noteUntil=0;
+ $("routeName").textContent=townName(i).toUpperCase();
+ canvas.setAttribute("aria-label",townName(i)+". Use arrow keys to move and C to catch.");
+}
+function go(i){if(!Number.isInteger(i)||i<0||i>=routes.length||i>cleared.length)return;loadRoute(i);restored=true;saveProgress();map();toast(townName()+" · "+routeCount()+" of "+mons.length+" found.")}
+function reset(){caught=[];cleared=[];routeAttempts=Array(routes.length).fill(0);routeRecords={};go(0);}
 function map(){setMode("map");canvas.focus({preventScroll:true});hud();}
 function toast(s){$("notice").textContent=s;$("notice").hidden=false;noteUntil=totalTime+2.8}
-function hud(){let o=caught.length<mons.length?caught.length+" / "+mons.length+" caught · Find the wild monsters":ranked?"Route Champion!":"Collection complete · Find the Route Keeper";if($("objective").textContent!==o)$("objective").textContent=o;
- let target=near();$("foot").hidden=!target;if(target){$("action").textContent=(target===guard?(ranked?"View rank":"Challenge"):("Catch "+target.name))+" [C]"}}
-function journal(){setMode("guide");let [b]=card("Route 1 / collection","Field Guide",caught.length+" of "+mons.length+" monsters caught. All four must be found before the Route Keeper will challenge you.");
- const d=el("div","","stack");mons.forEach(m=>d.append(el("span",(caught.includes(m.name)?"✓ ":"◇ ")+m.name+" · "+m.zone+(caught.includes(m.name)?" — "+m.desc:""),"pill")));b.append(d);row(b,btn("Back to Route 1",map,true));}
-function pause(){setMode("pause");let [b]=card("On the trail","Paused","Take your time. Your catches stay with you until you restart.");row(b,btn("Resume",map,true),btn("Field Guide",journal),btn("Back to title",confirmReset));}
-function confirmReset(){setMode("confirm");let [b]=card("Back to title?","Leave this run","Your current catches will be cleared when you start again.");row(b,btn("Keep playing",map,true),btn("Leave run",title))}
+function hud(){const found=routeCount();let o=found<mons.length?found+" / "+mons.length+" caught · Find the wild monsters":ranked?routes[current].badge+" earned":"Collection complete · Find the Route Keeper";if($("objective").textContent!==o)$("objective").textContent=o;
+ let target=near();$("foot").hidden=!target;if(target){$("action").textContent=(target===guard?(ranked?"View badge":"Challenge"):("Catch "+target.name))+" [C]"}}
+function journal(){
+ setMode("guide");let [b]=card("Expedition / collection","Field Guide",caught.length+" of "+allMons.length+" creatures caught. Search by name, type or habitat, or filter by route.");
+ const bar=el("div","","guideBar"),query=el("input"),routeSel=el("select"),filter=el("select");
+ query.type="search";query.placeholder="Search monsters or habitats";query.setAttribute("aria-label","Search field guide");routeSel.setAttribute("aria-label","Filter by route");filter.setAttribute("aria-label","Filter by status");
+ const option=(parent,text,value)=>{let o=el("option",text);o.value=value;parent.append(o);};
+ option(routeSel,"All routes","all");routes.forEach((r,i)=>option(routeSel,"Route "+(i+1)+" · "+r.name,String(i)));
+ option(filter,"Any status","all");option(filter,"Caught","caught");option(filter,"Not caught","missing");
+ bar.append(query,routeSel,filter);b.append(bar);
+ const count=el("p","","guide-count"),d=el("div","","guide-list");count.setAttribute("aria-live","polite");b.append(count,d);
+ const render=()=>{const q=query.value.toLowerCase().trim(),sel=routeSel.value,c=filter.value,s=allMons.filter(m=>(sel==="all"||m.route===Number(sel))&&(c==="all"||caught.includes(m.name)===(c==="caught"))&&[m.name,m.zone,typeNames[m.type],routes[m.route].name].join(" ").toLowerCase().includes(q));d.replaceChildren();for(const m of s){const captured=caught.includes(m.name),r=el("article","","species"+(captured?"":" locked")),a=el("div"),txt=el("div");a.innerHTML=monster(m);txt.append(el("b",(captured?"✓ ":"◇ ")+m.name),el("small",typeNames[m.type]+" · "+m.zone),el("small","Route "+(m.route+1)+" · "+routes[m.route].name));if(captured)txt.append(el("small",m.desc));r.append(a,txt);d.append(r);}count.textContent=s.length+" shown";if(!s.length)d.append(el("p","No creatures match those filters.","muted"));};
+ query.oninput=render;routeSel.onchange=filter.onchange=render;render();
+ row(b,btn("Back to trail",map,true),btn("Route map",routePicker));
+}
+function routePicker(){
+ setMode("routes");let [b]=card("Expedition / travel","Route map","Travel between unlocked habitats. Fill the local Field Guide and beat its Keeper to open the next route.");
+ const cards=el("div","","routelist");routes.forEach((r,i)=>{const open=i<=cleared.length,here=i===current,button=btn("",()=>go(i),here);button.className="route-card"+(here?" primary":"");
+ button.append(el("strong","Route "+(i+1)+" · "+r.name),el("small",!open?"Locked":(cleared.includes(i)?"✓ "+r.badge:routeCount(i)+" / "+r.mons.length+" caught")+(here?" · You’re here":"")));button.disabled=!open;cards.append(button);});b.append(cards);row(b,btn("Back to trail",map,true));
+}
+function pause(){setMode("pause");let [b]=card("On the trail","Paused","Your catches, badges and unlocked trails are saved on this browser.");row(b,btn("Resume",map,true),btn("Field Guide",journal),btn("Route map",routePicker),btn("Back to title",title),btn("Start over",confirmReset));}
+function confirmReset(){setMode("confirm");let [b]=card("Restart expedition?","Clear saved progress","Starting over removes all catches, badges and unlocked routes on this browser.");row(b,btn("Keep playing",map,true),btn("Clear and restart",reset))}
 const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 function near(){return [...mons.filter(m=>!caught.includes(m.name)),guard].filter(m=>dist(m,pos)<=1).sort((a,b)=>dist(a,pos)-dist(b,pos))[0]}
-function walk(k){const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[k]; if(!d||scene!=="map")return;const x=pos.x+d[0],y=pos.y+d[1];if(x<1||y<1||x>=cols-1||y>=rows-1||trees.has(key(x,y))||rocks.has(key(x,y))||water.has(key(x,y))||guard.x===x&&guard.y===y)return;pos={x,y};movedAt=totalTime;hud()}
+function walk(k){const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[k];if(!d||scene!=="map")return;const x=pos.x+d[0],y=pos.y+d[1],id=key(x,y),{trees,rocks,water}=terrainNow;if(x<1||y<1||x>=cols-1||y>=rows-1||trees.has(id)||rocks.has(id)||water.has(id)||guard.x===x&&guard.y===y)return;pos={x,y};movedAt=totalTime;hud()}
 function act(){if(scene==="duel"){throwOrb();return}if(scene!=="map")return;let m=near();if(!m){toast("Walk beside a monster before pressing C.");return}
  if(m!==guard){begin(m);return}
  if(ranked){victory();return}
- if(caught.length<mons.length){toast("Route Keeper: Catch all four first. Check the Field Guide.");return}
- setMode("keeper");let [b]=card("Challenge / Route Keeper","Earn the Route Champion badge","Nice work completing your guide. Now hit three timing windows with your team. A miss resets the streak, not your collection.");row(b,btn("Start challenge",()=>begin(guard),true),btn("Not yet",map));art(b,trainer(true));
+ if(routeCount()<mons.length){toast("Route Keeper: Find all "+mons.length+" local creatures first.");return}
+ setMode("keeper");let [b]=card("Challenge / Route Keeper","Earn the "+routes[current].badge,"Your local guide is complete! Now hit three timing windows in a row. Missing resets the streak, not your collection.");row(b,btn("Start challenge",()=>begin(guard),true),btn("Not yet",map));art(b,trainer(true));
 }
 function begin(m){duel={m,t:0,throws:3,streak:0,lock:0,center:.5,half:.12,val:0,resolve:"",done:false};duelUI()}
 function duelUI(){
@@ -103,9 +201,9 @@ function duelUI(){
 function drawMeter(){
  if(!duel||scene!=="duel")return;const d=duel,keeper=d.m===guard, rule=modes[difficulty];
  const pace=(keeper?1.58+d.streak*.32:d.m.speed)*rule.factor;
- const move=keeper?.13+d.streak*.03:((d.m.type==="water"||d.m.name==="Glowcap")?.16:0);
+ const move=keeper?.13+d.streak*.03+d.m.x*.001:((d.m.behavior==="drift"||d.m.type==="water"||d.m.name==="Glowcap")?.16:0);
  d.center=.5+Math.sin(d.t*2.25+(.52*d.streak))*move;d.half=((keeper?.25-d.streak*.04:d.m.band)+rule.width)/2;
- d.val=.5-.47*Math.cos(d.t*Math.PI*2*pace/1.9);
+ const phase=d.t*Math.PI*2*pace/1.9;d.val=.5-.47*Math.cos(phase+(d.m.behavior==="double"?.42*Math.sin(phase*2):0));
  if($("zone")){$("zone").style.left=(100*(d.center-d.half))+"%";$("zone").style.width=(200*d.half)+"%";$("needle").style.left=(100*d.val)+"%";}
 }
 function throwOrb(){
@@ -113,51 +211,83 @@ function throwOrb(){
  const d=duel,keeper=d.m===guard,hit=Math.abs(d.val-d.center)<=d.half;
  attempts++;d.lock=.44;
  if(hit){if(keeper){d.streak++;d.resolve=d.streak===3?"Perfect streak!":"Right on time!";if(d.streak>=3)d.done=true;}
- else{caught.push(d.m.name);d.resolve=d.m.name+" joined your team!";d.done=true;}}
+ else{if(!caught.includes(d.m.name))caught.push(d.m.name);saveProgress();d.resolve=d.m.name+" joined your team!";d.done=true;}}
  else if(keeper){d.streak=0;d.resolve="Out of the green band. Streak reset."}
  else{d.throws--;d.resolve=d.throws?"Missed! Try the next swing.":"It slipped away. You can try again." ;if(!d.throws)d.done=true}
  if($("read"))$("read").textContent=d.resolve;if($("subject"))$("subject").classList.add("throwing");
 }
 function resolveThrow(){
- const d=duel;
- if(!d.done){duelUI();return}
- if(d.m===guard){ranked=true;if(!previousBest||attempts<previousBest.attempts){previousBest={attempts};try{localStorage.setItem("monsterMonRoute1Best",JSON.stringify(previousBest))}catch{}}duel=null;victory();return}
- const hit=caught.includes(d.m.name);setMode("catchResult");let [b]=card("Route 1 / Field report",hit?d.m.name+" caught!":"It slipped away",hit?d.m.desc:"Return to its patch and try again. Your other catches are safe.");art(b,monster(d.m));
- row(b,btn("Continue exploring",()=>{if(hit)effect.push({x:d.m.x,y:d.m.y,t:totalTime});duel=null;map();if(hit&&caught.length===mons.length)toast("All four caught! Find the Route Keeper at the north gate.");},true),btn("Field Guide",journal));
+ const d=duel;if(!d.done){duelUI();return;}
+ if(d.m===guard){ranked=true;if(!cleared.includes(current))cleared.push(current);if(!routeRecords[current]||attempts<routeRecords[current])routeRecords[current]=attempts;
+ if(current===0&&(!previousBest||attempts<previousBest.attempts)){previousBest={attempts};try{localStorage.setItem("monsterMonRoute1Best",JSON.stringify(previousBest))}catch{}}
+ saveProgress();duel=null;victory();return;}
+ const hit=caught.includes(d.m.name);setMode("catchResult");let [b]=card(townName()+" / Field report",hit?d.m.name+" caught!":"It slipped away",hit?d.m.desc:"Return to its habitat and try again. Your other catches are safe.");art(b,monster(d.m));
+ row(b,btn("Continue exploring",()=>{if(hit)effect.push({x:d.m.x,y:d.m.y,t:totalTime});duel=null;map();if(hit&&routeCount()===mons.length)toast("Local guide complete! Find the Route Keeper.");},true),btn("Field Guide",()=>{duel=null;journal()}));
 }
-function victory(){setMode("victory");let [b]=card("Route 1 / Best of the route","Route Champion!","You caught all four monsters and passed the Route Keeper’s challenge.", "start");let t=b.children[0];t.append(el("p","Throws: "+attempts+(previousBest?" · Best: "+previousBest.attempts:""),"rank"));row(t,btn("Explore again",map,true),btn("New run",reset));art(b,trainer(true));}
-$("action").onclick=act;$("journal").onclick=journal;$("pause").onclick=pause;
-function back(){if(scene==="map")pause();else if(scene==="duel"){duel=null;map()}else if(["pause","guide","keeper","confirm","victory","catchResult"].includes(scene))map();else if(scene==="controls")title()}
+function victory(){
+ setMode("victory");const final=current===routes.length-1,[b]=card(townName()+" / Badge earned",final?"Expedition Champion!":routes[current].badge+" earned!",final?"You completed all six routes and their Keeper challenges. The whole expedition is open whenever you want to explore.":"You completed the local collection and passed its Keeper’s challenge. A new trail is now open.","start");
+ const t=b.children[0];t.append(el("p","Throws: "+attempts+(routeRecords[current]?" · Best: "+routeRecords[current]:""),"rank"));
+ if(!final)row(t,btn("Continue to Route "+(current+2),()=>go(current+1),true),btn("Explore this trail",map),btn("Route map",routePicker));else row(t,btn("Route map",routePicker,true),btn("Field Guide",journal),btn("Explore this trail",map));art(b,trainer(true));
+}
+$("action").onclick=act;$("routes").onclick=routePicker;$("journal").onclick=journal;$("pause").onclick=pause;
+function back(){if(scene==="map")pause();else if(scene==="duel"){duel=null;map()}else if(["pause","guide","routes","keeper","confirm","victory","catchResult"].includes(scene))map();else if(scene==="controls")title()}
 const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d"];
-addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Escape"){e.preventDefault();if(!e.repeat)back();return}if(k==="c"&&["map","duel"].includes(scene)){e.preventDefault();if(!e.repeat)act();return}if(scene==="map"&&arrows.includes(k)){e.preventDefault();if(!keys.has(k)){walk(k);finishTimer=totalTime+.19;}keys.add(k);held=k}});
+addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(e.target&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&k!=='Escape')return;if(k==="Escape"){e.preventDefault();if(!e.repeat)back();return}if(k==="c"&&["map","duel"].includes(scene)){e.preventDefault();if(!e.repeat)act();return}if(scene==="map"&&arrows.includes(k)){e.preventDefault();if(!keys.has(k)){walk(k);finishTimer=totalTime+.19;}keys.add(k);held=k}});
 addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);if(held===k)held=[...keys].at(-1)||null});addEventListener("blur",closeScene);
 for(const a of document.querySelectorAll("[data-key]")){a.onpointerdown=e=>{e.preventDefault();a.setPointerCapture(e.pointerId);held=a.dataset.key;walk(held);finishTimer=totalTime+.19};for(const n of ["pointercancel","pointerup","lostpointercapture"])a.addEventListener(n,()=>{held=null});}
 const resize=()=>{const b=canvas.getBoundingClientRect(),p=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(b.width*p);canvas.height=Math.round(b.height*p);const s=Math.min(b.width/W,b.height/H);layout={x:(b.width-W*s)*.5,y:(b.height-H*s)*.5,s,p};};
 new ResizeObserver(resize).observe(canvas);resize();
-const colors=["#79956a","#809d70","#779665","#789b67"];
+
 const fill=(c,x,y,a,b)=>{g.fillStyle=c;g.fillRect(x,y,a,b)};
 function round(c,x,y,a,b,r){g.beginPath();g.roundRect(x,y,a,b,r);g.fillStyle=c;g.fill()}
 function dot(c,x,y,rx,ry=rx){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fillStyle=c;g.fill();}
 function line(c,pts,w){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=c;g.lineWidth=w;g.lineCap="round";g.stroke();}
 const region=(arr,x,y)=>arr.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);
 function paintTiles(t){
+ const {trees,rocks,water,bridge,grass,paths,colors}=terrainNow,r=routes[current];
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
- const a=x*tile,b=y*tile, path=region(paths,x,y), lawn=region(grass,x,y), k=key(x,y);
- fill(path?"#ebd49b":lawn?"#537d53":colors[(x*7+y*13+x*y)%4],a,b,50,50);
- if(x===11){fill(water.has(k)?"#548e97":"#8b7152",a+4,b,42,50);if(water.has(k))for(let i=0;i<3;i++)fill("#84bdad",a+8+i*6,b+((i*13+t*15)%42),19,2);else for(let i=0;i<5;i++)fill("#b08e62",a+3,b+i*10,44,6)}
- else if(lawn){for(let i=0;i<8;i++){let u=a+5+(i*11+x*3)%42,v=b+7+(i*17+y*5)%39;line(i%2?"#90b65e":"#769e59",[[u-3,v-6],[u,v],[u+4,v-7]],2)}}
- else if(!path){for(let i=0;i<4;i++)fill("#92af75",a+5+(i*13+x*3)%40,b+9+(i*11+y*5)%38,3,2)}
- else for(let i=0;i<3;i++)fill("#cdb47e",a+6+(i*15+x*3)%41,b+5+(i*17+y*6)%41,3,2);
- if(rocks.has(k)){dot("#496e60",a+27,b+35,17,7);round("#777d78",a+14,b+14,25,23,7);round("#a2a69c",a+15,b+14,19,12,5)}
+ const a=x*tile,b=y*tile,path=region(paths,x,y),lawn=region(grass,x,y),k=key(x,y),seed=x*7+y*13+x*y;
+ fill(path?colors[5]:lawn?colors[4]:colors[seed%4],a,b,50,50);
+ if(water.has(k)){
+    fill(colors[6],a,b,50,50);
+    for(let i=0;i<3;i++){const v=(i*13+t*(current===4?9:17)+y*11)%43;fill(current===4?"#f29866":current===3?"#bee2df":current===5?"#6c9ab8":"#84bdad",a+5+i*6,b+v,19,2);}
+    if(current===4){dot("#a4503e",a+22,b+35,5,2);dot("#d98b55",a+32,b+14,8,3);}
+ }else if(bridge.has(k)){
+   fill(colors[6],a,b,50,50);fill(current===4?"#51423e":"#665640",a+2,b,46,50);
+   for(let i=0;i<5;i++)fill(current===4?"#938075":current===5?"#8a83ab":"#b08e62",a+3,b+i*10,44,7);
+   fill("#403d35",a+1,b,3,50);fill("#403d35",a+46,b,3,50);
+ }else if(lawn){for(let i=0;i<8;i++){let u=a+5+(i*11+x*3)%42,v=b+7+(i*17+y*5)%39;
+    if(current===1||current===4){line(current===4?"#b58061":"#cab079",[[u-3,v+3],[u,v-2],[u+4,v+2]],2);if(i%4===0)dot("#f3cb75",u,v,2);}
+    else if(current===3){line("#d5ebea",[[u-4,v],[u+4,v],[u,v-4],[u,v+3]],1.4);}
+    else if(current===5){dot(i%2?"#dac693":"#a993cc",u,v,i%3?2:3);if(i%3===0)line("#b8a8d6",[[u,v+7],[u,v]],1.4);}
+    else line(i%2?(current===2?"#b4be70":"#90b65e"):(current===2?"#709f77":"#769e59"),[[u-3,v-6],[u,v],[u+4,v-7]],2);
+ }}else{
+    for(let i=0;i<4;i++){const palette=current===3?"#d8e7e6":current===4?"#a97d67":current===5?"#8a8fb3":current===1?"#c8ad7c":current===2?"#8aa588":"#92af75";fill(path?"#0002":palette,a+5+(i*13+x*3)%41,b+8+(i*11+y*5)%40,3,2);}
  }
- for(const k of trees){let [x,y]=k.split(",").map(Number),a=x*50+25,b=y*50+29;dot("#335b46",a,b+12,23,10);fill("#6c5e3e",a-5,b-2,10,24);for(let i=0;i<3;i++)dot(["#365f48","#487b51","#61955b"][i],a+(i===1?-10:i===2?7:0), b-i*5,21-i*4,20-i*3);}
+ if(rocks.has(k)){
+   dot("#273b3877",a+25,b+36,18,7);
+   round(current===3?"#6a8b9a":current===4?"#48394b":current===1?"#766453":"#777d78",a+11,b+12,28,24,6);
+   round(current===3?"#d1e8e8":current===4?"#755a64":current===1?"#b29263":"#a2a69c",a+13,b+12,20,10,4);
+   if(current===1||current===4)line(current===4?"#e49161":"#edc685",[[a+13,b+17],[a+23,b+20],[a+35,b+15]],1.7);
+ }
+ }
+ for(const k of trees){let [x,y]=k.split(",").map(Number),a=x*50+25,b=y*50+29;
+   dot("#273d377a",a,b+12,23,10);fill(current===5?"#5d5579":"#6c5e3e",a-5,b-2,10,24);
+   if(current===3){for(let i=0;i<3;i++){const v=23-i*5;g.beginPath();g.moveTo(a-v,b+10-i*5);g.lineTo(a,b-17-i*8);g.lineTo(a+v,b+10-i*5);g.fillStyle=colors[7+i];g.fill();}}
+   else if(current===4){line("#44383a",[[a,b+11],[a-3,b-19],[a-15,b-25]],4);line("#59444c",[[a-2,b-9],[a+10,b-20],[a+17,b-20]],3);dot("#784f4d",a-2,b-10,4,3);}
+   else for(let i=0;i<3;i++)dot(colors[7+i],a+(i===1?-10:i===2?7:0),b-i*5,21-i*4,20-i*3);
+ }
 }
 function mapNpc(m,t){
  const x=m.x*50+25,y=m.y*50+24,hop=Math.sin(t*5+m.x)*2;
- dot("#2f554383",x,y+16,18,6);dot("#fbecae",x,y+hop-2,17,17);
- if(m.type==="mushroom"){round("#e9bc98",x-6,y-3+hop,12,14,4);dot(m.c,x,y-6+hop,14,9);dot(m.accent,x-5,y-9+hop,3)}
- if(m.type==="rock"){round(m.c,x-12,y-11+hop,24,21,7);dot(m.accent,x+4,y-8+hop,4,3)}
- if(m.type==="water"){dot(m.c,x,y+hop,12,10);round(m.c,x-4,y-15+hop,9,13,3);dot(m.accent,x+5,y-6+hop,4,3)}
+ dot("#20333083",x,y+16,18,6);dot("#fbecae",x,y+hop-2,17,17);
+ if(m.type==="mushroom"){round("#e9bc98",x-6,y-3+hop,12,14,4);dot(m.c,x,y-6+hop,14,9);dot(m.accent,x-5,y-9+hop,3);}
+ else if(m.type==="rock"||m.type==="crystal"){round(m.c,x-12,y-11+hop,24,21,7);if(m.type==="crystal")line(m.c,[[x-7,y-6+hop],[x-3,y-15+hop],[x+2,y-6+hop],[x+8,y-12+hop]],5);dot(m.accent,x+4,y-8+hop,4,3);}
+ else if(m.type==="wing"||m.type==="bird"||m.type==="moth"){dot(m.c,x-9,y-6+hop,9,5);dot(m.c,x+9,y-6+hop,9,5);dot(m.c,x,y+hop,8,11);dot(m.accent,x-9,y-6+hop,2);dot(m.accent,x+9,y-6+hop,2);}
+ else if(m.type==="hare"||m.type==="yak"){dot(m.c,x,y+hop,12,9);line(m.c,[[x-6,y-2+hop],[x-10,y-14+hop]],5);line(m.c,[[x+5,y-2+hop],[x+9,y-14+hop]],5);dot(m.accent,x,y+6+hop,4,2);}
+ else if(m.type==="claw"||m.type==="frog"){dot(m.c,x,y+hop,10,8);dot(m.c,x-11,y-5+hop,6,5);dot(m.c,x+11,y-5+hop,6,5);dot(m.accent,x,y+5+hop,5,3);}
+ else if(m.type==="shell"){dot(m.accent,x-2,y-1+hop,13,12);dot(m.c,x+7,y+3+hop,7,6);}
+ else {dot(m.c,x,y+hop,12,10);round(m.c,x-4,y-15+hop,9,13,3);dot(m.accent,x+5,y-6+hop,4,3);}
  dot("#1c362b",x-3,y+2+hop,1.4);dot("#1c362b",x+5,y+2+hop,1.4);
  line("#fff2ab",[[x-5,y-25],[x,y-21],[x+5,y-25]],2);
 }
@@ -174,11 +304,11 @@ function sign(x,y,s){
 }
 function render(t){
  const b=layout;g.setTransform(1,0,0,1,0,0);fill("#325643",0,0,canvas.width,canvas.height);g.setTransform(b.s*b.p,0,0,b.s*b.p,b.x*b.p,b.y*b.p);
- paintTiles(t);sign(123,382,"ROUTE 1");sign(727,117,"TRAIL GATE");sign(476,196,"BROOK →");
+ paintTiles(t);sign(123,382,"ROUTE "+(current+1));sign(727,117,"TRAIL GATE");sign(476,196,routes[current].feature);
  [432,468].forEach(x=>{dot("#365845",x,220,7,5);dot("#c4d0a5",x,220,4,2)});
  mons.filter(m=>!caught.includes(m.name)).forEach(m=>mapNpc(m,t));
  player(guard.x,guard.y,t,true);
- if(caught.length===mons.length){const x=guard.x*50+25,y=guard.y*50;line("#fff1a4",[[x-5,y+10],[x,y+14],[x+5,y+10]],3);}
+ if(routeCount()===mons.length){const x=guard.x*50+25,y=guard.y*50;line("#fff1a4",[[x-5,y+10],[x,y+14],[x+5,y+10]],3);}
  player(pos.x,pos.y,t);
  for(const f of effect){const d=(totalTime-f.t)*20,x=f.x*50+25,y=f.y*50+25;for(let j=0;j<7;j++)dot("#fff1a8",x+Math.sin(j)*d,y+Math.cos(j)*d,2);}
  effect=effect.filter(f=>totalTime-f.t<.7)
@@ -189,6 +319,6 @@ function tick(time){
  if(scene==="duel"&&duel){if(duel.lock>0){duel.lock-=d;if(duel.lock<=0)resolveThrow()}else{duel.t+=d;drawMeter()}}
  render(time/1000);requestAnimationFrame(tick);
 }
-title();requestAnimationFrame(tick);
+loadRoute(current);title();requestAnimationFrame(tick);
 </script>
 </html>

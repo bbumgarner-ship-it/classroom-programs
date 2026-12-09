@@ -1,52 +1,232 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cute anime verity</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5e5f4;color:#442547;font:16px system-ui}main{max-width:960px;margin:auto;padding:16px}header>small{font-weight:800;letter-spacing:.15em;color:#744675}h1{font:700 clamp(2rem,7vw,4rem) Georgia;margin:.12em 0 .24em}.stage{position:relative;background:#e3cedf;border:2px solid #a87695;border-radius:20px;overflow:hidden}.room{display:block;width:100%;height:auto}.dialogue{background:#fff9f3;border:2px solid #ba87ac;border-radius:16px;margin:-16px 15px 0;padding:14px 16px;position:relative;box-shadow:0 5px 0 #8e578433}.speaker{font-weight:850;color:#84416f;letter-spacing:.08em;text-transform:uppercase}p{margin:.4rem 0 .8rem}#choices button, #reset{font:700 1rem system-ui;text-align:left;border:1px solid #946388;border-radius:8px;color:#4c264b;background:#f4d6e9;padding:.55rem .7rem;margin:4px;cursor:pointer}#choices button.focused{border:2px solid #603262;background:#e9c3e4;padding:calc(.55rem - 1px) calc(.7rem - 1px)}#choices button:hover{background:#f8bfe2}#credit{font-size:.88rem;color:#644261}#portrait .brows{display:none}#portrait.cross .brows{display:block}#portrait.cross .smile{display:none}</style>
-<main><header><small>AFTER SCHOOL VISUAL NOVEL / ROUND 2</small><h1>Cute anime verity</h1></header><div class=stage><svg class=room viewBox="0 0 860 340" role=img aria-label="A school café with a yellow smiley-faced character">
-<defs><linearGradient id=light x2=0 y2=1><stop stop-color="#bb94c4"/><stop offset=1 stop-color="#f4d3d3"/></linearGradient><pattern id=floor width=44 height=26 patternUnits=userSpaceOnUse><path d="M0 0H44V26H0Z" fill="#d8aaad" stroke="#c395a3"/></pattern></defs>
-<rect width=860 height=340 fill="url(#light)"/><rect x=26 y=31 width=290 height=155 rx=12 fill="#725b8f"/><rect x=37 y=42 width=268 height=133 rx=7 fill="#fac2b5"/><circle cx=240 cy=94 r=30 fill="#ffdfad"/><path fill="#ab93af" d="M37 147l65-40 53 30 51-27 91 46v19H37Z"/><path d="M170 42v133M37 106h268" stroke="#725b8f" stroke-width=7/><rect y=236 width=860 height=105 fill="url(#floor)"/><path d="M0 231h860" stroke="#a37588" stroke-width=11/>
-<g transform="translate(649 145)"><rect width=157 height=61 rx=8 fill="#eabdcb" stroke="#966689" stroke-width=3/><path d="M25 29h104m-86 16h69" stroke="#966689" stroke-width=4" stroke-linecap=round/></g>
-<g id=locationArt></g><g id=portrait transform="translate(470 123)"><path id=hair d="M-77 120Q-106 14-66-36 0-108 69-35 101 25 78 132Z" fill="#73539c" stroke="#442c58" stroke-width=5/><path id=uniform d="M-24 66Q-65 80-83 148l-12 60h189l-12-60q-20-68-64-82z" fill="#9574bd" stroke="#442c58" stroke-width=5/><path d="M-39 84 0 125 37 84 17 153 0 131l-17 22z" fill="#fcf2e6"/><path d="M0 132l-30-16v31l30-10 31 10v-31z" fill="#e07c99"/><circle cy=10 r=58 fill="#ffdc6a" stroke="#633d53" stroke-width=5/><ellipse cx=-19 cy=-1 rx=5 ry=8 fill="#4d3049"/><ellipse cx=19 cy=-1 rx=5 ry=8 fill="#4d3049"/><circle cx=-35 cy=21 r=8 fill="#f1a58e"/><circle cx=35 cy=21 r=8 fill="#f1a58e"/><path class=smile d="M-17 22q17 21 34 0" fill="none" stroke="#4d3049" stroke-width=5 stroke-linecap=round/><g class=brows fill=none stroke="#4d3049" stroke-width=5 stroke-linecap=round><path d="M-29-16l16 8M29-16l-16 8M-13 37q13-15 26 0"/></g></g>
-<g id=dessert transform="translate(168 296)"><ellipse rx=81 ry=22 fill="#986e91"/><ellipse cy=-5 rx=69 ry=18 fill="#fff5e7"/><path d="M-29-8 5-37l37 26-14 10H-21z" fill="#edac76" stroke="#975e55" stroke-width=3/><path d="M-25-9 4-28l29 19" stroke="#e2909c" stroke-width=6/></g>
-</svg></div><section class=dialogue><div id=speaker class=speaker></div><p id=words aria-live=polite></p><div id=choices></div></section><p id=credit>↑/↓ choose · Enter selects. <button id=reset>Restart story</button></p></main>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cute anime verity</title>
+<style>
+:root{color-scheme:light;--ink:#3e314a;--ink2:#6b526c;--bg:#f7e9e9;--paper:#fffaf2;--line:#a76b92;--btn:#f6dfeb;--accent:#764267;--stage:#d597a7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0,#ffe7d6,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100vh}body[data-act="2"]{--bg:#e7d9eb;--stage:#94779c}body[data-act="3"],body[data-act="4"]{color-scheme:dark;--ink:#ffdfed;--ink2:#e6c3db;--bg:#251e34;--paper:#30243a;--line:#b782ae;--btn:#483652;--accent:#ffd1e6;--stage:#543b64;background:radial-gradient(ellipse at 20% 0,#491f46,transparent 55%),var(--bg)}main{max-width:980px;margin:auto;padding:clamp(12px,2.5vw,28px)}header{display:flex;justify-content:space-between;gap:1rem;align-items:flex-end}header>div{min-width:0}small,.eyebrow{font-size:.74rem;letter-spacing:.13em;font-weight:850;color:var(--ink2);text-transform:uppercase}h1{font:700 clamp(1.9rem,6vw,3.7rem)/1.04 Georgia;margin:.15em 0 .21em}.controls{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end;padding-bottom:.8em}.controls button{font-size:.78rem;white-space:nowrap}.stage{position:relative;background:var(--stage);border:2px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 8px 26px #351e4b28}.room{display:block;width:100%;height:auto;aspect-ratio:2.25}.placard{position:absolute;top:.8rem;left:.8rem;border-radius:999px;background:#241a36d9;color:#fff8ee;padding:.26rem .65rem;font-size:clamp(.68rem,2.25vw,.86rem);font-weight:750}.glow{animation:fadein .42s ease-out}.dialogue{background:var(--paper);border:2px solid var(--line);border-radius:18px;margin:-16px clamp(4px,2vw,15px) 0;padding:.92rem clamp(10px,2vw,20px);position:relative;box-shadow:0 6px 0 #38213e1f}.speaker{font-weight:900;color:var(--accent);letter-spacing:.085em;text-transform:uppercase;font-size:.88rem}.tracker{font-size:.78rem;color:var(--ink2);text-align:right;float:right}.lead{font-size:clamp(1rem,2vw,1.15rem);line-height:1.45;margin:.4em 0 .8em;min-height:2.8em}button{font:700 .9rem/1.35 system-ui;text-align:left;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--btn);padding:.58rem .75rem;cursor:pointer;min-height:38px}button:hover,button.focused{outline:2px solid var(--line);outline-offset:1px}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}button[aria-pressed=true]{background:var(--accent);color:var(--paper)}button.primary{background:var(--accent);color:var(--paper)}#choices{display:flex;gap:.52rem;flex-wrap:wrap;margin-bottom:.15em}.hint{font-size:.82rem;color:var(--ink2);padding:0 .4rem;margin:.85rem 0}.portrait{transition:opacity .25s}.dim{opacity:.7}.shadow{fill:#2a133d;opacity:.18;pointer-events:none}@keyframes fadein{from{opacity:.62}to{opacity:1}}@media(max-width:500px){header{align-items:flex-start}.controls{padding:.2rem 0}.room{aspect-ratio:1.78}.stage{border-radius:14px}#choices{gap:.36rem}.dialogue{margin-top:-8px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-act="1">
+<main><header><div><small>THE SMILEY CAFÉ · AFTER SCHOOL VISUAL NOVEL</small><h1>Cute anime verity</h1></div><div class="controls"><button id="save" type="button">Save</button><button id="menu" type="button">Title screen</button></div></header>
+<div class="stage"><svg id="room" class="room" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Smiley Café"><g id="landscape"></g><g id="figures"></g></svg><div id="placard" class="placard">Smiley Café · After school</div></div>
+<section class="dialogue" aria-label="Story and choices"><div class="tracker" id="tracker"></div><div id="speaker" class="speaker"></div><p id="words" class="lead" aria-live="polite"></p><div id="choices"></div></section>
+<p class="hint"><span id="saveStatus" role="status"></span> ↑/↓ moves between choices · Enter confirms · Your place autosaves after each line.</p>
+</main>
 <script>
-const roster=[
- {n:'Venity',h:'#ad648f',u:'#baa1d8',ap:'#ce7199',line:'I missed making a mess with you. Want to taste what I baked?',kind:'cheerful childhood friend'},
- {n:'Mika',h:'#3b827c',u:'#81a8a5',ap:'#528d8e',line:'It’s not like I made these for you. I just happened to bake an extra.',kind:'prickly but thoughtful'},
- {n:'Lumi',h:'#68628e',u:'#c3a3d0',ap:'#846aa2',line:'I brought a book on baking. It’s easier to talk when it’s just us.',kind:'quiet bookworm'},
- {n:'Mei',h:'#854567',u:'#d195af',ap:'#a15b73',line:'A café worth visiting deserves a little drama. Do try my special today.',kind:'dramatic perfectionist'}
+'use strict';
+const $=id=>document.getElementById(id), saveKey='smiley-cafe-four-acts-v3';
+const pals=[
+ {n:'Venity',h:'#9b4773',shade:'#652943',shine:'#ed8cb0',u:'#8150ad',ap:'#9b416a',bow:'#f3869e',type:'warm and resourceful',idle:'Let’s not leave the windows closed. The café smells better when the whole street gets a little of it.',warning:'I keep catching myself saying “our usual seats.” You should be able to sit wherever you want.',solve:'I can put up a new sign. I have the chalk and the absolutely unnecessary glitter.'},
+ {n:'Mika',h:'#39766e',shade:'#244b4e',shine:'#78bf9c',u:'#476d8e',ap:'#357670',bow:'#f0bc6a',type:'prickly but thoughtful',idle:'I have three backup plans and one emergency cookie. The cookie is not negotiable.',warning:'I checked what I wrote, twice. I did not write “never change partners.” I don’t even use that pen.',solve:'I’ll check the bell and keep the back door propped. This is not, I repeat, not because I’m nervous.'},
+ {n:'Lumi',h:'#6c689a',shade:'#42385e',shine:'#bbb1e9',u:'#5f5c9b',ap:'#694886',bow:'#b7a6ed',type:'quiet and observant',idle:'I underlined a sentence in the cookbook: “Don’t keep opening the oven to see if the cake is ready.” It probably applies to people, too.',warning:'I wanted to ask if you would save me a seat. Then I saw a note saying you already promised. I wanted that to be true. That scared me.',solve:'I’ll stay long enough to write down what really happened, if someone wants to keep me company.'},
+ {n:'Mei',h:'#7d4659',shade:'#4a2d4d',shine:'#e88992',u:'#734b7f',ap:'#8e4254',bow:'#eb9e86',type:'dramatic perfectionist',idle:'A restaurant needs suspense. Specifically, suspense between a dessert arriving and its dramatic disappearance.',warning:'There’s a difference between a rehearsal and being told what to do. I am very particular about that difference.',solve:'I’ll stage an absolutely ordinary opening. The audience may be disappointed. I will survive.'}
 ];
-const spots={
- "Café":{c:'#ad8eb7',sky:'#f4c9b9',hill:'#d5acb7',floor:'#bf8b9e',details:'<rect x="40" y="55" width="275" height="158" rx="16" fill="#faf0d8" stroke="#876885" stroke-width="8"/><path d="M58 93h239m-224 42h203m-203 41h203" stroke="#b58996" stroke-width="6"/>',where:'behind the counter'},
- "Garden":{c:'#88ac8d',sky:'#d5e7be',hill:'#87ad83',floor:'#b9bd89',details:'<path d="M22 112q43-94 82 0 60-103 115 3 51-103 91-1v99H22z" fill="#578f77"/><path d="M0 245Q180 210 386 272T862 235" fill="none" stroke="#ead8ae" stroke-width="28"/>',where:'under the garden trellis'},
- "Library":{c:'#a789ae',sky:'#f0dfbe',hill:'#c6a59c',floor:'#9f758b',details:'<rect x="25" y="45" width="278" height="184" rx="6" fill="#634c69"/><path d="M38 98h248m-250 50h248m-248 50h248" stroke="#e5c28f" stroke-width="7"/><path d="M58 57v36m19-37v36m29-34v35m25-35v34m49-34v34m21-34v33m25-30v30m19-34v34" stroke="#daa6ad" stroke-width="13"/>',where:'by the cookbook shelves'},
- "Rooftop":{c:'#7c78ae',sky:'#edb6ae',hill:'#887ba9',floor:'#83749b',details:'<circle cx="177" cy="105" r="55" fill="#ffe3ac"/><path d="M18 231v-69h42v42h42v-59h48v26h45v-64h53v124" fill="#665e96"/><path d="M0 241h860" stroke="#dcdbe5" stroke-width="17"/>',where:'where the skyline glows'}
+const stages=['I','I','II','III','IV'];
+const acts=['The first batch','A table for everyone','The reserved seat','The room that remembers','Opening night'];
+const places=['Café','Garden','Library','Rooftop'];
+const set={
+ 'Café':{day:'behind the counter',verb:'The espresso machine settles into a steady hiss.',art:`<rect width="900" height="400" fill="url(#cwall)"/><path d="M0 276H900V400H0Z" fill="#b7798c"/><path d="M0 279H900M0 311H900M0 350H900M0 397H900M158 277 64 400M308 277 263 400M458 277 461 400M608 277 659 400M758 277 857 400" stroke="#e3a7a6" stroke-width="3"/><path d="M28 269V32q131-25 268 0v237" fill="#614566"/><rect x="38" y="40" width="248" height="219" rx="10" fill="url(#sky)"/><circle cx="208" cy="114" r="40" fill="#fff2ba"/><path d="M38 195q61-57 93-31t60 7q40-23 95 12v76H38Z" fill="#a884aa"/><path d="M157 40v220M37 124h251M37 201h251" stroke="#704961" stroke-width="7"/><path d="M598 103h276v120H598Z" rx="5" fill="#684261"/><text x="736" y="137" fill="#ffe5a5" text-anchor="middle" style="letter-spacing:5px;font:800 15px Georgia">TODAY'S MENU</text><path d="M646 153h180m-167 20h154m-137 20h120" stroke="#e4b3bb" stroke-width="3" stroke-linecap="round"/><path d="M569 254h331v101H546v-75Z" fill="#98536c"/><path d="M548 266h352v24H544z" fill="#f0b297"/><path d="M578 309h322m-286-18v63m70-63v63m70-63v63m70-63v63" stroke="#c7788a" stroke-width="3"/><path d="M416 0v72m121-72v55m222-55v44" stroke="#77516b" stroke-width="4"/><path d="M383 93q8-27 33-27t35 27zm120-17q8-27 33-27t35 27zm224-10q8-27 33-27t35 27z" fill="#ffe5a2"/><path d="M42 305q62-20 129 0-9 22-66 22t-63-22zm32 22h62l-8 56H84z" fill="#c36e89"/><path d="M72 310q42-15 74 0-13 11-40 11t-34-11z" fill="#fff0d4"/><path d="m91 309 17-23 27 23z" fill="#ed9c7e"/>`},
+ 'Garden':{day:'under the garden trellis',verb:'A glass charm taps softly against the trellis.',art:`<rect width="900" height="400" fill="url(#sky)"/><path d="M0 211Q121 86 231 201 366 97 480 203q134-109 240-1 76-85 180-47v244H0Z" fill="#80a481"/><path d="M0 260q151-96 280-22 79 50 213 23T900 244v156H0Z" fill="#66957c"/><path d="M325 400q169-137 328-109t247-70v49q-115 80-246 56T545 400z" fill="#ead4a6"/><path d="M36 395V76Q446-30 865 77v320M15 78Q440-62 885 80M42 99q397-112 817 2" fill="none" stroke="#70526f" stroke-width="11"/><path d="M47 132q58-78 95-40t107-19 139-19 132 1 151 15 172 62" fill="none" stroke="#4c846d" stroke-width="13"/>${Array.from({length:48},(_,i)=>`<g transform="translate(${(i*131+10)%900} ${i<20?83+16*Math.sin(i/3):298+(i*23)%106})"><circle r="${4+i%4}" fill="${['#f58ca6','#ffe6ad','#f6c9cb','#e598cb'][i%4]}"/><circle r="2" fill="#a95f86"/></g>`).join('')}<path d="M136 289h109m-102 14h95m-88 2v37m80-37v37" stroke="#9b6773" stroke-width="8" stroke-linecap="round"/>`},
+ 'Library':{day:'at the cookbook shelves',verb:'The library clock sounds louder than it looks.',art:`<rect width="900" height="400" fill="#ad829b"/><path d="M0 285H900v115H0Z" fill="#9a6988"/><path d="M0 299H900M0 325H900M0 362H900" stroke="#d5a5ab" stroke-width="3"/><path d="M10 68h293v226H10zM602 68h288v226H602z" fill="#654d73" stroke="#dab0a4" stroke-width="10"/>${[0,1,2,3,4].map(row=>`<g>${Array.from({length:37},(_,i)=>`<rect x="${(i<19?28:622)+(i<19?i:i-19)*14}" y="${86+row*41+(i*7+row)%12}" width="${9+i%4}" height="${27-(i*7+row)%12}" rx="2" fill="${['#f2b1ba','#be9eca','#ebca9e','#95aaa7','#b97d94'][i%5]}"/>`).join('')}<path d="M20 ${114+row*41}h273m319 0h268" stroke="#c398a7" stroke-width="4"/></g>`).join('')}<path d="M340 240V92a110 66 0 0 1 220 0v148" fill="#745976"/><path d="M350 229V95a100 55 0 0 1 200 0v134z" fill="url(#sky)"/><path d="M450 34v195m-99-96h199" stroke="#976d87" stroke-width="6"/><path d="M330 273h245l-22 37H349ZM354 310h12v65h-12zm185 0h12v65h-12z" fill="#d59391"/><circle cx="454" cy="26" r="19" fill="#fdd1ad" stroke="#774e73" stroke-width="5"/><path d="M454 16v10l7 4" stroke="#6f4a6e" stroke-width="3" fill="none"/>`},
+ 'Rooftop':{day:'looking across the skyline',verb:'The rooftop wind lifts a corner of the club flyer.',art:`<rect width="900" height="400" fill="url(#sky)"/><circle cx="694" cy="131" r="75" fill="#ffe4a0"/>${Array.from({length:20},(_,i)=>`<g><rect x="${i*48}" y="${147+(i*41)%91}" width="${24+i%6*5}" height="150" fill="${['#80698e','#a57d9a','#796a93','#9d779c'][i%4]}"/><path d="M${i*48+8} ${158+(i*41)%91}v48" stroke="#e6b6ac" stroke-width="4" stroke-dasharray="4 9"/></g>`).join('')}<path d="M0 288H900V400H0Z" fill="#a18ba4"/><path d="M0 254H900M0 291H900M24 254v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44" stroke="#664e72" stroke-width="5"/><path d="M0 331H900M0 376H900M160 297l-28 103m191-103-5 103m173-103 18 103m146-103 44 103m114-103 65 103" stroke="#cfacbb" stroke-width="3"/><path d="M67 218h71v48H67z" fill="#f5baac" transform="rotate(-9 100 240)"/><path d="M79 233h47m-44 9h31m-24 8h28" stroke="#965a77" stroke-width="3" transform="rotate(-9 100 240)"/>`}
 };
-const cakes=['lemon tart','strawberry buns','tiny chocolate cakes','peach hand pies','honey rolls','shortbread stars','cinnamon twists'];
-const faults=['came out lopsided','looked perfect but tasted way too salty','cracked right down the middle','stuck to the tray','got a little too toasty','looked suspiciously like a shoe','collapsed as soon as I got it off the tray'];
-const scenes=[
- ["The mixer stopped with one minute left before opening. Can we save this batch?","Offer to whisk together and split the first batch.","Tell her to call the whole day off.","Promise a perfect batch and leave her to do the work."],
- ["A customer asked for the baker’s name. I’m a little embarrassed to sign it.","Ask if she wants to sign together.","Put her name on it without asking.","Tell the customer there wasn’t a baker."],
- ["We sold out of the special. I hid one to share, but the others might want some too.","Offer to slice it and share it with everyone.","Eat it before anyone notices.","Decide who deserves it without asking her."],
- ["I have a new recipe but I don’t know whether the group wants another experiment.","Ask to taste it first, then invite the others to try.","Change the recipe without telling her.","Tell her to keep that idea to herself."],
- ["I burned the first try. It smelled great until it didn’t.","Share a funny flop of your own and help start over.","Tell everyone about the burnt batch.","Take credit for the one that worked."],
- ["Everyone wants a different job for opening day. I’ve got ideas, but I don’t want to boss them around.","Help her ask everybody what job they actually want.","Pick her job for her.","Tell her only your plan matters."],
- ["I brought the last good batch here so we could have a minute to talk.","Thank her and ask how she’s feeling about the café.","Say she shouldn’t need a break.","Tell her you’re only here for the dessert."]
+const moods={
+ happy:{eye:'M-25-4q6-9 12 0M13-4q6-9 12 0',mouth:'M-15 13q15 24 30 0Z',arm:'M-36 61q-31 7-38-27m109 28q28-5 28-22',brow:'M-26-19l12-3m28 0 12 3',tilt:-3},
+ curious:{eye:'M-25-8v6m43-6v6',mouth:'M-6 16q12 8 18-3',arm:'M-42 64q-18 23-12 54m94-52q15 13-13 37l-11-48',brow:'M-28-22l15 4m26-6 14-3',tilt:6},
+ nervous:{eye:'M-25-6v7m43-7v7',mouth:'M-10 16q5-7 10-1t10 1',arm:'M-38 57q-14 11 24 38m50-39q13 11-24 39',brow:'M-28-18l15-8m26 0 15 8',tilt:8},
+ sad:{eye:'M-28 2q10 4 14 0m28 0q9 4 14 0',mouth:'M-13 23q13-15 26 0',arm:'M-38 65q-8 37-21 50m97-50q8 37 21 50',brow:'M-28-16l15-7m26 0 15 7',tilt:10},
+ panicked:{eye:'M-27-9v11m47-11v11',mouth:'M-9 17a9 10 0 1 0 18 0 9 10 0 1 0-18 0Z',arm:'M-38 60q-30-7-25-44m100 44q30-7 25-44',brow:'M-30-26l14 3m31 0 14-3',tilt:-9},
+ guarded:{eye:'M-28-4h13m31 0h13',mouth:'M-13 17h26',arm:'M-40 59q-14 29 55 36m25-37q11 27-56 41',brow:'M-28-18l15 4m26 0 15-4',tilt:1},
+ calm:{eye:'M-27-7v8m47-8v8',mouth:'M-13 15q13 12 26 0',arm:'M-38 62q-15 13-16 49m92-49q18 14 17 48',brow:'M-27-18l13-2m28 0 13 2',tilt:0}
+};
+const hairShapes=[
+ ['M-53 45q-30-106 26-114Q40-84 60-22l3 113-35-23-61 17z','M-54-12Q-44-76 6-65q39-2 55 42L36-8 7-41-3-12l-13-14-15 20z'],
+ ['M-54 34q-20-53 7-84 49-52 97 3 23 30 13 84L36 60l-35-18-36 13z','M-55-17Q-53-65-4-67 38-73 61-26L43-3 21-35 3-9l-14-20-26 25z'],
+ ['M-60 82q-16-82 3-121 23-48 70-35 52 10 55 53l-7 129-30-39-60 26z','M-56-8q-7-48 39-63 48-14 73 32l7 24-27 6-15-28-14 29-13-25-18 27z'],
+ ['M-63 73q-24-82 1-111 22-34 50-30-19-31 19-29 43 5 30 36 34 20 34 57L55 80 11 49-28 90z','M-61-14Q-59-64-6-72q42-5 69 37L46-4 18-25 9-8-6-38l-19 25z']
 ];
-const nice={Venity:["You always make it feel like we’re doing this together.","The team is lucky to have you."],Mika:["Okay, maybe you’re useful after all. Don’t get smug.","Fine. That was actually a good idea."],Lumi:["I was nervous about asking. I’m glad I did.","Can we talk like this again?"],Mei:["An excellent decision. Consider yourself on the VIP tasting list.","I suppose we work surprisingly well together."]};
-const unsettled={Venity:"Hey, let’s not leave the others out of this.",Mika:"That’s not funny. It was important to me.",Lumi:"I wanted a choice, not someone speaking for me.",Mei:"I like a dramatic gesture, but that crossed a line."};
-const svg=(tag,attrs='')=>'<'+tag+' '+attrs+'/>';
-let d=1,selection=0,phase='start',bond={},visits=[],today=null,currentSpot='',scenario=null;
-function shuffled(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
-function portraitSet(a,mad=false){portrait.style.display=a?'':'none';if(a){hair.setAttribute('fill',a.h);uniform.setAttribute('fill',currentSpot==='Café'?a.ap:a.u);}portrait.classList.toggle('cross',mad);}
-function backdrop(n,mood=false){currentSpot=n;const s=spots[n];locationArt.innerHTML=s?svg('rect','width="860" height="340" fill="'+s.c+'"')+svg('rect','y="23" width="860" height="160" fill="'+s.sky+'" opacity=".48"')+svg('rect','y="235" width="860" height="105" fill="'+s.floor+'"')+s.details+(mood?svg('rect','width="860" height="340" fill="#4e2455" opacity=".21"'):''):'';dessert.style.display=s?'':'none';}
-function show(n,t,opts,a=null,mad=false){speaker.textContent=n;words.textContent=t;portraitSet(a,mad);choices.replaceChildren();selection=0;opts.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;choices.append(b)});pick(0);}
-function pick(i){const a=[...choices.children];if(!a.length)return;selection=(i+a.length)%a.length;a.forEach((x,n)=>x.classList.toggle('focused',n===selection))}
-function intro(){d=1;bond=Object.fromEntries(roster.map(r=>[r.n,0]));visits=shuffled(scenes);const menu=shuffled(cakes);today={cakes:menu,faults:shuffled(faults)};backdrop('Café');phase='intro';show("THE SMILEY CAFÉ","You help run a café with four friends. Spend an afternoon with someone, share what you baked, and see how the week changes.",[['Start a new week',pickFriend]]);}
-function pickFriend(){if(d>5)return ending();phase='choose';backdrop('Café');show((d===4?'ACT II · ':'')+"DAY "+d,"The café special is "+today.cakes[d-1]+". Who do you want to spend time with after your shift?",roster.map(r=>[r.n+' · '+r.kind,()=>pickPlace(r)]));}
-function pickPlace(r){phase='place';show(r.n,d>=4&&r.n==='Lumi'?"You picked someone else yesterday. I kept your seat anyway. It felt strange being the only one watching the door.":r.line,Object.keys(spots).map(k=>[k,()=>meet(r,k)]),r);}
-function meet(r,k){phase='scene';const late=d>=4&&['Lumi','Mei'].includes(r.n);backdrop(k,late);const v=visits[d-1], baked=today.cakes[d-1];scenario={r,k};
-let pre=late?(r.n==='Lumi'?"Lumi slides a note toward you: “Promise this is our spot?” Then she looks away. ":"Mei straightens the reserved card. “I thought this might be our ritual.” "):"";
-show(r.n,pre+"We’re "+spots[k].where+". My "+baked+" "+today.faults[d-1]+". "+v[0],shuffled(v.slice(1).map((t,i)=>[t,()=>reply(i===0)])),r);}
-function reply(ok){if(phase!=='scene')return;phase='reply';const {r,k}=scenario;bond[r.n]+=ok?2:-1;const late=d>=4&&['Lumi','Mei'].includes(r.n);const l=late&&ok?(r.n==='Lumi'?"You can see other people, of course. I’m sorry I made that feel weird. Could we just share the last piece?":"I’d like time together, not a promise that shuts everyone out. Thank you for being honest."):(ok?nice[r.n][d%2]:unsettled[r.n]);show(r.n,l,[['Continue to '+(d===5?'the café opening':'day '+(d+1)),()=>{d++;pickFriend()}]],r,!ok);}
-function ending(){backdrop('Café');phase='end';const best=[...roster].sort((a,b)=>bond[b.n]-bond[a.n])[0];const warm=Object.values(bond).filter(n=>n>0).length;show("Café opening",warm===0?"Opening day was a little awkward. The café is still open, and tomorrow is another chance.":best.n+" saves you a seat. You made "+warm+" "+(warm===1?"friendship":"friendships")+" stronger, and the café is open for its first big weekend.",[['Play another week',intro]],warm>0?best:null);}
-reset.onclick=intro;onkeydown=e=>{if(['ArrowUp','ArrowDown','Enter'].includes(e.key)){if(e.key==='Enter'&&e.target.closest('button'))return;e.preventDefault();if(e.key==='Enter'){if(!e.repeat)choices.children[selection]?.click()}else pick(selection+(e.key==='ArrowDown'?1:-1));}};intro();
-</script></html>
+function portrait(i,mood,spot,x,y,z,active){
+ const p=pals[i],e=moods[mood]||moods.calm,cafe=spot==='Café',color=cafe?p.ap:p.u,shape=hairShapes[i];
+ const tear=mood==='sad'?'<path d="M-28 9q-8 13 0 15t2-15Z" fill="#86bcdf"/>':'';
+ const sweat=['nervous','panicked'].includes(mood)?'<path d="M40-25q-4 12 3 10t-3-10Z" fill="#d8faff"/>':'';
+ return `<g class="portrait ${active?'':'dim'}" transform="translate(${x} ${y}) scale(${z})"><ellipse cx="0" cy="137" rx="60" ry="12" fill="#412144" opacity=".22"/><path d="${shape[0]}" fill="${p.shade}" stroke="#36283e" stroke-width="4"/><path d="M-29 43q-31 8-38 74l-2 22H69l-2-22q-7-66-38-74" fill="${color}" stroke="#432b4f" stroke-width="4"/><path d="${e.arm}" fill="none" stroke="#442d54" stroke-width="24" stroke-linecap="round"/><path d="${e.arm}" fill="none" stroke="${color}" stroke-width="18" stroke-linecap="round"/>${cafe?`<path d="M-32 48 0 64l31-16-13 26h-36z" fill="#fff4e2"/><path d="M-23 65-35 139h70L23 65 0 77Z" fill="#ffeadd" stroke="#9b627b" stroke-width="2"/><path d="M13 100h14v10q-7 6-14 0z" fill="${p.bow}"/>`:`<path d="M-40 48 0 71l39-23-18 47L0 81-21 96z" fill="#f9e8eb"/><path d="M-35 54 0 76l34-22" fill="none" stroke="${p.shade}" stroke-width="4"/><path d="M0 78-21 73v20l21-10 21 10V73Z" fill="${p.bow}"/>`}<g transform="rotate(${e.tilt})"><circle r="44" fill="#ffdb69" stroke="#754954" stroke-width="3"/><circle cx="-31" cy="12" r="6" fill="#f3a38d" opacity=".84"/><circle cx="31" cy="12" r="6" fill="#f3a38d" opacity=".84"/><path d="${e.eye} ${e.brow}" fill="none" stroke="#50364b" stroke-width="3.7" stroke-linecap="round"/><path d="${e.mouth}" fill="${['happy','panicked'].includes(mood)?'#7d465f':'none'}" stroke="#50364b" stroke-width="3" stroke-linecap="round"/>${tear}${sweat}<path d="${shape[1]}" fill="${p.h}" stroke="${p.shade}" stroke-width="3"/><path d="M-43-36q11-15 35-19 32-5 49 16" fill="none" stroke="${p.shine}" opacity=".65" stroke-linecap="round" stroke-width="5"/>${i===1?'<path d="M-42-22h15m-14 5h12" stroke="#f6cb6c" stroke-width="3"/>':i===2?'<g fill="none" stroke="#4a304e" stroke-width="2"><circle cx="-20" cy="-3" r="12"/><circle cx="20" cy="-3" r="12"/><path d="M-8-3h16"/></g>':i===3?'<path d="m32-40 20 10-20 10L14-30Z" fill="#f394aa" stroke="#6d3d66" stroke-width="2"/>':'<path d="M-42-24q-16-14-16 0t16 0q13-14 14 0t-14 0Z" fill="#fe91a7"/>'}</g></g>`;
+}
+const variants=[
+ {thing:'a handwritten reservation card',detail:'It’s transcribed in yesterday’s book, but the paper itself is new.',reveal:'The card was an old seating chart from the closed café. A leaking pen carried the lettering through the stacked pages.',first:'opening schedule',ending:'We painted over the reservations and left a space for walk-ins.'},
+ {thing:'a brass service bell with no clapper',detail:'It rings in the recording even though the inside is hollow.',reveal:'The hollow bell was a prop. The sound came from a rehearsal timer wedged behind its shelf; moving the bell pressed the timer.',first:'sound check',ending:'We replaced the rehearsal timer with a clock everyone could see.'},
+ {thing:'a scrapbook page of copied signatures',detail:'The copies repeat every pen stroke, even the slip halfway through the last letter.',reveal:'The last club kept carbon sheets here. Old pages were printing through as the binder got carried around; they weren’t new promises.',first:'welcome log',ending:'We scanned the old signatures and let them stay old. The new log started blank.'},
+ {thing:'a menu with another menu underneath',detail:'Tilt it toward the light and the words look completely different.',reveal:'We were reading through the old menu to the next one. The back layer was a stage direction for a closed-door rehearsal.',first:'tasting menu',ending:'We kept both menus, but pinned them up side by side instead of pretending they said the same thing.'}
+];
+const flavors=['lemon tarts','strawberry buns','cocoa squares','peach pies','honey rolls','shortbread stars','cinnamon twists','blackberry cake'];
+const extras={
+ 'Café':['The counter mat is printed with faded stars.','A saucepan rattles on the back burner, and then goes quiet.','Four chairs are arranged around a table that normally seats three.','The bell above the door sounds once. No one comes in.'],
+ 'Garden':['Something sweet is growing between the paving stones.','The club planted four kinds of mint and forgot to label all of them.','Someone tied knots in the trellis ribbon to count something. Only three of the four are undone.','The string of lights switches off in order, one bulb at a time.'],
+ 'Library':['There’s a pressed flower marking the page for buns.','Someone put the old bake-sale flyers back in the cookbook section.','The names in the sign-in book are in a different order every time you reread them.','A slip under the cookbook lists the date, then the same date again.'],
+ 'Rooftop':['The lights below look like spilled cake decorations.','You can nearly read old club flyers through the paint on the door.','A paper cup sits on the ledge. The wind blows straight through it without knocking it over.','Every clock in the building is visible from here. Only one is on time.']
+};
+const encounters={
+ 'Café':[
+  ['The old oven light shows a second tray. Can you see what color the tag is?','There it is: blue. The blue tags go on experiments.'],
+  ['I want the jobs posted behind the counter, not on the front door. What if someone comes in and thinks it’s an order?','Put the sign near the aprons. Only the people using it will see it.'],
+  ['The place card is tucked under a cup, the kind we stopped using last year. Someone dusted every cup except this one.','We should write down where it was before anyone carries the cup away.'],
+  ['The bell went off when the cupboard caught. A bent hinge could explain the sound we heard downstairs.','Let’s mark which cabinet opens into the shelf and try it with the room lit.'],
+  ['Someone unstacked all the cups but left our names on the saucers. It’s a habit, not a seating plan.','Put the names on the inside of the cupboard. Let people choose their own seats.']
+ ],
+ 'Garden':[
+  ['The bees found the honey batch before the club did. I’ll protect it with my astonishingly unflattering hat.','Try the table by the mint. There are fewer bees and more shade.'],
+  ['The garden club has the trellis on Thursdays. Maybe we can both use it if we take different tables.','I’ll leave a note for the garden club instead of moving their things.'],
+  ['There’s a paper tag with my name tied to a twig. It isn’t in my handwriting, but it’s tied with my favorite knot.','Nothing tells us yet who actually tied it. Mark the color and take a close look.'],
+  ['One string of garden lights is on a timer. Listen to the switch before you decide those footsteps are getting closer.','The second sound came from near the wall, not from behind us.'],
+  ['The garden club left us a tray of mint. They didn’t put a note telling us what to bake with it.','Leave their tray by the open gate. Whoever comes in can try some.']
+ ],
+ 'Library':[
+  ['The cookbook has a star by the flavor we made today. The caption just says “one batch went wrong.” Somebody else also struggled.','Could be the best note any cookbook has ever left.'],
+  ['The notice board still has a club schedule from three years ago. Their colors meant which tools were free.','We could reuse the useful colors without copying a single old rule.'],
+  ['There are two dates in the sign-in log and they use the same ink. Let’s not assume they were written two days apart.','The longtail on Tuesday looks identical to Wednesday’s. Make a copy of both.'],
+  ['The archive box is marked AFTER THE REHEARSAL, not AFTER YOU LEAVE. Those aren’t the same thing.','A written line can sound like an order when you don’t know what it originally described.'],
+  ['I found a folder of old posters. Before today I thought “last club ever” meant us. It didn’t.','We can file our own poster beside those, not over them.']
+ ],
+ 'Rooftop':[
+  ['From here, the test batches look like windows with all the lights on. At least, they do until you eat one.','The best one goes in the front window tomorrow, next to the least photogenic one.'],
+  ['I want to put a lookout on the schedule for whoever likes counting trains. It would be a job you can leave whenever you like.','Let’s add a space for people to invent their own job.'],
+  ['I found a mark on the door that matches a mark on the reservation. I can’t tell if it’s a signature or an old number.','Look at it from two directions. Scratches cast shadows; ink doesn’t.'],
+  ['We can look down and see every window. Our light is the only one going out in sequence, not the entire school.','Someone once had to hit each switch in a particular order. Maybe that’s the pattern.'],
+  ['Our flyers flutter the same way the old ones did. That part can stay unchanged.','The new flyer says “come in if you want.” I like that in a notice.']
+ ]
+};
+let run=null,atTitle=true,askStart=false,selection=0;
+const readSave=()=>{try{const j=JSON.parse(localStorage.getItem(saveKey)||'null');return j?.schema===3&&Array.isArray(j.cast)&&Number.isInteger(j.day)&&j.day>=0&&j.day<=4?j:null;}catch{return null;}};
+function record(){if(atTitle||!run)return false;try{localStorage.setItem(saveKey,JSON.stringify(run));$('saveStatus').textContent='Progress saved.';return true;}catch{$('saveStatus').textContent='Save unavailable in this tab.';return false;}}
+function draw(spot,cast=[],mood='happy',active=-1,act=1){
+ const palettes=[['#f4abbb','#ffe9b9','#f1c1c8'],['#aa92bc','#f9c7a2','#d3a4bf'],['#514779','#e598b4','#af779c'],['#2e294f','#e6aab9','#876a98']];
+ const p=palettes[act-1];document.body.dataset.act=String(act);
+ $('landscape').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><linearGradient id="cwall" x2="0" y2="1"><stop stop-color="${p[2]}"/><stop offset="1" stop-color="#f1baae"/></linearGradient><radialGradient id="vign"><stop offset=".35" stop-color="#261034" stop-opacity="0"/><stop offset="1" stop-color="#261034" stop-opacity="${act>2?.60:.22}"/></radialGradient></defs>${set[spot].art}<rect width="900" height="400" fill="url(#vign)"/>${act>2?'<rect width="900" height="400" fill="#29173c" opacity=".18"/>':''}`;
+ const z=cast.length===4?1.18:cast.length===3?1.27:1.34;
+ $('figures').innerHTML=cast.map((id,k)=>portrait(id,id===active?mood:act>=3?'curious':'calm',450+(k-(cast.length-1)/2)*154,231+(id%2)*6,z,id===active||active<0)).join('');
+ $('room').setAttribute('aria-label',spot+' background'+(cast.length?', '+cast.map(i=>pals[i].n).join(', '):''));
+ $('placard').textContent=spot+' · '+['Sunlit shift','Last period','After hours','Lights down'][act-1];
+}
+function line(n,t,opts,progress=''){
+ $('speaker').textContent=n;$('words').textContent=t;$('tracker').textContent=progress;$('choices').replaceChildren();
+ opts.forEach(([label,fn,extra])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);if(extra?.primary)b.classList.add('primary');if(extra?.pressed!==undefined)b.setAttribute('aria-pressed',extra.pressed);if(extra?.disabled)b.disabled=true;$('choices').append(b);});pick(0);
+}
+function pick(delta,relative=false){const buttons=[...$('choices').querySelectorAll('button:not(:disabled)')];if(!buttons.length)return;selection=((relative?selection+delta:delta)+buttons.length)%buttons.length;buttons.forEach((b,i)=>b.classList.toggle('focused',i===selection));}
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function title(){atTitle=true;askStart=false;draw('Café',[0,1,2,3],'happy',-1,1);$('save').disabled=true;$('saveStatus').textContent='';const prior=readSave();line('The Smiley Café','Four friends, five afternoons, and a café that keeps a better record of the club than it should. Choose anywhere from one friend to all four. Who comes with you changes what you hear.',[
+ ['Start a new week',()=>{if(prior){askStart=true;confirmNew();}else startNew();},{primary:!prior}],
+ ...(prior?[['Resume · Act '+stages[prior.day]+', Day '+(prior.day+1),()=>{run=prior;atTitle=false;render();},{primary:true}]]:[])
+ ]);}
+function confirmNew(){if(!askStart)return;line('Start over?','A new week replaces this browser’s saved week. The recipes, clue, and conversations will be reshuffled.',[['Start a new week',startNew,{primary:true}],['Keep my saved week',title]]);}
+function startNew(){run={schema:3,day:0,phase:'select',cast:[],spot:'Café',i:0,response:null,path:null,adventure:Math.floor(Math.random()*variants.length),flavors:shuffle(flavors).slice(0,5),leads:shuffle([0,1,2,3,0]),visits:[],bonds:[0,0,0,0],clues:0};atTitle=false;render(true);}
+function showSelect(){
+ draw('Café',run.cast,'curious',-1,actNo());
+ line('Act '+stages[run.day]+' · '+acts[run.day],
+ `Day ${run.day+1}: Today’s special is ${run.flavors[run.day]}. Choose one friend or invite the whole group, then pick where to meet.`,
+ [...pals.map((p,i)=>[p.n+' · '+p.type,()=>{run.cast=run.cast.includes(i)?run.cast.filter(x=>x!==i):[...run.cast,i];render(true);},{pressed:run.cast.includes(i)}]),
+ ['Pick a location ('+run.cast.length+'/4)',()=>{run.phase='place';render(true);},{disabled:!run.cast.length,primary:true}]],'Day '+(run.day+1)+' of 5');
+}
+function actNo(){return [1,1,2,3,4][run.day];}
+function beats(){
+ const d=run.day,p=run.spot,cast=run.cast,pick=run.leads[d]%cast.length,lead=cast[pick],others=cast.filter(i=>i!==lead),friend=pals[lead],m=variants[run.adventure],recipe=run.flavors[d],sc=extras[p],out=[];
+ const talk=(i,mo,t)=>out.push({i,mo,t});const narr=t=>talk(-1,'calm',t);
+ const choice=(i,mo,t,answers)=>out.push({i,mo,t,answers});
+ const here=set[p];
+ narr(here.verb+' '+sc[d<2?d:d-1]);
+ const local=encounters[p][d];talk(lead,d===3?'guarded':d===2?'nervous':'curious',local[0]);
+ if(others.length)talk(others[(run.adventure+d)%others.length],d>1?'curious':'calm',local[1]);else narr(local[1]);
+
+ switch(d){
+ case 0:
+ talk(lead,'happy',`I brought ${recipe} to share. They’ve got to survive a walk ${here.day} before they can survive opening night.`);
+ others.forEach(i=>talk(i,'happy',pals[i].idle));
+ talk(lead,'nervous','One tray was the display tray, one was the experimental tray, and I have made an excellent error in labeling them.');
+ narr('The two boxes look almost identical. One smells like sugar. The other smells like far too much of something that should have been sugar.');
+ talk(lead,'curious','My instinct is to hide both of them and reinvent myself as a person who sells pencils. What would you do?');
+ choice(lead,'nervous','How should we handle the tastings?',[
+ ['Try one together and label the experimental tray.','shared'],
+ ['Give the baker a minute and start on the signs.','space'],
+ ['Stage a blind taste test for the group.','study']]);
+ talk(lead,'happy',run.response==='study'?'A blind taste test! I promise to vote honestly and only once.':run.response==='space'?'Thank you. Having a small job I chose makes a very big difference.':'I can work with “experimental.” It sounds like we meant to do it.');
+ others.forEach(i=>talk(i,'calm',i===1?'Now that the box is labeled, can someone please put a bell on the salt jar?':'I’ll help sort tomorrow. I’d like that first tray to make it to the customers.'));
+ narr('By the time you leave, the recipe has a proper name and the day has an ending. You take the long way out.');
+ break;
+ case 1:
+ talk(lead,'happy',`I made a ${m.first}. Not the fancy kind. The kind that tells us which door is unlocked and where to put the ${recipe}.`);
+ others.forEach(i=>talk(i,'curious',['Leave me the first shift. I remember how it feels to walk into a room that has already started.','Every schedule needs at least one square labeled break. I’m willing to be very annoying about that.','Can we run the schedule as a dry practice first? Then it won’t sound like a permanent rule.','If we plan every second, nobody will know what to do when the lights go out. We need one unplanned minute.'][i]));
+ talk(lead,'nervous','Our first group wanted three different closing times. One person needs to go home early; another wants the rooftop lights left on.');
+ narr('Between two crossed-out times there’s a blank line. No one has written on it yet.');
+ talk(lead,'curious','There should be room in a club for someone who can’t stay every afternoon.');
+ choice(lead,'curious','What should go on the blank line?',[
+ ['Write an open invitation with flexible times.','shared'],
+ ['Leave it blank so nobody feels pressured.','space'],
+ ['Add a note about checking the old club log.','study']]);
+ talk(lead,'calm',run.response==='study'?'Good plan. Someone already ran a café here; we might not need to solve the same problems twice.':run.response==='space'?'A blank line can mean room for change. I like that better than a strict rule.':'Then a late arrival is just an arrival. I can live with that.');
+ others.forEach(i=>talk(i,'happy',i===3?'Very well. I shall make the open invitation look extremely intentional.':'I’ll put that in the group notes so we remember.'));
+ narr('A drawer catches when you close it. For a second, a second sheet of paper shows through the gap. Then it slips out of view.');
+ break;
+ case 2:
+ talk(lead,'nervous',`I found ${m.thing} here, ${here.day}. It says someone has been reserving your place every single day.`);
+ others.forEach(i=>talk(i,i%2?'guarded':'nervous',pals[i].warning));
+ talk(lead,'sad',friend.warning);
+ narr('You check the date twice. Tomorrow is the one printed in the corner. Underneath, in small tidy handwriting: WE SAVED YOUR SEAT.');
+ talk(lead,'guarded','It would be easy to follow it. No arguments, no plans to make. But it leaves exactly one person in charge of who sits where.');
+ choice(lead,'nervous','How do you respond to the reservation?',[
+ ['Read it together and agree that no one has assigned seats.','shared'],
+ ['Say clearly it doesn’t speak for you; take a short break.','space'],
+ ['Photograph it and check the original before drawing conclusions.','study']]);
+ talk(lead,'sad',run.response==='shared'?'I shouldn’t have treated a place at the table like something I could claim. We can start again.':run.response==='space'?'I hear you. This is a club, not a promise to stay beside one person forever.':'I’ll look at the evidence with you. Something about that date doesn’t line up.');
+ others.forEach(i=>talk(i,'calm',i===2?'I can make a copy with the time beside it. Then we know which version we saw.':'We can tell the others without guessing whose fault it was.'));
+ narr('As you turn the card over, something scratches once from the other side of the counter. When you look again, the date has not changed.');
+ break;
+ case 3:
+ talk(lead,'guarded',`We left ${m.thing} on the other side of the building. Now it’s here. ${m.detail}`);
+ others.forEach(i=>talk(i,i===1?'guarded':'panicked',['The stairs were clear when I came up. Nothing should have had time to follow us.','Count the details, not the rumors. One sound. One note. No witness to anyone moving it.','I thought I heard my own name, but I was already thinking it. I can’t tell which came first.','It feels staged. I like staged things. I do not like being onstage when nobody handed me a script.'][i]));
+ talk(lead,'panicked','Listen. It made the noise right after I said I was leaving. What if the café wants things to keep happening in the same order?');
+ narr('A strip of tape that reads REHEARSAL is curled against the wall. All afternoon you had mistaken it for a piece of old decoration.');
+ talk(lead,'nervous','We can keep ourselves safe and still check the thing we actually saw. Please choose what you’re comfortable doing.');
+ choice(lead,'guarded','How do you test the pattern?',[
+ ['Keep the door propped and have everyone compare notes.','shared'],
+ ['Step to the hallway, then try it again with a light on.','space'],
+ ['Compare the object to the rehearsal record, one detail at a time.','study']]);
+ talk(lead,'curious',run.response==='study'?`The clearest clue is right here. ${m.detail}`:run.response==='space'?'When we moved into the hallway, the thing that sounded like a whisper was the shelf vibrating. That doesn’t explain the note. Yet.':'No one’s account explains everything. But the times line up with the old rehearsal log, not with anyone leaving.');
+ others.forEach(i=>talk(i,'calm',pals[i].solve));
+ narr('There is one loose page left in the rehearsal binder. You tuck it beside the evidence rather than making it fit your first guess.');
+ break;
+ case 4:
+ talk(lead,'curious',`I checked the loose page. ${m.reveal}`);
+ others.forEach(i=>talk(i,'calm',pals[i].solve));
+ talk(lead,'sad','That explains the object. It doesn’t explain why we all felt as though changing the plan would upset someone. That part is ours to fix.');
+ narr('The last row of the old schedule says: KEEP THE ROOM THE WAY IT WAS. You can still choose what to do with that line.');
+ talk(lead,'nervous',run.clues>=2?'Your notes worked. We have dates and details, not just a good story.':'We didn’t write down every clue, but nobody has to honor a promise they never made.');
+ choice(lead,'calm','What do you do before opening?',[
+ ['Open every table with a sign: choose a seat, no reservations.','shared'],
+ ['Close the rehearsal room and open the café on your terms.','space'],
+ ['Pin up the old page next to a timeline of what actually happened.','study']]);
+ talk(lead,'happy',run.response==='study'?'Even the weird parts belong in the story, as long as we label what we know.':run.response==='space'?'We can close that door and not close the club. I wish I’d known those were different things.':'Here’s the best part of the café: if there’s room, there’s room. We don’t need a rule to make that happen.');
+ others.forEach(i=>talk(i,'happy',i===3?'Opening night, no rehearsal. That is either an artistic statement or the bravest thing we’ve ever done.':'There’s a seat wherever you want. I’ll bring the plate over.'));
+ narr(`The ${recipe} went fast. ${m.ending}`);
+ break;
+ }
+ return out;
+}
+function showScene(){
+ const b=beats(),row=b[Math.min(run.i,b.length-1)],p=run.spot;draw(p,run.cast,row.mo,row.i,actNo());
+ const options=row.answers?row.answers.map(([label,key])=>[label,()=>{run.response=key;run.bonds=run.bonds.map((v,i)=>run.cast.includes(i)?v+(key==='shared'?2:1):v);if(key==='study'||(key==='shared'&&run.day===3))run.clues++;if(run.day===4)run.path=key;run.i++;render(true);}]):[[run.i===b.length-1?(run.day===4?'See ending':'End this afternoon'):'Continue ›',()=>{if(run.i<b.length-1)run.i++;else if(run.day===4)run.phase='end';else{run.visits.push(run.spot);run.day++;run.phase='select';run.cast=[];run.spot='Café';run.i=0;run.response=null;}render(true);},{primary:true}]];
+ line(row.i<0?'Narrator':pals[row.i].n,row.t,options,'Day '+(run.day+1)+' · '+(run.i+1)+'/'+b.length);
+}
+function render(save=false){if(atTitle)return;$('save').disabled=false;if(save)record();
+ if(run.phase==='select'){showSelect();return;}
+ if(run.phase==='place'){draw('Café',run.cast,'curious',-1,actNo());line('After the shift','Where should '+run.cast.map(i=>pals[i].n).join(', ')+' meet you? Each place has its own scene details and setting.',[...places.map(p=>[p,()=>{run.spot=p;run.phase='scene';run.i=0;run.response=null;render(true);}]),['Change who’s coming',()=>{run.phase='select';render(true);}]],'Act '+stages[run.day]);return;}
+ if(run.phase==='scene'){showScene();return;}
+ if(run.phase==='end'){const cast=pals.map((p,i)=>[i,run.bonds[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);draw('Café',cast,'happy',cast[0],4);
+ const names={shared:'An Open Table',space:'Closing One Door',study:'The True Record'};
+ const by=cast.length?cast.map(i=>pals[i].n).join(', '):'The whole club';
+ line('Ending · '+names[run.path],by+' kept the café open with you. You visited '+new Set([...run.visits,run.spot]).size+' of four places and wrote down '+run.clues+' clues. Tomorrow’s table is whatever the club makes of it.',[['Back to title',title,{primary:true}]],'Day 5 · Complete');return;}
+ title();
+}
+$('save').addEventListener('click',record);$('menu').addEventListener('click',title);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pick(e.key==='ArrowDown'?1:-1,true);}else if(e.key==='Enter'&&!e.repeat&&!e.target.closest('button')){e.preventDefault();[...$('choices').querySelectorAll('button:not(:disabled)')][selection]?.click();}});
+title();
+</script>
+</body></html>
