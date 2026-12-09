@@ -28,3 +28,14 @@ Files absent from the repository are absent from the next deployment.
 
 To prepare a local preview, run `node scripts/prepare-site.mjs` and serve `dist/` with
 any static web server. Do not upload the source checkout's `.git` or automation files.
+
+## Week 4 final-game archive
+
+The build generates `week-4-history.html` and playable snapshots from the
+published first-parent Git history. For every new Week 4 iteration, keep the
+same game ID and increment the catalog version when you update its standalone
+`game-final-*.html` file. Ship the game and catalog change in the same release.
+Use a normal merge to main (no history rewriting). A patch within the same
+version keeps both historical file addresses, but the archive lists the latest
+patch for that version. The build fetches full history if the checkout is shallow.
+Do not commit generated `dist` files or attach student work to this public repository.

@@ -13,7 +13,7 @@ for (const [index, button] of [...weekTabs.querySelectorAll("button")].entries()
   button.dataset.week = String(index + 1);
 }
 function weekLabel(week, heading = false) {
-  return week === 1 ? `Week one ${heading ? "·" : "—"} Clicker games` : week === 2 ? `Week 2 ${heading ? "·" : "—"} Tower defense` : week === 3 ? `Week 3 ${heading ? "·" : "—"} Tycoon games` : week === 4 ? `Week 4 ${heading ? "·" : "—"} Final game first drafts` : `Week ${week}`;
+  return week === 1 ? `Week one ${heading ? "·" : "—"} Clicker games` : week === 2 ? `Week 2 ${heading ? "·" : "—"} Tower defense` : week === 3 ? `Week 3 ${heading ? "·" : "—"} Tycoon games` : week === 4 ? `Week 4 ${heading ? "·" : "—"} Final games` : `Week ${week}`;
 }
 function renderWeeks() {
   const available = new Set(games.filter(g => g.week > 0).map(g => g.week));
@@ -65,6 +65,7 @@ function render() {
   renderWeeks();
   const weekGames = games.filter(g => g.week === selectedWeek);
   const shown = weekGames.filter(g => [g.title, ...g.tags].join(" ").toLowerCase().includes(query));
+  document.querySelector("#week4-history").hidden = selectedWeek !== 4;
   list.replaceChildren();
   for (const game of shown) {
     const card = text("article", "", "card");
@@ -96,6 +97,12 @@ function render() {
       direct.style.cssText = "border-radius:8px;padding:12px 18px;background:var(--lime);color:var(--bg);font-size:13px;font-weight:750;text-decoration:none";
       direct.append(text("span","Play game"),text("span","↗"));
       body.append(tags, direct);
+      if (game.week === 4 && /^week4-[a-z0-9-]+$/.test(game.id)) {
+        const historyLink = text("a", "Version history", "standalone-link");
+        historyLink.href = "week-4-history.html#" + game.id;
+        historyLink.style.cssText = standalone.style.cssText;
+        body.append(historyLink);
+      }
     } else {
       body.append(tags, button, standalone);
     }
