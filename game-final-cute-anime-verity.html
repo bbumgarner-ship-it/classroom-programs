@@ -23,6 +23,7 @@ const pals=[
  {n:'Mei',h:'#7d4659',shade:'#4a2d4d',shine:'#e88992',u:'#734b7f',ap:'#8e4254',bow:'#eb9e86',type:'dramatic perfectionist',idle:'A restaurant needs suspense. Specifically, suspense between a dessert arriving and its dramatic disappearance.',warning:'There’s a difference between a rehearsal and being told what to do. I am very particular about that difference.',solve:'I’ll stage an absolutely ordinary opening. The audience may be disappointed. I will survive.'}
 ];
 const stages=['I','I','II','III','IV'];
+const weeks=[1,1,2,3,4];
 const acts=['The first batch','A table for everyone','The reserved seat','The room that remembers','Opening night'];
 const places=['Café','Garden','Library','Rooftop'];
 const set={
@@ -48,9 +49,14 @@ const hairShapes=[
 ];
 function portrait(i,mood,spot,x,y,z,active){
  const p=pals[i],e=moods[mood]||moods.calm,cafe=spot==='Café',color=cafe?p.ap:p.u,shape=hairShapes[i];
+ const complexions=['#f6c7aa','#d5a285','#f2d2bd','#e9b79a'], eyeColors=['#a14b79','#306969','#625593','#852f55'];
+ const excited=!['sad','guarded'].includes(mood);
+ const irises=excited?[-20,20].map((x,j)=>`<ellipse cx="${x}" cy="-4" rx="9" ry="12" fill="#fff5e9" stroke="#573c52" stroke-width="1.1"/><ellipse cx="${x+1}" cy="-3" rx="5" ry="8" fill="${eyeColors[i]}"/><ellipse cx="${x+1}" cy="-1" rx="2.5" ry="4" fill="#27223e"/><circle cx="${x-1}" cy="-7" r="2" fill="#fff" opacity=".94"/><path d="M${x-10} -8q10-11 20 0" fill="none" stroke="#4d394b" stroke-width="2.7"/></g>`.replace('</g>','')).join(''):`<path d="${e.eye}" fill="none" stroke="#50364b" stroke-width="3.4" stroke-linecap="round"/>`;
+ const boots=`<path d="M-33 118h65l15 34-12 17H-39l-8-16Z" fill="${p.shade}" stroke="#463448" stroke-width="3"/><path d="M-28 163h22l-3 37h-19zm34 0h22v37H9z" fill="${complexions[i]}" stroke="#50384a" stroke-width="2"/><path d="M-29 187h21l-2 22h-26v-8zm37 0h21l8 14v8H10z" fill="#292638" stroke="#594356" stroke-width="2"/>`;
+ const styles=[`<path d="M-40-26q-14 58-7 103m82-109q18 62 9 96" fill="none" stroke="${p.shine}" opacity=".32" stroke-width="5"/>`,`<path d="M-57 15q-8 22 5 31l5-21m105-12q12 19 0 27l-5-26" fill="${p.h}"/>`,`<path d="M-53-6q-2 99-15 119l20-11q10-36 9-97m83-12q-1 84 12 103l-19-8q-9-53-6-87" fill="${p.h}" stroke="${p.shade}" stroke-width="1.8"/>`,`<path d="M28-61q22-36 49-20 22 19 12 82L67-34 41-48Z" fill="${p.h}" stroke="${p.shade}" stroke-width="2.6"/>`];
  const tear=mood==='sad'?'<path d="M-28 9q-8 13 0 15t2-15Z" fill="#86bcdf"/>':'';
  const sweat=['nervous','panicked'].includes(mood)?'<path d="M40-25q-4 12 3 10t-3-10Z" fill="#d8faff"/>':'';
- return `<g class="portrait ${active?'':'dim'}" transform="translate(${x} ${y}) scale(${z})"><ellipse cx="0" cy="137" rx="60" ry="12" fill="#412144" opacity=".22"/><path d="${shape[0]}" fill="${p.shade}" stroke="#36283e" stroke-width="4"/><path d="M-29 43q-31 8-38 74l-2 22H69l-2-22q-7-66-38-74" fill="${color}" stroke="#432b4f" stroke-width="4"/><path d="${e.arm}" fill="none" stroke="#442d54" stroke-width="24" stroke-linecap="round"/><path d="${e.arm}" fill="none" stroke="${color}" stroke-width="18" stroke-linecap="round"/>${cafe?`<path d="M-32 48 0 64l31-16-13 26h-36z" fill="#fff4e2"/><path d="M-23 65-35 139h70L23 65 0 77Z" fill="#ffeadd" stroke="#9b627b" stroke-width="2"/><path d="M13 100h14v10q-7 6-14 0z" fill="${p.bow}"/>`:`<path d="M-40 48 0 71l39-23-18 47L0 81-21 96z" fill="#f9e8eb"/><path d="M-35 54 0 76l34-22" fill="none" stroke="${p.shade}" stroke-width="4"/><path d="M0 78-21 73v20l21-10 21 10V73Z" fill="${p.bow}"/>`}<g transform="rotate(${e.tilt})"><circle r="44" fill="#ffdb69" stroke="#754954" stroke-width="3"/><circle cx="-31" cy="12" r="6" fill="#f3a38d" opacity=".84"/><circle cx="31" cy="12" r="6" fill="#f3a38d" opacity=".84"/><path d="${e.eye} ${e.brow}" fill="none" stroke="#50364b" stroke-width="3.7" stroke-linecap="round"/><path d="${e.mouth}" fill="${['happy','panicked'].includes(mood)?'#7d465f':'none'}" stroke="#50364b" stroke-width="3" stroke-linecap="round"/>${tear}${sweat}<path d="${shape[1]}" fill="${p.h}" stroke="${p.shade}" stroke-width="3"/><path d="M-43-36q11-15 35-19 32-5 49 16" fill="none" stroke="${p.shine}" opacity=".65" stroke-linecap="round" stroke-width="5"/>${i===1?'<path d="M-42-22h15m-14 5h12" stroke="#f6cb6c" stroke-width="3"/>':i===2?'<g fill="none" stroke="#4a304e" stroke-width="2"><circle cx="-20" cy="-3" r="12"/><circle cx="20" cy="-3" r="12"/><path d="M-8-3h16"/></g>':i===3?'<path d="m32-40 20 10-20 10L14-30Z" fill="#f394aa" stroke="#6d3d66" stroke-width="2"/>':'<path d="M-42-24q-16-14-16 0t16 0q13-14 14 0t-14 0Z" fill="#fe91a7"/>'}</g></g>`;
+ return `<g class="portrait ${active?'':'dim'}" transform="translate(${x} ${y}) scale(${z})"><ellipse cx="0" cy="211" rx="55" ry="9" fill="#412144" opacity=".27"/>${styles[i]}${boots}<path d="${shape[0]}" fill="${p.shade}" stroke="#36283e" stroke-width="4"/><path d="M-29 43q-31 8-38 74l-2 22H69l-2-22q-7-66-38-74" fill="${color}" stroke="#432b4f" stroke-width="4"/><path d="${e.arm}" fill="none" stroke="#442d54" stroke-width="24" stroke-linecap="round"/><path d="${e.arm}" fill="none" stroke="${color}" stroke-width="18" stroke-linecap="round"/>${cafe?`<path d="M-32 48 0 64l31-16-13 26h-36z" fill="#fff4e2"/><path d="M-23 65-35 139h70L23 65 0 77Z" fill="#ffeadd" stroke="#9b627b" stroke-width="2"/><path d="M13 100h14v10q-7 6-14 0z" fill="${p.bow}"/>`:`<path d="M-40 48 0 71l39-23-18 47L0 81-21 96z" fill="#f9e8eb"/><path d="M-35 54 0 76l34-22" fill="none" stroke="${p.shade}" stroke-width="4"/><path d="M0 78-21 73v20l21-10 21 10V73Z" fill="${p.bow}"/>`}<g transform="rotate(${e.tilt})"><path d="M-45-9Q-39-51 1-45 41-44 45-8Q44 15 25 33 9 44 0 45-13 43-29 27-42 14-45-9Z" fill="${complexions[i]}" stroke="#754954" stroke-width="2.3"/><path d="M-9 6 0 9l-4 3" fill="none" stroke="#be887d" stroke-width="1.4"/><circle cx="-31" cy="12" r="6" fill="#f3a38d" opacity=".84"/><circle cx="31" cy="12" r="6" fill="#f3a38d" opacity=".84"/>${irises}<path d="${e.brow}" fill="none" stroke="#50364b" stroke-width="3.7" stroke-linecap="round"/><path d="${e.mouth}" fill="${['happy','panicked'].includes(mood)?'#7d465f':'none'}" stroke="#50364b" stroke-width="3" stroke-linecap="round"/>${tear}${sweat}<path d="${shape[1]}" fill="${p.h}" stroke="${p.shade}" stroke-width="3"/><path d="M-43-36q11-15 35-19 32-5 49 16" fill="none" stroke="${p.shine}" opacity=".65" stroke-linecap="round" stroke-width="5"/>${i===1?'<path d="M-42-22h15m-14 5h12" stroke="#f6cb6c" stroke-width="3"/>':i===2?'<g fill="none" stroke="#4a304e" stroke-width="2"><circle cx="-20" cy="-3" r="12"/><circle cx="20" cy="-3" r="12"/><path d="M-8-3h16"/></g>':i===3?'<path d="m32-40 20 10-20 10L14-30Z" fill="#f394aa" stroke="#6d3d66" stroke-width="2"/>':'<path d="M-42-24q-16-14-16 0t16 0q13-14 14 0t-14 0Z" fill="#fe91a7"/>'}</g></g>`;
 }
 const variants=[
  {thing:'a handwritten reservation card',detail:'It’s transcribed in yesterday’s book, but the paper itself is new.',reveal:'The card was an old seating chart from the closed café. A leaking pen carried the lettering through the stacked pages.',first:'opening schedule',ending:'We painted over the reservations and left a space for walk-ins.'},
@@ -98,12 +104,17 @@ const encounters={
 let run=null,atTitle=true,askStart=false,selection=0;
 const readSave=()=>{try{const j=JSON.parse(localStorage.getItem(saveKey)||'null');return j?.schema===3&&Array.isArray(j.cast)&&Number.isInteger(j.day)&&j.day>=0&&j.day<=4?j:null;}catch{return null;}};
 function record(){if(atTitle||!run)return false;try{localStorage.setItem(saveKey,JSON.stringify(run));$('saveStatus').textContent='Progress saved.';return true;}catch{$('saveStatus').textContent='Save unavailable in this tab.';return false;}}
+function detailLayer(spot,act){
+ const warm=act<=2,beam=warm?'#fff1c3':'#a8a1fc',grain=Array.from({length:45},(_,j)=>`<circle cx="${(j*197+21)%900}" cy="${(j*117+13)%400}" r="${1+j%3}" opacity="${j%3===0?.26:.12}" fill="${beam}"/>`).join('');
+ const shadows=spot==='Café'?'<path d="M48 180 284 117 652 400H268Z" fill="#ffdd9c" opacity=".16"/><path d="M0 367 349 247l88 16L119 400H0Z" fill="#4c375c" opacity=".19"/>':spot==='Garden'?'<path d="M0 292Q238 254 410 326t490-20v94H0Z" fill="#293e52" opacity=".25"/><path d="M56 142q235 14 391 110t403 29" fill="none" stroke="#e4f3ae" stroke-width="1.6" opacity=".5"/>':spot==='Library'?'<path d="M348 137h210l263 194H116Z" fill="#ffe2b9" opacity=".13"/><path d="M23 290h288m290 0h287" stroke="#4a3657" stroke-width="7" opacity=".42"/>':'<path d="M0 205q220-38 457-12 246 22 443-14" stroke="#ffd6b2" stroke-width="2" opacity=".32" fill="none"/>';
+ return shadows+grain;
+}
 function draw(spot,cast=[],mood='happy',active=-1,act=1){
  const palettes=[['#f4abbb','#ffe9b9','#f1c1c8'],['#aa92bc','#f9c7a2','#d3a4bf'],['#514779','#e598b4','#af779c'],['#2e294f','#e6aab9','#876a98']];
  const p=palettes[act-1];document.body.dataset.act=String(act);
- $('landscape').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><linearGradient id="cwall" x2="0" y2="1"><stop stop-color="${p[2]}"/><stop offset="1" stop-color="#f1baae"/></linearGradient><radialGradient id="vign"><stop offset=".35" stop-color="#261034" stop-opacity="0"/><stop offset="1" stop-color="#261034" stop-opacity="${act>2?.60:.22}"/></radialGradient></defs>${set[spot].art}<rect width="900" height="400" fill="url(#vign)"/>${act>2?'<rect width="900" height="400" fill="#29173c" opacity=".18"/>':''}`;
- const z=cast.length===4?1.18:cast.length===3?1.27:1.34;
- $('figures').innerHTML=cast.map((id,k)=>portrait(id,id===active?mood:act>=3?'curious':'calm',450+(k-(cast.length-1)/2)*154,231+(id%2)*6,z,id===active||active<0)).join('');
+ $('landscape').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><linearGradient id="cwall" x2="0" y2="1"><stop stop-color="${p[2]}"/><stop offset="1" stop-color="#f1baae"/></linearGradient><radialGradient id="vign"><stop offset=".35" stop-color="#261034" stop-opacity="0"/><stop offset="1" stop-color="#261034" stop-opacity="${act>2?.60:.22}"/></radialGradient></defs>${set[spot].art}${detailLayer(spot,act)}<rect width="900" height="400" fill="url(#vign)"/>${act>2?'<rect width="900" height="400" fill="#29173c" opacity=".18"/>':''}`;
+ const z=cast.length===4?1.02:cast.length===3?1.06:1.12;
+ $('figures').innerHTML=cast.map((id,k)=>portrait(id,id===active?mood:act>=3?'curious':'calm',450+(k-(cast.length-1)/2)*154,169+(id%2)*6,z,id===active||active<0)).join('');
  $('room').setAttribute('aria-label',spot+' background'+(cast.length?', '+cast.map(i=>pals[i].n).join(', '):''));
  $('placard').textContent=spot+' · '+['Sunlit shift','Last period','After hours','Lights down'][act-1];
 }
@@ -113,18 +124,18 @@ function line(n,t,opts,progress=''){
 }
 function pick(delta,relative=false){const buttons=[...$('choices').querySelectorAll('button:not(:disabled)')];if(!buttons.length)return;selection=((relative?selection+delta:delta)+buttons.length)%buttons.length;buttons.forEach((b,i)=>b.classList.toggle('focused',i===selection));}
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-function title(){atTitle=true;askStart=false;draw('Café',[0,1,2,3],'happy',-1,1);$('save').disabled=true;$('saveStatus').textContent='';const prior=readSave();line('The Smiley Café','Four friends, five afternoons, and a café that keeps a better record of the club than it should. Choose anywhere from one friend to all four. Who comes with you changes what you hear.',[
- ['Start a new week',()=>{if(prior){askStart=true;confirmNew();}else startNew();},{primary:!prior}],
+function title(){atTitle=true;askStart=false;draw('Café',[0,1,2,3],'happy',-1,1);$('save').disabled=true;$('saveStatus').textContent='';const prior=readSave();line('The Smiley Café','Four friends, four weeks, and a café that keeps a better record of the club than it should. Choose anywhere from one friend to all four. Who comes with you changes what you hear.',[
+ ['Start the four-week story',()=>{if(prior){askStart=true;confirmNew();}else startNew();},{primary:!prior}],
  ...(prior?[['Resume · Act '+stages[prior.day]+', Day '+(prior.day+1),()=>{run=prior;atTitle=false;render();},{primary:true}]]:[])
  ]);}
-function confirmNew(){if(!askStart)return;line('Start over?','A new week replaces this browser’s saved week. The recipes, clue, and conversations will be reshuffled.',[['Start a new week',startNew,{primary:true}],['Keep my saved week',title]]);}
+function confirmNew(){if(!askStart)return;line('Start over?','A new story replaces the current save. The recipes, clue, and conversations will be reshuffled.',[['Start the four-week story',startNew,{primary:true}],['Keep my saved story',title]]);}
 function startNew(){run={schema:3,day:0,phase:'select',cast:[],spot:'Café',i:0,response:null,path:null,adventure:Math.floor(Math.random()*variants.length),flavors:shuffle(flavors).slice(0,5),leads:shuffle([0,1,2,3,0]),visits:[],bonds:[0,0,0,0],clues:0};atTitle=false;render(true);}
 function showSelect(){
  draw('Café',run.cast,'curious',-1,actNo());
- line('Act '+stages[run.day]+' · '+acts[run.day],
+ line('Week '+weeks[run.day]+' · '+acts[run.day],
  `Day ${run.day+1}: Today’s special is ${run.flavors[run.day]}. Choose one friend or invite the whole group, then pick where to meet.`,
  [...pals.map((p,i)=>[p.n+' · '+p.type,()=>{run.cast=run.cast.includes(i)?run.cast.filter(x=>x!==i):[...run.cast,i];render(true);},{pressed:run.cast.includes(i)}]),
- ['Pick a location ('+run.cast.length+'/4)',()=>{run.phase='place';render(true);},{disabled:!run.cast.length,primary:true}]],'Day '+(run.day+1)+' of 5');
+ ['Pick a location ('+run.cast.length+'/4)',()=>{run.phase='place';render(true);},{disabled:!run.cast.length,primary:true}]],'Week '+weeks[run.day]+' of 4');
 }
 function actNo(){return [1,1,2,3,4][run.day];}
 function beats(){
@@ -170,6 +181,7 @@ function beats(){
  others.forEach(i=>talk(i,i%2?'guarded':'nervous',pals[i].warning));
  talk(lead,'sad',friend.warning);
  narr('You check the date twice. Tomorrow is the one printed in the corner. Underneath, in small tidy handwriting: WE SAVED YOUR SEAT.');
+ talk(lead,'guarded',["I changed the reservation from four to two. I told myself you'd notice. You didn't.","When you invited them, I moved your chair back beside mine. It was a stupid thing to do.","Your name looked so neat beside mine on the card. I made a second card in case someone took the first.","I wrote you and me into the rehearsal. The others found it before I could change it."][lead]);
  talk(lead,'guarded','It would be easy to follow it. No arguments, no plans to make. But it leaves exactly one person in charge of who sits where.');
  choice(lead,'nervous','How do you respond to the reservation?',[
  ['Read it together and agree that no one has assigned seats.','shared'],
@@ -191,6 +203,7 @@ function beats(){
  ['Compare the object to the rehearsal record, one detail at a time.','study']]);
  talk(lead,'curious',run.response==='study'?`The clearest clue is right here. ${m.detail}`:run.response==='space'?'When we moved into the hallway, the thing that sounded like a whisper was the shelf vibrating. That doesn’t explain the note. Yet.':'No one’s account explains everything. But the times line up with the old rehearsal log, not with anyone leaving.');
  others.forEach(i=>talk(i,'calm',pals[i].solve));
+ talk(lead,'nervous',['I could have asked if you wanted to sit with me. Instead I kept changing the labels.','I know what I heard. I also know what I wanted to hear. Those aren’t the same thing.','I copied every word except the part where you got to choose. How did I miss that?','I kept saying everyone was overreacting. Then I saw my own line appear before I spoke.'][lead]);
  narr('There is one loose page left in the rehearsal binder. You tuck it beside the evidence rather than making it fit your first guess.');
  break;
  case 4:
@@ -202,7 +215,8 @@ function beats(){
  choice(lead,'calm','What do you do before opening?',[
  ['Open every table with a sign: choose a seat, no reservations.','shared'],
  ['Close the rehearsal room and open the café on your terms.','space'],
- ['Pin up the old page next to a timeline of what actually happened.','study']]);
+ ['Pin up the old page next to a timeline of what actually happened.','study'],['Sign the old list and promise to keep the table exactly as it was.','echo']]);
+ if(run.response==='echo'){talk(lead,'panicked','It wrote my name over yours. Then it wrote yours over mine. Please don’t answer it.');narr('Each friend argues for the only chair beside yours. The lights go out between one voice and the next. When the café relights, the four chairs are empty. Your signature is on every reservation.');break;}
  talk(lead,'happy',run.response==='study'?'Even the weird parts belong in the story, as long as we label what we know.':run.response==='space'?'We can close that door and not close the club. I wish I’d known those were different things.':'Here’s the best part of the café: if there’s room, there’s room. We don’t need a rule to make that happen.');
  others.forEach(i=>talk(i,'happy',i===3?'Opening night, no rehearsal. That is either an artistic statement or the bravest thing we’ve ever done.':'There’s a seat wherever you want. I’ll bring the plate over.'));
  narr(`The ${recipe} went fast. ${m.ending}`);
@@ -213,14 +227,15 @@ function beats(){
 function showScene(){
  const b=beats(),row=b[Math.min(run.i,b.length-1)],p=run.spot;draw(p,run.cast,row.mo,row.i,actNo());
  const options=row.answers?row.answers.map(([label,key])=>[label,()=>{run.response=key;run.bonds=run.bonds.map((v,i)=>run.cast.includes(i)?v+(key==='shared'?2:1):v);if(key==='study'||(key==='shared'&&run.day===3))run.clues++;if(run.day===4)run.path=key;run.i++;render(true);}]):[[run.i===b.length-1?(run.day===4?'See ending':'End this afternoon'):'Continue ›',()=>{if(run.i<b.length-1)run.i++;else if(run.day===4)run.phase='end';else{run.visits.push(run.spot);run.day++;run.phase='select';run.cast=[];run.spot='Café';run.i=0;run.response=null;}render(true);},{primary:true}]];
- line(row.i<0?'Narrator':pals[row.i].n,row.t,options,'Day '+(run.day+1)+' · '+(run.i+1)+'/'+b.length);
+ line(row.i<0?'Narrator':pals[row.i].n,row.t,options,'Week '+weeks[run.day]+' · '+(run.i+1)+'/'+b.length);
 }
 function render(save=false){if(atTitle)return;$('save').disabled=false;if(save)record();
  if(run.phase==='select'){showSelect();return;}
  if(run.phase==='place'){draw('Café',run.cast,'curious',-1,actNo());line('After the shift','Where should '+run.cast.map(i=>pals[i].n).join(', ')+' meet you? Each place has its own scene details and setting.',[...places.map(p=>[p,()=>{run.spot=p;run.phase='scene';run.i=0;run.response=null;render(true);}]),['Change who’s coming',()=>{run.phase='select';render(true);}]],'Act '+stages[run.day]);return;}
  if(run.phase==='scene'){showScene();return;}
  if(run.phase==='end'){const cast=pals.map((p,i)=>[i,run.bonds[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);draw('Café',cast,'happy',cast[0],4);
- const names={shared:'An Open Table',space:'Closing One Door',study:'The True Record'};
+ const names={shared:'An Open Table',space:'Closing One Door',study:'The True Record',echo:'A Table for One'};
+ if(run.path==='echo'){draw('Café',[],'sad',-1,4);line('Bad ending · '+names.echo,'No one answers the next morning. The café still puts out four cups. By sunset, every cup has your name on it.',[['Back to title',title,{primary:true}]],'Week 4 · Complete');return;}
  const by=cast.length?cast.map(i=>pals[i].n).join(', '):'The whole club';
  line('Ending · '+names[run.path],by+' kept the café open with you. You visited '+new Set([...run.visits,run.spot]).size+' of four places and wrote down '+run.clues+' clues. Tomorrow’s table is whatever the club makes of it.',[['Back to title',title,{primary:true}]],'Day 5 · Complete');return;}
  title();
