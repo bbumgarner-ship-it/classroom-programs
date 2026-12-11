@@ -113,8 +113,14 @@ function draw(spot,cast=[],mood='happy',active=-1,act=1){
  const palettes=[['#f4abbb','#ffe9b9','#f1c1c8'],['#aa92bc','#f9c7a2','#d3a4bf'],['#514779','#e598b4','#af779c'],['#2e294f','#e6aab9','#876a98']];
  const p=palettes[act-1];document.body.dataset.act=String(act);
  $('landscape').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><linearGradient id="cwall" x2="0" y2="1"><stop stop-color="${p[2]}"/><stop offset="1" stop-color="#f1baae"/></linearGradient><radialGradient id="vign"><stop offset=".35" stop-color="#261034" stop-opacity="0"/><stop offset="1" stop-color="#261034" stop-opacity="${act>2?.60:.22}"/></radialGradient></defs>${set[spot].art}${detailLayer(spot,act)}<rect width="900" height="400" fill="url(#vign)"/>${act>2?'<rect width="900" height="400" fill="#29173c" opacity=".18"/>':''}`;
- const z=cast.length===4?1.02:cast.length===3?1.06:1.12;
- $('figures').innerHTML=cast.map((id,k)=>portrait(id,id===active?mood:act>=3?'curious':'calm',450+(k-(cast.length-1)/2)*154,169+(id%2)*6,z,id===active||active<0)).join('');
+ const z=cast.length===4?1.02:cast.length===3?1.06:1.09;
+ // Place the full portraits above the dialogue overlap on both wide and narrow stages.
+ const floor=369;
+ $('figures').innerHTML=cast.map((id,k)=>{
+   const x=450+(k-(cast.length-1)/2)*154;
+   const y=floor-220*z+(id%2)*4;
+   return portrait(id,id===active?mood:act>=3?'curious':'calm',spot,x,y,z,id===active||active<0);
+ }).join('');
  $('room').setAttribute('aria-label',spot+' background'+(cast.length?', '+cast.map(i=>pals[i].n).join(', '):''));
  $('placard').textContent=spot+' · '+['Sunlit shift','Last period','After hours','Lights down'][act-1];
 }
