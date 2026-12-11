@@ -15,12 +15,12 @@ header,.controls,.actions,label,.brand,.touch,.bar{display:flex;align-items:cent
 @media(pointer:coarse){.touch{display:flex}#expand{display:none}}
 @media(max-width:900px){.maps span{display:none}.maps strong{font-size:12px}.maps button{gap:4px;padding:6px}.maps svg{width:26px}label{font-size:0;gap:0}select{font-size:12px}}
 @media(max-width:680px){main{width:calc(100% - 12px)}.brand:before{display:none}#challenge{font-size:10px}.maps button{flex-direction:column;padding:5px 1px;text-align:center}.maps strong{font-size:10px}.controls{justify-content:center}.actions{margin:0}.bar{flex-wrap:wrap}button,select{padding:5px;font-size:12px}}
-</style>
+#paint{font-size:12px;align-self:center}#paint input{width:34px;height:25px;vertical-align:middle}#paint select{min-height:24px;padding:2px}</style>
 <main>
 <header><div class="brand"><h1>Motocross <i>Life</i></h1></div><div><div id="challenge"></div><div id="meter"></div></div></header>
 <div id="maps" class="maps" aria-label="Select a track"></div>
-<div class="controls"><label>BIKE <select id="bike"><option>125 Trail · 30 mph</option><option>250 Sport · 50 mph</option><option>450 Pro · 80 mph</option><option disabled>1000cc · 300 mph (locked)</option></select></label><label>RIVALS <select id="ai"><option>Easy · 25 mph</option><option selected>Medium · 40 mph</option><option>Hard · 79 mph</option><option>Extreme · 300 mph</option></select></label><div class="actions"><button id="practice">Practice laps</button><button id="race">Race · 3 laps</button></div></div>
-<div class="view" id="view"><canvas tabindex="0" id="course" width="1000" height="500" aria-label="Motocross Life: first-person track. Enter starts a race, P pauses, Escape returns to the garage."></canvas></div>
+<div class="controls"><label>BIKE <select id="bike"><option>125 Trail · 30 mph</option><option>250 Sport · 50 mph</option><option>450 Pro · 80 mph</option><option disabled>1000cc · 300 mph (locked)</option><option disabled>4000cc · 2000 mph (locked)</option></select></label><label>RIVALS <select id="ai"><option>Easy · 25 mph</option><option selected>Medium · 40 mph</option><option>Hard · 79 mph</option><option>Extreme · 300 mph</option></select></label><div class="actions"><button id="practice">Practice laps</button><button id="race">Race · 3 laps</button></div></div>
+<div id=paint><label>Factory color <input id=bikeColor type=color value="#66e5a5"></label> <label>Pattern <select id=bikePattern><option>Factory</option><option>Lightning</option><option>Checker</option><option>Rally stripes</option><option>Flare</option></select></label> <button id=resetPaint type=button>Reset paint</button></div><div class="view" id="view"><canvas tabindex="0" id="course" width="1000" height="500" aria-label="Motocross Life: first-person track. Enter starts a race, P pauses, Escape returns to the garage."></canvas></div>
 <div class="touch"><button data-key="a">◀ Left</button><button data-key="s">Brake</button><button id="shift" data-key=" ">Shift</button><button data-key="w">Gas</button><button data-key="d">Right ▶</button></div>
 <div class="bar"><p id="out" role="status"></p><div id="tools"><button id="home">Garage</button><button id="pause">Pause</button><button id="recover">Rejoin</button><button id="sound">Sound off</button><button id="expand">Full screen</button></div></div>
 <p id="help"></p>
@@ -29,7 +29,7 @@ header,.controls,.actions,label,.brand,.touch,.bar{display:flex;align-items:cent
 'use strict';
 const $=id=>document.getElementById(id), g=$('course').getContext('2d'), bike=$('bike'), ai=$('ai'), out=$('out'), keys={};
 const W=1000,H=500,SKY=207,F=470,CAM=2.63,MPH=.44704,PI=Math.PI,TAU=2*PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=(x,l)=>(x%l+l)%l;
-const bikes=[{mph:30,power:6.6,c:'#66e5a5'},{mph:50,power:8.4,c:'#59cbff'},{mph:80,power:10.3,c:'#ffaf52'},{mph:300,power:21,c:'#ee4aff'}];
+const bikes=[{mph:30,power:6.6,c:'#66e5a5'},{mph:50,power:8.4,c:'#59cbff'},{mph:80,power:10.3,c:'#ffaf52'},{mph:300,power:21,c:'#ee4aff'},{mph:2000,power:154,c:'#ff604a'}];
 const rivalMph=[25,40,79,300],rivalColors=['#eb494b','#f1d34e','#8d85ff'];
 const themes=[
  {name:'Red Mesa',label:'Dry canyon · sweeping bends', color:'#fa9d61',sky:['#243d62','#fbd499'],ground:['#a45e43','#704231'],road:['#b27c57','#84523a'],edge:'#e2a974',mount:['#96786c','#815046','#573f47'],prop:'cactus',width:8.1,pts:[[0,0],[46,0],[117,38],[139,102],[77,151],[4,134],[-46,97],[-58,51],[-36,14]]},
@@ -53,14 +53,20 @@ function route(theme){
 const maps=themes.map(route);
 const dragLength=2600,dragTheme={...themes[2],name:'Bonneville Drag',label:'2.6 km straight • one finish',width:10.5,drag:true,points:[{x:0,y:0},{x:dragLength,y:0}],marks:[0,dragLength],L:dragLength,at(s){return{x:s,y:0,h:0}},segments:Array.from({length:1107},(_,i)=>({s:i*2.4,x:i*2.4,y:0,h:0}))};maps.push(dragTheme);
 let selected=0,R=maps[0],mode='',P,clock=0,lapt=0,last=0,bots=[],finished=[],done='',resets=0,offTime=0,lastGood,wrong=false,currentBike=0,currentAi=1;
-const names=['Trail','Sport','Pro','Apex'],cc=[125,250,450,1000],grid=['Vega','Blaze','Indigo'],champ='motocross-life-championship';
-let stats={streak:0,best:0,unlocked:false,bike:0,dragBest:0,times:{},map:0,difficulty:0},writable=true;
+const names=['Trail','Sport','Pro','Apex','Meteor'],cc=[125,250,450,1000,4000],grid=['Vega','Blaze','Indigo'],champ='motocross-life-championship';
+let stats={streak:0,best:0,unlocked:false,bike:0,dragBest:0,dragStreak:0,meteor:false,paint:{},times:{},map:0,difficulty:0},writable=true;
 try{const s=JSON.parse(localStorage.getItem('motocross-life-championship')||'null');
- if(s){stats.streak=clamp(s.streak|0,0,9999);stats.best=clamp(s.best|0,stats.streak,9999);stats.unlocked=!!s.unlocked||stats.best>=20;stats.bike=clamp(s.bike|0,0,stats.unlocked?3:2);stats.dragBest=Math.max(0,Number(s.dragBest)||0);if(s.times&&typeof s.times==='object')stats.times=s.times;stats.map=clamp(s.map|0,0,4);stats.difficulty=clamp(s.difficulty??0,0,3)|0;}
+ if(s){stats.streak=clamp(s.streak|0,0,9999);stats.best=clamp(s.best|0,stats.streak,9999);stats.unlocked=!!s.unlocked||stats.best>=20;stats.dragStreak=clamp(s.dragStreak|0,0,9999);stats.meteor=!!s.meteor||stats.dragStreak>=10;stats.paint=s.paint&&typeof s.paint==="object"?s.paint:{};stats.bike=clamp(s.bike|0,0,4);if(stats.bike===3&&!stats.unlocked||stats.bike===4&&!stats.meteor)stats.bike=2;stats.dragBest=Math.max(0,Number(s.dragBest)||0);if(s.times&&typeof s.times==='object')stats.times=s.times;stats.map=clamp(s.map|0,0,4);stats.difficulty=clamp(s.difficulty??0,0,3)|0;}
 }catch{writable=false}
 function save(){try{localStorage.setItem('motocross-life-championship',JSON.stringify(stats));writable=true}catch{writable=false}}
-function unlockUI(){bike.options[3].disabled=!stats.unlocked;bike.options[3].textContent=stats.unlocked?'1000cc · 300 mph':'1000cc · 300 mph (locked)';$('challenge').textContent=(stats.unlocked?'1000cc unlocked  /  '+stats.streak+' wins':'1000cc  /  '+stats.streak+' of 20 straight wins')+'  ·  Best '+stats.best;$('meter').style.setProperty('--p',stats.unlocked?'100%':(stats.streak*5)+'%')}
+function unlockUI(){bike.options[4].disabled=!stats.meteor;bike.options[4].textContent='4000cc · 2000 mph'+(stats.meteor?'':' (locked)');bike.options[3].disabled=!stats.unlocked;bike.options[3].textContent=stats.unlocked?'1000cc · 300 mph':'1000cc · 300 mph (locked)';$('challenge').textContent=(stats.unlocked?'1000cc unlocked  /  '+stats.streak+' wins':'1000cc  /  '+stats.streak+' of 20 straight wins')+'  ·  Best '+stats.best+'  |  '+(stats.meteor?'4000cc unlocked':'4000cc: '+stats.dragStreak+'/10 drag wins');$('meter').style.setProperty('--p',stats.unlocked?'100%':(stats.streak*5)+'%')}
 function lose(){if(stats.streak){stats.streak=0;save();unlockUI()}}
+const paintColor=() => /^#[a-f0-9]{6}$/i.test(stats.paint[currentBike]?.c)?stats.paint[currentBike].c:bikes[currentBike].c;
+const paintPattern=()=>clamp(stats.paint[currentBike]?.p|0,0,4);
+function syncPaint(){ $('paint').hidden=!!mode;$('bikeColor').value=paintColor();$('bikePattern').selectedIndex=paintPattern();}
+function paintBike(){stats.paint[currentBike]={c:$('bikeColor').value,p:$('bikePattern').selectedIndex};save();dirty=true}
+$('bikeColor').oninput=$('bikePattern').onchange=paintBike;
+$('resetPaint').onclick=()=>{delete stats.paint[currentBike];save();syncPaint();dirty=true;};
 function fit(r,left,top,width,height){const xs=r.points.map(p=>p.x),ys=r.points.map(p=>p.y),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys),f=Math.min(width/(maxx-minx),height/(maxy-miny));return (x,y)=>[left+width/2+(x-(minx+maxx)/2)*f,top+height/2+(y-(miny+maxy)/2)*f];}
 function trackOptions(){
  $('maps').replaceChildren();
@@ -85,16 +91,16 @@ function buttons(){
  const active=!!mode&&!done;
  bike.disabled=ai.disabled=active;$('pause').disabled=$('recover').disabled=$('home').disabled=!active;$('recover').disabled=!active||paused||count>0;
  $('pause').textContent=paused?'Resume':'Pause';$('practice').textContent=R.drag?'Practice launch':'Practice laps';$('race').textContent=R.drag?'Drag race · 2.6 km':'Race · 3 laps';$('shift').style.display=R.drag?'':'none';
- $('help').innerHTML='<b>W / ↑</b> gas · <b>S / ↓</b> brake · <b>A D / ← →</b> steer · <b>R</b> rejoin · <b>P</b> pause · <b>Esc</b> garage. '+(R.drag?'<b>Space</b> in the green for a faster shift, or let it shift automatically.':'Follow the racing line. Circuits count toward your streak; practice and drag races don’t.');
+ $('help').innerHTML='<b>W / ↑</b> gas · <b>S / ↓</b> brake · <b>A D / ← →</b> steer · <b>R</b> rejoin · <b>P</b> pause · <b>Esc</b> garage. '+(R.drag?'<b>Space</b> in the green for a faster shift, or let it shift automatically.':'Follow the racing line. Circuit wins unlock the 1000cc; ten straight drag wins unlock the 4000cc. Practice never affects either streak.');
 }
 function start(m){
  const p=R.at(0);P={...p,v:0,p:0,s:0,steer:0};mode=m;paused=false;clock=lapt=offTime=resets=lean=lapTime=lapNo=flashT=bonus=shifts=shiftLock=peakMph=finishSpeed=confirmLeave=tipT=0;gear=1;clean.clear();reaction=null;nextSplit=500;wrong=record=false;done='';finished=[];lastGood={...P};currentBike=bike.selectedIndex;currentAi=ai.selectedIndex;count=m&&(m==='race'||R.drag)?3:0;
  PB=Number(stats.times[timeKey()])||0;
  bots=rivalColors.map((c,i)=>({c,i,s:R.drag?0:[3,5,1][i],side:(R.drag?[-5.6,-2.8,2.8]:[-3.8,.9,3.9])[i],v:0,place:0,delay:[.24,.12,.36][i]}));
- release();dirty=true;buttons();if(m)$('course').focus({preventScroll:true});else motor();
+ release();dirty=true;buttons();syncPaint();if(m)$('course').focus({preventScroll:true});else motor();
 }
-function guard(){if(mode==='race'&&!R.drag&&!done&&clock>0&&stats.streak){
- if(!confirmLeave){pause(true);confirmLeave=4;return false}lose()}return true}
+function guard(){if(mode==='race'&&!done&&clock>0&&(R.drag?stats.dragStreak:stats.streak)){
+ if(!confirmLeave){pause(true);confirmLeave=4;return false}if(R.drag){stats.dragStreak=0;save();unlockUI()}else lose()}return true}
 function choose(i){if(!guard())return;selected=i;R=maps[i];stats.map=i;save();start('');trackOptions()}
 function launch(m){if(guard())start(m)}
 function pause(v=!paused){if(!mode||done)return;release();paused=v;confirmLeave=0;buttons();motor();if(!paused)$('course').focus({preventScroll:true})}
@@ -128,7 +134,7 @@ function nearest(x,y){if(R.drag)return{d:Math.abs(y),s:x,h:0};let best=Infinity,
 function bestLap(dt){lapTime=dt;record=!PB||dt<PB;if(record){PB=stats.times[timeKey()]=dt;save()}}
 function finish(){if(done)return;
  const place=finished.length+1;finished.push('player');finishSpeed=P.v/MPH;
- if(R.drag){bestLap(clock);if(!stats.dragBest||clock<stats.dragBest){stats.dragBest=clock;save()}done=mode==='practice'?'Launch complete':'Drag finish'}
+ if(R.drag){bestLap(clock);if(!stats.dragBest||clock<stats.dragBest){stats.dragBest=clock;save()}if(mode==='practice')done='Launch complete';else{stats.dragStreak=place===1?stats.dragStreak+1:0;const just=stats.dragStreak>=10&&!stats.meteor;stats.meteor||=just;done=just?'4000cc unlocked!':place===1?'Drag victory':'Drag finish';save();unlockUI()}}
  else if(place===1){stats.streak++;stats.best=Math.max(stats.best,stats.streak);const newBike=stats.streak>=20&&!stats.unlocked;stats.unlocked=stats.unlocked||newBike;done=newBike?'1000cc unlocked!':'Circuit victory';save();unlockUI()}else{lose();done='Race complete'}
  P.v=0;release();buttons();tone(place===1?880:440,.48)
 }
@@ -141,7 +147,7 @@ function run(dt){
  clock+=dt;flashT-=dt;bonus-=dt;shiftLock-=dt;tipT-=dt;
  const m=bikes[currentBike],limit=m.mph*MPH,steer=Number(!!keys.d)-Number(!!keys.a);P.steer=steer;
  lean+=(steer-lean)*(1-Math.exp(-dt*10));
- if(steer)P.h+=steer*dt*(R.drag?.42:clamp(1.45-P.v*.009,.63,1.45))*(.55+.45*Math.abs(lean));
+ if(steer)P.h+=steer*dt*(R.drag?.46:clamp(1.62-P.v*.009,.74,1.62))*(.55+.45*Math.abs(lean));
  if(keys.s)P.v=Math.max(0,P.v-dt*(P.v>42?54:24));
  else if(keys.w){
  if(reaction===null){reaction=clock;if(R.drag&&clock<.22){bonus=.55;tell('FAST LAUNCH',.55)}}
@@ -215,7 +221,7 @@ function background(){
  for(let i=0;i<85;i++){const px=wrap(noise(i)*130-P.x,130)-65,py=wrap(noise(i+4)*130-P.y,130)-65,v=view(P.x+px,P.y+py);if(v.z<6||v.z>105)continue;const [x,y]=project(v),sz=clamp(F/v.z*.10,1,14);ellipse(x,y,sz*2,sz*.23,selected===2?'#f1dfaa46':'#211c1c40')}
 }
 function showBike(){
- const c=bikes[currentBike].c;
+ const c=paintColor();
  g.save();g.translate(702,312);g.scale(.94,.94);g.lineJoin='round';g.lineCap='round';
  ellipse(-3,69,265,13,'#0a111670');ellipse(0,68,226,7,'#0a111688');
  for(const x of [-145,152]){
@@ -234,6 +240,12 @@ function showBike(){
  line([[23,-60],[49,-48],[53,-21],[28,0],[4,-1]],'#cf9158',7);
  line([[-40,-50],[-95,-80],[-171,-101]],'#343d4c',15);line([[-124,-87],[-183,-102]],'#b8baca',17);
  path([[-215,-124],[-117,-115],[-75,-101],[-31,-104],[22,-127],[77,-120],[52,-72],[19,-49],[-15,-79],[-127,-96]],c);
+ const pattern=paintPattern();g.save();g.beginPath();[[-213,-124],[-117,-115],[-75,-101],[-31,-104],[22,-127],[77,-120],[52,-72],[19,-49],[-15,-79],[-127,-96]].forEach(([x,y])=>g.lineTo(x,y));g.closePath();g.clip();
+ if(pattern===1)path([[14,-126],[39,-126],[5,-105],[32,-105],[-25,-63],[-8,-99],[-28,-99]],'#fff172');
+ if(pattern===2)for(let i=0;i<32;i++){const x=-215+(i%16)*19,y=-124+(i>>4)*18;if((i+(i>>4))%2)rect(x,y,19,18,'#fbf4eaba')}
+ if(pattern===3)for(let i=0;i<6;i++)line([[-28+i*12,-141],[-64+i*12,-58]],i%2?'#f1e9d0':'#20283b',4);
+ if(pattern===4)for(let i=0;i<6;i++)path([[-206+i*24,-110],[-166+i*25,-100],[-178+i*25,-114],[-121+i*24,-88],[-198+i*24,-87]],i%2?'#ff762c':'#fff396');
+ g.restore();
  path([[-196,-119],[-118,-111],[-60,-106],[7,-118],[-18,-94],[-94,-98]],ink);
  path([[-133,-98],[-49,-98],[-21,-81],[-63,-53],[-88,-57]],paper);
  text('04',-77,-66,30,ink,'center',true);
@@ -258,7 +270,7 @@ function garage(){
  slab(22,411,282,59,orange,15);text('ENTER    /    RACE  ›',160,449,22,ink,'center',true);
  text(cc[currentBike]+' CC    /    '+names[currentBike].toUpperCase(),966,417,24,bikes[currentBike].c,'right',true);
  text('TOP SPEED   '+bikes[currentBike].mph+' MPH     /     RIVALS   '+rivalMph[currentAi]+' MPH',966,443,15,paper,'right');
- text(R.drag&&stats.dragBest?'All-bike record: '+fmt(stats.dragBest):bikes[currentBike].mph<rivalMph[currentAi]?'Rivals are faster. Try a bigger bike or easier field.':R.drag?'A single straight. No streak at risk.':'Three laps. Win 20 in a row to unlock the 1000cc.',966,472,15,'#d2dee3','right')
+ text(R.drag&&stats.dragBest?'All-bike record: '+fmt(stats.dragBest):bikes[currentBike].mph<rivalMph[currentAi]?'Rivals are faster. Try a bigger bike or easier field.':R.drag?'Win 10 straight drags to unlock the 4000cc.':'Three laps. Win 20 in a row to unlock the 1000cc.',966,472,15,'#d2dee3','right')
 }
 function plant(v,type,k){if(v.z<2||v.z>125)return;const base=project(v),x=base[0],y=base[1],sc=F/v.z;if(x<-170||x>W+170)return;
  if(type==='pine'){const h=sc*(1.6+noise(k)*3),w=h*.39;ellipse(x+sc*.4,y,w,sc*.13,'#172b2870');rect(x-sc*.10,y-h*.62,sc*.2,h*.65,'#48372d');for(let b=0;b<4;b++)path([[x,y-h*(1-b*.16)],[x-w*(.42+b*.13),y-h*(.64-b*.15)],[x+w*(.43+b*.12),y-h*(.63-b*.15)]],b%2?'#284d3e':'#345f45');}
@@ -334,7 +346,7 @@ function courseView(){
  render.sort((a,b)=>b.d-a.d);for(const o of render)o.fn()
 }
 function cockpit(){
- const c=bikes[currentBike].c,f=P.v/(bikes[currentBike].mph*MPH),rpm=R.drag?clamp(f*6-gear+1,0,1):f;
+ const c=paintColor(),f=P.v/(bikes[currentBike].mph*MPH),rpm=R.drag?clamp(f*6-gear+1,0,1):f;
  g.save();g.translate(500,500+(reduced?0:(Math.sin(clock*21)*2+Math.cos(clock*35))*Math.min(1,P.v/14)));g.rotate(lean*.061);
  path([[-91,10],[-31,-152],[-19,-162],[19,-162],[31,-152],[91,10]],ink);
  path([[-82,10],[-26,-151],[-15,-159],[15,-159],[26,-151],[82,10]],c);
@@ -399,7 +411,7 @@ function hud(){
  if(paused){text(confirmLeave?'Leave again to forfeit your win streak.':'Your clock and rivals are stopped.',500,258,19,confirmLeave?'#ff9970':paper,'center');text('P   /   Resume       •       Esc   /   Garage',500,320,17,paper,'center')}
  else{
  text((race?'PLACE  '+finished.length+' / 4     •     ':'')+fmt(clock)+'     •     '+Math.round(peakMph)+' MPH',500,249,21,paper,'center',true);
- text(R.drag?shifts+' clean shifts   /   '+Math.round(finishSpeed)+' mph at the line':stats.streak+' straight wins   /   '+resets+' rejoins',500,281,16,paper,'center');
+ text(R.drag?shifts+' clean shifts   /   '+Math.round(finishSpeed)+' mph at the line   /   '+stats.dragStreak+' straight wins':stats.streak+' straight wins   /   '+resets+' rejoins',500,281,16,paper,'center');
  text((record?'NEW BEST ':'BEST ')+(R.drag?'RUN  ':'LAP  ')+fmt(PB),500,313,16,mint,'center');
  text('ENTER   /   AGAIN      •      ESC   /   GARAGE',500,367,17,orange,'center',true)
  }

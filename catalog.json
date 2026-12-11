@@ -812,106 +812,106 @@
     },
     {
       "id": "week4-gather-defend-survie",
-      "title": "Gather, Defend, Survie",
-      "description": "Mine shifting alien caves for resources and an artifact, then defend the dome with light weapons.",
+      "title": "Gather, Defend, Survive",
+      "description": "Trace copper roots to four upgrade caches, descend 572 meters for the relic, and defend the dome against eight new enemy types.",
       "tags": [
         "defense",
         "mining"
       ],
       "path": "game-final-gather-defend-survie.html",
       "week": 4,
-      "version": 3,
+      "version": 4,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-goal-line",
       "title": "Goal Line",
-      "description": "Read eleven-a-side formations through your helmet, call plays in the huddle, and choose punts or red-zone field goals.",
+      "description": "Play four six-minute quarters with a coin toss, full-rotation helmet view, 11-on-11 formations and a changing huddle playbook.",
       "tags": [
         "sports",
         "first-person"
       ],
       "path": "game-final-goal-line.html",
       "week": 4,
-      "version": 3,
+      "version": 4,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-rocket-leagues-brother",
       "title": "The Rocket League’s Brother",
-      "description": "Play on a longer field against three AI levels, then customize rims, boost, ball skins and goal effects.",
+      "description": "Race to five goals, use three garage powers, and preview dozens of rims and reactive ball wraps.",
       "tags": [
         "sports",
         "cars"
       ],
       "path": "game-final-rocket-leagues-brother.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-e-bike-life",
       "title": "E-bike life",
-      "description": "Switch between side and cockpit views, explore snowy and dusty mountain roads, and customize your stunt rider and e-moto garage.",
+      "description": "Ride the redrawn e-motos, steer from a quieter cockpit, and unlock the absurdly fast Cosmic 1T.",
       "tags": [
         "bikes",
         "tricks"
       ],
       "path": "game-final-e-bike-life.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-motocross-life",
       "title": "Motocross Life",
-      "description": "Race a timed 2.6 km straight or return to the circuits. Save your bike selection and try the 300 mph Extreme rivals.",
+      "description": "Customize each bike with colors and patterns. Win ten straight drag races to unlock the 4000cc Meteor.",
       "tags": [
         "bikes",
         "racing"
       ],
       "path": "game-final-motocross-life.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-hospital-steps",
       "title": "Hospital Steps",
-      "description": "Explore a dark ward with candlelight, sliding doors, a flash camera and a newly redesigned stalker. Includes reduced-motion options.",
+      "description": "Hide in supply closets, explore treatment rooms, avoid noisy spills, and make it from the ward exit to the car.",
       "tags": [
         "horror",
         "exploration"
       ],
       "path": "game-final-hospital-steps.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-temple-run",
       "title": "Temple Run",
-      "description": "Run with the arrow keys, read the turn signs and stay ahead of the monster chasing from behind.",
+      "description": "Follow the temple’s curved corridors, jump broken floors, and duck into tunnels to stay ahead of the monster.",
       "tags": [
         "runner",
         "platforming"
       ],
       "path": "game-final-temple-run.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-real-football",
       "title": "Real Football",
-      "description": "Play four timed quarters against the CPU with a follow camera, tackle momentum and a season to win.",
+      "description": "Play a fullscreen season game in a stadium whose crowds react to first downs and touchdowns.",
       "tags": [
         "sports",
         "passing"
       ],
       "path": "game-final-real-football.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
@@ -930,40 +930,40 @@
     {
       "id": "week4-subway-runner",
       "title": "Subway Surfers",
-      "description": "Run a cleaner, less distracting railyard and outpace the animated guard and his dog.",
+      "description": "Pick up speed boosts along coin trails. Watch out for orange turbos that also speed up oncoming trains.",
       "tags": [
         "runner",
         "arcade"
       ],
       "path": "game-final-subway-runner.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-cute-anime-verity",
       "title": "Cute anime verity",
-      "description": "A four-week illustrated mystery with distinct character portraits, changing club relationships and a darker alternate ending.",
+      "description": "Play the original illustrated mystery or try El Friggin’ City 6, a separate 3D district prototype with a vault challenge.",
       "tags": [
         "visual novel",
         "dialogue"
       ],
       "path": "game-final-cute-anime-verity.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-south-park-simulator",
       "title": "South Park Simulator",
-      "description": "Play five school days and find Tweek and Craig in the optional quiet-corner encounter.",
+      "description": "Meet the rounded, shaded 3D cast on a redesigned snowy campus and play the original five-day story.",
       "tags": [
         "adventure",
         "school sim"
       ],
       "path": "game-final-south-park-simulator.html",
       "week": 4,
-      "version": 4,
+      "version": 5,
       "generator": "ROUND 3"
     },
     {
@@ -982,7 +982,7 @@
     {
       "id": "week4-football-fusion",
       "title": "Football Fusion",
-      "description": "Jump straight into solo football at the 20, call run or pass plays, scan the field, and choose the weather and rival difficulty.",
+      "description": "Return kickoffs, play quarterback, read halftime stats, and watch passes track downfield to receivers.",
       "tags": [
         "football",
         "sports",
@@ -990,13 +990,13 @@
       ],
       "path": "game-final-football-fusion.html",
       "week": 4,
-      "version": 3,
+      "version": 4,
       "generator": "ROUND 3"
     },
     {
       "id": "week4-speed-glory",
       "title": "Speed Glory",
-      "description": "Choose a starter car, drive through a Tokyo-inspired city to races, and upgrade your ride.",
+      "description": "Take new routes through the harbor and cherry blossoms, race with collisions and boost colors, or try solo Pursuit and Hot Potato.",
       "tags": [
         "racing",
         "driving",
@@ -1004,7 +1004,7 @@
       ],
       "path": "game-final-speed-glory.html",
       "week": 4,
-      "version": 1,
+      "version": 2,
       "generator": "FIRST DRAFT"
     }
   ]

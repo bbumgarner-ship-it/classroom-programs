@@ -8,7 +8,7 @@
 </style>
 </head>
 <body data-act="1">
-<main><header><div><small>THE SMILEY CAFÉ · AFTER SCHOOL VISUAL NOVEL</small><h1>Cute anime verity</h1></div><div class="controls"><button id="save" type="button">Save</button><button id="menu" type="button">Title screen</button></div></header>
+<main><header><div><small>THE SMILEY CAFÉ · AFTER SCHOOL VISUAL NOVEL</small><h1>Cute anime verity</h1></div><div class="controls"><button id="cityOpen" type="button">City prototype</button><button id="save" type="button">Save</button><button id="menu" type="button">Title screen</button></div></header>
 <div class="stage"><svg id="room" class="room" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Smiley Café"><g id="landscape"></g><g id="figures"></g></svg><div id="placard" class="placard">Smiley Café · After school</div></div>
 <section class="dialogue" aria-label="Story and choices"><div class="tracker" id="tracker"></div><div id="speaker" class="speaker"></div><p id="words" class="lead" aria-live="polite"></p><div id="choices"></div></section>
 <p class="hint"><span id="saveStatus" role="status"></span> ↑/↓ moves between choices · Enter confirms · Your place autosaves after each line.</p>
@@ -249,5 +249,86 @@ function render(save=false){if(atTitle)return;$('save').disabled=false;if(save)r
 $('save').addEventListener('click',record);$('menu').addEventListener('click',title);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pick(e.key==='ArrowDown'?1:-1,true);}else if(e.key==='Enter'&&!e.repeat&&!e.target.closest('button')){e.preventDefault();[...$('choices').querySelectorAll('button:not(:disabled)')][selection]?.click();}});
 title();
+</script>
+<style>
+#cityMode{width:min(940px,94vw);max-height:93vh;box-sizing:border-box;background:#141d28;color:#eeeaff;border:1px solid #6c819c;border-radius:12px;padding:16px;box-shadow:0 14px 60px #050a10}#cityMode::backdrop{background:#060914e6}#cityMode canvas{display:block;width:100%;height:auto;max-height:59vh;object-fit:contain;background:#121e2c;border-radius:6px}#cityMode h2{margin:.1em 0;color:#ffd8a4;font-size:clamp(1.4rem,4vw,2.7rem);font-style:italic;letter-spacing:-.04em}#cityMode .city-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}#cityMode button,#cityMode select{font:700 13px system-ui;padding:6px 9px;border:1px solid #859ab0;background:#253345;color:#faf4df;border-radius:4px}#cityTask{min-height:1.6em;margin:.4em 0;color:#ffe0a9}#cityMode .pad button{touch-action:none;user-select:none}#cityMode .guide{font-size:13px;color:#b9c9db;margin:.35em 0}
+</style>
+<dialog id=cityMode><small>CAFE DISTRICT / OPEN CITY PROTOTYPE</small><h2>El Friggin’ City 6</h2><div class=city-actions><label>Character <select id=cityPerson><option>Boy</option><option>Girl</option></select></label><label>Jacket <input id=cityJacket type=color value="#e5a051"></label><label>Skin tone <select id=citySkin><option>Light</option><option>Brown</option><option>Dark</option></select></label><button id=cityReturn>Return to the visual novel</button></div>
+<canvas id=cityCanvas width=864 height=420 tabindex=0 aria-label="Three-dimensional city with tourists and a vault challenge"></canvas><p id=cityTask aria-live=polite>Walk to the Bank Arcade entrance. Press E to take the vault challenge.</p><div class="pad city-actions"><button data-city=a>←</button><button data-city=w>↑</button><button data-city=s>↓</button><button data-city=d>→</button><button data-city=q>Turn left</button><button data-city=r>Turn right</button><button id=cityUse>Interact [E]</button><span id=cityChoices hidden><button data-tile=0>1 · Sun</button><button data-tile=1>2 · Moon</button><button data-tile=2>3 · Star</button></span></div><p class=guide>WASD move · Q/R or ←/→ look · E interact · Esc closes this side game. Your visual novel save stays separate.</p></dialog>
+<script>
+(()=>{
+const $=s=>document.getElementById(s), dlg=$('cityMode'), cv=$('cityCanvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height,K=new Set(),p={x:0,z:1,a:0},pick=$('cityPerson'),coat=$('cityJacket'),skin=$('citySkin');
+let now=0,frame=0,prize=0,step=0,clues=[0,1,2],unlock=0,mission='walk',t=0,paint=[];
+const tone=['#e6b48f','#b78160','#805540'],town=[],folks=[];
+const put=(x,z,w,d,h,c,n='')=>town.push({x,z,w,d,h,c,n});
+for(let ix=-2;ix<=2;ix++)for(let iz=-2;iz<=2;iz++){const x=ix*11,z=iz*11;if(!(ix||iz))continue;const h=2.8+((ix*5+iz*11+31)%6)*1.0;put(x-3,z-3,6,6,h,['#53697b','#856b6c','#896b56','#527e79','#72718c'][Math.abs(ix+3*iz)%5]);}
+put(-7,5,4.8,5,4.6,'#876255','BANK ARCADE');put(2.4,6.5,5,4,3.8,'#487378','SMILEY CAFE');
+for(let i=0;i<14;i++){const line=(i%4)-1.5;folks.push({i,origin:line*11+4.2,phase:i*2.63,c:['#c9776a','#7391c9','#db9b55','#57978c'][i%4]});}
+try{const d=JSON.parse(localStorage.getItem('verity-city-v1')||'{}');pick.selectedIndex=d.person||0;coat.value=d.coat||coat.value;skin.selectedIndex=d.skin||0;prize=d.prize||0;}catch{}
+function save(){try{localStorage.setItem('verity-city-v1',JSON.stringify({person:pick.selectedIndex,coat:coat.value,skin:skin.selectedIndex,prize}));}catch{}}
+for(const e of [pick,coat,skin])e.onchange=save;
+const say=v=>$('cityTask').textContent=v,bank={x:-4.1,z:5.5},near=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+function enter(){dlg.showModal();cv.focus();frame=0;now=0;requestAnimationFrame(loop);}
+$('cityOpen').onclick=enter;
+$('cityReturn').onclick=()=>dlg.close();
+dlg.onclose=()=>{K.clear();save();};
+const marks=['Sun','Moon','Star'];
+function event(){
+ if(mission==='puzzle'||mission==='preview')return;
+ if(near(p,bank)>3){say('The vault challenge is at the Bank Arcade. Follow the gold ▲ marker.');return;}
+ clues=Array.from({length:4},()=>Math.floor(Math.random()*3));step=0;unlock=t+3.3;mission='preview';
+ say('Remember this sequence: '+clues.map(x=>marks[x]).join(' · '));
+}
+function symbol(i){if(mission!=='puzzle')return;if(i!==clues[step]){mission='walk';$('cityChoices').hidden=true;say('Wrong tile. Press E by the door to try a new sequence.');return;}step++;if(step===clues.length){mission='walk';$('cityChoices').hidden=true;prize+=100;save();say('Vault challenge cleared! +100 tokens. City tokens: '+prize+'.');}else say('Tile '+step+' / '+clues.length+' correct.');}
+$('cityUse').onclick=event;dlg.querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>symbol(+b.dataset.tile));window.addEventListener('keydown',e=>{if(!dlg.open||e.target.matches('input,select'))return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowleft','arrowright','q','r','e','1','2','3'].includes(k)){e.preventDefault();e.stopImmediatePropagation();K.add(k);if(!e.repeat){if(k==='e')event();else if('123'.includes(k))symbol(+k-1);}}},true);
+window.addEventListener('keyup',e=>K.delete(e.key.toLowerCase()),true);window.addEventListener('blur',()=>K.clear());
+dlg.querySelectorAll('[data-city]').forEach(b=>{const k=b.dataset.city;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);K.add(k);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>K.delete(k);});
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function pass(x,z){return Math.abs(x)<25.5&&Math.abs(z)<25.5&&!town.some(b=>x>b.x-.25&&x<b.x+b.w+.25&&z>b.z-.25&&z<b.z+b.d+.25);}
+function sim(dt){t+=dt;const turn=+(K.has('r')||K.has('arrowright'))-+(K.has('q')||K.has('arrowleft')),f=+K.has('w')-+K.has('s'),h=+K.has('d')-+K.has('a');p.a+=turn*dt*1.85;const a=p.a,sp=4.5*dt/(f&&h?Math.SQRT2:1),x=p.x+(Math.sin(a)*f+Math.cos(a)*h)*sp,z=p.z+(Math.cos(a)*f-Math.sin(a)*h)*sp;if(pass(x,p.z))p.x=x;if(pass(p.x,z))p.z=z;if(mission==='preview'&&t>=unlock){mission='puzzle';$('cityChoices').hidden=false;say('Enter the four tiles in order. No rush.');}}
+function view(x,y,z){const dx=x-p.x,dz=z-p.z,a=p.a;return [dx*Math.cos(a)-dz*Math.sin(a),y,dx*Math.sin(a)+dz*Math.cos(a)];}
+const pr=([x,y,z])=>[W/2+x*470/z,H*.43+(1.66-y)*470/z];
+function poly(v,c,outline){g.beginPath();v.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=c;g.fill();if(outline){g.strokeStyle='#13212d55';g.lineWidth=1;g.stroke();}}
+function world(v,c){
+ const q=v.map(y=>view(...y)),pts=[];for(let i=0;i<q.length;i++){const a=q[(i+q.length-1)%q.length],b=q[i],x=a[2]>.18,y=b[2]>.18;if(x!==y){const r=(.18-a[2])/(b[2]-a[2]);pts.push([a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r,.18]);}if(y)pts.push(b);}
+ if(pts.length>2)paint.push({v:pts.map(pr),c,d:q.reduce((n,a)=>n+a[2],0)/q.length});
+}
+function box(b){const {x,z,w,d,h,c}=b,co=v=>[x+v[0]*w,v[1]*h,z+v[2]*d];for(const f of [[[0,0,0],[1,0,0],[1,1,0],[0,1,0]],[[1,0,0],[1,0,1],[1,1,1],[1,1,0]],[[1,0,1],[0,0,1],[0,1,1],[1,1,1]],[[0,0,1],[0,0,0],[0,1,0],[0,1,1]],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]]]){
+ world(f.map(co),c);}
+ const facing=p.z<z?z-.025:z+d+.025;const val=p.z<z?-.015:.015;
+ const face2=facing+val,facade=(a,Y,S,H,color,zz=face2)=>world([[a,Y,zz],[a+S,Y,zz],[a+S,Y+H,zz],[a,Y+H,zz]],color);
+ for(let i=0;i<Math.floor(h/.46);i++)facade(x,i*.46,w,.036,'#283b4659',facing);
+ facade(x,0,w,.23,'#273b4b');facade(x,h-.18,w,.18,'#253443');
+ if(b.n){
+ facade(x+w*.24,0,w*.45,1.72,'#203644');facade(x+w*.28,.35,w*.16,1.14,'#6b9aa5');facade(x+w*.50,.35,w*.16,1.14,'#6b9aa5');facade(x+w*.16,1.79,w*.68,.36,b.n.includes('BANK')?'#eece87':'#5fb8b1');
+ }
+ for(let iy=0;iy<Math.min(5,Math.ceil(h/1.4));iy++)for(let ix=0;ix<3;ix++){const X=x+(ix+.33)*w/3,Y=.95+iy*1.3;if(Y+.60>h)continue;if(b.n&&iy===0)continue;facade(X-.055,Y-.061,w*.17+.11,.69,'#253340');facade(X,Y,w*.17,.58,iy%3?'#91b3bb':'#dfca95',face2+val);facade(X+w*.08,Y,.03,.58,'#2d4250',face2+2*val);}
+}
+function obj(q){for(const b of q){const [x,y,z]=b.pt;if(z<=.2||z>55)continue;const [sx,sy]=pr(b.pt),s=clamp(470/z,3,210);g.save();g.translate(sx,sy);g.scale(s,s);if(b.kind==='tag'){g.textAlign='center';g.font='800 .26px system-ui';g.fillStyle='#ffdd9b';g.fillText(b.label,0,-.15);}else{
+ g.fillStyle='#20324566';g.beginPath();g.ellipse(0,0,.26,.09,0,0,7);g.fill();
+ g.lineCap='round';const a=Math.sin(t*6+b.i)*.12;g.strokeStyle='#232c43';g.lineWidth=.12;for(const k of [-1,1]){g.beginPath();g.moveTo(k*.12,-.55);g.lineTo(k*(.12+a),-.05);g.stroke();}
+ g.lineWidth=.31;g.strokeStyle=b.c;g.beginPath();g.moveTo(0,-1.21);g.lineTo(0,-.61);g.stroke();g.lineWidth=.08;for(const k of [-1,1]){g.beginPath();g.moveTo(k*.15,-1.15);g.lineTo(k*.24,-.72-a*k);g.stroke();}
+ g.fillStyle=b.i%3?'#a76e50':'#dcaa80';g.beginPath();g.ellipse(0,-1.42,.15,.19,0,0,7);g.fill();g.fillStyle='#28333b';g.beginPath();g.ellipse(0,-1.52,.16,.11,0,0,7);g.fill();}
+ g.restore();}}
+function draw(){
+ const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#476da2');sky.addColorStop(.63,'#e0ac9a');sky.addColorStop(1,'#f4c391');g.fillStyle=sky;g.fillRect(0,0,W,H);g.fillStyle='#2d4050';g.fillRect(0,H*.43,W,H*.57);
+ paint=[];for(let x=-27;x<27;x+=3)for(let z=-27;z<27;z+=3){const street=Math.abs(((x+5.5)%11+11)%11-5.5)<2||Math.abs(((z+5.5)%11+11)%11-5.5)<2;world([[x,0,z],[x+3,0,z],[x+3,0,z+3],[x,0,z+3]],street?'#657680':((x+z)%6?'#76917e':'#718978'));}
+ for(let z=-25;z<26;z+=2.4){world([[-.055,.016,z],[.055,.016,z],[.055,.016,z+.95],[-.055,.016,z+.95]],'#f6dbad');
+ for(const k of [-1,1])world([[k*1.7,.023,z],[k*1.53,.023,z],[k*1.53,.023,z+2.4],[k*1.7,.023,z+2.4]],'#9cb0b1');}
+ for(const z of [3,12,21,-4,-15])for(const k of [-1,1]){
+ const x=k*1.95;world([[x-.025,0,z],[x+.025,0,z],[x+.025,2.65,z],[x-.025,2.65,z]],'#283d55');world([[x-.22,2.56,z],[x+.25,2.56,z],[x+.25,2.71,z],[x-.22,2.71,z]],'#f2d3a4');
+ }
+ town.forEach(box);
+ const objs=folks.map(e=>{const x=e.i%2?e.origin:Math.sin(t*.29+e.phase)*24,z=e.i%2?24*Math.sin(t*.27+e.phase):e.origin;return {pt:view(x,0,z),kind:'person',i:e.i,c:e.c};});
+ objs.push({pt:view(-.96,0,4.2+Math.sin(t*.42)*1.75),kind:'person',i:8,c:'#cd6c82'},{pt:view(1.45,0,10+Math.sin(t*.37)*2.6),kind:'person',i:4,c:'#39a39e'});
+ for(const b of town)if(b.n)objs.push({pt:view(b.x+b.w/2,b.h+.75,b.z),kind:'tag',label:b.n});
+ objs.sort((a,b)=>b.pt[2]-a.pt[2]);
+ for(const o of objs)if(o.pt[2]>.2&&o.pt[2]<55)paint.push({d:o.pt[2],o});
+ paint.sort((a,b)=>b.d-a.d).forEach(q=>q.o?obj([q.o]):poly(q.v,q.c));
+ g.fillStyle='#102532db';g.fillRect(17,17,244,76);const sx=47,sy=56;g.beginPath();g.arc(sx,sy,25,0,7);g.fillStyle=coat.value;g.fill();g.fillStyle=tone[skin.selectedIndex];g.beginPath();g.ellipse(sx,sy-1,11,14,0,0,7);g.fill();g.fillStyle='#232d3b';g.fillRect(sx-13,sy-14,26,8);if(pick.selectedIndex)g.fillRect(sx-14,sy-9,5,21);g.fillStyle='#fff3d8';g.font='bold 15px system-ui';g.fillText((pick.selectedIndex?'Girl':'Boy')+'  ·  '+prize+' tokens',82,50);const b=Math.atan2(bank.x-p.x,bank.z-p.z)-p.a;g.fillText((Math.cos(b)<-.4?'↓':Math.sin(b)>.55?'→':Math.sin(b)<-.55?'←':'↑')+'  Bank Arcade  '+Math.ceil(near(p,bank))+' m',82,74);
+ if(mission!=='walk'){g.fillStyle='#142b3cea';g.fillRect(236,139,392,130);g.textAlign='center';g.fillStyle='#fbd99c';g.font='900 24px system-ui';g.fillText('BANK ARCADE / VAULT CHALLENGE',432,178);g.font='800 22px system-ui';g.fillText(mission==='preview'?clues.map(x=>marks[x]).join(' · '):'● '.repeat(step)+'○ '.repeat(4-step),432,227);g.textAlign='left';}
+}
+function loop(ms){if(!dlg.open)return;const dt=now?Math.min(.05,(ms-now)/1000):0;now=ms;sim(dt);draw();requestAnimationFrame(loop);}
+})();
 </script>
 </body></html>

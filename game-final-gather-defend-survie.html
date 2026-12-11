@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gather, Defend, Survie</title>
+<title>Gather, Defend, Survive</title>
 <style>
 :root{color-scheme:dark;--paper:#e3f5ff;--muted:#aabed2;--panel:#141d2e;--rule:#35465c;--glow:#a6f8e2}*{box-sizing:border-box}
 body{margin:0;background:#0b111b;color:var(--paper);font:14px ui-monospace,monospace}
@@ -23,22 +23,49 @@ button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus
 #shop{border:1px solid #49627e;background:var(--panel);border-radius:8px;padding:11px;margin:10px 0}
 #shop p{margin:.2em 0 .7em;color:var(--muted)}#shop[hidden]{display:none}
 .tools button[aria-pressed="true"]{color:#152629;background:var(--glow);font-weight:800}.controls{margin:8px 0}.controls button{touch-action:none}
+body{background:radial-gradient(ellipse at 45% 15%,#172b39,#080e18 77%);min-height:100vh}
+main{max-width:min(1050px, max(825px, 139vh));padding-top:13px}
+h1{font-size:clamp(1.35rem,3vw,2.15rem);letter-spacing:-.04em}
+.intro{margin:0 0 12px;font-size:.92rem}
+#shell{position:relative;isolation:isolate}
+#c{border-color:#486070;box-shadow:0 12px 34px #02091677;outline:none}
+#c:focus-visible{border-color:#81d4c1}
+button:not(:disabled):hover{background:#29445b;color:#fff;border-color:var(--glow)}
+button{font-size:.88rem}
+#start:hover{background:#d5fff3;color:#08201f}
+#stats{font-size:clamp(.72rem,1.25vw,.84rem);font-weight:700}
+#msg{min-height:1.5em;margin:.55em 0}
+#relics{font-size:.78rem;color:#ffc794;margin:.5em 0;line-height:1.6}
+#relics:empty{display:none}
+#panel[hidden]{display:none}
+#panel{position:absolute;inset:0;overflow-y:auto;background:#0d1525f7;border:1px solid #576680;border-radius:8px;padding:clamp(11px,2.5vw,22px);color:#dfeaee;scrollbar-color:#477 #142331}
+#panel h2{color:#ffd6a9;margin:0 0 5px;font:800 clamp(1rem,2.3vw,1.45rem)/1.2 system-ui}
+#panel p{max-width:76ch;line-height:1.45;margin:.5em 0;color:#a8bece}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+#tabs button[aria-pressed=true]{background:#ecb383;color:#211931;font-weight:700}
+#grid{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}
+#grid button,#grid article{background:#172738;border:1px solid #3a536b;border-radius:5px;padding:9px 10px;text-align:left;color:#c7dbea;font-size:.8rem;line-height:1.4}
+#grid strong{display:block;color:#ffc28b;font-size:.91rem;margin-bottom:3px}
+#grid button:not(:disabled):hover,#grid button:focus-visible{background:#233a4f;border-color:#ffd7a5}
+#grid article strong{color:#9fe3da}
+@media(max-width:700px){#grid{grid-template-columns:1fr 1fr}#panel{inset:0 0 auto;min-height:100%;max-height:75vh}#grid button,#grid article{font-size:.72rem;padding:7px}button{font-size:.78rem}}
+@media(max-height:820px) and (min-width:800px){main{max-width:min(1000px, max(800px, 126vh));padding-top:9px}.eyebrow{font-size:.65rem;margin-bottom:4px}h1{font-size:1.45rem;margin-bottom:5px}.intro{margin-bottom:7px}.bar,#stats{margin-bottom:6px}button{font-size:.78rem}}
 </style>
 </head>
 <body><main>
-<p class="eyebrow">DOME SYSTEM / DEEP EXPEDITION</p><h1>Gather, Defend, Survie</h1>
-<p class="intro">A crash. A dome. A planet that hates light. Bring the relic home before the surface falls.</p>
-<div class="bar"><div class="control"><button id="start">Begin expedition</button><label>Threat <select id="threat"><option>Normal</option><option>Easy</option><option>Hard</option></select></label></div><div class="tools"><button id="dock">Enter dome</button><button id="battle">Battle station</button><button id="upgrades" aria-expanded="false">Upgrades</button></div></div>
-<p id="stats"></p><canvas id="c" width="448" height="252" tabindex="0" aria-label="Side-view pixel art of the dome and alien cave"></canvas>
-<p id="msg" role="status">The main shaft links the surface dome and three cavern layers. Find the relic at the bottom.</p>
-<div class="controls" aria-label="Direction, interaction, and weapon controls"><button data-k="w" aria-label="Up">↑</button><button data-k="a" aria-label="Left">←</button><button data-k="s" aria-label="Down">↓</button><button data-k="d" aria-label="Right">→</button><button data-k="e" id="act">Pick up (E)</button><button data-k="q" id="leave">Drop (Q)</button><div class="tools"><button data-weapon="1" aria-pressed="true">1 · Laser</button><button data-weapon="2" aria-pressed="false">2 · Light sword</button><button data-weapon="3" aria-pressed="false">3 · Flashbang</button></div></div>
-<div id="shop" hidden><strong>Fabricator</strong><p>Mined cargo is banked on entry. Upgrades and repairs work during a wave.</p><div class="tools" id="offers"></div></div>
-<p id="controls-help"><strong>Mine:</strong> WASD / arrows fly and drill into rock; tap E / Space to pick up one, hold for nearby cargo; tap Q to drop one, hold to drop all. <strong>Dome:</strong> E / Space at the airlock docks and unloads; A enters battle, D opens upgrades, Q exits. <strong>Battle:</strong> WASD / arrows aim, E / Space fires, 1–3 select a weapon, U opens upgrades, Q returns to the dome.</p>
+<p class="eyebrow">DOME SYSTEM  /  THE ROOT NETWORK</p><h1>Gather, Defend, Survive</h1>
+<p class="intro">Follow four copper roots for upgrades. Drill out the gold relic at 572 m and bring it home.</p>
+<div class="bar"><div class="control"><button id="start">Begin expedition</button><label>Threat <select id="threat"><option>Normal</option><option>Easy</option><option>Hard</option></select></label></div><div class="tools"><button id="journal">Field guide (M)</button><button id="sound" aria-pressed="false">Sound off</button><button id="dock">Enter dome</button><button id="battle">Battle station</button><button id="upgrades" aria-expanded="false">Upgrades</button></div></div>
+<p id="stats"></p><div id="shell"><canvas id="c" width="448" height="252" tabindex="0" aria-label="Side-view pixel art of the dome and alien cave"></canvas><section id="panel" role="dialog" aria-label="Expedition console" hidden><h2 id="headline"></h2><p id="brief"></p><div id="tabs"></div><div id="grid"></div></section></div>
+<p id="msg" role="status">Four mini relics and one major relic lie below. Open the field guide for controls and enemy signals.</p>
+<div class="controls" aria-label="Direction, interaction, and weapon controls"><button data-k="w" aria-label="Up">↑</button><button data-k="a" aria-label="Left">←</button><button data-k="s" aria-label="Down">↓</button><button data-k="d" aria-label="Right">→</button><button id="nextWave" hidden>Next wave (N)</button><button id="recall">Recall (R)</button><button data-k="e" id="act">Pick up (E)</button><button data-k="q" id="leave">Drop (Q)</button><div class="tools"><button data-weapon="1" aria-pressed="true">1 · Laser</button><button data-weapon="2" aria-pressed="false">2 · Light sword</button><button data-weapon="3" aria-pressed="false">3 · Flashbang</button></div></div>
+<p id="relics"></p><div id="shop" hidden><strong>Fabricator</strong><p>Mined cargo is banked on entry. Upgrades and repairs work during a wave.</p><div class="tools" id="offers"></div></div>
+<p id="controls-help"><strong>M:</strong> pause / field guide. <strong>R:</strong> recall to the airlock with cargo. <strong>Mine:</strong> WASD / arrows fly and drill into rock; tap E / Space to pick up one, hold for nearby cargo; tap Q to drop one, hold to drop all. <strong>Dome:</strong> E / Space at the airlock docks and unloads; A enters battle, D opens upgrades, Q exits. <strong>Battle:</strong> WASD / arrows aim, E / Space fires; you can also point and hold on the sky, 1–3 select a weapon, U opens upgrades, Q returns to the dome.</p>
 </main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
-const W=448,H=252,T=16,NX=65,NY=36,SX=32,SXW=SX*T+T/2,SURF=124,DOME=SXW,ZERO=8;
+const W=448,H=252,T=16,NX=65,NY=144,SX=32,SXW=SX*T+T/2,SURF=124,DOME=SXW,ZERO=8;
 const rand=(min,max)=>min+(max-min)*Math.random(),clamp=(n,l,h)=>Math.max(l,Math.min(h,n));
 const pal=[
  {name:'Verdigris Rift',sky:['#142b39','#0a1b2a'],high:'#3b7872',land:['#33615b','#1b464b','#15313d'],stone:['#294e51','#21404c','#1b303f'],seam:'#4c7780',bg:'#141e31',star:'#9eebcc',fog:'#1b304399'},
@@ -46,7 +73,7 @@ const pal=[
  {name:'Amber Below',sky:['#42262f','#211626'],high:'#a26863',land:['#784b53','#59353e','#3e2934'],stone:['#664449','#533642','#3d2a3d'],seam:'#a07064',bg:'#231a2b',star:'#ffd9a2',fog:'#462c3c99'},
  {name:'Cobalt Night',sky:['#1d334a','#131e33'],high:'#547ca3',land:['#3e5776','#253c5e','#1d2b49'],stone:['#345170','#293f60','#1e304e'],seam:'#517a95',bg:'#141c33',star:'#a9dfff',fog:'#20365899'}
 ];
-const ore={iron:{name:'Iron',c:'#b1cad7'},cobalt:{name:'Cobalt',c:'#70aaff'},water:{name:'Water',c:'#70edf0'},gadget:{name:'Gadget cache',c:'#e0bcff'},relic:{name:'Major relic',c:'#ffd36b'}};
+const ore={mini:{name:'Mini relic',c:'#ff9a5f'},iron:{name:'Iron',c:'#b1cad7'},cobalt:{name:'Cobalt',c:'#70aaff'},water:{name:'Water',c:'#70edf0'},gadget:{name:'Gadget cache',c:'#e0bcff'},relic:{name:'Major relic',c:'#ffd36b'}};
 const creatures=[
  {name:'Dark man',type:'ground',hp:30,speed:43,hue:'#ef8eaa'},
  {name:'Dark obsidian',type:'heavy',hp:74,speed:23,hue:'#c698f3'},
@@ -57,11 +84,28 @@ const keys=new Set(),held=new Map();
 let matrix,items,bugs,bolts,sparks,bank,cargo,up,palette=pal[0],prevPalette=-1,run,phase,station,weapon,aim,heat,overheat,hp,t,wave,next,warning,kills,player,step,heldAction,holdDrop,protect,last=0,cx,cy,attack,dirty,reason,nowBand;
 let clickAnim=0,flash=0,laser=0,repairPulse=0;
 const move={ArrowLeft:'a',ArrowRight:'d',ArrowUp:'w',ArrowDown:'s',' ':'e',Spacebar:'e'};
-const startText='The main shaft links the surface dome and three cavern layers. Upgrade the drill to Level 2 and extract the relic.';
+const startText='Q leaves the dome. Collect 2 iron + 1 water for Drill 2. Follow glowing copper roots to four mini relics.';
+let powers,selected=null,guide=false,menuPage=0,highWater=0,surfaceClock,arrival=0;
+let soundOn=false,audio=null,mouseFire=false,impact=0;
+const has=key=>powers.has(key);
+const miniCount=()=>matrix.roots.filter(a=>a.used).length;
+const offDuty=()=>guide||!!selected;
+const elem=(kind,text)=>{let e=document.createElement(kind);e.textContent=text;return e};
+const uiButton=(name,func)=>{const e=elem('button',name);e.onclick=func;return e};
+function clearKeys(){keys.clear();held.clear();heldAction=holdDrop=null;mouseFire=false;}
+function chirp(a,b,d=.3,volume=.045,shape='triangle'){
+ if(!audio||!soundOn||audio.state==='closed')return;
+ const o=audio.createOscillator(),v=audio.createGain(),n=audio.currentTime;
+ o.type=shape;o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);
+ v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(volume,n+.018);v.gain.exponentialRampToValueAtTime(.0001,n+d);
+ o.connect(v);v.connect(audio.destination);o.start(n);o.stop(n+d+.03);
+}
+$('sound').onclick=()=>{try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume();soundOn=!soundOn;$('sound').setAttribute('aria-pressed',String(soundOn));$('sound').textContent=soundOn?'Sound on':'Sound off';chirp(410,640);}catch(e){$('sound').textContent='Sound unavailable'}focusGame()};
+
 const modeT=()=>({Easy:.75,Normal:1,Hard:1.26}[$('threat').value]||1);
 const tileY=y=>SURF+y*T+T/2;
 const hasRelic=()=>cargo.some(i=>i.kind==='relic');
-const capacity=()=>7+up.cargo*4;
+const capacity=()=>7+up.cargo*4+(has('packer')?9:0);
 const choose=(xs)=>xs[Math.floor(Math.random()*xs.length)];
 const randInt=(l,h)=>Math.floor(rand(l,h+1));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -70,60 +114,100 @@ function refresh(){dirty=true;}
 function spawnDot(kind,x,y,n=1){items.push({kind,x,y,n,blink:0});}
 function gen(){
  const a=Array.from({length:NY},(_,y)=>Array.from({length:NX},(_,x)=>{
- const hardness=1+Math.floor(y/11)+(Math.random()<.31?1:0);
+ const hardness=1+Math.floor(y/36)+(Math.random()<.31?1:0);
  const r=Math.random(),tier=Math.min(y/NY,.95);
  return {hard:hardness,max:hardness,kind:r<.125?'iron':r<.20?'water':r<.225+tier*.065?'cobalt':r>.984&&y>7?'gadget':null,noise:(x*1151+y*53+x*y*37)%137};
  }));
- const carve=(x,y,rx,ry)=>{for(let j=Math.max(0,y-ry);j<Math.min(NY,y+ry+1);j++)for(let i=Math.max(1,x-rx);i<Math.min(NX-1,x+rx+1);i++)if(((i-x)/rx)**2+((j-y)/ry)**2<1){a[j][i].hard=0;a[j][i].kind=null;}};
+ const carve=(x,y,rx,ry)=>{for(let j=Math.max(0,Math.floor(y-ry));j<Math.min(NY,y+ry+1);j++)for(let i=Math.max(1,Math.floor(x-rx));i<Math.min(NX-1,x+rx+1);i++)if(((i-x)/rx)**2+((j-y)/ry)**2<1){a[j][i].hard=0;a[j][i].kind=null;}};
  for(let y=0;y<NY;y++){for(let i=SX-1;i<=SX+1;i++){a[y][i].hard=0;a[y][i].kind=null;}}
- // Several chambers and broken lateral galleries, linked by the rescue shaft.
- for(let band=0;band<3;band++){
- const mid=7+band*10;for(const side of [-1,1]){
- const hub=SX+side*randInt(9,17),yy=mid+randInt(-2,2);carve(hub,yy,randInt(5,9),randInt(2,4));
- const chamber=SX+side*randInt(20,26);carve(chamber,yy+randInt(-2,3),randInt(3,6),randInt(2,3));
- for(let i=2;i<=7;i++){const x=SX+side*i,y=mid+(i>4?(side===1?1:-1):0); if(i!==5){a[y][x].hard=0;a[y][x].kind=null;}}
- }}
+ // Wandering lateral galleries split off from a fast central travel shaft.
+ for(let y=5;y<NY-5;y+=randInt(6,9)){
+  for(const side of [-1,1]){
+   let yy=y,drift=randInt(-1,1),fork=randInt(8,14),end=randInt(17,30);
+   for(let i=2;i<=end;i++){
+    if(Math.random()<.32)drift=randInt(-1,1);
+    yy=clamp(yy+drift,2,NY-3);
+    const x=SX+side*i;
+    if(i!==5&&i!==16)carve(x,yy,1.4,1.55);
+    if(i===fork||i===end)carve(x,yy,randInt(2,4),randInt(2,3));
+    if(i===fork){
+     let fy=yy,fx=x;
+     for(let k=0;k<randInt(6,12);k++){
+      fy=clamp(fy+(side===1?1:-1),2,NY-2);fx=clamp(fx+randInt(-1,1),3,NX-4);carve(fx,fy,1.6,1.6);
+     }
+    }
+   }
+  }
+ }
  // Visible starter veins at the shaft; the major relic seals a deep pocket.
  for(const [x,y,kind] of [[SX-2,0,'iron'],[SX+2,0,'water'],[SX-2,2,'iron'],[SX+2,2,'water'],[SX+2,4,'cobalt'],[SX-2,5,'gadget']]){
  a[y][x]={hard:1,max:1,kind,noise:93};
  }
- const sign=Math.random()<.5?-1:1, relicX=SX+sign*randInt(15,21),relicY=randInt(29,33);
- carve(relicX,relicY,5,3);
- for(let i=2;i<Math.abs(relicX-SX)-4;i++)if(i%6!==4){const y=relicY+Math.round(Math.sin(i*.75));a[y][SX+sign*i].hard=0;a[y][SX+sign*i].kind=null}
+ const roots=[],firstSide=Math.random()<.5?-1:1;
+ for(let i=0;i<4;i++){
+  const from=[10,43,78,112][i]+randInt(0,4),dir=firstSide*(i%2?-1:1),length=randInt(12+i,19+i);
+  let x=SX,y=from;
+  const points=[[x,y]];
+  for(let k=1;k<=length;k++){
+   x+=dir;points.push([x,y]);
+   if(k%3===1){const dy=choose([1,1,-1,1]);for(let j=0;j<randInt(1,3);j++){y=clamp(y+dy,7,NY-7);points.push([x,y]);}}
+   if(k%5!==0){a[y][x].hard=0;a[y][x].kind=null;}else if(a[y][x].hard===0){a[y][x].hard=a[y][x].max=2;}
+  }
+  for(const [xx,yy] of points){const n=a[yy][xx];if(n.hard)n.max=n.hard=Math.min(2,n.max)}
+  carve(x,y,3,2);a[y][x]={hard:2,max:2,kind:'mini',noise:31,root:i};
+  roots.push({from,dir,points,x,y,used:false,open:false});
+ }
+ // The last pass seals the vault against the lowest accessible row.
+ const sign=Math.random()<.5?-1:1, relicX=SX+sign*randInt(16,24),relicY=NY-1;
+ carve(relicX,relicY,4,3);
+ for(let i=2;i<Math.abs(relicX-SX)-3;i++)if(i%5!==4){const y=relicY;a[y][SX+sign*i].hard=0;a[y][SX+sign*i].kind=null}
  a[relicY][relicX]={hard:5,max:5,kind:'relic',noise:89};
- return {tiles:a,signalSign:sign,signalDepth:relicY};
+ return {tiles:a,roots,signalSign:sign,signalDepth:relicY,relicX};
 }
 function restart(active){
+ powers=new Set();fireFX=[];breach=false;extraction=false;surfaceClock={stun:0,turret:0,shock:0,tick:0,arc:0,gas:0,helper:0,warp:0,boost:0};
+ guide=false;selected=null;menuPage=0;highWater=0;arrival=0;impact=0;clearKeys();$('panel').hidden=true;
+ $('relics').textContent='';$('journal').textContent='Field guide (M)';
+
  let pi=randInt(0,pal.length-2);if(pi>=prevPalette)pi++;if(prevPalette<0)pi=randInt(0,pal.length-1);
  if(active)prevPalette=pi;palette=pal[pi];matrix=gen();items=[];bugs=[];bolts=[];sparks=[];
  bank={iron:0,cobalt:0,water:0,gadget:0};cargo=[];up={drill:1,speed:1,cargo:0,laser:1,blade:1,flash:1};
  run=active;phase=active?'active':'idle';station='dome';weapon=1;aim=-Math.PI/2;heat=0;overheat=false;hp=100;t=0;wave=0;
- next=active?27+rand(0,6):0;warning=0;kills=0;player={tx:SX,ty:-2,x:SXW,y:tileY(-2),facing:1};step=0;
+ next=active?19+rand(0,3):0;warning=0;kills=0;player={tx:SX,ty:-2,x:SXW,y:tileY(-2),facing:1};step=0;
  protect=0;cx=DOME-W/2;cy=0;attack=0;laser=clickAnim=flash=repairPulse=0;nowBand=0;
  heldAction=null;holdDrop=null;keys.clear();held.clear();$('shop').hidden=true;
  $('start').textContent=active?'Restart expedition':'Begin expedition';
- inform(active?'Q leaves the dome. Follow the shaft down. Return when the sky relay warns of a wave.':startText);refresh();
+ inform(active?'Q to mine. Drill the iron and water beside the shaft, pick them up with E, then R to return.':startText);refresh();
 }
 function docked(){return station==='dome'||station==='battle';}
 function atAirlock(){return player.ty<=-1&&Math.abs(player.tx-SX)<=3;}
-function openShop(){if((!run&&phase!=='lost')||!docked())return;if(phase==='lost')$('shop').hidden=false;else $('shop').hidden=!$('shop').hidden;refresh();}
+function openShop(){if(offDuty())return;if((!run&&phase!=='lost')||!docked())return;if(phase==='lost')$('shop').hidden=false;else $('shop').hidden=!$('shop').hidden;refresh();}
+function finishExtraction(){
+ extraction=false;phase='won';run=false;station='dome';clearKeys();$('shop').hidden=true;
+ inform('RELIC RECOVERED. Mission complete! '+wave+' waves, '+kills+' enemies repelled, '+miniCount()+'/4 mini relics.');chirp(330,990,.7);refresh();
+}
 function enterDome(){
- if(!run||station!=='mine'||!atAirlock()){if(run&&station==='mine')inform('The airlock is at the top of the central shaft.');return;}
- station='dome';player.tx=SX;player.ty=-2;player.x=SXW;player.y=tileY(-2);
- const found=hasRelic();let count=0;for(const it of cargo)if(it.kind!=='relic'){bank[it.kind]+=it.n;count+=it.n}
- cargo=[];if(found){phase='won';run=false;inform('RELIC RECOVERED. Mission complete! '+wave+' waves encountered; '+kills+' enemies repelled.');}
+ if(!run||offDuty()||station!=='mine'||!atAirlock()){if(run&&station==='mine')inform('The airlock is at the top of the central shaft.');return;}
+ station='dome';mouseFire=false;player.tx=SX;player.ty=-2;player.x=SXW;player.y=tileY(-2);
+ const found=hasRelic();let count=0;for(const it of cargo)if(it.kind!=='relic'){bank[it.kind]+=it.n;count+=it.n;if(has('refine')&&it.kind==='iron')bank.iron+=it.n;}
+ cargo=[];if(found){
+  if(!wave)spawnWave();
+  if(!bugs.length&&!bolts.length){finishExtraction();return;}
+  extraction=true;station='battle';clearKeys();cx=DOME-W/2;cy=0;inform('Gold relic docked. Clear the remaining attackers to complete extraction. Aim and hold to fire!');
+ }
  else inform(count?count+' resources banked. A for defense, D for upgrades, Q to mine.':'Airlock sealed. A for defense, D for upgrades, Q to mine.');
  refresh();
 }
 function leaveDome(){
- if(!run)return;
- if(station==='battle'){station='dome';inform('Left the battle controls. Q again to go mining.');refresh();return;}
+ if(!run||offDuty())return;
+ if(station==='battle'){mouseFire=false;station='dome';inform('Left the battle controls. Q again to go mining.');refresh();return;}
  if(station!=='dome')return;
+ if(extraction){battleMode();return;}
  station='mine';player.tx=SX;player.ty=-1;player.x=SXW;player.y=tileY(-1);step=.1;$('shop').hidden=true;
  inform('Mining shift. Fly toward rock to drill; E picks up, Q drops.');refresh();
 }
 function battleMode(){
- if(!run)return;
+ if(!run||offDuty())return;
  if(station==='mine'){if(!atAirlock()){inform('Return to the airlock to operate the dome defenses.');return;}enterDome();}
  if(!run)return;
  station='battle';inform('Defense station: aim with WASD / arrows. E or Space fires. U opens upgrades.');refresh();
@@ -133,8 +217,10 @@ function pickOne(all){
  if(atAirlock()){enterDome();return;}
  const near=items.filter(i=>distance(i,player)<=T*1.75).sort((a,b)=>distance(a,player)-distance(b,player));
  if(!near.length){inform('No cargo in reach. Drill a visible vein, then move to its drop.');return;}
+ near.sort((a,b)=>Number(b.kind==='relic')-Number(a.kind==='relic'));const cache=near.find(q=>q.kind==='mini');
+ if(cache){openCache(cache);return;}
  let moved=0;for(const it of near){
- if(cargo.length>=capacity())break;
+ if(cargo.length>=capacity()&&it.kind!=='relic')continue;
  items.splice(items.indexOf(it),1);cargo.push(it);moved++;
  if(it.kind==='relic'){inform('You have the major relic. Return to the dome airlock!');}
  if(!all)break;
@@ -152,8 +238,13 @@ function dropSome(all){
  refresh();
 }
 function focusGame(){cv.focus?.({preventScroll:true});}
-function setWeapon(n){if(weapon===n)return;weapon=n;clickAnim=0;inform(['','Laser selected. Hold to focus damage; watch heat.','Light sword selected. Short reach, strong close-range swing.','Flashbang selected. Stuns attackers near the dome; uses one charge.'][n]);refresh();}
+function setWeapon(n){if(offDuty()||weapon===n)return;weapon=n;clickAnim=0;inform(['','Laser selected. Hold to focus damage; watch heat.','Light sword selected. Short reach, strong close-range swing.','Flashbang selected. Stuns attackers near the dome; uses one charge.'][n]);refresh();}
 function press(k){
+ if(k==='m'||(guide&&k==='escape')){if(!selected)toggleGuide();return}
+ if(selected){if(k==='a'||k==='d'){menuPage=(menuPage+(k==='d'?1:2))%3;drawPanel();}else if(+k>=1&&+k<=9)claim(menuPage*9+(+k-1));return}
+ if(guide)return;
+ if(k==='n'){return callWave();}if(k==='r'){return recall();}
+
  if(held.has(k))return;held.set(k,t);keys.add(k);
  if(k==='e'&&station==='mine'){heldAction={time:t,done:false};}
  if(k==='q'){if(docked())leaveDome();else holdDrop={time:t,done:false};}
@@ -167,9 +258,9 @@ function release(k){
  if(k==='e'&&heldAction){if(!heldAction.done)pickOne(false);heldAction=null;}
  if(k==='q'&&holdDrop){if(!holdDrop.done)dropSome(false);holdDrop=null;}
 }
-window.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName))return;if(e.target?.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;const k=move[e.key]||e.key.toLowerCase();if(!['w','a','s','d','q','e','u','1','2','3','escape'].includes(k))return;e.preventDefault();if(!e.repeat)press(k);});
+window.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName))return;if(e.target?.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;const k=move[e.key]||e.key.toLowerCase();if(!['w','a','s','d','q','e','u','1','2','3','4','5','6','7','8','9','m','r','n','escape'].includes(k))return;e.preventDefault();if(!e.repeat)press(k);});
 window.addEventListener('keyup',e=>release(move[e.key]||e.key.toLowerCase()));
-window.addEventListener('blur',()=>{keys.clear();held.clear();heldAction=holdDrop=null;});
+window.addEventListener('blur',clearKeys);
 document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(b.dataset.k);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k);b.onclick=e=>{if(e.detail===0){press(b.dataset.k);release(b.dataset.k)}};});
 document.querySelectorAll('[data-weapon]').forEach(b=>b.onclick=()=>{setWeapon(+b.dataset.weapon);focusGame();});
 $('start').onclick=()=>{restart(true);focusGame();};$('dock').onclick=()=>{if(station==='mine')enterDome();else leaveDome();focusGame();};
@@ -189,22 +280,33 @@ function upgradeList(){
 }
 function canSpend(cost){return Object.keys(cost).every(k=>bank[k]>=cost[k]);}
 function renderUI(){
- const cargoCount=cargo.length,h=Math.ceil(hp),nextTxt=run?' · Forecast '+Math.max(0,Math.ceil(next-t))+'s':'',progress=run&&station==='mine'?' · Depth '+Math.max(0,player.ty*4)+'m':'';
- const stats='DOME '+h+'% · IRON '+bank.iron+' · COBALT '+bank.cobalt+' · WATER '+bank.water+' · GADGETS '+bank.gadget+' · CARGO '+cargoCount+'/'+capacity()+' · WAVE '+wave+nextTxt+progress;
+ $('nextWave').hidden=station!=='battle'||!run;
+ $('nextWave').disabled=!!bugs.length||!!bolts.length||next-t<=3||offDuty();
+ $('recall').hidden=station!=='mine';
+ const ready=Math.ceil(surfaceClock.warp-t),text=ready>0?'Recall '+ready+'s':'Recall (R)';
+ if($('recall').textContent!==text)$('recall').textContent=text;
+ $('recall').disabled=!run||station!=='mine'||ready>0||offDuty();
+ $('journal').disabled=!!selected;
+ $('threat').disabled=run;
+
+ const cargoCount=cargo.length,h=Math.ceil(hp),nextTxt=extraction?' · EXTRACT':run?' · Forecast '+Math.max(0,Math.ceil(next-t))+'s':'',progress=run&&station==='mine'?' · Depth '+Math.max(0,player.ty*4)+'m':'';
+ const stats='DOME '+h+'% · IRON '+bank.iron+' · COBALT '+bank.cobalt+' · WATER '+bank.water+' · GADGETS '+bank.gadget+' · CARGO '+cargoCount+'/'+capacity()+' · ROOTS '+miniCount()+'/4 · WAVE '+wave+nextTxt+progress;
  if($('stats').textContent!==stats)$('stats').textContent=stats;
  if(!dirty)return;dirty=false;
- $('dock').textContent=station==='mine'?'Dock & unload':station==='battle'?'Leave station':'Exit to mine';
+ $('dock').textContent=station==='mine'?'Dock & unload':station==='battle'?'Leave station':extraction?'Finish defense':'Exit to mine';
  $('dock').disabled=!run||(station==='mine'&&!atAirlock());$('battle').disabled=!run||station==='battle'||(station==='mine'&&!atAirlock());
  $('upgrades').disabled=(!run&&phase!=='lost')||!docked();$('upgrades').setAttribute('aria-expanded',String(!$('shop').hidden));
  $('act').textContent=station==='battle'?'Fire (E)':station==='dome'?'Docked':'Pick up (E)';$('leave').textContent=docked()?'Exit (Q)':'Drop (Q)';
  document.querySelectorAll('[data-weapon]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.weapon===weapon)));
+ for(const id of ['dock','battle','upgrades','act','leave'])if(offDuty())$(id).disabled=true;
+ if(!offDuty()){$('act').disabled=false;$('leave').disabled=false;}
  if($('shop').hidden)return;
  $('offers').replaceChildren();
  for(const [label,cost,apply,blocked] of upgradeList()){
  if(phase==='lost'&&label!=='Rebuild dome')continue;
  const b=document.createElement('button');b.textContent=label+' · '+Object.entries(cost).map(([k,n])=>n+' '+k).join(' + ');
  b.disabled=!docked()||!canSpend(cost)||!!blocked?.();
- b.onclick=()=>{if(!docked()||!canSpend(cost)||blocked?.())return;for(const k in cost)bank[k]-=cost[k];apply();inform(label==='Rebuild dome'?'Dome rebuilt. The next wave is gathering.':label.startsWith('Patch')?'Dome shell repaired.':'Upgrade fabricated.');refresh();};
+ b.onclick=()=>{if(offDuty()||!docked()||!canSpend(cost)||blocked?.())return;for(const k in cost)bank[k]-=cost[k];apply();inform(label==='Rebuild dome'?'Dome rebuilt. The next wave is gathering.':label.startsWith('Patch')?'Dome shell repaired.':'Upgrade fabricated.');refresh();};
  $('offers').append(b);
  }
 }
@@ -220,78 +322,326 @@ function mine(dt){
  const was=atAirlock();if(nx===player.tx&&ny===player.ty)return;
  if(mx)player.facing=mx;
  const tile=matrix.tiles[ny]?.[nx];
- if(tile?.hard){if(tile.kind==='relic'&&up.drill<2){step=.22;inform('The relic shell needs a Level 2 drill. Fabricate one at the dome with 2 iron and 1 water.');return;}tile.hard--;step=Math.max(.065,.22/up.drill);trail(nx*T+8,tileY(ny),tile.kind?ore[tile.kind].c:palette.seam,4);
- if(tile.hard===0){if(tile.kind){const kind=tile.kind;spawnDot(kind,nx*T+8,tileY(ny),kind==='relic'||kind==='gadget'?1:ny>=18?3:2);if(kind==='relic'){next=Math.min(next,t+10);warning=0;}inform(kind==='relic'?'Major relic uncovered! Move close and press E. Its signal is drawing another wave.':ore[kind].name+' exposed. Press or hold E to collect.');}tile.kind=null;}}
- else{player.tx=nx;player.ty=ny;step=Math.max(.064,.135/(1+(up.speed-1)*.35));
+ if(tile?.hard){if(tile.kind==='relic'&&up.drill<2){step=.22;inform('The relic shell needs a Level 2 drill. Fabricate one at the dome with 2 iron and 1 water.');return;}tile.hard=Math.max(0,tile.hard-(has('power')?2:1));step=Math.max(.055,.22/up.drill);trail(nx*T+8,tileY(ny),tile.kind?ore[tile.kind].c:palette.seam,4);
+ if(tile.hard===0){matrix.chartDirty=true;
+ if(has('blast')||has('rig')){
+  const range=has('blast')?2:1;
+  for(let y=ny-range;y<=ny+range;y++)for(let x=nx-range;x<=nx+range;x++){
+   if((x===nx&&y===ny)||(!has('blast')&&y!==ny))continue;
+   chipOre(x,y,has('blast')?2:1);
+  }
+ }
+ if(tile.kind==='mini'){const a=matrix.roots[tile.root];a.open=true;tile.kind=null;
+  items.push({kind:'mini',x:nx*T+8,y:tileY(ny),root:tile.root,n:1});chirp(220,860);inform('Mini relic freed. Press E beside it to choose a permanent upgrade.');return;}
+ if(tile.kind){const kind=tile.kind;spawnDot(kind,nx*T+8,tileY(ny),kind==='relic'||kind==='gadget'?1:ny>=18?3:2);if(kind==='relic'){next=Math.min(next,t+12);warning=0;}inform(kind==='relic'?'Major relic uncovered! Move close and press E. Its signal is drawing another wave.':ore[kind].name+' exposed. Press or hold E to collect.');}tile.kind=null;}}
+ else{player.tx=nx;player.ty=ny;step=Math.max(.035,.135/(1+(up.speed-1)*.35+(has('lift')&&my&&Math.abs(nx-SX)<=1?1.8:0)+(has('dash')?1:0)));
+ if(Math.abs(nx-SX)<=1){const r=matrix.roots.find(q=>!q.used&&q.from===ny);if(r)inform('Copper junction. Follow the glowing line '+(r.dir>0?'right':'left')+' and drill the circuit. E opens it.');}
  if(was!==atAirlock())refresh();}
+}
+// Four optional circuit caches. All installations last for this expedition only.
+const installs=[
+ ['power','Power Drill','Break two layers of rock per hit. Also installs Drill 2.',()=>up.drill=Math.max(2,up.drill)],
+ ['blast','Blast Mining','Break a block to fracture rocks within two tiles. Does not damage sealed relics.'],
+ ['rig','Drilling Rig','Side drills split the two neighboring blocks when you break rock.'],
+ ['helper','Drillbert','A pair of tiny diggers works on both sides of you automatically.'],
+ ['lift','Gravitational Lift','Travel almost three times faster in the main shaft.'],
+ ['dash','Directional Charge','Double normal flight speed in every passage.'],
+ ['packer','Resource Packer','Add nine cargo slots. Haul all your loot in one trip.'],
+ ['tele','Teleporter','Beam ordinary cargo straight into the dome bank as you pick it up.'],
+ ['magnet','Resource Magnet','Pull loose ore in from five tiles away. Leaves relics for you.'],
+ ['turret','Auto Cannon','An independent dome turret fires every 0.65 seconds, even while you mine.'],
+ ['stun','Stun Laser','A violet pulse stuns the frontmost attacker every 3 seconds.'],
+ ['saw','Buzz Saw','Two spinning saws cut creatures at the dome rim.'],
+ ['electric','Electrified Hull','Damage any attacker that touches the shell.'],
+ ['armor','Dome Armor','Reduce incoming damage by 32%. Immediately patch 20 hull.',()=>hp=Math.min(100,hp+20)],
+ ['deflect','Deflection','A shield rebounds every third hostile projectile.'],
+ ['revive','Resurrection','Once per expedition, return from zero with 60 hull and a clear sky.'],
+ ['repair','Combat Repair','Salvage every defeated enemy for 2 hull.'],
+ ['hammer','Shockwave Hammer','Every six seconds, repel enemies and clear projectiles near the shell.'],
+ ['twin','Double Laser','Split your beam in two. Wider aim and 65% more damage.'],
+ ['blade','Stab Bomb','Sword hits send out an extra damaging pulse. Installs two sword levels.',()=>up.blade+=2],
+ ['tesla','Tesla Coil','An arc jumps between up to three enemies every 2.5 seconds.'],
+ ['charge','Triple Charges','Gain three flash charges now and another at each wave.',()=>up.flash+=3],
+ ['probe','Probe','Illuminate caves and chart every resource vein on the map.'],
+ ['refine','Iron Refinement','Double every new delivery of iron.'],
+ ['condense','Condenser','Generate one water every 16 seconds.'],
+ ['farm','Mushroom Farm','Living moss heals the dome by 5 every 10 seconds.'],
+ ['relay','One-Way Teleporter','Remove the recall cooldown. Gain 1 thruster level.',()=>up.speed++]
+];
+const tabNames=['Excavation','Dome systems','Suit & support'];
+function chipOre(x,y,hits){
+ const n=matrix.tiles[y]?.[x];
+ if(!n||!n.hard||n.kind==='mini'||n.kind==='relic'||x<=0||x>=NX-1)return false;
+ n.hard=Math.max(0,n.hard-hits);if(!n.hard){matrix.chartDirty=true;
+  if(n.kind)spawnDot(n.kind,x*T+8,tileY(y),n.kind==='gadget'?1:y>=18?3:2);
+  trail(x*T+8,tileY(y),n.kind?ore[n.kind].c:palette.seam,2);n.kind=null;
+ }
+ return true;
+}
+function callWave(){
+ if(!run||offDuty()||extraction||station!=='battle'||bugs.length||bolts.length||next-t<=3)return;
+ next=t+3;warning=1;chirp(190,510);inform('Beacon lit. Next wave in three seconds.');
+}
+$('nextWave').onclick=()=>{callWave();focusGame()};
+function recall(){
+ if(!run||offDuty()||station!=='mine')return;
+ if(t<surfaceClock.warp){inform('Recall charging. Fly up the shaft or wait '+Math.ceil(surfaceClock.warp-t)+' seconds.');return}
+ clearKeys();surfaceClock.warp=has('relay')?0:t+10;
+ player.tx=SX;player.ty=-1;cx=DOME-W/2;cy=0;enterDome();arrival=t+.8;chirp(150,750,.46);
+}
+$('recall').onclick=()=>{recall();focusGame()};
+function openCache(cache){
+ if(!run||offDuty()||matrix.roots[cache.root].used)return;
+ selected=cache;clearKeys();menuPage=0;drawPanel();refresh();chirp(330,880,.4);
+}
+function claim(i){
+ if(!selected||!installs[i]||has(installs[i][0]))return;
+ const [key,label,desc,init]=installs[i],r=matrix.roots[selected.root];
+ if(r.used)return;
+ r.used=true;items=items.filter(q=>q!==selected);selected=null;powers.add(key);init?.();
+ if(key==='relay')surfaceClock.warp=0;
+ if(key==='condense')surfaceClock.tick=t+16;
+ if(key==='farm')surfaceClock.gas=t+10;
+ $('relics').textContent='Installed: '+Array.from(powers).map(k=>installs.find(q=>q[0]===k)[1]).join('  /  ');
+ $('panel').hidden=true;clearKeys();focusGame();inform(label+' installed. '+miniCount()+'/4 mini relics opened. Only the gold relic ends the expedition.');refresh();chirp(480,960,.32);
+}
+function toggleGuide(){
+ if(selected)return;
+ clearKeys();guide=!guide;$('journal').textContent=guide?'Close guide (M)':'Field guide (M)';
+ if(guide){menuPage=0;drawPanel();}else{$('panel').hidden=true;focusGame();}refresh();
+}
+$('journal').onclick=toggleGuide;
+const entries=[
+ ['01  Get started','Begin, then Q to leave. Hold A or D to drill beside the shaft. E collects loose ore. R returns to the surface with cargo.'],
+ ['02  Open the vault','Mine two iron and one water at the top, then buy Drill 2 in Upgrades. Dig out the gold relic at 572 m. Pick it up and return. Clear any attackers at the airlock to win.'],
+ ['03  Trace the roots','Follow the four copper lines to optional circuit caches. Drill each one and press E to install a single upgrade. Choices pause time.'],
+ ['04  Read the chart','The orange dots mark cache junctions. Your cyan cursor moves down the map. A gold marker shows the deepest vault. Press M to pause.'],
+ ['05  Hold the line','At the airlock press A. Point and hold on the sky, or use A/D to swivel and hold E. Let the laser cool before it overheats.'],
+ ['06  Survive','1 laser • 2 sword • 3 flash. Sword hits close targets. Flash clears nearby fire. Q leaves battle. Water patches 38 hull at the fabricator.'],
+ ['07  Load management','Tap E to pick up a load. Hold to gather several. Tap Q to drop one, hold to drop all. Dock at the top with E or recall with R.'],
+ ['08  Beacon','Recall takes ten seconds to recharge. The relay warns you 12 seconds before a wave. N calls one early from battle. Docking banks ore automatically.'],
+ ['09  Last chance','If the dome falls, the fabricator can rebuild it with 6 iron and 1 cobalt. Otherwise restart to generate a different cave.']
+];
+function drawPanel(){
+ const panel=$('panel'),grid=$('grid'),tabs=$('tabs');panel.hidden=false;panel.scrollTop=0;grid.replaceChildren();tabs.replaceChildren();
+ $('headline').textContent=selected?'Mini relic '+(miniCount()+1)+' of 4  /  Choose one installation':'Expedition guide  /  Time paused';
+ $('brief').textContent=selected?'Each cache powers one upgrade for this run. Switch categories with A / D. Click a card or press 1–9 to install.':'Return with M or Esc. The active expedition is paused while you read.';
+ const names=selected?tabNames:['How to play','Surface signals','Swarm & heavy threats'];
+ names.forEach((name,i)=>{const b=uiButton(name,()=>{menuPage=i;drawPanel()});b.setAttribute('aria-pressed',String(menuPage===i));tabs.append(b)});
+ if(guide)tabs.append(uiButton('Resume (M)',toggleGuide));
+ if(selected)installs.slice(menuPage*9,menuPage*9+9).forEach(([key,name,desc],i)=>{
+  const b=uiButton('',()=>claim(menuPage*9+i));b.append(elem('strong',(i+1)+'  '+name),elem('span',has(key)?'Already installed':desc));b.disabled=has(key);grid.append(b);
+ });
+ else {
+  const lines=menuPage===0?entries:creatures.slice(menuPage===1?0:4,menuPage===1?4:12).map(e=>[e.name,e.info]);
+  for(const [name,desc] of lines){const card=elem('article','');card.append(elem('strong',name),elem('span',desc));grid.append(card)}
+ }
+}
+function point(e){
+ if(!run||offDuty()||station!=='battle')return;
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width-W/2,y=(e.clientY-r.top)*H/r.height-(SURF-28);
+ let a=Math.atan2(y,x);if(x<0&&a>0)a-=Math.PI*2;aim=clamp(a,-3.61,.47);
+}
+cv.style.touchAction='none';
+cv.addEventListener('pointerdown',e=>{if(!run||offDuty()||station!=='battle')return;cv.setPointerCapture?.(e.pointerId);point(e);mouseFire=true;focusGame()});
+cv.addEventListener('pointermove',e=>{if(mouseFire)point(e)});
+for(const k of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,()=>mouseFire=false);
+
+['Ground rush. Falls quickly to a focused beam.','Armored brute. Its strikes get harder the longer it stays at the dome.','Short, fast sweeps and single shots. Pivot your beam smoothly.','Hovers in a narrow band and fires bursts. Let the laser cool between them.'].forEach((s,i)=>creatures[i].info=s);
+creatures.push(
+ {name:'Black dot',type:'dot',hp:6,speed:58,hue:'#ff825e',info:'A tiny tick with one last leap. Destroy the pack before the orange fuse flares.'},
+ {name:'Black dot maker',type:'hive',hp:54,speed:0,hue:'#ff9c72',info:'A rooted nest on the far side of the field. Keeps hatching ticks until destroyed. Focus it first.'},
+ {name:'Burrower',type:'burrow',hp:32,speed:41,hue:'#d8acff',info:'Follow the purple ridge under the soil. This tunneler only takes damage once it breaks the surface.'},
+ {name:'Corrupt Worm',type:'worm',hp:62,speed:0,hue:'#adff80',info:'The glowing mouth telegraphs a heavy arc from the horizon. A flash can erase the projectile.'},
+ {name:'Bol-ter',type:'bolter',hp:52,speed:35,hue:'#76eaff',info:'Marches to medium range, then sights along a blue targeting line. Interrupt it before it fires.'},
+ {name:'Bloater',type:'bloater',hp:125,speed:15,hue:'#b7dc69',info:'A slow, thick shell shrugs off most stun effects. Hold the beam until it closes, then swing.'},
+ {name:'Darkfly',type:'darkfly',hp:57,speed:68,hue:'#ff8fe4',info:'Sweeps across the sky in six three-shot volleys. One pass means 18 shots. Clear the storm with a flash.'},
+ {name:'Imperial-dark-diver',type:'diver',hp:72,speed:42,hue:'#ff626e',info:'Its scream and red targeting ray announce a rapid dive. Fire during the windup or the slow retreat.'}
+);
+let fireFX=[],breach=false,extraction=false;
+function creature(index,side,x){
+ const type=creatures[index],kind=type.type,air=['ray','flyer','darkfly','diver'].includes(kind);
+ const h=type.hp+(kind==='dot'?0:Math.min(36,Math.max(0,wave-1)*2));
+ const far=kind==='hive'?183:kind==='worm'?199:0;
+ return {type,side,x:x??DOME+side*(far||225),y:air?rand(34,65):kind==='burrow'?SURF+9:kind==='dot'?SURF-3:SURF-8,
+  h,max:h,speed:type.speed*modeT(),attack:kind==='worm'?2.8:kind==='hive'?1.45:rand(.8,2),age:0,charge:0,stun:0,burst:0,shots:0,seed:rand(0,6),
+  state:kind==='burrow'?'dig':'in',pass:0,cycles:0,stamp:0};
 }
 function spawnWave(){
  wave++;warning=0;
- const queue=wave===1?[0,0]:wave===2?[0,1,2]:wave===3?[0,2,3,0]:Array.from({length:Math.min(3+Math.floor(wave/2),9)},(_,i)=>(i+wave)%4);
- queue.forEach((index,i)=>{
- const type=creatures[index],side=i%2?-1:1,air=type.type==='ray'||type.type==='flyer';
- bugs.push({type,side,x:DOME+side*(225+i*15),y:air?rand(34,79):SURF-8,h:type.hp+(wave-1)*3,max:type.hp+(wave-1)*3,
- speed:type.speed*modeT(),attack:rand(.8,2),age:0,charge:0,stun:0,burst:0,shots:0,seed:rand(0,6)});
- });
- next=t+Math.max(29,43-wave*.9)/modeT()+rand(0,7);
- inform('Wave '+wave+'! '+(station==='mine'?'Return to the surface to take the battle station.':'Foes are moving on the dome.'));
+ // The first two tiers introduce the new silhouettes before combining them.
+ const waves=[[0,0],[5,4,4,2],[6,7,0,4],[8,9,3,6],[10,11,0],[7,8,5,9,6],[10,2,11,7,1]];
+ const q=waves[wave-1]||Array.from({length:Math.min(5+Math.floor((wave-7)/3),9)},(_,i)=>(i*5+wave)%12);
+ q.forEach((id,i)=>{const b=creature(id,i%2?-1:1);if(!['hive','worm'].includes(b.type.type))b.x+=b.side*i*10;bugs.push(b);});
+ if(has('charge'))up.flash++;
+ next=t+Math.max(32,43-wave*.7)/modeT()+rand(0,5);
+ inform('Wave '+wave+' • '+Array.from(new Set(q.map(i=>creatures[i].name))).join(' / ')+(station==='mine'?' • R to recall!':''));
  refresh();
 }
 function aimDifference(a,b){return Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));}
-function damage(threat,n){if(t<protect||!run)return;if(hp===100)refresh();hp=Math.max(0,hp-n);if(hp===0){phase='lost';run=false;station='dome';$('shop').hidden=false;inform('Dome lost. Rebuild with 6 iron and 1 cobalt, or restart the expedition.');refresh();}}
-function defend(dt){
- const active=station==='battle',firing=active&&keys.has('e'),xD=+keys.has('d')-+keys.has('a'),yD=+keys.has('s')-+keys.has('w');
- if(active){
- // Left/right swivel continuously; W recenters toward the sky; S rotates toward the low flank.
- aim=clamp(aim+(xD*2.8+(yD>0?Math.sign(aim+Math.PI/2||1):yD<0?-Math.sign(aim+Math.PI/2):0)*1.4)*dt,-3.61,.47);
+function damage(threat,n){
+ if(t<protect||!run)return;
+ if(hp===100)refresh();hp=Math.max(0,hp-n*(has('armor')?.68:1));impact=.24;
+ if(hp>0)return;
+ if(has('revive')&&!breach){breach=true;protect=t+5;hp=60;bugs.forEach(b=>b.h=0);bolts.forEach(b=>b.expired=true);repairPulse=1;
+  inform('Resurrection triggered. Dome restored to 60%.');refresh();return;}
+ phase='lost';run=false;station='dome';clearKeys();$('shop').hidden=false;inform('Dome lost. Rebuild with 6 iron and 1 cobalt, or restart the expedition.');refresh();
+}
+function stun(b,len){b.stun=Math.max(b.stun,len*(b.type.type==='bloater'?.1:1));}
+function surfaced(b){return b.state!=='dig'&&b.h>0}
+function bolt(b,speed,h,offset=0){
+ const a=Math.atan2(SURF-17-b.y,DOME-b.x)+offset;
+ bolts.push({x:b.x,y:b.y,dx:Math.cos(a)*speed,dy:Math.sin(a)*speed,age:0,h,c:b.type.hue,kind:b.type.type});
+}
+function drawZap(x,y,b,c){fireFX.push({x,y,x2:b.x,y2:b.y,c,life:.15})}
+function passiveDefense(dt){
+ fireFX=fireFX.filter(e=>(e.life-=dt)>0);
+ if(!bugs.length||!powers.size)return;
+ const targets=bugs.filter(b=>surfaced(b)&&Math.abs(b.x-DOME)<216).sort((a,b)=>Math.hypot(a.x-DOME,a.y-SURF)-Math.hypot(b.x-DOME,b.y-SURF)),a=targets[0];
+ if(!a)return;
+ if(has('turret')&&t>=surfaceClock.turret){surfaceClock.turret=t+.65;a.h-=10;drawZap(DOME,SURF-40,a,'#ffda76');trail(a.x,a.y,'#ffefaf',2);}
+ if(has('stun')&&t>=surfaceClock.stun){surfaceClock.stun=t+3;stun(a,1.6);drawZap(DOME,SURF-48,a,'#deafff');}
+ if(has('tesla')&&t>=surfaceClock.arc){surfaceClock.arc=t+2.5;let p={x:DOME,y:SURF-42};for(const b of targets.slice(0,3)){drawZap(p.x,p.y,b,'#90eeff');b.h-=13;p=b;}}
+ if(has('hammer')&&t>=surfaceClock.shock&&Math.abs(a.x-DOME)<103){
+  surfaceClock.shock=t+6;flash=.35;
+  for(const b of targets)if(Math.abs(b.x-DOME)<108){b.h-=28;stun(b,.7);if(!['worm','hive','darkfly','diver'].includes(b.type.type))b.x+=23*b.side;}
+  for(const q of bolts)if(Math.abs(q.x-DOME)<116)q.expired=true;
  }
+ for(const b of targets){
+  if(has('saw')&&Math.abs(b.x-DOME)<72&&b.y>SURF-24)b.h-=39*dt;
+  if(has('electric')&&Math.hypot(b.x-DOME,b.y-SURF)<62)b.h-=20*dt;
+ }
+}
+function actEnemy(b,dt){
+ const k=b.type.type,dist=Math.abs(b.x-DOME),edge=DOME+b.side*54;
+ b.age+=dt;if(b.stun>0){b.stun=Math.max(0,b.stun-dt);return;}
+ b.attack-=dt;b.stamp+=dt;
+ if(k==='hive'){
+  if(b.attack<=0){if(bugs.filter(n=>n.type.type==='dot'&&n.h>0).length<24){const z=creature(4,b.side,b.x-b.side*6);bugs.push(z);trail(z.x,z.y,b.type.hue,4);}b.attack=2.35/modeT();}
+  return;
+ }
+ if(k==='dot'){
+  if(b.state==='in'){
+   b.x-=b.side*b.speed*dt;b.y=SURF-4-Math.abs(Math.sin(b.age*15))*3;
+   if(dist<=87){b.state='leap';b.stamp=0;b.startX=b.x;}
+  }else{
+   const f=Math.min(1,b.stamp/.57);b.x=b.startX+(DOME+b.side*46-b.startX)*f;
+   b.y=SURF-4-22*f-Math.sin(f*Math.PI)*24;
+   if(f>=1){trail(b.x,b.y,'#ffc085',13);damage(b,4*modeT());b.h=0;b.detonated=true;}
+  }return;
+ }
+ if(k==='burrow'&&b.state==='dig'){
+  b.x-=b.side*b.speed*dt;b.y=SURF+9+3*Math.sin(t*8);
+  if(dist<=79){b.state='emerge';b.stamp=0;trail(b.x,SURF,b.type.hue,12)}
+  return;
+ }
+ if(k==='burrow'&&b.state==='emerge'){b.y=SURF+8-16*Math.min(1,b.stamp/.44);if(b.stamp>.44){b.state='rush';b.attack=.9;}return;}
+ if(k==='worm'){
+  if(b.attack<=0){const flight=2.08,start=b.y-14,gravity=124;
+   bolts.push({x:b.x,y:start,dx:(DOME-b.x)/flight,dy:(SURF-18-start)/flight-gravity*flight*.5,gravity,age:0,h:13,c:b.type.hue,kind:k});
+   trail(b.x,start,b.type.hue,5);b.attack=3.95/modeT();}
+  return;
+ }
+ if(k==='bolter'){
+  if(dist>122){b.x-=b.side*b.speed*dt;b.attack=1.26;}
+  else if(b.attack<=0){bolt(b,195,10);b.attack=3.2/modeT();trail(b.x,b.y,b.type.hue,4);}
+  return;
+ }
+ if(k==='darkfly'){
+  // A pass has six spatially distributed volleys of three, independent of frame rate.
+  b.x-=b.side*b.speed*dt;b.y=46+11*Math.sin((b.x-DOME)/57);
+  const progress=206-b.side*(b.x-DOME);
+  while(b.shots<18&&progress>=40+Math.floor(b.shots/3)*64){for(const delta of [-.115,0,.115])bolt(b,77,1.15,delta);b.shots+=3;}
+  if(progress>=427){b.pass++;b.side*=-1;b.x=DOME+221*b.side;b.shots=0;}
+  return;
+ }
+ if(k==='diver'){
+  if(b.state==='in'){
+   b.x-=b.side*b.speed*dt;b.y=39+Math.sin(b.age*5)*4;
+   if(dist<=144){b.state='scream';b.stamp=0;chirp(290,1380,.9,.07,'sawtooth');chirp(560,220,.84,.045);inform('Diver screaming! Track the red line. Its retreat is slow.');}
+  }else if(b.state==='scream'){
+   b.y=39+Math.sin(t*37)*2;
+   if(b.stamp>=1.4){b.state='dive';b.stamp=0;b.startX=b.x;}
+  }else if(b.state==='dive'){
+   const f=Math.min(1,b.stamp/.25);b.x=b.startX+(DOME+b.side*37-b.startX)*f;b.y=39+(SURF-39-37)*f;trail(b.x,b.y,b.type.hue,1);
+   if(f>=1){damage(b,19*modeT());b.state='retreat';b.stamp=0;trail(b.x,b.y,b.type.hue,16);}
+  }else{
+   b.x+=b.side*24*dt;b.y=Math.max(39,b.y-11*dt);
+   if(dist>174){b.state='in';b.stamp=0;}
+  }return;
+ }
+ if(k==='ray'||k==='flyer'){
+  const radius=k==='ray'?97:127,stop=DOME+b.side*radius;
+  if(b.side*(b.x-stop)>0)b.x-=b.side*b.speed*dt;
+  else b.x=stop+Math.cos(b.age*(k==='ray'?3.1:1.4)+b.seed)*(k==='ray'?16:8);
+  b.y=(k==='ray'?61:45)+Math.sin(b.seed+b.age*(k==='ray'?5:2.3))*(k==='ray'?14:7);
+  if(b.attack<=0&&dist<165){
+   if(k==='flyer'&&!b.burst)b.burst=randInt(2,4);
+   bolt(b,k==='ray'?105:86,k==='ray'?5.5:2.6);
+   if(b.burst>0){b.burst--;b.attack=b.burst?.18:2+rand(.2,.9);}else b.attack=1.5+rand(.1,.7);
+  }return;
+ }
+ if(b.side*(b.x-edge)>1){b.x-=b.side*b.speed*dt;b.attack=Math.max(.45,b.attack);}
+ else{b.charge+=dt;
+  if(b.attack<=0){const heavy=k==='heavy',large=k==='bloater';
+   damage(b,(large?11:heavy?6+Math.min(11,b.charge*1.2):k==='burrow'?5:2.9)*modeT());
+   b.attack=large?1.72:heavy?1.08:Math.max(.35,.85-b.charge*.05);trail(edge,SURF-11,b.type.hue,4);}
+ }
+}
+function defend(dt){
+ const active=station==='battle',firing=active&&(keys.has('e')||mouseFire),xD=+keys.has('d')-+keys.has('a'),yD=+keys.has('s')-+keys.has('w');
+ if(active)aim=clamp(aim+(xD*2.8+(yD>0?Math.sign(aim+Math.PI/2||1):yD<0?-Math.sign(aim+Math.PI/2):0)*1.4)*dt,-3.61,.47);
  if(clickAnim>0)clickAnim-=dt;if(flash>0)flash-=dt;if(repairPulse>0)repairPulse-=dt;attack=Math.max(0,attack-dt);
  if(overheat&&heat<.28)overheat=false;
  laser=firing&&weapon===1&&!overheat?1:0;
  if(laser){heat+=dt*.43;if(heat>=1)overheat=true;}else heat=Math.max(0,heat-dt*.53);
  if(firing&&weapon===2&&attack<=0){attack=.47;clickAnim=.26;
- for(const b of bugs){const a=Math.atan2(b.y-(SURF-28),b.x-DOME),d=Math.hypot(b.x-DOME,b.y-(SURF-28));if(d<76+up.blade*8&&aimDifference(a,aim)<.76){b.h-=31+up.blade*14;trail(b.x,b.y,'#e4ffd9',8);}}}
+  let hit=false;
+  for(const b of bugs){if(!surfaced(b))continue;const a=Math.atan2(b.y-(SURF-28),b.x-DOME),d=Math.hypot(b.x-DOME,b.y-(SURF-28));
+   if(d<76+up.blade*8&&aimDifference(a,aim)<.76){hit=true;b.h-=31+up.blade*14;trail(b.x,b.y,'#e4ffd9',8);}}
+  if(hit&&has('blade')){flash=.26;for(const b of bugs)if(surfaced(b)&&Math.abs(b.x-DOME)<130)b.h-=23;}
+ }
  if(firing&&weapon===3&&attack<=0){
- attack=.95;if(up.flash){up.flash--;flash=.33;for(const b of bugs)if(Math.abs(b.x-DOME)<160){b.stun=3.5;b.h-=13;}for(const b of bolts)if(Math.abs(b.x-DOME)<145)b.expired=true;inform('Flashbang fired. Nearby attackers are stunned.');refresh();}
- else inform('No flash charges. Fabricate one with cobalt and water.');
+  attack=.95;if(up.flash){up.flash--;flash=.33;for(const b of bugs)if(surfaced(b)&&Math.abs(b.x-DOME)<160){stun(b,3.5);b.h-=13;}for(const b of bolts)if(Math.abs(b.x-DOME)<145)b.expired=true;inform('Flash fired. Bloaters resist the stun.');refresh();}
+  else inform('No flash charges. Fabricate one with cobalt and water.');
  }
+ passiveDefense(dt);
  for(const b of bugs){
- b.age+=dt;if(b.h<=0)continue;
- if(b.stun>0){b.stun-=dt;continue;}
- const air=b.type.type==='ray'||b.type.type==='flyer';
- if(!air){
- const edge=DOME+b.side*54,dist=b.side*(b.x-edge);
- if(dist>1)b.x-=b.side*b.speed*dt;
- else{b.charge+=dt;b.attack-=dt;
- if(b.attack<=0){const heavy=b.type.type==='heavy';damage(b,(heavy?6+Math.min(11,b.charge*1.2):2.9)*modeT());
- b.attack=heavy?1.08:Math.max(.24,.85-b.charge*.07);trail(edge,SURF-11,b.type.hue,4);}}
- }else{
- const radius=b.type.type==='ray'?97:127,stop=DOME+b.side*radius;
- if(b.side*(b.x-stop)>0)b.x-=b.side*b.speed*dt;
- else b.x=stop+Math.cos(b.age*(b.type.type==='ray'?3.1:1.4)+b.seed)*(b.type.type==='ray'?16:8);
- b.y=(b.type.type==='ray'?61:45)+Math.sin(b.seed+b.age*(b.type.type==='ray'?5:2.3))*(b.type.type==='ray'?14:7);
- b.attack-=dt;
- if(b.attack<=0&&Math.abs(b.x-DOME)<165){
- if(b.type.type==='flyer'&&!b.burst)b.burst=randInt(2,4);
- const angle=Math.atan2(SURF-19-b.y,DOME-b.x),speed=b.type.type==='ray'?105:86;
- bolts.push({x:b.x,y:b.y,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed,age:0,h:b.type.type==='ray'?5.5:2.6,c:b.type.hue});
- if(b.burst>0){b.burst--;b.attack=b.burst?.18:2+rand(.2,.9);}else b.attack=1.5+rand(.1,.7);
- }}
- if(laser&&aimDifference(Math.atan2(b.y-(SURF-28),b.x-DOME),aim)<.14+up.laser*.018&&Math.abs(b.x-DOME)<230){b.h-=(31+up.laser*14)*dt;if(Math.random()<.18)trail(b.x,b.y,b.type.hue,2);}
+  if(b.h<=0)continue;actEnemy(b,dt);if(!run)return;
+  if(laser&&surfaced(b)&&aimDifference(Math.atan2(b.y-(SURF-28),b.x-DOME),aim)<.14+up.laser*.018+(has('twin')?.09:0)&&Math.abs(b.x-DOME)<230){
+   b.h-=(31+up.laser*14)*dt*(has('twin')?1.65:1);if(Math.random()<.18)trail(b.x,b.y,b.type.hue,2);
+  }
  }
- for(const b of bolts){if(b.expired)continue;b.x+=b.dx*dt;b.y+=b.dy*dt;b.age+=dt;
- if(Math.hypot((b.x-DOME)*.73,b.y-(SURF-4))<31){damage(b,b.h*modeT());b.expired=true;trail(b.x,b.y,b.c,5);}}
+ for(const b of bolts){
+  if(b.expired)continue;b.x+=b.dx*dt;b.dy+=(b.gravity||0)*dt;b.y+=b.dy*dt;b.age+=dt;
+  if(Math.hypot((b.x-DOME)*.73,b.y-(SURF-4))<31||b.kind==='darkfly'&&Math.abs(b.x-DOME)<51&&b.y>=SURF-18){
+   if(has('deflect')&&++highWater%3===0){const q=bugs.find(surfaced);if(q){q.h-=b.h*2;drawZap(b.x,b.y,q,'#ffe3a8');}trail(b.x,b.y,'#effaff',7);}
+   else damage(b,b.h*modeT());
+   b.expired=true;trail(b.x,b.y,b.c,5);
+  }
+ }
  bolts=bolts.filter(b=>!b.expired&&b.age<4);
- const old=bugs.length;bugs=bugs.filter(b=>{if(b.h>0)return true;trail(b.x,b.y,b.type.hue,9);return false;});
- kills+=old-bugs.length;
+ bugs=bugs.filter(b=>{if(b.h>0)return true;trail(b.x,b.y,b.type.hue,9);if(!b.detonated){kills++;if(has('repair')&&run)hp=Math.min(100,hp+2);}return false;});
 }
+
 function tick(dt){
- if(!run)return;t+=dt;
- if(!warning&&next-t<=7){warning=1;inform('Sky relay: wave due in seven seconds or less. Recall to the dome.');}
- if(t>=next)spawnWave();
+ if(!run||offDuty())return;t+=dt;impact=Math.max(0,impact-dt);
+ if(has('helper')&&station==='mine'&&t>=surfaceClock.helper){
+  surfaceClock.helper=t+.72;
+  for(const sign of [-1,1])for(let i=1;i<=3;i++)if(chipOre(player.tx+sign*i,player.ty,2))break;
+ }
+ if(has('tele')&&station==='mine'&&cargo.length){cargo=cargo.filter(q=>{if(q.kind==='relic')return true;bank[q.kind]+=q.n*(has('refine')&&q.kind==='iron'?2:1);return false;});}
+ if(has('magnet')&&station==='mine')for(const it of items){if(it.kind==='mini'||it.kind==='relic')continue;const d=distance(player,it);if(d<86&&cargo.length<capacity()){it.x+=(player.x-it.x)*dt*5;it.y+=(player.y-it.y)*dt*5;if(d<9)it.collect=true;}}
+ for(const it of items.slice())if(it.collect&&cargo.length<capacity()){cargo.push(it);delete it.collect;items.splice(items.indexOf(it),1)}
+ if(has('condense')&&surfaceClock.tick<=t){surfaceClock.tick=t+16;bank.water++;refresh()}
+ if(has('farm')&&t>surfaceClock.gas){surfaceClock.gas=t+10;hp=Math.min(100,hp+5);refresh();}
+
+ if(!extraction&&!warning&&next-t<=12){warning=1;inform('Sky relay: wave in 12 seconds. R recalls you and your cargo. A takes the battle station.');chirp(470,225);}
+ if(!extraction&&t>=next){if(bugs.length>=10){next=t+8;warning=0;}else spawnWave();}
  if(station==='mine')mine(dt);
- if(!run)return;
+ if(!run||offDuty())return;
  defend(dt);
+ if(extraction&&run&&!bugs.length&&!bolts.length)finishExtraction();
  for(const p of sparks){p.x+=p.dx*dt;p.y+=p.dy*dt;p.dy+=90*dt;p.life-=dt;}sparks=sparks.filter(p=>p.life>0).slice(-180);
 }
 function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),w,h);}
@@ -300,7 +650,7 @@ function txt(s,x,y,c='#eff8ff',size=8){g.font='700 '+size+'px monospace';g.fillS
 function renderWorld(dt){
  const targetX=station==='mine'?clamp(player.x-W/2,0,NX*T-W):DOME-W/2;
  const targetY=station==='mine'?clamp(player.y-H*.55,0,SURF+NY*T-H):0;
- const follow=1-Math.pow(.0007,dt);cx+=(targetX-cx)*follow;cy+=(targetY-cy)*follow;
+ const follow=1-Math.pow(.00002,dt);cx+=(targetX-cx)*follow;cy+=(targetY-cy)*follow;
  g.clearRect(0,0,W,H);g.save();g.translate(-Math.round(cx),-Math.round(cy));
  if(cy<SURF){
  const grad=g.createLinearGradient(0,0,0,SURF);grad.addColorStop(0,palette.sky[1]);grad.addColorStop(1,palette.sky[0]);box(cx,0,W+2,SURF,grad);
@@ -308,12 +658,12 @@ function renderWorld(dt){
  g.fillStyle=palette.high;g.globalAlpha=.5;g.beginPath();g.arc(DOME+149,51,22,0,7);g.fill();g.globalAlpha=1;line(DOME+121,57,DOME+176,42,palette.star,1);
  for(let layer=0;layer<3;layer++){
  g.fillStyle=palette.land[layer];g.beginPath();g.moveTo(0,SURF);for(let x=0;x<=NX*T+18;x+=12)g.lineTo(x,92+layer*9+Math.sin(x*.033+layer)*8+Math.sin(x*.092+layer)*4);g.lineTo(NX*T,SURF);g.fill();}
- box(cx,SURF-3,W+2,3,palette.seam);
+ skyRelief();box(cx,SURF-3,W+2,3,palette.seam);
  }
  box(cx,Math.max(SURF,cy),W+2,H+2,palette.bg);
  for(let y=Math.max(0,Math.floor((cy-SURF)/T));y<Math.min(NY,Math.ceil((cy+H-SURF)/T));y++){
  for(let x=Math.max(0,Math.floor(cx/T));x<Math.min(NX,Math.ceil((cx+W)/T));x++){
- const a=matrix.tiles[y][x],wx=x*T,wy=SURF+y*T,band=Math.min(2,Math.floor(y/12));
+ const a=matrix.tiles[y][x],wx=x*T,wy=SURF+y*T,band=Math.min(2,Math.floor(y/48));
  if(!a.hard){
  if(a.noise%8===0)box(wx+3,wy+(a.noise%12),a.noise%5+1,1,palette.land[2]);
  if(x===SX){box(wx+7,wy,2,T,palette.land[1]);if(y%2===0){box(wx+5,wy+2,6,3,palette.star);}}
@@ -324,11 +674,12 @@ function renderWorld(dt){
  if(!matrix.tiles[y-1]?.[x].hard)box(wx,wy,T,2,palette.seam);
  if(!matrix.tiles[y]?.[x-1]?.hard)box(wx,wy,1,T,palette.seam);
  if(a.hard<a.max){line(wx+2,wy+4,wx+7,wy+9,palette.bg);line(wx+7,wy+9,wx+13,wy+6,palette.bg);line(wx+7,wy+9,wx+9,wy+15,palette.bg);}
- if(a.kind){const q=ore[a.kind].c;
+ if(a.kind&&a.kind!=='mini'){const q=ore[a.kind].c;
  box(wx+6,wy+6,a.kind==='relic'?7:4,5,q);box(wx+10,wy+3,2,2,q);box(wx+4,wy+11,2,2,q);
  if(a.kind==='relic'){box(wx+2,wy+3,2,8,'#a57b3c');box(wx+12,wy+8,2,6,'#fff1b6');}}
  }}
- for(const it of items){const b=Math.sin(t*4+it.x)*1.8,q=ore[it.kind].c;
+ drawRoots();
+ for(const it of items){if(it.kind==='mini')continue;const b=Math.sin(t*4+it.x)*1.8,q=ore[it.kind].c;
  box(it.x-3,it.y-3+b,6,6,'#090e1a');box(it.x-2,it.y-3+b,5,5,q);box(it.x,it.y-5+b,2,2,q);}
  if(cy<SURF)drawDome();
  for(const p of sparks)box(p.x,p.y,2,1,p.c);
@@ -339,7 +690,7 @@ function renderWorld(dt){
  if(keys.has('w')||keys.has('s')||keys.has('a')||keys.has('d'))box(p.x-1,y+6,3,2+Math.floor(t*17)%3,'#83e9ff');
  if(cy>12){
  const rg=g.createRadialGradient(p.x,p.y,32,p.x,p.y,140);
- rg.addColorStop(0,'#06071200');rg.addColorStop(1,'#080a1cce');box(cx,cy,W+2,H+2,rg);}
+ rg.addColorStop(0,'#06071200');rg.addColorStop(1,has('probe')?'#080a1c44':'#080a1cad');box(cx,cy,W+2,H+2,rg);}
  }
  g.restore();
 }
@@ -350,7 +701,7 @@ function drawDome(){
  for(let x=-42;x<=42;x+=12)box(DOME+x,SURF-6,5,2,x%3===0?accent:'#9ec9d2');
  box(DOME-10,SURF-18,20,15,'#192739');box(DOME-5,SURF-17,10,14,accent);box(DOME-4,SURF-14,8,11,'#41506a');
  box(DOME-22,SURF-26,44,7,'#506d82');box(DOME-13,SURF-32,26,5,accent);
- if(repairPulse>0){g.strokeStyle='#a0ffb8';g.lineWidth=1;g.beginPath();g.arc(DOME,SURF-1,56+10*repairPulse,Math.PI,0);g.stroke();}
+ glassDetails();if(repairPulse>0){g.strokeStyle='#a0ffb8';g.lineWidth=1;g.beginPath();g.arc(DOME,SURF-1,56+10*repairPulse,Math.PI,0);g.stroke();}
  if(station==='battle'){
  const xx=Math.cos(aim),yy=Math.sin(aim),base=SURF-28;
  line(DOME,base,DOME+xx*26,base+yy*26,'#e6f8fd',2);
@@ -358,13 +709,48 @@ function drawDome(){
  if(clickAnim>0){g.strokeStyle='#d9ffbe';g.lineWidth=4;g.beginPath();g.arc(DOME,base,73+up.blade*6,aim-.7,aim+.7);g.stroke();}
  if(flash>0){g.strokeStyle='#fbf9d5';g.lineWidth=2;g.beginPath();g.arc(DOME,base,25+(.33-flash)*420,0,7);g.stroke();}
  }
- for(const b of bolts){box(b.x-1,b.y-1,3,3,b.c);line(b.x,b.y,b.x-b.dx*.07,b.y-b.dy*.07,b.c);}
+ drawFire(); for(const b of bolts){box(b.x-1,b.y-1,3,3,b.c);line(b.x,b.y,b.x-b.dx*.07,b.y-b.dy*.07,b.c);}
  for(const b of bugs)drawEnemy(b);
 }
 function drawEnemy(b){
  const x=b.x,y=b.y,c=b.stun>0?'#fef9c5':b.type.hue,front=-b.side;
  g.save();g.translate(Math.floor(x),Math.floor(y));g.scale(front,1);
  switch(b.type.type){
+  case 'dot':{
+  const hot=b.state==='leap';box(-4,-2,8,5,c);box(-3,-3,6,7,c);box(-3,-2,6,5,'#120e22');box(0,-1,2,2,hot?'#fff6cb':c);
+  if(hot){box(-6,-4,3,1,'#ffe7a7');box(-7,-1,2,1,c);}break;}
+ case 'hive':{
+  const pulse=b.attack<.5?'#fff1a8':c;
+  box(-13,2,26,6,'#7d3c52');box(-10,-6,20,10,'#a6535f');box(-7,-10,14,15,'#45233d');
+  for(let i=-1;i<=1;i++){const y=Math.abs(i)*4-10;box(i*6-3,y,6,7,c);box(i*6-2,y+1,4,4,'#24172d');box(i*6-1,y+2,2,2,pulse);}
+  box(-9,3,18,2,pulse);box(-4,1,8,7,'#180f24');break;}
+ case 'burrow':{
+  if(b.state==='dig'){for(let j=0;j<5;j++){box(-j*4,-6+Math.sin(t*16+j)*2,4,2,j===0?c:'#846096');box(-j*3,SURF-y-1-j%2*2,4,3,'#c38ae8');}}
+  else{box(-8,0,14,7,'#735795');box(-4,-7,10,13,c);box(-2,-4,9,6,'#312343');box(4,-4,2,2,'#fff2ae');
+   for(let j=-2;j<=2;j+=2)line(j,-6,j+4,-11,'#fff2cc',2);box(-11,3,8,2,c);}
+  break;}
+ case 'worm':{
+  const tilt=Math.sin(b.age*4)*2;
+  for(let i=0;i<5;i++){const dx=Math.round(tilt*i/4);box(-9+dx,-i*4+2,17-i,5,i%2?'#578852':'#89bf65');box(-7+dx,-i*4+2,3,3,c);}
+  box(-10+tilt,-19,18,7,c);box(-7+tilt,-19,12,5,'#232236');
+  if(b.attack<.85){box(-5+tilt,-22,8,7,'#e4ffac');box(-2,-26,2,2,c);}break;}
+ case 'bolter':{
+  box(-8,-10,15,12,'#365579');box(-6,-13,10,7,c);box(-4,-11,8,3,'#11223a');box(-6,2,4,6,c);box(3,2,4,6,c);
+  box(-3,-5,16,5,'#97a8ce');box(8,-6,5,7,c);box(1,-4,10,3,b.attack<.7?'#fff5cd':'#2f4472');break;}
+ case 'bloater':{
+  const fill=b.stun?'#ffe1a0':'#698246';box(-14,-12,26,16,fill);box(-10,-18,19,24,fill);
+  for(let i=-2;i<=2;i++){const j=Math.abs(i);box(i*5-3,-20+j*4,5,7,c);box(i*5-2,-19+j*4,3,2,'#e4ffb1');}
+  box(3,-11,10,6,'#303b3a');box(6,-10,5,2,c);box(-9,4,6,4,c);box(5,4,6,4,c);break;}
+ case 'darkfly':{
+  const swing=Math.round(5*Math.sin(17*b.age));box(-9,-3,18,6,'#7f396e');
+  for(const d of [-1,1]){line(0,-2,d*14,-6+swing,c,3);box(d*13-1,-8+swing,3,5,'#ffe3ed');}
+  box(-5,-5,11,8,c);box(-4,-2,9,3,'#311b41');box(3,-2,2,2,'#fff3a3');for(let i=-1;i<2;i++)box(i*4-1,3,2,3,c);break;}
+ case 'diver':{
+  const alert=b.state==='scream',fan=b.state==='dive'?1:Math.round(4+3*Math.sin(12*b.age));
+  for(const k of [-1,1]){line(1,0,-10,k*fan,c,3);line(-10,k*fan,-14,k*(fan+4),'#feaec2',2);}
+  box(-7,-4,12,9,'#833f66');box(-4,-5,9,9,c);box(2,-3,5,4,'#fff6cc');box(5,0,4,2,c);
+  if(alert){const r=9+Math.floor(t*27)%10;g.strokeStyle='#ff7a73';g.beginPath();g.arc(3,0,r,-1,1);g.stroke();}break;}
+
  case 'ground':box(-4,-10,8,8,c);box(-5,-3,10,8,c);box(3,-1,5,3,c);box(-1,-7,4,2,'#331526');box(-4,4,2,3,'#71394d');box(2,4,2,3,'#71394d');break;
  case 'heavy':box(-8,-12,14,15,c);box(-10,-8,5,11,'#7c559f');box(4,-4,6,7,c);box(-1,-8,5,2,'#45243c');box(-6,3,6,4,'#5b4a77');break;
  case 'ray':{const m=Math.floor(Math.sin(b.age*13)*3);box(-7,-2-m,5,3,c);box(-4,-3,13,5,c);box(4,1+m,5,2,c);box(-10,1,5,1,'#3c988b');box(3,-2,3,2,'#263448');break;}
@@ -373,18 +759,152 @@ function drawEnemy(b){
  g.restore();
  if(b.h<b.max){box(x-9,y-15,18,1,'#35263f');box(x-9,y-15,18*Math.max(0,b.h/b.max),1,c);}
 }
+function drawRoots(){
+ for(const r of matrix.roots){
+  const wx=r.x*T+8,wy=tileY(r.y),c=r.used?'#89665e':'#ff9657';
+  if(Math.abs(tileY(r.from)-cy-H*.5)>H*.5+250)continue;
+  const points=r.points;
+  for(let i=1;i<points.length;i++){
+   const [x1,y1]=points[i-1],[x2,y2]=points[i],x=x2*T+8,y=tileY(y2);
+   if(y<cy-30||y>cy+H+30)continue;
+   line(x1*T+8,tileY(y1),x,y,'#301d2b',4);line(x1*T+8,tileY(y1),x,y,c,1.6);
+   if(i%3===0)box(x-2,y-2,4,4,c);
+   if(!r.used&&i===1+Math.floor(t*9)%(points.length-1))box(x-2,y-2,5,5,'#fff4a8');
+  }
+  const start=tileY(r.from);box(DOME-4,start-4,9,9,'#482736');box(DOME-2,start-2,5,5,c);
+  if(!r.used){line(DOME+r.dir*8,start-3,DOME+r.dir*12,start,'#ffe4aa',2);line(DOME+r.dir*8,start+3,DOME+r.dir*12,start,'#ffe4aa',2);}
+  box(wx-8,wy-8,16,16,'#3f3041');box(wx-7,wy-7,14,14,r.used?'#68535e':r.open?'#ffe0a2':'#a55949');box(wx-6,wy-6,12,12,'#261c35');
+  for(let k=-1;k<2;k++){box(wx-5,wy+k*3,2,1,c);box(wx+4,wy+k*3,2,1,c);box(wx+k*3,wy+4,1,2,c);}
+  box(wx-2,wy-3,5,6,c);if(!r.used)box(wx-1,wy-2,3,3,Math.sin(t*7)>0?'#fff3af':'#ffd188');
+  if(r.open&&!r.used)txt('E',wx-2,wy-11,'#ffe296',8);
+ }
+}
+function drawFire(){
+ for(const e of fireFX)line(e.x,e.y,e.x2,e.y2,e.c,2);
+ if(laser&&has('twin'))for(const d of [-1,1])line(DOME,SURF-28,DOME+Math.cos(aim+d*.075)*235,SURF-28+Math.sin(aim+d*.075)*235,'#b6ff93',2);
+ for(const b of bugs){
+  if(b.state==='scream'){line(b.x,b.y,DOME+b.side*37,SURF-37,'#ff767d',1);txt('!!',b.x-4,b.y-10,'#ffe1ad');}
+  if(b.type.type==='bolter'&&b.attack<.75)line(b.x,b.y,DOME,SURF-17,'#71eafe88',1);
+ }
+ for(const q of bolts){
+  if(q.kind==='worm'){box(q.x-4,q.y-4,8,8,'#7fa14b');box(q.x-3,q.y-3,6,6,'#dbff91');box(q.x,q.y-2,2,2,'#fffbd3');}
+  if(q.kind==='bolter')line(q.x,q.y,q.x-q.dx*.095,q.y-q.dy*.095,'#d8ffff',3);
+ }
+ if(has('saw'))for(const side of [-1,1]){
+  const x=DOME+side*56,y=SURF-9;
+  for(let i=0;i<8;i++){const a=t*10+i*Math.PI/4;line(x,y,x+Math.cos(a)*9,y+Math.sin(a)*9,'#ffd886',2);}
+  box(x-4,y-4,8,8,'#596e88');box(x-2,y-2,4,4,'#ffe5a0');
+ }
+ if(has('turret')){box(DOME-5,SURF-49,10,12,'#57718c');box(DOME-3,SURF-50,6,5,'#eeb06e');}
+ if(arrival>t){g.strokeStyle='#c2ffed';g.lineWidth=1;g.beginPath();g.arc(DOME,SURF-12,Math.max(1,25*(arrival-t)),0,7);g.stroke();}
+}
+function tacticalDeck(){
+ const x=10,y=150,w=W-20;
+ box(x,y,w,91,'#0d1426ef');box(x,y,w,1,palette.seam);box(x,y+90,w,1,palette.seam);
+ box(x+7,y+7,3,7,palette.star);
+ txt((extraction?'EXTRACTION':'WAVE '+String(wave).padStart(2,'0'))+'  /  '+bugs.length+' HOSTILE'+(bugs.length===1?'':'S'),x+15,y+14,palette.star,8);
+ txt('REPELLED '+kills,x+w-86,y+14,'#9aadc1');
+ const counts=new Map();for(const b of bugs)counts.set(b.type,(counts.get(b.type)||0)+1);
+ if(counts.size){
+  let j=0;for(const [kind,n] of counts){
+   const dx=x+10+(j%3)*137,dy=y+28+Math.floor(j/3)*11;
+   if(j===11&&counts.size>12){txt('MORE TARGETS',dx,dy);break;}
+   box(dx,dy-5,4,4,kind.hue);txt((n>1?n+'x ':'')+kind.name,dx+8,dy,kind.hue,7);j++;
+  }
+ }else{
+  txt(warning?'INCOMING  /  CHECK YOUR HEAT':'SKY CLEAR',x+11,y+33,warning?'#ffbe87':'#b6ffdd',10);
+  txt('Point + hold or A/D + E to fire.  N calls the next wave.',x+11,y+49,'#bfcee3',8);
+ }
+ box(x+8,y+68,w-16,1,'#344459');
+ txt(weapon===1?(overheat?'COOLING':'1 LASER'):weapon===2?'2 SWORD':'3 FLASH',x+11,y+82,overheat&&weapon===1?'#ff9e85':'#dff8ed',8);
+ if(weapon===1){box(x+58,y+76,66,5,'#3b3c54');box(x+58,y+76,66*clamp(heat,0,1),5,heat>.75?'#ff906f':'#a2efc6');}
+ else if(weapon===2)txt(attack>0?'SWING':'READY',x+62,y+82,palette.star,8);
+ txt('FLASH x'+up.flash,x+144,y+82,'#ffdf9f',8);txt('Q  LEAVE    U  UPGRADE',x+w-132,y+82,'#adbfce',8);
+}
+function skyRelief(){
+ const x=DOME;
+ for(const dir of [-1,1]){
+  for(let j=0;j<4;j++){
+   const xx=x+dir*(70+j*42),h=9+(j*19+dir*3+10)%18;
+   box(xx,SURF-h,3,h,palette.land[2]);
+   for(let k=0;k<3;k++){const dx=dir*(k===1?-4:3),y=SURF-h+k*5;box(xx+dx,y,5,1,palette.land[2]);box(xx+dx,y-3,1,3,palette.land[2]);box(xx+dx,y-4,2,1,palette.seam);}
+  }
+ }
+}
+function glassDetails(){
+ const x=DOME,y=SURF;
+ g.save();g.lineWidth=1;g.strokeStyle='#a6edd939';
+ for(const k of [18,36]){g.beginPath();g.ellipse(x,y-1,k,54,0,Math.PI,Math.PI*2);g.stroke();}
+ g.beginPath();g.arc(x,y-1,50,3.62,4.16);g.strokeStyle='#e0fff484';g.lineWidth=2;g.stroke();
+ for(const d of [-1,1]){
+  box(x+d*29-5,y-21,10,9,'#253747');box(x+d*29-5,y-22,10,2,'#7a95a6');
+  for(let i=0;i<3;i++)box(x+d*29-4+3*i,y-19,2,3,(i+Math.floor(t*3))%3===1?'#ffce90':'#649baf');
+  box(x+d*39,y-31,1,20,'#91a9bc');box(x+d*39-1,y-32,3,2,warning?'#ff8069':'#baedd1');
+  box(x+d*20-2,y-17,5,4,'#d5975d');
+ }
+ g.restore();
+}
+
+function drawScanner(){
+ if(impact>0){g.strokeStyle='#ff856e';g.lineWidth=2;g.strokeRect(1,24,W-2,H-25);}
+ if(!run)return;
+ const mine=station==='mine';
+ if(mine){
+  const mx=8,my=44;
+  box(mx-3,my-13,NX+6,NY+29,'#09101be8');txt('ROOT MAP',mx+1,my-4,'#f1bc93',7);
+  // Draw the tunnel network at one physical pixel per tile. It is regenerated
+  // only on a drill strike or when changing scanner mode.
+  if(matrix.chartDirty||!matrix.chart||matrix.scanned!==has('probe')){
+   const map=document.createElement('canvas');map.width=NX;map.height=NY;const q=map.getContext('2d');
+   q.fillStyle='#121524';q.fillRect(0,0,NX,NY);
+   for(let y=0;y<NY;y++)for(let x=1;x<NX-1;x++){
+    const tile=matrix.tiles[y][x];
+    if(!tile.hard){q.fillStyle='#485476';q.fillRect(x,y,1,1);}
+    else if(has('probe')&&tile.kind){q.fillStyle=ore[tile.kind].c;q.fillRect(x,y,1,1);}
+   }
+   matrix.chart=map;matrix.scanned=has('probe');matrix.chartDirty=false;
+  }
+  g.drawImage(matrix.chart,mx,my);
+  for(const r of matrix.roots){const color=r.used?'#675250':'#ff925b';for(const [x,y] of r.points)box(mx+x,my+y,1,1,color);
+   box(mx+r.x-1,my+r.y-1,3,3,color);}
+  box(mx+matrix.relicX-1,my+NY-3,3,3,'#ffdd78');
+  box(mx+player.tx-2,my+Math.max(0,player.ty)-2,5,5,'#0b1a25');box(mx+player.tx-1,my+Math.max(0,player.ty)-1,3,3,'#a0ffed');
+  txt(Math.max(0,player.ty*4)+' m',mx+1,my+NY+11,'#a4ebed');
+  const r=matrix.roots.filter(a=>!a.used).sort((a,b)=>Math.abs(a.from-player.ty)-Math.abs(b.from-player.ty))[0];
+  if(r){const d=Math.abs(player.tx-SX)>2?r.y-player.ty:r.from-player.ty;
+   box(5,H-16,137,11,'#142238');txt('ROOT '+(r.dir===1?'E':'W')+' / '+(Math.abs(player.tx-SX)>2?r.y:r.from)*4+'m'+(Math.abs(d)<2?'  TURN':'  '+(d>0?'DOWN':'UP')),9,H-8,'#ffbf91');}
+  if(bugs.length){box(W-131,27,127,13,'#411e30');txt('UNDER ATTACK / R HOME',W-126,36,'#ffbf95');}
+  else if(warning){box(W-131,27,127,13,'#411e30');txt('RECALL  /  R',W-126,36,'#ffbf95');}
+  if(has('helper'))for(let i of [-1,1]){
+   const x=player.x-cx+i*17,y=player.y-cy+Math.sin(t*4+i)*4;
+   box(x-4,y-2,8,5,'#e69259');box(x-1,y-1,3,2,'#c5fff1');box(x+i*4,y,2,2,'#ffdf9b');
+  }
+  const near=items.some(q=>q.kind==='mini'&&distance(q,player)<=T*1.75);
+  if(near){box(151,27,145,14,'#492b36');txt('E  /  OPEN MINI RELIC',160,37,'#ffe5ac');}
+ }else if(station==='battle'){tacticalDeck();}
+ else{
+  box(0,H-22,W,22,'#0d1625f2');
+  txt('Q  MINE       A  DEFEND       D  UPGRADES',10,H-8,'#aaffeb');
+  if(bugs.length)txt('A  /  DEFEND NOW',W-112,H-8,'#ffe6a1');
+  else if(wave>0&&!warning)txt('SKY CLEAR',W-86,H-8,'#baffdb',8);
+ }
+ for(let i=0;i<4;i++){const x=W/2-18+i*10;box(x,6,7,7,'#995d51');box(x+1,7,5,5,matrix.roots[i].used?'#ffbf78':'#342438');}
+ txt('ROOTS',W/2-11,21,'#ffbe92',7);
+}
+
 function overlay(){
  const mine=station==='mine',x=7;
  box(0,0,W,23,'#0d1625d9');txt(palette.name.toUpperCase(),x,10,palette.star);txt(mine?'MINING SHIFT':station==='battle'?'BATTLE STATION':'DOME AIRLOCK',x,20);
  txt('DOME',W-125,9,'#d9f6fb');box(W-95,4,85,5,'#3c3548');box(W-95,4,85*hp/100,5,hp<28?'#ff8d80':'#88f6db');
- if(run){const label=warning?'WAVE IN '+Math.ceil(next-t)+'s':'RELAY '+Math.ceil(next-t)+'s';txt(label,W-125,20,warning?'#ffbe80':'#abbfd7');}
+ if(run){const label=extraction?'EXTRACT / CLEAR SKY':warning?'WAVE IN '+Math.ceil(next-t)+'s':'RELAY '+Math.ceil(next-t)+'s';txt(label,W-125,20,warning?'#ffbe80':'#abbfd7');}
  if(mine&&player.ty>=9){const sign=matrix.signalSign>0?'EAST':'WEST';box(W-142,H-16,135,11,'#142238');txt('RELIC PING '+sign+' / '+matrix.signalDepth*4+'m',W-138,H-8,'#ffe198');}
- if(station==='battle'){txt(['',overheat?'COOL':'LASER','SWORD','FLASHBANG'][weapon],x,H-8,'#a9f5d1');if(weapon===1){box(54,H-13,64,4,'#31344b');box(54,H-13,64*Math.min(1,heat),4,heat>.78?'#ff987b':'#c9f87f');}if(weapon===3)txt('×'+up.flash,69,H-8);}
+
+ drawScanner();
  if(phase==='idle'||phase==='won'||phase==='lost'){
- box(48,92,352,58,'#101c2de8');box(48,92,352,1,palette.star);
+ box(48,155,352,58,'#101c2df3');box(48,155,352,1,palette.star);
  const title=phase==='idle'?'THE DOME IS WAITING':phase==='won'?'RELIC RECOVERED':'DOME OFFLINE';
- const detail=phase==='idle'?'Begin the expedition to generate an alien world.':phase==='won'?'The dome and the major relic survived.':'Rebuild, or begin a different expedition.';
- txt(title,69,117,palette.star,17);txt(detail,69,135,'#cfe0ef',8);
+ const detail=phase==='idle'?'Drill. Follow the roots. Recover the gold relic.':phase==='won'?'The dome and the major relic survived.':'Rebuild, or begin a different expedition.';
+ txt(title,69,180,palette.star,17);txt(detail,69,198,'#cfe0ef',8);
  }
 }
 function frame(ms){const dt=last?Math.min(.038,(ms-last)/1000):.016;last=ms;tick(dt);renderWorld(dt);overlay();renderUI();requestAnimationFrame(frame);}
