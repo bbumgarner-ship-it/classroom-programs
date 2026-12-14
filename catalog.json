@@ -800,15 +800,15 @@
     {
       "id": "week4-lawyer-simulator",
       "title": "Lawyer Simulator",
-      "description": "Walk an interactive 3D courtroom, test testimony, and meet the newly redrawn Smile Round cast.",
+      "description": "Try cases in a polished 3D courtroom, choose timed testimony responses, and defend your client in the Smile Round.",
       "tags": [
         "management",
         "dialogue"
       ],
       "path": "game-final-lawyer-simulator.html",
       "week": 4,
-      "version": 4,
-      "generator": "ROUND 3"
+      "version": 5,
+      "generator": "ROUND 4"
     },
     {
       "id": "week4-gather-defend-survie",
