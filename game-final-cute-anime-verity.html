@@ -1,334 +1,180 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cute anime verity</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breakwater City</title>
 <style>
-:root{color-scheme:light;--ink:#3e314a;--ink2:#6b526c;--bg:#f7e9e9;--paper:#fffaf2;--line:#a76b92;--btn:#f6dfeb;--accent:#764267;--stage:#d597a7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0,#ffe7d6,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100vh}body[data-act="2"]{--bg:#e7d9eb;--stage:#94779c}body[data-act="3"],body[data-act="4"]{color-scheme:dark;--ink:#ffdfed;--ink2:#e6c3db;--bg:#251e34;--paper:#30243a;--line:#b782ae;--btn:#483652;--accent:#ffd1e6;--stage:#543b64;background:radial-gradient(ellipse at 20% 0,#491f46,transparent 55%),var(--bg)}main{max-width:980px;margin:auto;padding:clamp(12px,2.5vw,28px)}header{display:flex;justify-content:space-between;gap:1rem;align-items:flex-end}header>div{min-width:0}small,.eyebrow{font-size:.74rem;letter-spacing:.13em;font-weight:850;color:var(--ink2);text-transform:uppercase}h1{font:700 clamp(1.9rem,6vw,3.7rem)/1.04 Georgia;margin:.15em 0 .21em}.controls{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end;padding-bottom:.8em}.controls button{font-size:.78rem;white-space:nowrap}.stage{position:relative;background:var(--stage);border:2px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 8px 26px #351e4b28}.room{display:block;width:100%;height:auto;aspect-ratio:2.25}.placard{position:absolute;top:.8rem;left:.8rem;border-radius:999px;background:#241a36d9;color:#fff8ee;padding:.26rem .65rem;font-size:clamp(.68rem,2.25vw,.86rem);font-weight:750}.glow{animation:fadein .42s ease-out}.dialogue{background:var(--paper);border:2px solid var(--line);border-radius:18px;margin:-16px clamp(4px,2vw,15px) 0;padding:.92rem clamp(10px,2vw,20px);position:relative;box-shadow:0 6px 0 #38213e1f}.speaker{font-weight:900;color:var(--accent);letter-spacing:.085em;text-transform:uppercase;font-size:.88rem}.tracker{font-size:.78rem;color:var(--ink2);text-align:right;float:right}.lead{font-size:clamp(1rem,2vw,1.15rem);line-height:1.45;margin:.4em 0 .8em;min-height:2.8em}button{font:700 .9rem/1.35 system-ui;text-align:left;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--btn);padding:.58rem .75rem;cursor:pointer;min-height:38px}button:hover,button.focused{outline:2px solid var(--line);outline-offset:1px}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}button[aria-pressed=true]{background:var(--accent);color:var(--paper)}button.primary{background:var(--accent);color:var(--paper)}#choices{display:flex;gap:.52rem;flex-wrap:wrap;margin-bottom:.15em}.hint{font-size:.82rem;color:var(--ink2);padding:0 .4rem;margin:.85rem 0}.portrait{transition:opacity .25s}.dim{opacity:.7}.shadow{fill:#2a133d;opacity:.18;pointer-events:none}@keyframes fadein{from{opacity:.62}to{opacity:1}}@media(max-width:500px){header{align-items:flex-start}.controls{padding:.2rem 0}.room{aspect-ratio:1.78}.stage{border-radius:14px}#choices{gap:.36rem}.dialogue{margin-top:-8px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body data-act="1">
-<main><header><div><small>THE SMILEY CAFÉ · AFTER SCHOOL VISUAL NOVEL</small><h1>Cute anime verity</h1></div><div class="controls"><button id="cityOpen" type="button">City prototype</button><button id="save" type="button">Save</button><button id="menu" type="button">Title screen</button></div></header>
-<div class="stage"><svg id="room" class="room" viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Smiley Café"><g id="landscape"></g><g id="figures"></g></svg><div id="placard" class="placard">Smiley Café · After school</div></div>
-<section class="dialogue" aria-label="Story and choices"><div class="tracker" id="tracker"></div><div id="speaker" class="speaker"></div><p id="words" class="lead" aria-live="polite"></p><div id="choices"></div></section>
-<p class="hint"><span id="saveStatus" role="status"></span> ↑/↓ moves between choices · Enter confirms · Your place autosaves after each line.</p>
-</main>
-<script>
+:root{color-scheme:dark;--ink:#eaf3f5;--muted:#9eabb5;--line:#39515b;--mint:#92ffe2;--sun:#ffd378}
+*{box-sizing:border-box}body{margin:0;background:#0c171e;color:var(--ink);font:500 15px/1.5 system-ui,sans-serif}.frame{max-width:1250px;margin:auto;padding:clamp(10px,2vw,24px)}header,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}header{flex-wrap:wrap;margin-bottom:12px}h1{margin:0;font-size:clamp(26px,4.5vw,48px);line-height:.95;font-weight:900;letter-spacing:-.06em}small,.tag,.stat{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--mint)}button,select,input{font:inherit}button,select{color:var(--ink);border:1px solid var(--line);background:#1f333d;padding:.42em .8em;border-radius:6px}button:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--sun);outline-offset:2px}button:not([disabled]){cursor:pointer}button.primary{background:var(--mint);color:#10231f;font-weight:800;border-color:transparent}.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#274048}.world{width:100%;height:min(61vh,640px);min-height:340px;display:block;touch-action:none}.overlay{position:absolute;inset:12px;pointer-events:none}.card{width:min(375px,66%);padding:10px 13px;border-radius:8px;background:#101d24ef;border:1px solid #4e6870;box-shadow:0 6px 28px #06131975}.card strong{display:block;font-size:16px}.card p{margin:4px 0 0;font-size:13px}.map{position:absolute;top:0;right:0;display:block;width:124px;height:124px;border-radius:8px;border:1px solid #4e6870;background:#101d24}.hint{position:absolute;bottom:0;left:0;width:auto;max-width:98%}.hint:empty{display:none}.stat{color:var(--sun)}.info{margin-top:9px;display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--muted);flex-wrap:wrap}.touch{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.touch div{display:flex;gap:4px}.touch button{touch-action:none;min-width:40px}.touch button:active{background:#467373}dialog{max-width:min(500px,95vw);max-height:92vh;background:#14242e;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:20px}dialog::backdrop{background:#061015c4}dialog h2{margin:0 0 8px}dialog p{margin:6px 0 12px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.form label{display:grid;gap:4px}.form input[type=color]{height:40px;width:100%;background:#1f333d;border:1px solid var(--line);border-radius:6px}.swatches{display:flex;flex-wrap:wrap;gap:6px}.swatches button{width:25px;height:25px;border-color:#fff8;padding:0}.mission-list{list-style:none;padding:0}.mission-list li{padding:8px 0;border-bottom:1px solid var(--line)}@media(max-width:480px){.map{width:90px;height:90px}.world{min-height:360px}.card p{font-size:11px}.touch button{padding:7px;min-width:34px}.frame{padding:8px}}
+</style></head>
+<body><main class="frame">
+<header><div><small>East coast · open city sandbox</small><h1>Breakwater City</h1></div><div><button id="style">Customize</button> <button id="guide">City guide</button> <button id="pause" aria-pressed="false">Pause</button> <button id="leave" hidden>Leave job</button></div></header>
+<div class="stage"><canvas class="world" id="world" tabindex="0" aria-label="Three-dimensional Breakwater City. Move with WASD or arrows. Press E to interact."></canvas>
+<div class="overlay"><section class="card" id="objective" aria-live="polite"><span class="tag" id="district"></span><strong id="job"></strong><p id="detail"></p><span class="stat" id="score"></span></section>
+<canvas id="map" class="map" width="132" height="132" aria-hidden="true"></canvas><div class="card hint" id="hint" aria-live="polite"></div></div></div>
+<div class="touch"><div><button data-key="a" aria-label="Left">←</button><button data-key="w" aria-label="Up">↑</button><button data-key="s" aria-label="Down">↓</button><button data-key="d" aria-label="Right">→</button></div><div><button id="wheel">Ride / exit</button><button id="use" class="primary">Interact</button></div></div>
+<div class="info"><span>WASD / arrows · E interact · F ride or exit · Esc pause</span><span>Progress and style save on this device.</span></div>
+<dialog id="wardrobe"><h2>Make it yours</h2><p>Pick colors with the wheel or choose a skin preset.</p><div class="form"><label>Skin tone<input id="skin" type="color"></label><label>Jacket<input id="coat" type="color"></label><label>Pants<input id="pants" type="color"></label><label>Ride paint<input id="paint" type="color"></label><label>Headwear<select id="cap"><option value="cap">Cap</option><option value="beanie">Beanie</option><option value="hair">No hat</option></select></label><label>Jacket style<select id="fit"><option value="sport">Track jacket</option><option value="work">Utility jacket</option><option value="vest">Vest</option></select></label></div><div id="tones" class="swatches" aria-label="Skin tone presets"></div><form method="dialog"><p><button class="primary">Back to city</button></p></form></dialog>
+<dialog id="fieldGuide"><h2>Breakwater City Guide</h2><p>Follow the colored markers. Start or finish a job with <strong>E</strong>. Use the street scooter for longer trips. Walking is better in crowded corners.</p>
+<ul class="mission-list" id="guideJobs"></ul><form method="dialog"><button class="primary">Explore</button></form></dialog>
+</main><script>
 'use strict';
-const $=id=>document.getElementById(id), saveKey='smiley-cafe-four-acts-v3';
-const pals=[
- {n:'Venity',h:'#9b4773',shade:'#652943',shine:'#ed8cb0',u:'#8150ad',ap:'#9b416a',bow:'#f3869e',type:'warm and resourceful',idle:'Let’s not leave the windows closed. The café smells better when the whole street gets a little of it.',warning:'I keep catching myself saying “our usual seats.” You should be able to sit wherever you want.',solve:'I can put up a new sign. I have the chalk and the absolutely unnecessary glitter.'},
- {n:'Mika',h:'#39766e',shade:'#244b4e',shine:'#78bf9c',u:'#476d8e',ap:'#357670',bow:'#f0bc6a',type:'prickly but thoughtful',idle:'I have three backup plans and one emergency cookie. The cookie is not negotiable.',warning:'I checked what I wrote, twice. I did not write “never change partners.” I don’t even use that pen.',solve:'I’ll check the bell and keep the back door propped. This is not, I repeat, not because I’m nervous.'},
- {n:'Lumi',h:'#6c689a',shade:'#42385e',shine:'#bbb1e9',u:'#5f5c9b',ap:'#694886',bow:'#b7a6ed',type:'quiet and observant',idle:'I underlined a sentence in the cookbook: “Don’t keep opening the oven to see if the cake is ready.” It probably applies to people, too.',warning:'I wanted to ask if you would save me a seat. Then I saw a note saying you already promised. I wanted that to be true. That scared me.',solve:'I’ll stay long enough to write down what really happened, if someone wants to keep me company.'},
- {n:'Mei',h:'#7d4659',shade:'#4a2d4d',shine:'#e88992',u:'#734b7f',ap:'#8e4254',bow:'#eb9e86',type:'dramatic perfectionist',idle:'A restaurant needs suspense. Specifically, suspense between a dessert arriving and its dramatic disappearance.',warning:'There’s a difference between a rehearsal and being told what to do. I am very particular about that difference.',solve:'I’ll stage an absolutely ordinary opening. The audience may be disappointed. I will survive.'}
+const $=id=>document.getElementById(id),canvas=$('world'),g=canvas.getContext('2d',{alpha:false}),map=$('map').getContext('2d'),keys=new Set();
+const limit=(v,a,b)=>Math.min(b,Math.max(a,v)),D=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),state={skin:'#b57859',coat:'#43c7ba',pants:'#27363e',cap:'cap',fit:'sport',paint:'#ef7353',done:{},best:0};
+try{const prev=JSON.parse(localStorage.getItem('verity-city-v1')||'{}'),d=JSON.parse(localStorage.getItem('breakwater-city-v6')||'{}');if(/^#[0-9a-f]{6}$/i.test(prev.coat||''))state.coat=prev.coat;if(Number.isInteger(prev.skin))state.skin=['#e8ae87','#b57859','#784b3c','#f4cca4'][prev.skin]||state.skin;for(const c of ['skin','coat','pants','paint'])if(/^#[0-9a-f]{6}$/i.test(d[c]||''))state[c]=d[c];if(['cap','beanie','hair'].includes(d.cap))state.cap=d.cap;if(['sport','work','vest'].includes(d.fit))state.fit=d.fit;if(Number.isFinite(d.best))state.best=d.best;if(d.done&&typeof d.done==='object')state.done=d.done;}catch{}
+function save(){try{localStorage.setItem('breakwater-city-v6',JSON.stringify(state))}catch{}}
+for(const c of ['skin','coat','pants','paint','cap','fit']){$(c).value=state[c];$(c).oninput=()=>{state[c]=$(c).value;save()}}
+for(const [i,h] of ['#f8d9be','#dfae86','#b57859','#955d48','#704334','#4f2e2b'].entries()){const b=document.createElement('button');b.type='button';b.style.background=h;b.setAttribute('aria-label','Skin preset '+(i+1));b.onclick=()=>{$('skin').value=state.skin=h;save()};$('tones').append(b)}
+const open=id=>{keys.clear();$(id).showModal()};$('style').onclick=()=>open('wardrobe');$('guide').onclick=()=>{updateGuide();open('fieldGuide')};for(const el of document.querySelectorAll('dialog'))el.addEventListener('close',()=>canvas.focus());
+const p={x:45,z:44,heading:0,scoot:false,speed:0},scooter={x:49,z:45,heading:0};
+const city=120,roads=[0,30,60,90,120],buildings=[],trees=[],pads=[],windows=[],fences=[];
+const palette=['#899998','#bf9980','#a07b70','#b9ada0','#607c85','#768a99','#a0886d'],signs=['RADIO','CO-OP','MARINA','PARKING','PRINT','METRO','STUDIO','BIKE HUB','ARCADE','PIER 4','MARKET','GALLERY','CAFE','STATION','WORKSHOP','FERRY'];
+const park=(i,j)=>(i===2&&j===2)||(i===0&&j===0),seed=(a,b)=>((a*563+b*733+13)%29)/29;
+const B=(x,z,w,d,h,color,label)=>{buildings.push({x,z,w,d,h,color,label});};
+for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+ const x=i*30,z=j*30;
+ pads.push({x:x+4,z:z+4,w:22,d:22,c:park(i,j)?'#527659':j===3?'#baa593':'#a6aaa5'});
+ if(park(i,j)){for(let k=0;k<6;k++)trees.push({x:x+6+(k%3)*9,z:z+8+Math.floor(k/3)*13,scale:0.7+seed(i+k,j)});continue}
+ if(i===1&&j===1){B(x+5,z+7,7,12,5,'#bd886c','ARCADE');B(x+19,z+7,6,15,10,'#7a949f','RADIO');continue}
+ const h=4+seed(i,j)*15;
+ B(x+6,z+6,8,9,h,palette[(i+j*3)%palette.length],signs[i+j*4]);B(x+16,z+7,8,7,5+seed(j,i)*13,palette[(i*3+j+1)%palette.length],'');B(x+10,z+18,13,6,4+seed(i+2,j)*9,palette[(i+j+4)%palette.length],'');
+ if((i+j)%3===0)trees.push({x:x+6,z:z+21,scale:.8});
+}
+const jobs=[
+ {id:'courier',name:'Pier Parcel',x:45,z:42,color:'#ffd57d',desc:'A gull knocked the festival parcel loose. Run it to the pier booth before the countdown ends.',target:{x:104,z:116},limit:54},
+ {id:'stamps',name:'Sticker Safari',x:16,z:15,color:'#ff99c9',desc:'Swap four mascot stickers at the festival kiosks for goofy new ones, then bring the stamped card back.',points:[{x:33,z:24},{x:74,z:13},{x:89,z:54},{x:74,z:77}]},
+ {id:'rally',name:'Cone Zone',x:74,z:73,color:'#83ffe5',desc:'Follow five marked gates on the sanctioned scooter course. Hold a clean line to earn a fast time.',points:[{x:88,z:72},{x:90,z:50},{x:103,z:30},{x:112,z:47},{x:107,z:60}],limit:49},
+ {id:'ducks',name:'Duck Detour',x:111,z:116,color:'#b2c9ff',desc:'The harbor parade lost three wind-up ducks. Find the runaway toys and bring them back to the booth.',points:[{x:88,z:104},{x:64,z:112},{x:44,z:100}]}
 ];
-const stages=['I','I','II','III','IV'];
-const weeks=[1,1,2,3,4];
-const acts=['The first batch','A table for everyone','The reserved seat','The room that remembers','Opening night'];
-const places=['Café','Garden','Library','Rooftop'];
-const set={
- 'Café':{day:'behind the counter',verb:'The espresso machine settles into a steady hiss.',art:`<rect width="900" height="400" fill="url(#cwall)"/><path d="M0 276H900V400H0Z" fill="#b7798c"/><path d="M0 279H900M0 311H900M0 350H900M0 397H900M158 277 64 400M308 277 263 400M458 277 461 400M608 277 659 400M758 277 857 400" stroke="#e3a7a6" stroke-width="3"/><path d="M28 269V32q131-25 268 0v237" fill="#614566"/><rect x="38" y="40" width="248" height="219" rx="10" fill="url(#sky)"/><circle cx="208" cy="114" r="40" fill="#fff2ba"/><path d="M38 195q61-57 93-31t60 7q40-23 95 12v76H38Z" fill="#a884aa"/><path d="M157 40v220M37 124h251M37 201h251" stroke="#704961" stroke-width="7"/><path d="M598 103h276v120H598Z" rx="5" fill="#684261"/><text x="736" y="137" fill="#ffe5a5" text-anchor="middle" style="letter-spacing:5px;font:800 15px Georgia">TODAY'S MENU</text><path d="M646 153h180m-167 20h154m-137 20h120" stroke="#e4b3bb" stroke-width="3" stroke-linecap="round"/><path d="M569 254h331v101H546v-75Z" fill="#98536c"/><path d="M548 266h352v24H544z" fill="#f0b297"/><path d="M578 309h322m-286-18v63m70-63v63m70-63v63m70-63v63" stroke="#c7788a" stroke-width="3"/><path d="M416 0v72m121-72v55m222-55v44" stroke="#77516b" stroke-width="4"/><path d="M383 93q8-27 33-27t35 27zm120-17q8-27 33-27t35 27zm224-10q8-27 33-27t35 27z" fill="#ffe5a2"/><path d="M42 305q62-20 129 0-9 22-66 22t-63-22zm32 22h62l-8 56H84z" fill="#c36e89"/><path d="M72 310q42-15 74 0-13 11-40 11t-34-11z" fill="#fff0d4"/><path d="m91 309 17-23 27 23z" fill="#ed9c7e"/>`},
- 'Garden':{day:'under the garden trellis',verb:'A glass charm taps softly against the trellis.',art:`<rect width="900" height="400" fill="url(#sky)"/><path d="M0 211Q121 86 231 201 366 97 480 203q134-109 240-1 76-85 180-47v244H0Z" fill="#80a481"/><path d="M0 260q151-96 280-22 79 50 213 23T900 244v156H0Z" fill="#66957c"/><path d="M325 400q169-137 328-109t247-70v49q-115 80-246 56T545 400z" fill="#ead4a6"/><path d="M36 395V76Q446-30 865 77v320M15 78Q440-62 885 80M42 99q397-112 817 2" fill="none" stroke="#70526f" stroke-width="11"/><path d="M47 132q58-78 95-40t107-19 139-19 132 1 151 15 172 62" fill="none" stroke="#4c846d" stroke-width="13"/>${Array.from({length:48},(_,i)=>`<g transform="translate(${(i*131+10)%900} ${i<20?83+16*Math.sin(i/3):298+(i*23)%106})"><circle r="${4+i%4}" fill="${['#f58ca6','#ffe6ad','#f6c9cb','#e598cb'][i%4]}"/><circle r="2" fill="#a95f86"/></g>`).join('')}<path d="M136 289h109m-102 14h95m-88 2v37m80-37v37" stroke="#9b6773" stroke-width="8" stroke-linecap="round"/>`},
- 'Library':{day:'at the cookbook shelves',verb:'The library clock sounds louder than it looks.',art:`<rect width="900" height="400" fill="#ad829b"/><path d="M0 285H900v115H0Z" fill="#9a6988"/><path d="M0 299H900M0 325H900M0 362H900" stroke="#d5a5ab" stroke-width="3"/><path d="M10 68h293v226H10zM602 68h288v226H602z" fill="#654d73" stroke="#dab0a4" stroke-width="10"/>${[0,1,2,3,4].map(row=>`<g>${Array.from({length:37},(_,i)=>`<rect x="${(i<19?28:622)+(i<19?i:i-19)*14}" y="${86+row*41+(i*7+row)%12}" width="${9+i%4}" height="${27-(i*7+row)%12}" rx="2" fill="${['#f2b1ba','#be9eca','#ebca9e','#95aaa7','#b97d94'][i%5]}"/>`).join('')}<path d="M20 ${114+row*41}h273m319 0h268" stroke="#c398a7" stroke-width="4"/></g>`).join('')}<path d="M340 240V92a110 66 0 0 1 220 0v148" fill="#745976"/><path d="M350 229V95a100 55 0 0 1 200 0v134z" fill="url(#sky)"/><path d="M450 34v195m-99-96h199" stroke="#976d87" stroke-width="6"/><path d="M330 273h245l-22 37H349ZM354 310h12v65h-12zm185 0h12v65h-12z" fill="#d59391"/><circle cx="454" cy="26" r="19" fill="#fdd1ad" stroke="#774e73" stroke-width="5"/><path d="M454 16v10l7 4" stroke="#6f4a6e" stroke-width="3" fill="none"/>`},
- 'Rooftop':{day:'looking across the skyline',verb:'The rooftop wind lifts a corner of the club flyer.',art:`<rect width="900" height="400" fill="url(#sky)"/><circle cx="694" cy="131" r="75" fill="#ffe4a0"/>${Array.from({length:20},(_,i)=>`<g><rect x="${i*48}" y="${147+(i*41)%91}" width="${24+i%6*5}" height="150" fill="${['#80698e','#a57d9a','#796a93','#9d779c'][i%4]}"/><path d="M${i*48+8} ${158+(i*41)%91}v48" stroke="#e6b6ac" stroke-width="4" stroke-dasharray="4 9"/></g>`).join('')}<path d="M0 288H900V400H0Z" fill="#a18ba4"/><path d="M0 254H900M0 291H900M24 254v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44m60-44v44" stroke="#664e72" stroke-width="5"/><path d="M0 331H900M0 376H900M160 297l-28 103m191-103-5 103m173-103 18 103m146-103 44 103m114-103 65 103" stroke="#cfacbb" stroke-width="3"/><path d="M67 218h71v48H67z" fill="#f5baac" transform="rotate(-9 100 240)"/><path d="M79 233h47m-44 9h31m-24 8h28" stroke="#965a77" stroke-width="3" transform="rotate(-9 100 240)"/>`}
-};
-const moods={
- happy:{eye:'M-25-4q6-9 12 0M13-4q6-9 12 0',mouth:'M-15 13q15 24 30 0Z',arm:'M-36 61q-31 7-38-27m109 28q28-5 28-22',brow:'M-26-19l12-3m28 0 12 3',tilt:-3},
- curious:{eye:'M-25-8v6m43-6v6',mouth:'M-6 16q12 8 18-3',arm:'M-42 64q-18 23-12 54m94-52q15 13-13 37l-11-48',brow:'M-28-22l15 4m26-6 14-3',tilt:6},
- nervous:{eye:'M-25-6v7m43-7v7',mouth:'M-10 16q5-7 10-1t10 1',arm:'M-38 57q-14 11 24 38m50-39q13 11-24 39',brow:'M-28-18l15-8m26 0 15 8',tilt:8},
- sad:{eye:'M-28 2q10 4 14 0m28 0q9 4 14 0',mouth:'M-13 23q13-15 26 0',arm:'M-38 65q-8 37-21 50m97-50q8 37 21 50',brow:'M-28-16l15-7m26 0 15 7',tilt:10},
- panicked:{eye:'M-27-9v11m47-11v11',mouth:'M-9 17a9 10 0 1 0 18 0 9 10 0 1 0-18 0Z',arm:'M-38 60q-30-7-25-44m100 44q30-7 25-44',brow:'M-30-26l14 3m31 0 14-3',tilt:-9},
- guarded:{eye:'M-28-4h13m31 0h13',mouth:'M-13 17h26',arm:'M-40 59q-14 29 55 36m25-37q11 27-56 41',brow:'M-28-18l15 4m26 0 15-4',tilt:1},
- calm:{eye:'M-27-7v8m47-8v8',mouth:'M-13 15q13 12 26 0',arm:'M-38 62q-15 13-16 49m92-49q18 14 17 48',brow:'M-27-18l13-2m28 0 13 2',tilt:0}
-};
-const hairShapes=[
- ['M-53 45q-30-106 26-114Q40-84 60-22l3 113-35-23-61 17z','M-54-12Q-44-76 6-65q39-2 55 42L36-8 7-41-3-12l-13-14-15 20z'],
- ['M-54 34q-20-53 7-84 49-52 97 3 23 30 13 84L36 60l-35-18-36 13z','M-55-17Q-53-65-4-67 38-73 61-26L43-3 21-35 3-9l-14-20-26 25z'],
- ['M-60 82q-16-82 3-121 23-48 70-35 52 10 55 53l-7 129-30-39-60 26z','M-56-8q-7-48 39-63 48-14 73 32l7 24-27 6-15-28-14 29-13-25-18 27z'],
- ['M-63 73q-24-82 1-111 22-34 50-30-19-31 19-29 43 5 30 36 34 20 34 57L55 80 11 49-28 90z','M-61-14Q-59-64-6-72q42-5 69 37L46-4 18-25 9-8-6-38l-19 25z']
-];
-function portrait(i,mood,spot,x,y,z,active){
- const p=pals[i],e=moods[mood]||moods.calm,cafe=spot==='Café',color=cafe?p.ap:p.u,shape=hairShapes[i];
- const complexions=['#f6c7aa','#d5a285','#f2d2bd','#e9b79a'], eyeColors=['#a14b79','#306969','#625593','#852f55'];
- const excited=!['sad','guarded'].includes(mood);
- const irises=excited?[-20,20].map((x,j)=>`<ellipse cx="${x}" cy="-4" rx="9" ry="12" fill="#fff5e9" stroke="#573c52" stroke-width="1.1"/><ellipse cx="${x+1}" cy="-3" rx="5" ry="8" fill="${eyeColors[i]}"/><ellipse cx="${x+1}" cy="-1" rx="2.5" ry="4" fill="#27223e"/><circle cx="${x-1}" cy="-7" r="2" fill="#fff" opacity=".94"/><path d="M${x-10} -8q10-11 20 0" fill="none" stroke="#4d394b" stroke-width="2.7"/></g>`.replace('</g>','')).join(''):`<path d="${e.eye}" fill="none" stroke="#50364b" stroke-width="3.4" stroke-linecap="round"/>`;
- const boots=`<path d="M-33 118h65l15 34-12 17H-39l-8-16Z" fill="${p.shade}" stroke="#463448" stroke-width="3"/><path d="M-28 163h22l-3 37h-19zm34 0h22v37H9z" fill="${complexions[i]}" stroke="#50384a" stroke-width="2"/><path d="M-29 187h21l-2 22h-26v-8zm37 0h21l8 14v8H10z" fill="#292638" stroke="#594356" stroke-width="2"/>`;
- const styles=[`<path d="M-40-26q-14 58-7 103m82-109q18 62 9 96" fill="none" stroke="${p.shine}" opacity=".32" stroke-width="5"/>`,`<path d="M-57 15q-8 22 5 31l5-21m105-12q12 19 0 27l-5-26" fill="${p.h}"/>`,`<path d="M-53-6q-2 99-15 119l20-11q10-36 9-97m83-12q-1 84 12 103l-19-8q-9-53-6-87" fill="${p.h}" stroke="${p.shade}" stroke-width="1.8"/>`,`<path d="M28-61q22-36 49-20 22 19 12 82L67-34 41-48Z" fill="${p.h}" stroke="${p.shade}" stroke-width="2.6"/>`];
- const tear=mood==='sad'?'<path d="M-28 9q-8 13 0 15t2-15Z" fill="#86bcdf"/>':'';
- const sweat=['nervous','panicked'].includes(mood)?'<path d="M40-25q-4 12 3 10t-3-10Z" fill="#d8faff"/>':'';
- return `<g class="portrait ${active?'':'dim'}" transform="translate(${x} ${y}) scale(${z})"><ellipse cx="0" cy="211" rx="55" ry="9" fill="#412144" opacity=".27"/>${styles[i]}${boots}<path d="${shape[0]}" fill="${p.shade}" stroke="#36283e" stroke-width="4"/><path d="M-29 43q-31 8-38 74l-2 22H69l-2-22q-7-66-38-74" fill="${color}" stroke="#432b4f" stroke-width="4"/><path d="${e.arm}" fill="none" stroke="#442d54" stroke-width="24" stroke-linecap="round"/><path d="${e.arm}" fill="none" stroke="${color}" stroke-width="18" stroke-linecap="round"/>${cafe?`<path d="M-32 48 0 64l31-16-13 26h-36z" fill="#fff4e2"/><path d="M-23 65-35 139h70L23 65 0 77Z" fill="#ffeadd" stroke="#9b627b" stroke-width="2"/><path d="M13 100h14v10q-7 6-14 0z" fill="${p.bow}"/>`:`<path d="M-40 48 0 71l39-23-18 47L0 81-21 96z" fill="#f9e8eb"/><path d="M-35 54 0 76l34-22" fill="none" stroke="${p.shade}" stroke-width="4"/><path d="M0 78-21 73v20l21-10 21 10V73Z" fill="${p.bow}"/>`}<g transform="rotate(${e.tilt})"><path d="M-45-9Q-39-51 1-45 41-44 45-8Q44 15 25 33 9 44 0 45-13 43-29 27-42 14-45-9Z" fill="${complexions[i]}" stroke="#754954" stroke-width="2.3"/><path d="M-9 6 0 9l-4 3" fill="none" stroke="#be887d" stroke-width="1.4"/><circle cx="-31" cy="12" r="6" fill="#f3a38d" opacity=".84"/><circle cx="31" cy="12" r="6" fill="#f3a38d" opacity=".84"/>${irises}<path d="${e.brow}" fill="none" stroke="#50364b" stroke-width="3.7" stroke-linecap="round"/><path d="${e.mouth}" fill="${['happy','panicked'].includes(mood)?'#7d465f':'none'}" stroke="#50364b" stroke-width="3" stroke-linecap="round"/>${tear}${sweat}<path d="${shape[1]}" fill="${p.h}" stroke="${p.shade}" stroke-width="3"/><path d="M-43-36q11-15 35-19 32-5 49 16" fill="none" stroke="${p.shine}" opacity=".65" stroke-linecap="round" stroke-width="5"/>${i===1?'<path d="M-42-22h15m-14 5h12" stroke="#f6cb6c" stroke-width="3"/>':i===2?'<g fill="none" stroke="#4a304e" stroke-width="2"><circle cx="-20" cy="-3" r="12"/><circle cx="20" cy="-3" r="12"/><path d="M-8-3h16"/></g>':i===3?'<path d="m32-40 20 10-20 10L14-30Z" fill="#f394aa" stroke="#6d3d66" stroke-width="2"/>':'<path d="M-42-24q-16-14-16 0t16 0q13-14 14 0t-14 0Z" fill="#fe91a7"/>'}</g></g>`;
+let job=null,paused=false,notice='',noticeT=0,t=0,walk=0;
+function updateGuide(){$('guideJobs').replaceChildren(...jobs.map(j=>{const li=document.createElement('li');li.textContent=(state.done[j.id]?'✓ ':'')+j.name+': '+j.desc;return li}))}
+function flash(m){notice=m;noticeT=4}function setPause(v){paused=v;keys.clear();$('pause').setAttribute('aria-pressed',String(v));$('pause').textContent=v?'Resume':'Pause'}$('pause').onclick=()=>setPause(!paused);$('leave').onclick=()=>{if(job){job=null;flash('Job ended. You can start it again from its marker.')}focus()};
+function goal(){if(!job)return null;const j=job.def;if(j.id==='courier')return j.target;if(j.id==='rally')return j.points[job.count];return job.count===j.points.length?j:j.points.find((_,i)=>!job.found.has(i))}
+function interact(){
+ if(paused)return;
+ if(!job){const j=jobs.find(j=>D(p,j)<5.5);if(!j){flash('Move closer to a colored job marker.');return}job={def:j,count:0,found:new Set(),left:j.limit||0};if(j.id==='rally'&&!p.scoot){p.scoot=true;p.speed=0}flash(j.name+' started.');return}
+ const j=job.def;if(j.id==='rally'){flash('Drive through the highlighted gate.');return}
+ if(j.id==='courier'){if(D(p,j.target)<5)finish();else flash('Take the parcel to the marked pier booth.');return}
+ if(job.count===j.points.length){if(D(p,j)<5.5)finish();else flash('Return to the start marker to finish.');return}
+ const idx=j.points.findIndex((q,i)=>!job.found.has(i)&&D(p,q)<5.5);
+ if(idx<0){flash('Walk closer to a collectible and interact.');return}
+ job.found.add(idx);job.count++;flash(job.count===j.points.length?'All found. Head back to the start marker.':'Collected '+job.count+' / '+j.points.length);
 }
-const variants=[
- {thing:'a handwritten reservation card',detail:'It’s transcribed in yesterday’s book, but the paper itself is new.',reveal:'The card was an old seating chart from the closed café. A leaking pen carried the lettering through the stacked pages.',first:'opening schedule',ending:'We painted over the reservations and left a space for walk-ins.'},
- {thing:'a brass service bell with no clapper',detail:'It rings in the recording even though the inside is hollow.',reveal:'The hollow bell was a prop. The sound came from a rehearsal timer wedged behind its shelf; moving the bell pressed the timer.',first:'sound check',ending:'We replaced the rehearsal timer with a clock everyone could see.'},
- {thing:'a scrapbook page of copied signatures',detail:'The copies repeat every pen stroke, even the slip halfway through the last letter.',reveal:'The last club kept carbon sheets here. Old pages were printing through as the binder got carried around; they weren’t new promises.',first:'welcome log',ending:'We scanned the old signatures and let them stay old. The new log started blank.'},
- {thing:'a menu with another menu underneath',detail:'Tilt it toward the light and the words look completely different.',reveal:'We were reading through the old menu to the next one. The back layer was a stage direction for a closed-door rehearsal.',first:'tasting menu',ending:'We kept both menus, but pinned them up side by side instead of pretending they said the same thing.'}
-];
-const flavors=['lemon tarts','strawberry buns','cocoa squares','peach pies','honey rolls','shortbread stars','cinnamon twists','blackberry cake'];
-const extras={
- 'Café':['The counter mat is printed with faded stars.','A saucepan rattles on the back burner, and then goes quiet.','Four chairs are arranged around a table that normally seats three.','The bell above the door sounds once. No one comes in.'],
- 'Garden':['Something sweet is growing between the paving stones.','The club planted four kinds of mint and forgot to label all of them.','Someone tied knots in the trellis ribbon to count something. Only three of the four are undone.','The string of lights switches off in order, one bulb at a time.'],
- 'Library':['There’s a pressed flower marking the page for buns.','Someone put the old bake-sale flyers back in the cookbook section.','The names in the sign-in book are in a different order every time you reread them.','A slip under the cookbook lists the date, then the same date again.'],
- 'Rooftop':['The lights below look like spilled cake decorations.','You can nearly read old club flyers through the paint on the door.','A paper cup sits on the ledge. The wind blows straight through it without knocking it over.','Every clock in the building is visible from here. Only one is on time.']
-};
-const encounters={
- 'Café':[
-  ['The old oven light shows a second tray. Can you see what color the tag is?','There it is: blue. The blue tags go on experiments.'],
-  ['I want the jobs posted behind the counter, not on the front door. What if someone comes in and thinks it’s an order?','Put the sign near the aprons. Only the people using it will see it.'],
-  ['The place card is tucked under a cup, the kind we stopped using last year. Someone dusted every cup except this one.','We should write down where it was before anyone carries the cup away.'],
-  ['The bell went off when the cupboard caught. A bent hinge could explain the sound we heard downstairs.','Let’s mark which cabinet opens into the shelf and try it with the room lit.'],
-  ['Someone unstacked all the cups but left our names on the saucers. It’s a habit, not a seating plan.','Put the names on the inside of the cupboard. Let people choose their own seats.']
- ],
- 'Garden':[
-  ['The bees found the honey batch before the club did. I’ll protect it with my astonishingly unflattering hat.','Try the table by the mint. There are fewer bees and more shade.'],
-  ['The garden club has the trellis on Thursdays. Maybe we can both use it if we take different tables.','I’ll leave a note for the garden club instead of moving their things.'],
-  ['There’s a paper tag with my name tied to a twig. It isn’t in my handwriting, but it’s tied with my favorite knot.','Nothing tells us yet who actually tied it. Mark the color and take a close look.'],
-  ['One string of garden lights is on a timer. Listen to the switch before you decide those footsteps are getting closer.','The second sound came from near the wall, not from behind us.'],
-  ['The garden club left us a tray of mint. They didn’t put a note telling us what to bake with it.','Leave their tray by the open gate. Whoever comes in can try some.']
- ],
- 'Library':[
-  ['The cookbook has a star by the flavor we made today. The caption just says “one batch went wrong.” Somebody else also struggled.','Could be the best note any cookbook has ever left.'],
-  ['The notice board still has a club schedule from three years ago. Their colors meant which tools were free.','We could reuse the useful colors without copying a single old rule.'],
-  ['There are two dates in the sign-in log and they use the same ink. Let’s not assume they were written two days apart.','The longtail on Tuesday looks identical to Wednesday’s. Make a copy of both.'],
-  ['The archive box is marked AFTER THE REHEARSAL, not AFTER YOU LEAVE. Those aren’t the same thing.','A written line can sound like an order when you don’t know what it originally described.'],
-  ['I found a folder of old posters. Before today I thought “last club ever” meant us. It didn’t.','We can file our own poster beside those, not over them.']
- ],
- 'Rooftop':[
-  ['From here, the test batches look like windows with all the lights on. At least, they do until you eat one.','The best one goes in the front window tomorrow, next to the least photogenic one.'],
-  ['I want to put a lookout on the schedule for whoever likes counting trains. It would be a job you can leave whenever you like.','Let’s add a space for people to invent their own job.'],
-  ['I found a mark on the door that matches a mark on the reservation. I can’t tell if it’s a signature or an old number.','Look at it from two directions. Scratches cast shadows; ink doesn’t.'],
-  ['We can look down and see every window. Our light is the only one going out in sequence, not the entire school.','Someone once had to hit each switch in a particular order. Maybe that’s the pattern.'],
-  ['Our flyers flutter the same way the old ones did. That part can stay unchanged.','The new flyer says “come in if you want.” I like that in a notice.']
- ]
-};
-let run=null,atTitle=true,askStart=false,selection=0;
-const readSave=()=>{try{const j=JSON.parse(localStorage.getItem(saveKey)||'null');return j?.schema===3&&Array.isArray(j.cast)&&Number.isInteger(j.day)&&j.day>=0&&j.day<=4?j:null;}catch{return null;}};
-function record(){if(atTitle||!run)return false;try{localStorage.setItem(saveKey,JSON.stringify(run));$('saveStatus').textContent='Progress saved.';return true;}catch{$('saveStatus').textContent='Save unavailable in this tab.';return false;}}
-function detailLayer(spot,act){
- const warm=act<=2,beam=warm?'#fff1c3':'#a8a1fc',grain=Array.from({length:45},(_,j)=>`<circle cx="${(j*197+21)%900}" cy="${(j*117+13)%400}" r="${1+j%3}" opacity="${j%3===0?.26:.12}" fill="${beam}"/>`).join('');
- const shadows=spot==='Café'?'<path d="M48 180 284 117 652 400H268Z" fill="#ffdd9c" opacity=".16"/><path d="M0 367 349 247l88 16L119 400H0Z" fill="#4c375c" opacity=".19"/>':spot==='Garden'?'<path d="M0 292Q238 254 410 326t490-20v94H0Z" fill="#293e52" opacity=".25"/><path d="M56 142q235 14 391 110t403 29" fill="none" stroke="#e4f3ae" stroke-width="1.6" opacity=".5"/>':spot==='Library'?'<path d="M348 137h210l263 194H116Z" fill="#ffe2b9" opacity=".13"/><path d="M23 290h288m290 0h287" stroke="#4a3657" stroke-width="7" opacity=".42"/>':'<path d="M0 205q220-38 457-12 246 22 443-14" stroke="#ffd6b2" stroke-width="2" opacity=".32" fill="none"/>';
- return shadows+grain;
+function finish(){const j=job.def;const elapsed=j.limit?j.limit-job.left:0;state.done[j.id]=true;if(j.id==='rally'&&(!state.best||elapsed<state.best))state.best=elapsed;save();job=null;flash(j.name+' complete!'+(j.id==='rally'?' Time: '+elapsed.toFixed(1)+' s.':''))}
+function ride(){if(paused)return;if(p.scoot){p.scoot=false;p.speed=0;Object.assign(scooter,{x:p.x,z:p.z,heading:p.heading});flash('Scooter parked.');return}if(D(p,scooter)<5){p.scoot=true;flash('Scooter ready. Use your movement keys.')}else flash('Your scooter is the orange diamond on the map.')}
+function focus(){canvas.focus({preventScroll:true})}
+$('use').onclick=()=>{interact();focus()};$('wheel').onclick=()=>{ride();focus()};
+const kmap={arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'};
+window.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key.toLowerCase();k=kmap[k]||k;
+ if('wasd'.includes(k)&&k.length===1){e.preventDefault();keys.add(k)}
+ else if(!e.repeat){if(k==='e')interact();if(k==='f')ride();if(k==='escape')setPause(!paused)}});
+window.addEventListener('keyup',e=>keys.delete(kmap[e.key.toLowerCase()]||e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();if(job)setPause(true)});
+for(const b of document.querySelectorAll('[data-key]')){const k=b.dataset.key;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(k)}
+function inside(x,z,r){return x>2&&x<118&&z>2&&z<118&&!buildings.some(a=>x>a.x-r&&x<a.x+a.w+r&&z>a.z-r&&z<a.z+a.d+r)}
+function move(dt){
+ if(paused||document.querySelector('dialog[open]'))return;t+=dt;noticeT-=dt;
+ const hor=+keys.has('d')-+keys.has('a'),ver=+keys.has('s')-+keys.has('w'),dx=(ver+hor)*Math.SQRT1_2,dz=(ver-hor)*Math.SQRT1_2,mag=Math.hypot(dx,dz),target=Math.min(mag,1)*(p.scoot?13.5:6.4);
+ p.speed+=(target-p.speed)*Math.min(1,dt*(p.scoot?4.5:15));if(mag)p.heading=Math.atan2(dx,dz);
+ if(mag){const tx=p.x+dx/mag*p.speed*dt,tz=p.z+dz/mag*p.speed*dt,r=p.scoot?.65:.36;if(inside(tx,p.z,r))p.x=tx;if(inside(p.x,tz,r))p.z=tz;walk+=p.speed*dt;}
+ if(!job)return;const j=job.def;
+ if(j.limit&&(job.left-=dt)<=0){job=null;flash('Time’s up. You can retry from the starting marker.');return}
+ if(j.id==='rally'&&p.scoot&&D(p,j.points[job.count])<3.3){job.count++;if(job.count===j.points.length)finish();else flash('Gate '+job.count+' cleared.')}
 }
-function draw(spot,cast=[],mood='happy',active=-1,act=1){
- const palettes=[['#f4abbb','#ffe9b9','#f1c1c8'],['#aa92bc','#f9c7a2','#d3a4bf'],['#514779','#e598b4','#af779c'],['#2e294f','#e6aab9','#876a98']];
- const p=palettes[act-1];document.body.dataset.act=String(act);
- $('landscape').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><linearGradient id="cwall" x2="0" y2="1"><stop stop-color="${p[2]}"/><stop offset="1" stop-color="#f1baae"/></linearGradient><radialGradient id="vign"><stop offset=".35" stop-color="#261034" stop-opacity="0"/><stop offset="1" stop-color="#261034" stop-opacity="${act>2?.60:.22}"/></radialGradient></defs>${set[spot].art}${detailLayer(spot,act)}<rect width="900" height="400" fill="url(#vign)"/>${act>2?'<rect width="900" height="400" fill="#29173c" opacity=".18"/>':''}`;
- const z=cast.length===4?1.02:cast.length===3?1.06:1.09;
- // Place the full portraits above the dialogue overlap on both wide and narrow stages.
- const floor=369;
- $('figures').innerHTML=cast.map((id,k)=>{
-   const x=450+(k-(cast.length-1)/2)*154;
-   const y=floor-220*z+(id%2)*4;
-   return portrait(id,id===active?mood:act>=3?'curious':'calm',spot,x,y,z,id===active||active<0);
- }).join('');
- $('room').setAttribute('aria-label',spot+' background'+(cast.length?', '+cast.map(i=>pals[i].n).join(', '):''));
- $('placard').textContent=spot+' · '+['Sunlit shift','Last period','After hours','Lights down'][act-1];
+let W=0,H=0,sc=12,cx=45,cz=44;
+const project=(x,y,z)=>[W*.49+(x-cx-z+cz)*sc*.78,H*.56+(x-cx+z-cz)*sc*.4-y*sc];
+function poly(points,c){g.fillStyle=c;g.beginPath();for(let i=0;i<points.length;i++){const [x,y]=project(...points[i]);if(i)g.lineTo(x,y);else g.moveTo(x,y)}g.closePath();g.fill()}
+function rect(x,z,w,d,color,y=0){poly([[x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d]],color)}
+const shade=(hex,f)=>{const n=parseInt(hex.substring(1),16);return 'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*f)).join(',')+')'};
+const shades=new Map();function s(c,f){let k=c+f;if(!shades.has(k))shades.set(k,shade(c,f));return shades.get(k)}
+function box(x,z,w,d,h,c,y=0){
+ const X=x+w,Z=z+d,Y=y+h;
+ poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],s(c,.88));
+ poly([[X,y,z],[X,y,Z],[X,Y,Z],[X,Y,z]],s(c,.67));
+ rect(x,z,w,d,s(c,1.11),Y)
 }
-function line(n,t,opts,progress=''){
- $('speaker').textContent=n;$('words').textContent=t;$('tracker').textContent=progress;$('choices').replaceChildren();
- opts.forEach(([label,fn,extra])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);if(extra?.primary)b.classList.add('primary');if(extra?.pressed!==undefined)b.setAttribute('aria-pressed',extra.pressed);if(extra?.disabled)b.disabled=true;$('choices').append(b);});pick(0);
-}
-function pick(delta,relative=false){const buttons=[...$('choices').querySelectorAll('button:not(:disabled)')];if(!buttons.length)return;selection=((relative?selection+delta:delta)+buttons.length)%buttons.length;buttons.forEach((b,i)=>b.classList.toggle('focused',i===selection));}
-function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-function title(){atTitle=true;askStart=false;draw('Café',[0,1,2,3],'happy',-1,1);$('save').disabled=true;$('saveStatus').textContent='';const prior=readSave();line('The Smiley Café','Four friends, four weeks, and a café that keeps a better record of the club than it should. Choose anywhere from one friend to all four. Who comes with you changes what you hear.',[
- ['Start the four-week story',()=>{if(prior){askStart=true;confirmNew();}else startNew();},{primary:!prior}],
- ...(prior?[['Resume · Act '+stages[prior.day]+', Day '+(prior.day+1),()=>{run=prior;atTitle=false;render();},{primary:true}]]:[])
- ]);}
-function confirmNew(){if(!askStart)return;line('Start over?','A new story replaces the current save. The recipes, clue, and conversations will be reshuffled.',[['Start the four-week story',startNew,{primary:true}],['Keep my saved story',title]]);}
-function startNew(){run={schema:3,day:0,phase:'select',cast:[],spot:'Café',i:0,response:null,path:null,adventure:Math.floor(Math.random()*variants.length),flavors:shuffle(flavors).slice(0,5),leads:shuffle([0,1,2,3,0]),visits:[],bonds:[0,0,0,0],clues:0};atTitle=false;render(true);}
-function showSelect(){
- draw('Café',run.cast,'curious',-1,actNo());
- line('Week '+weeks[run.day]+' · '+acts[run.day],
- `Day ${run.day+1}: Today’s special is ${run.flavors[run.day]}. Choose one friend or invite the whole group, then pick where to meet.`,
- [...pals.map((p,i)=>[p.n+' · '+p.type,()=>{run.cast=run.cast.includes(i)?run.cast.filter(x=>x!==i):[...run.cast,i];render(true);},{pressed:run.cast.includes(i)}]),
- ['Pick a location ('+run.cast.length+'/4)',()=>{run.phase='place';render(true);},{disabled:!run.cast.length,primary:true}]],'Week '+weeks[run.day]+' of 4');
-}
-function actNo(){return [1,1,2,3,4][run.day];}
-function beats(){
- const d=run.day,p=run.spot,cast=run.cast,pick=run.leads[d]%cast.length,lead=cast[pick],others=cast.filter(i=>i!==lead),friend=pals[lead],m=variants[run.adventure],recipe=run.flavors[d],sc=extras[p],out=[];
- const talk=(i,mo,t)=>out.push({i,mo,t});const narr=t=>talk(-1,'calm',t);
- const choice=(i,mo,t,answers)=>out.push({i,mo,t,answers});
- const here=set[p];
- narr(here.verb+' '+sc[d<2?d:d-1]);
- const local=encounters[p][d];talk(lead,d===3?'guarded':d===2?'nervous':'curious',local[0]);
- if(others.length)talk(others[(run.adventure+d)%others.length],d>1?'curious':'calm',local[1]);else narr(local[1]);
-
- switch(d){
- case 0:
- talk(lead,'happy',`I brought ${recipe} to share. They’ve got to survive a walk ${here.day} before they can survive opening night.`);
- others.forEach(i=>talk(i,'happy',pals[i].idle));
- talk(lead,'nervous','One tray was the display tray, one was the experimental tray, and I have made an excellent error in labeling them.');
- narr('The two boxes look almost identical. One smells like sugar. The other smells like far too much of something that should have been sugar.');
- talk(lead,'curious','My instinct is to hide both of them and reinvent myself as a person who sells pencils. What would you do?');
- choice(lead,'nervous','How should we handle the tastings?',[
- ['Try one together and label the experimental tray.','shared'],
- ['Give the baker a minute and start on the signs.','space'],
- ['Stage a blind taste test for the group.','study']]);
- talk(lead,'happy',run.response==='study'?'A blind taste test! I promise to vote honestly and only once.':run.response==='space'?'Thank you. Having a small job I chose makes a very big difference.':'I can work with “experimental.” It sounds like we meant to do it.');
- others.forEach(i=>talk(i,'calm',i===1?'Now that the box is labeled, can someone please put a bell on the salt jar?':'I’ll help sort tomorrow. I’d like that first tray to make it to the customers.'));
- narr('By the time you leave, the recipe has a proper name and the day has an ending. You take the long way out.');
- break;
- case 1:
- talk(lead,'happy',`I made a ${m.first}. Not the fancy kind. The kind that tells us which door is unlocked and where to put the ${recipe}.`);
- others.forEach(i=>talk(i,'curious',['Leave me the first shift. I remember how it feels to walk into a room that has already started.','Every schedule needs at least one square labeled break. I’m willing to be very annoying about that.','Can we run the schedule as a dry practice first? Then it won’t sound like a permanent rule.','If we plan every second, nobody will know what to do when the lights go out. We need one unplanned minute.'][i]));
- talk(lead,'nervous','Our first group wanted three different closing times. One person needs to go home early; another wants the rooftop lights left on.');
- narr('Between two crossed-out times there’s a blank line. No one has written on it yet.');
- talk(lead,'curious','There should be room in a club for someone who can’t stay every afternoon.');
- choice(lead,'curious','What should go on the blank line?',[
- ['Write an open invitation with flexible times.','shared'],
- ['Leave it blank so nobody feels pressured.','space'],
- ['Add a note about checking the old club log.','study']]);
- talk(lead,'calm',run.response==='study'?'Good plan. Someone already ran a café here; we might not need to solve the same problems twice.':run.response==='space'?'A blank line can mean room for change. I like that better than a strict rule.':'Then a late arrival is just an arrival. I can live with that.');
- others.forEach(i=>talk(i,'happy',i===3?'Very well. I shall make the open invitation look extremely intentional.':'I’ll put that in the group notes so we remember.'));
- narr('A drawer catches when you close it. For a second, a second sheet of paper shows through the gap. Then it slips out of view.');
- break;
- case 2:
- talk(lead,'nervous',`I found ${m.thing} here, ${here.day}. It says someone has been reserving your place every single day.`);
- others.forEach(i=>talk(i,i%2?'guarded':'nervous',pals[i].warning));
- talk(lead,'sad',friend.warning);
- narr('You check the date twice. Tomorrow is the one printed in the corner. Underneath, in small tidy handwriting: WE SAVED YOUR SEAT.');
- talk(lead,'guarded',["I changed the reservation from four to two. I told myself you'd notice. You didn't.","When you invited them, I moved your chair back beside mine. It was a stupid thing to do.","Your name looked so neat beside mine on the card. I made a second card in case someone took the first.","I wrote you and me into the rehearsal. The others found it before I could change it."][lead]);
- talk(lead,'guarded','It would be easy to follow it. No arguments, no plans to make. But it leaves exactly one person in charge of who sits where.');
- choice(lead,'nervous','How do you respond to the reservation?',[
- ['Read it together and agree that no one has assigned seats.','shared'],
- ['Say clearly it doesn’t speak for you; take a short break.','space'],
- ['Photograph it and check the original before drawing conclusions.','study']]);
- talk(lead,'sad',run.response==='shared'?'I shouldn’t have treated a place at the table like something I could claim. We can start again.':run.response==='space'?'I hear you. This is a club, not a promise to stay beside one person forever.':'I’ll look at the evidence with you. Something about that date doesn’t line up.');
- others.forEach(i=>talk(i,'calm',i===2?'I can make a copy with the time beside it. Then we know which version we saw.':'We can tell the others without guessing whose fault it was.'));
- narr('As you turn the card over, something scratches once from the other side of the counter. When you look again, the date has not changed.');
- break;
- case 3:
- talk(lead,'guarded',`We left ${m.thing} on the other side of the building. Now it’s here. ${m.detail}`);
- others.forEach(i=>talk(i,i===1?'guarded':'panicked',['The stairs were clear when I came up. Nothing should have had time to follow us.','Count the details, not the rumors. One sound. One note. No witness to anyone moving it.','I thought I heard my own name, but I was already thinking it. I can’t tell which came first.','It feels staged. I like staged things. I do not like being onstage when nobody handed me a script.'][i]));
- talk(lead,'panicked','Listen. It made the noise right after I said I was leaving. What if the café wants things to keep happening in the same order?');
- narr('A strip of tape that reads REHEARSAL is curled against the wall. All afternoon you had mistaken it for a piece of old decoration.');
- talk(lead,'nervous','We can keep ourselves safe and still check the thing we actually saw. Please choose what you’re comfortable doing.');
- choice(lead,'guarded','How do you test the pattern?',[
- ['Keep the door propped and have everyone compare notes.','shared'],
- ['Step to the hallway, then try it again with a light on.','space'],
- ['Compare the object to the rehearsal record, one detail at a time.','study']]);
- talk(lead,'curious',run.response==='study'?`The clearest clue is right here. ${m.detail}`:run.response==='space'?'When we moved into the hallway, the thing that sounded like a whisper was the shelf vibrating. That doesn’t explain the note. Yet.':'No one’s account explains everything. But the times line up with the old rehearsal log, not with anyone leaving.');
- others.forEach(i=>talk(i,'calm',pals[i].solve));
- talk(lead,'nervous',['I could have asked if you wanted to sit with me. Instead I kept changing the labels.','I know what I heard. I also know what I wanted to hear. Those aren’t the same thing.','I copied every word except the part where you got to choose. How did I miss that?','I kept saying everyone was overreacting. Then I saw my own line appear before I spoke.'][lead]);
- narr('There is one loose page left in the rehearsal binder. You tuck it beside the evidence rather than making it fit your first guess.');
- break;
- case 4:
- talk(lead,'curious',`I checked the loose page. ${m.reveal}`);
- others.forEach(i=>talk(i,'calm',pals[i].solve));
- talk(lead,'sad','That explains the object. It doesn’t explain why we all felt as though changing the plan would upset someone. That part is ours to fix.');
- narr('The last row of the old schedule says: KEEP THE ROOM THE WAY IT WAS. You can still choose what to do with that line.');
- talk(lead,'nervous',run.clues>=2?'Your notes worked. We have dates and details, not just a good story.':'We didn’t write down every clue, but nobody has to honor a promise they never made.');
- choice(lead,'calm','What do you do before opening?',[
- ['Open every table with a sign: choose a seat, no reservations.','shared'],
- ['Close the rehearsal room and open the café on your terms.','space'],
- ['Pin up the old page next to a timeline of what actually happened.','study'],['Sign the old list and promise to keep the table exactly as it was.','echo']]);
- if(run.response==='echo'){talk(lead,'panicked','It wrote my name over yours. Then it wrote yours over mine. Please don’t answer it.');narr('Each friend argues for the only chair beside yours. The lights go out between one voice and the next. When the café relights, the four chairs are empty. Your signature is on every reservation.');break;}
- talk(lead,'happy',run.response==='study'?'Even the weird parts belong in the story, as long as we label what we know.':run.response==='space'?'We can close that door and not close the club. I wish I’d known those were different things.':'Here’s the best part of the café: if there’s room, there’s room. We don’t need a rule to make that happen.');
- others.forEach(i=>talk(i,'happy',i===3?'Opening night, no rehearsal. That is either an artistic statement or the bravest thing we’ve ever done.':'There’s a seat wherever you want. I’ll bring the plate over.'));
- narr(`The ${recipe} went fast. ${m.ending}`);
- break;
+const nr=(x,z,range)=>Math.abs(x-cx)+Math.abs(z-cz)<range;
+function ellipseAt(x,z,rx,ry,c,y=0){const q=project(x,y,z);g.fillStyle=c;g.beginPath();g.ellipse(q[0],q[1],rx*sc,ry*sc,0,0,7);g.fill()}
+function structure(b){
+ const {x,z,w,d,h,color,label}=b;
+ rect(x+.8,z+.65,w+1,d+.55,'#1727294c');
+ box(x,z,w,d,h,color);box(x+.7,z+.7,w-1.4,d-1.4,.17,'#9c9f9a',h);
+ if(h>9){box(x+w*.49,z+d*.40,w*.28,d*.24,.9,'#727b7a',h+.17);box(x+1,z+1,.13,.13,1.7,'#dbdbc6',h+.17)}
+ for(let a=1;a<h-1;a+=2.15){
+  for(let k=1;k<w-1;k+=1.8){const c=((x+z+k+a)*17%9)<3?'#d5c390':a===1?'#779b99':'#526d76';
+   poly([[x+k,a,z+d+.01],[x+k+1.15,a,z+d+.01],[x+k+1.15,a+.9,z+d+.01],[x+k,a+.9,z+d+.01]],c)}
+  for(let k=1;k<d-1;k+=1.8){const c=((x+k+z+a)*17%11)<3?'#aaa477':'#405d68';
+   poly([[x+w+.01,a,z+k],[x+w+.01,a,z+k+1.1],[x+w+.01,a+.9,z+k+1.1],[x+w+.01,a+.9,z+k]],c)}
  }
- return out;
+ if(label){box(x+w*.18,z+d+.015,w*.64,.24,.64,'#233b45',2.05);const q=project(x+w*.5,2.37,z+d+.29);g.font='bold '+Math.max(7,sc*.36)+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#e2f2cb';g.fillText(label,q[0],q[1]);}
 }
-function showScene(){
- const b=beats(),row=b[Math.min(run.i,b.length-1)],p=run.spot;draw(p,run.cast,row.mo,row.i,actNo());
- const options=row.answers?row.answers.map(([label,key])=>[label,()=>{run.response=key;run.bonds=run.bonds.map((v,i)=>run.cast.includes(i)?v+(key==='shared'?2:1):v);if(key==='study'||(key==='shared'&&run.day===3))run.clues++;if(run.day===4)run.path=key;run.i++;render(true);}]):[[run.i===b.length-1?(run.day===4?'See ending':'End this afternoon'):'Continue ›',()=>{if(run.i<b.length-1)run.i++;else if(run.day===4)run.phase='end';else{run.visits.push(run.spot);run.day++;run.phase='select';run.cast=[];run.spot='Café';run.i=0;run.response=null;}render(true);},{primary:true}]];
- line(row.i<0?'Narrator':pals[row.i].n,row.t,options,'Week '+weeks[run.day]+' · '+(run.i+1)+'/'+b.length);
+const carColors=['#d8846b','#77aabd','#c4bb98','#3f4d69','#b08eac'];
+function car(x,z,rot,c,isScooter=false){
+ const w=rot?2.55:1.31,d=rot?1.31:2.55;
+ ellipseAt(x,z,1.24,.43,'#101d24ad');
+ if(isScooter){box(x-.46,z-.37,.92,.74,.22,'#29353b',.15);box(x-.40,z-.3,.8,.58,.34,c,.33);box(x+.14,z-.16,.12,.12,.58,'#c0c7bc',.6);box(x+.08,z-.37,.18,.55,.09,'#28343a',1.14);return}
+ box(x-w*.5,z-d*.5,w,d,.52,c,.16);box(x-w*.34,z-d*.31,w*.68,d*.62,.39,'#374d5a',.68);box(x-w*.36,z-d*.33,w*.72,d*.66,.07,c,1.07);
 }
-function render(save=false){if(atTitle)return;$('save').disabled=false;if(save)record();
- if(run.phase==='select'){showSelect();return;}
- if(run.phase==='place'){draw('Café',run.cast,'curious',-1,actNo());line('After the shift','Where should '+run.cast.map(i=>pals[i].n).join(', ')+' meet you? Each place has its own scene details and setting.',[...places.map(p=>[p,()=>{run.spot=p;run.phase='scene';run.i=0;run.response=null;render(true);}]),['Change who’s coming',()=>{run.phase='select';render(true);}]],'Act '+stages[run.day]);return;}
- if(run.phase==='scene'){showScene();return;}
- if(run.phase==='end'){const cast=pals.map((p,i)=>[i,run.bonds[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);draw('Café',cast,'happy',cast[0],4);
- const names={shared:'An Open Table',space:'Closing One Door',study:'The True Record',echo:'A Table for One'};
- if(run.path==='echo'){draw('Café',[],'sad',-1,4);line('Bad ending · '+names.echo,'No one answers the next morning. The café still puts out four cups. By sunset, every cup has your name on it.',[['Back to title',title,{primary:true}]],'Week 4 · Complete');return;}
- const by=cast.length?cast.map(i=>pals[i].n).join(', '):'The whole club';
- line('Ending · '+names[run.path],by+' kept the café open with you. You visited '+new Set([...run.visits,run.spot]).size+' of four places and wrote down '+run.clues+' clues. Tomorrow’s table is whatever the club makes of it.',[['Back to title',title,{primary:true}]],'Day 5 · Complete');return;}
- title();
+function avatar(x,z,person,pace,scoot=false){
+ ellipseAt(x,z,.66,.30,'#10241f72');
+ const stride=Math.sin(pace*4.7)*(pace===0?0:.23),y=scoot?.4:0,dir=scoot?0:stride;
+ box(x-.31,z-.22+dir,.23,.34,.47,person.pants,y+.06);box(x+.08,z-.22-dir,.23,.34,.47,person.pants,y+.06);
+ box(x-.37,z-.225,.74,.45,.63,person.coat,y+.47);
+ if(person.fit!=='vest'){box(x-.45,z-.18-dir*.65,.14,.32,.53,person.coat,y+.46);box(x+.31,z-.18+dir*.65,.14,.32,.53,person.coat,y+.46)}
+ if(person.fit==='sport'){box(x-.32,z+.221,.64,.025,.075,'#e3ebcd',y+.88)}else if(person.fit==='work'){box(x+.13,z+.228,.16,.025,.15,'#506360',y+.66)}
+ box(x-.26,z-.22,.52,.44,.39,person.skin,y+1.1);
+ box(x-.26,z-.235,.52,.45,.11,person.cap==='hair'?'#2a2626':'#b6bfad',y+1.46);if(person.cap==='cap')box(x-.18,z+.20,.37,.16,.05,'#a7b195',y+1.46);
 }
-$('save').addEventListener('click',record);$('menu').addEventListener('click',title);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pick(e.key==='ArrowDown'?1:-1,true);}else if(e.key==='Enter'&&!e.repeat&&!e.target.closest('button')){e.preventDefault();[...$('choices').querySelectorAll('button:not(:disabled)')][selection]?.click();}});
-title();
-</script>
-<style>
-#cityMode{width:min(940px,94vw);max-height:93vh;box-sizing:border-box;background:#141d28;color:#eeeaff;border:1px solid #6c819c;border-radius:12px;padding:16px;box-shadow:0 14px 60px #050a10}#cityMode::backdrop{background:#060914e6}#cityMode canvas{display:block;width:100%;height:auto;max-height:59vh;object-fit:contain;background:#121e2c;border-radius:6px}#cityMode h2{margin:.1em 0;color:#ffd8a4;font-size:clamp(1.4rem,4vw,2.7rem);font-style:italic;letter-spacing:-.04em}#cityMode .city-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}#cityMode button,#cityMode select{font:700 13px system-ui;padding:6px 9px;border:1px solid #859ab0;background:#253345;color:#faf4df;border-radius:4px}#cityTask{min-height:1.6em;margin:.4em 0;color:#ffe0a9}#cityMode .pad button{touch-action:none;user-select:none}#cityMode .guide{font-size:13px;color:#b9c9db;margin:.35em 0}
-</style>
-<dialog id=cityMode><small>CAFE DISTRICT / OPEN CITY PROTOTYPE</small><h2>El Friggin’ City 6</h2><div class=city-actions><label>Character <select id=cityPerson><option>Boy</option><option>Girl</option></select></label><label>Jacket <input id=cityJacket type=color value="#e5a051"></label><label>Skin tone <select id=citySkin><option>Light</option><option>Brown</option><option>Dark</option></select></label><button id=cityReturn>Return to the visual novel</button></div>
-<canvas id=cityCanvas width=864 height=420 tabindex=0 aria-label="Three-dimensional city with tourists and a vault challenge"></canvas><p id=cityTask aria-live=polite>Walk to the Bank Arcade entrance. Press E to take the vault challenge.</p><div class="pad city-actions"><button data-city=a>←</button><button data-city=w>↑</button><button data-city=s>↓</button><button data-city=d>→</button><button data-city=q>Turn left</button><button data-city=r>Turn right</button><button id=cityUse>Interact [E]</button><span id=cityChoices hidden><button data-tile=0>1 · Sun</button><button data-tile=1>2 · Moon</button><button data-tile=2>3 · Star</button></span></div><p class=guide>WASD move · Q/R or ←/→ look · E interact · Esc closes this side game. Your visual novel save stays separate.</p></dialog>
-<script>
-(()=>{
-const $=s=>document.getElementById(s), dlg=$('cityMode'), cv=$('cityCanvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height,K=new Set(),p={x:0,z:1,a:0},pick=$('cityPerson'),coat=$('cityJacket'),skin=$('citySkin');
-let now=0,frame=0,prize=0,step=0,clues=[0,1,2],unlock=0,mission='walk',t=0,paint=[];
-const tone=['#e6b48f','#b78160','#805540'],town=[],folks=[];
-const put=(x,z,w,d,h,c,n='')=>town.push({x,z,w,d,h,c,n});
-for(let ix=-2;ix<=2;ix++)for(let iz=-2;iz<=2;iz++){const x=ix*11,z=iz*11;if(!(ix||iz))continue;const h=2.8+((ix*5+iz*11+31)%6)*1.0;put(x-3,z-3,6,6,h,['#53697b','#856b6c','#896b56','#527e79','#72718c'][Math.abs(ix+3*iz)%5]);}
-put(-7,5,4.8,5,4.6,'#876255','BANK ARCADE');put(2.4,6.5,5,4,3.8,'#487378','SMILEY CAFE');
-for(let i=0;i<14;i++){const line=(i%4)-1.5;folks.push({i,origin:line*11+4.2,phase:i*2.63,c:['#c9776a','#7391c9','#db9b55','#57978c'][i%4]});}
-try{const d=JSON.parse(localStorage.getItem('verity-city-v1')||'{}');pick.selectedIndex=d.person||0;coat.value=d.coat||coat.value;skin.selectedIndex=d.skin||0;prize=d.prize||0;}catch{}
-function save(){try{localStorage.setItem('verity-city-v1',JSON.stringify({person:pick.selectedIndex,coat:coat.value,skin:skin.selectedIndex,prize}));}catch{}}
-for(const e of [pick,coat,skin])e.onchange=save;
-const say=v=>$('cityTask').textContent=v,bank={x:-4.1,z:5.5},near=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-function enter(){dlg.showModal();cv.focus();frame=0;now=0;requestAnimationFrame(loop);}
-$('cityOpen').onclick=enter;
-$('cityReturn').onclick=()=>dlg.close();
-dlg.onclose=()=>{K.clear();save();};
-const marks=['Sun','Moon','Star'];
-function event(){
- if(mission==='puzzle'||mission==='preview')return;
- if(near(p,bank)>3){say('The vault challenge is at the Bank Arcade. Follow the gold ▲ marker.');return;}
- clues=Array.from({length:4},()=>Math.floor(Math.random()*3));step=0;unlock=t+3.3;mission='preview';
- say('Remember this sequence: '+clues.map(x=>marks[x]).join(' · '));
+const citizens=Array.from({length:12},(_,i)=>({coat:carColors[i%5],skin:i%2?'#d5a381':'#88624e',pants:'#343f46',cap:i%3===0?'cap':'hair',fit:'sport'}));
+function pin(q,c,name,active=false){
+ ellipseAt(q.x,q.z,active?1.15:.78,.33,c,.04);ellipseAt(q.x,q.z,.51,.18,'#263940',.06);
+ const [X,Y]=project(q.x,2.65,q.z);g.fillStyle=c;g.beginPath();g.moveTo(X,Y+9);g.lineTo(X-6,Y);g.lineTo(X+6,Y);g.closePath();g.fill();g.font='800 11px system-ui';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(name).width+12;g.fillStyle='#15242aed';g.fillRect(X-w/2,Y-19,w,19);g.fillStyle=c;g.fillText(name,X,Y-9);
 }
-function symbol(i){if(mission!=='puzzle')return;if(i!==clues[step]){mission='walk';$('cityChoices').hidden=true;say('Wrong tile. Press E by the door to try a new sequence.');return;}step++;if(step===clues.length){mission='walk';$('cityChoices').hidden=true;prize+=100;save();say('Vault challenge cleared! +100 tokens. City tokens: '+prize+'.');}else say('Tile '+step+' / '+clues.length+' correct.');}
-$('cityUse').onclick=event;dlg.querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>symbol(+b.dataset.tile));window.addEventListener('keydown',e=>{if(!dlg.open||e.target.matches('input,select'))return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowleft','arrowright','q','r','e','1','2','3'].includes(k)){e.preventDefault();e.stopImmediatePropagation();K.add(k);if(!e.repeat){if(k==='e')event();else if('123'.includes(k))symbol(+k-1);}}},true);
-window.addEventListener('keyup',e=>K.delete(e.key.toLowerCase()),true);window.addEventListener('blur',()=>K.clear());
-dlg.querySelectorAll('[data-city]').forEach(b=>{const k=b.dataset.city;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);K.add(k);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>K.delete(k);});
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-function pass(x,z){return Math.abs(x)<25.5&&Math.abs(z)<25.5&&!town.some(b=>x>b.x-.25&&x<b.x+b.w+.25&&z>b.z-.25&&z<b.z+b.d+.25);}
-function sim(dt){t+=dt;const turn=+(K.has('r')||K.has('arrowright'))-+(K.has('q')||K.has('arrowleft')),f=+K.has('w')-+K.has('s'),h=+K.has('d')-+K.has('a');p.a+=turn*dt*1.85;const a=p.a,sp=4.5*dt/(f&&h?Math.SQRT2:1),x=p.x+(Math.sin(a)*f+Math.cos(a)*h)*sp,z=p.z+(Math.cos(a)*f-Math.sin(a)*h)*sp;if(pass(x,p.z))p.x=x;if(pass(p.x,z))p.z=z;if(mission==='preview'&&t>=unlock){mission='puzzle';$('cityChoices').hidden=false;say('Enter the four tiles in order. No rush.');}}
-function view(x,y,z){const dx=x-p.x,dz=z-p.z,a=p.a;return [dx*Math.cos(a)-dz*Math.sin(a),y,dx*Math.sin(a)+dz*Math.cos(a)];}
-const pr=([x,y,z])=>[W/2+x*470/z,H*.43+(1.66-y)*470/z];
-function poly(v,c,outline){g.beginPath();v.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=c;g.fill();if(outline){g.strokeStyle='#13212d55';g.lineWidth=1;g.stroke();}}
-function world(v,c){
- const q=v.map(y=>view(...y)),pts=[];for(let i=0;i<q.length;i++){const a=q[(i+q.length-1)%q.length],b=q[i],x=a[2]>.18,y=b[2]>.18;if(x!==y){const r=(.18-a[2])/(b[2]-a[2]);pts.push([a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r,.18]);}if(y)pts.push(b);}
- if(pts.length>2)paint.push({v:pts.map(pr),c,d:q.reduce((n,a)=>n+a[2],0)/q.length});
-}
-function box(b){const {x,z,w,d,h,c}=b,co=v=>[x+v[0]*w,v[1]*h,z+v[2]*d];for(const f of [[[0,0,0],[1,0,0],[1,1,0],[0,1,0]],[[1,0,0],[1,0,1],[1,1,1],[1,1,0]],[[1,0,1],[0,0,1],[0,1,1],[1,1,1]],[[0,0,1],[0,0,0],[0,1,0],[0,1,1]],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]]]){
- world(f.map(co),c);}
- const facing=p.z<z?z-.025:z+d+.025;const val=p.z<z?-.015:.015;
- const face2=facing+val,facade=(a,Y,S,H,color,zz=face2)=>world([[a,Y,zz],[a+S,Y,zz],[a+S,Y+H,zz],[a,Y+H,zz]],color);
- for(let i=0;i<Math.floor(h/.46);i++)facade(x,i*.46,w,.036,'#283b4659',facing);
- facade(x,0,w,.23,'#273b4b');facade(x,h-.18,w,.18,'#253443');
- if(b.n){
- facade(x+w*.24,0,w*.45,1.72,'#203644');facade(x+w*.28,.35,w*.16,1.14,'#6b9aa5');facade(x+w*.50,.35,w*.16,1.14,'#6b9aa5');facade(x+w*.16,1.79,w*.68,.36,b.n.includes('BANK')?'#eece87':'#5fb8b1');
- }
- for(let iy=0;iy<Math.min(5,Math.ceil(h/1.4));iy++)for(let ix=0;ix<3;ix++){const X=x+(ix+.33)*w/3,Y=.95+iy*1.3;if(Y+.60>h)continue;if(b.n&&iy===0)continue;facade(X-.055,Y-.061,w*.17+.11,.69,'#253340');facade(X,Y,w*.17,.58,iy%3?'#91b3bb':'#dfca95',face2+val);facade(X+w*.08,Y,.03,.58,'#2d4250',face2+2*val);}
-}
-function obj(q){for(const b of q){const [x,y,z]=b.pt;if(z<=.2||z>55)continue;const [sx,sy]=pr(b.pt),s=clamp(470/z,3,210);g.save();g.translate(sx,sy);g.scale(s,s);if(b.kind==='tag'){g.textAlign='center';g.font='800 .26px system-ui';g.fillStyle='#ffdd9b';g.fillText(b.label,0,-.15);}else{
- g.fillStyle='#20324566';g.beginPath();g.ellipse(0,0,.26,.09,0,0,7);g.fill();
- g.lineCap='round';const a=Math.sin(t*6+b.i)*.12;g.strokeStyle='#232c43';g.lineWidth=.12;for(const k of [-1,1]){g.beginPath();g.moveTo(k*.12,-.55);g.lineTo(k*(.12+a),-.05);g.stroke();}
- g.lineWidth=.31;g.strokeStyle=b.c;g.beginPath();g.moveTo(0,-1.21);g.lineTo(0,-.61);g.stroke();g.lineWidth=.08;for(const k of [-1,1]){g.beginPath();g.moveTo(k*.15,-1.15);g.lineTo(k*.24,-.72-a*k);g.stroke();}
- g.fillStyle=b.i%3?'#a76e50':'#dcaa80';g.beginPath();g.ellipse(0,-1.42,.15,.19,0,0,7);g.fill();g.fillStyle='#28333b';g.beginPath();g.ellipse(0,-1.52,.16,.11,0,0,7);g.fill();}
- g.restore();}}
 function draw(){
- const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#476da2');sky.addColorStop(.63,'#e0ac9a');sky.addColorStop(1,'#f4c391');g.fillStyle=sky;g.fillRect(0,0,W,H);g.fillStyle='#2d4050';g.fillRect(0,H*.43,W,H*.57);
- paint=[];for(let x=-27;x<27;x+=3)for(let z=-27;z<27;z+=3){const street=Math.abs(((x+5.5)%11+11)%11-5.5)<2||Math.abs(((z+5.5)%11+11)%11-5.5)<2;world([[x,0,z],[x+3,0,z],[x+3,0,z+3],[x,0,z+3]],street?'#657680':((x+z)%6?'#76917e':'#718978'));}
- for(let z=-25;z<26;z+=2.4){world([[-.055,.016,z],[.055,.016,z],[.055,.016,z+.95],[-.055,.016,z+.95]],'#f6dbad');
- for(const k of [-1,1])world([[k*1.7,.023,z],[k*1.53,.023,z],[k*1.53,.023,z+2.4],[k*1.7,.023,z+2.4]],'#9cb0b1');}
- for(const z of [3,12,21,-4,-15])for(const k of [-1,1]){
- const x=k*1.95;world([[x-.025,0,z],[x+.025,0,z],[x+.025,2.65,z],[x-.025,2.65,z]],'#283d55');world([[x-.22,2.56,z],[x+.25,2.56,z],[x+.25,2.71,z],[x-.22,2.71,z]],'#f2d3a4');
+ const r=canvas.getBoundingClientRect(),dpr=Math.min(1.6,devicePixelRatio||1),w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(W!==w||H!==h){W=w;H=h;canvas.width=W*dpr;canvas.height=H*dpr}
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#447284';g.fillRect(0,0,W,H);sc=limit(W*.016,8,14);cx+=(p.x-cx)*.15;cz+=(p.z-cz)*.15;
+ rect(-30,-30,180,180,'#447284');for(let i=0;i<15;i++){rect(-7+i*9,122+(i%3)*3,5,.12,'#75a4aa');rect(121+(i%3)*3,-3+i*9,.10,5,'#75a4aa')}
+ rect(0,0,120,120,'#4d5558');rect(0,117,120,3,'#93998e');for(let i=5;i<120;i+=12){rect(i,118,1,2,'#617069');rect(i,113,.26,1.8,'#dac391')}
+ for(const a of pads){rect(a.x-.5,a.z-.5,a.w+1,a.d+1,'#cac4b4');rect(a.x,a.z,a.w,a.d,a.c,.04);if(a.c==='#527659'){rect(a.x+9,a.z,2,22,'#b3ab82',.065);rect(a.x,a.z+10,22,2,'#b3ab82',.065);rect(a.x+8,a.z+9,4,4,'#829d83',.07)}}
+ for(const j of roads)for(let k=5;k<117;k+=4){if(Math.min(...roads.map(r=>Math.abs(k-r)))<5)continue;rect(j,k,.11,1.65,'#e4cb81',.03);rect(k,j,1.65,.11,'#e4cb81',.03)}
+ for(const x of roads.slice(1,-1))for(const z of roads.slice(1,-1)){if(!nr(x,z,90))continue;for(let i=-2;i<=2;i++){rect(x+i*.87,z-4.5,.43,1.5,'#c7cdc7',.035);rect(x+i*.87,z+3.0,.43,1.5,'#c7cdc7',.035);rect(x-4.4,z+i*.87,1.5,.43,'#c7cdc7',.035);rect(x+3,z+i*.87,1.5,.43,'#c7cdc7',.035)}}
+ const items=[];const put=(x,z,fn,dep=0)=>{if(nr(x,z,112))items.push({dep:x+z+dep,fn})};
+ const anchor=project(p.x,p.scoot?1.55:1.1,p.z);
+ for(const b of buildings)put(b.x+b.w*.5,b.z+b.d*.5,()=>{
+  const west=project(b.x,0,b.z+b.d),east=project(b.x+b.w,0,b.z),top=project(b.x,b.h,b.z),base=project(b.x+b.w,0,b.z+b.d);
+  const covers=b.x+b.w*.5+b.z+b.d*.5+1>p.x+p.z+2&&anchor[0]>=west[0]-4&&anchor[0]<=east[0]+4&&anchor[1]>=top[1]-4&&anchor[1]<=base[1]+8;
+  if(covers)g.globalAlpha=.24;structure(b);g.globalAlpha=1;
+ },1);
+ for(const q of trees)put(q.x,q.z,()=>{ellipseAt(q.x,q.z,1.15,.43,'#1d3f3860');box(q.x-.12,q.z-.12,.24,.24,1.5*q.scale,'#696856');const pt=project(q.x,1.9*q.scale,q.z);for(let i=0;i<3;i++){g.beginPath();g.ellipse(pt[0]+(i-1)*sc*.48,pt[1]-(i===1?sc*.44:0),sc*.7*q.scale,sc*.88*q.scale,0,0,7);g.fillStyle=['#496c57','#6d9368','#426951'][i];g.fill()}});
+ for(let i=0;i<10;i++){const axis=i%2,x=axis?(t*(3+i%3)+i*21)%114+3:roads[(i%3)+1]-1.25,z=axis?roads[(i%3)+1]+1.25:(t*(3+i%3)+i*21)%114+3;put(x,z,()=>car(x,z,axis,carColors[i%5]))}
+ for(let i=0;i<citizens.length;i++){const axis=i%2,x=axis?5+(t*.6+i*22)%109:roads[(i%3)+1]-4.0,z=axis?roads[(i%3)+1]+4.0:5+(t*.65+i*19)%109;if(inside(x,z,.3))put(x,z,()=>avatar(x,z,citizens[i],t*2));}
+ for(let i=0;i<roads.length-1;i++)for(let j=0;j<roads.length-1;j++){
+ const x=roads[i]+4.8,z=roads[j]+4.7;
+ put(x,z,()=>{box(x,z,.11,.11,2.5,'#536668');box(x,z,.53,.18,.13,'#d1c694',2.5)});
  }
- town.forEach(box);
- const objs=folks.map(e=>{const x=e.i%2?e.origin:Math.sin(t*.29+e.phase)*24,z=e.i%2?24*Math.sin(t*.27+e.phase):e.origin;return {pt:view(x,0,z),kind:'person',i:e.i,c:e.c};});
- objs.push({pt:view(-.96,0,4.2+Math.sin(t*.42)*1.75),kind:'person',i:8,c:'#cd6c82'},{pt:view(1.45,0,10+Math.sin(t*.37)*2.6),kind:'person',i:4,c:'#39a39e'});
- for(const b of town)if(b.n)objs.push({pt:view(b.x+b.w/2,b.h+.75,b.z),kind:'tag',label:b.n});
- objs.sort((a,b)=>b.pt[2]-a.pt[2]);
- for(const o of objs)if(o.pt[2]>.2&&o.pt[2]<55)paint.push({d:o.pt[2],o});
- paint.sort((a,b)=>b.d-a.d).forEach(q=>q.o?obj([q.o]):poly(q.v,q.c));
- g.fillStyle='#102532db';g.fillRect(17,17,244,76);const sx=47,sy=56;g.beginPath();g.arc(sx,sy,25,0,7);g.fillStyle=coat.value;g.fill();g.fillStyle=tone[skin.selectedIndex];g.beginPath();g.ellipse(sx,sy-1,11,14,0,0,7);g.fill();g.fillStyle='#232d3b';g.fillRect(sx-13,sy-14,26,8);if(pick.selectedIndex)g.fillRect(sx-14,sy-9,5,21);g.fillStyle='#fff3d8';g.font='bold 15px system-ui';g.fillText((pick.selectedIndex?'Girl':'Boy')+'  ·  '+prize+' tokens',82,50);const b=Math.atan2(bank.x-p.x,bank.z-p.z)-p.a;g.fillText((Math.cos(b)<-.4?'↓':Math.sin(b)>.55?'→':Math.sin(b)<-.55?'←':'↑')+'  Bank Arcade  '+Math.ceil(near(p,bank))+' m',82,74);
- if(mission!=='walk'){g.fillStyle='#142b3cea';g.fillRect(236,139,392,130);g.textAlign='center';g.fillStyle='#fbd99c';g.font='900 24px system-ui';g.fillText('BANK ARCADE / VAULT CHALLENGE',432,178);g.font='800 22px system-ui';g.fillText(mission==='preview'?clues.map(x=>marks[x]).join(' · '):'● '.repeat(step)+'○ '.repeat(4-step),432,227);g.textAlign='left';}
+ if(!p.scoot)put(scooter.x,scooter.z,()=>car(scooter.x,scooter.z,0,state.paint,true));
+ if(!job)for(const j of jobs)put(j.x,j.z,()=>pin(j,j.color,(state.done[j.id]?'✓ ':'')+j.name));
+ if(job){const j=job.def, q=goal();if(q)put(q.x,q.z,()=>pin(q,j.color,j.id==='rally'?'Gate '+(job.count+1):job.count===j.points?.length?'Return':j.id==='courier'?'Pier booth':'Find it',true));if(j.points&&(j.id==='ducks'||j.id==='stamps'))j.points.forEach((v,i)=>{if(v!==q&&!job.found.has(i))put(v.x,v.z,()=>ellipseAt(v.x,v.z,.6,.28,j.color,.06))});}
+ put(p.x,p.z,()=>{if(p.scoot)car(p.x,p.z,0,state.paint,true);avatar(p.x,p.z,state,p.speed>.7?walk:0,p.scoot)},2);
+ items.sort((a,b)=>a.dep-b.dep).forEach(o=>o.fn());
+ const [px,py]=project(p.x,p.scoot?2.17:1.85,p.z);g.lineWidth=2;g.strokeStyle='#122932';g.fillStyle='#effff7';g.beginPath();g.moveTo(px-5,py-7);g.lineTo(px+5,py-7);g.lineTo(px,py);g.closePath();g.fill();g.stroke();
+ if(paused){g.fillStyle='#07121aa8';g.fillRect(0,0,W,H);g.fillStyle='#eafff7';g.font='900 36px system-ui';g.textAlign='center';g.fillText('PAUSED',W/2,H*.48)}
 }
-function loop(ms){if(!dlg.open)return;const dt=now?Math.min(.05,(ms-now)/1000):0;now=ms;sim(dt);draw();requestAnimationFrame(loop);}
-})();
-</script>
-</body></html>
+function drawMap(){
+ map.fillStyle='#152832';map.fillRect(0,0,132,132);
+ map.fillStyle='#517588';map.fillRect(5,5,122,122);
+ for(const a of pads){map.fillStyle=a.c;map.fillRect(a.x+6,a.z+6,a.w,a.d)}
+ function mark(o,c,r=2.6){map.beginPath();map.arc(o.x+6,o.z+6,r,0,7);map.fillStyle=c;map.fill()}
+ if(!job)for(const j of jobs)mark(j,j.color);else{const q=goal();if(q)mark(q,job.def.color,4);if(job.def.id==='stamps'||job.def.id==='ducks')job.def.points.forEach((o,i)=>{if(!job.found.has(i))mark(o,job.def.color)})}
+ if(!p.scoot)mark(scooter,'#ff9561',2.2);mark(p,'#fff',3.2);map.strokeStyle='#10232b';map.stroke();
+}
+const assign=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
+function hud(){
+ $('leave').hidden=!job;
+ const zone=p.z>94?'Breakwater Pier':p.x>67&&p.z>60?'Canal Park':p.x<32&&p.z<35?'Old Town':'Market Ward';
+ assign('district',zone+(p.scoot?' · scooter':''));
+ assign('job',job?job.def.name:'Free roam');assign('detail',job?(job.def.id==='courier'?'Deliver the parcel to the pier booth.':job.def.id==='rally'?'Scooter gates: '+job.count+' / '+job.def.points.length:job.count===job.def.points.length?'Take your finds back to the start.':'Collected '+job.count+' / '+job.def.points.length):'Choose a marked job or explore the city.');
+ assign('score',job?.def.limit?Math.ceil(job.left)+' seconds':jobs.filter(j=>state.done[j.id]).length+' / 4 jobs complete'+(state.best?' · Best rally '+state.best.toFixed(1)+'s':''));
+ const nearjob=(!job&&jobs.find(q=>D(p,q)<5.5));
+ assign('hint',noticeT>0?notice:nearjob?'E · Start '+nearjob.name:job&&goal()&&D(p,goal())<5&&job.def.id!=='rally'?'E · Interact':'');
+}
+let prev=performance.now();function frame(now){const dt=Math.min(.04,(now-prev)/1000);prev=now;move(dt);draw();drawMap();hud();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

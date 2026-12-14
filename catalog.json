@@ -800,41 +800,44 @@
     {
       "id": "week4-lawyer-simulator",
       "title": "Lawyer Simulator",
-      "description": "Try cases in a polished 3D courtroom, choose timed testimony responses, and defend your client in the Smile Round.",
+      "description": "Win five trials to unlock the bench and jury box. Review both sides, read the evidence and deliver verdicts.",
       "tags": [
         "management",
         "dialogue"
       ],
       "path": "game-final-lawyer-simulator.html",
       "week": 4,
-      "version": 5,
-      "generator": "ROUND 4"
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "ae419e66b6c08d29eade10ac765f31b0b9f9f632bb1a424967a27ea41fa72d1c"
     },
     {
       "id": "week4-gather-defend-survie",
       "title": "Gather, Defend, Survive",
-      "description": "Trace copper roots to four upgrade caches, descend 572 meters for the relic, and defend the dome against eight new enemy types.",
+      "description": "Mine the deep vault, survive unpredictable waves and defend the dome through a final siege after docking the relic.",
       "tags": [
         "defense",
         "mining"
       ],
       "path": "game-final-gather-defend-survie.html",
       "week": 4,
-      "version": 4,
-      "generator": "ROUND 3"
+      "version": 5,
+      "generator": "ASSISTANT",
+      "sha256": "5da02174e4b19167ea73e9ace8e5fb7af1115abfb75d9ad76e5de8ee988c6503"
     },
     {
       "id": "week4-goal-line",
       "title": "Goal Line",
-      "description": "Play four six-minute quarters with a coin toss, full-rotation helmet view, 11-on-11 formations and a changing huddle playbook.",
+      "description": "First-person football with a ball-flight camera, distinct routes, timed blocks and live interception returns.",
       "tags": [
         "sports",
         "first-person"
       ],
       "path": "game-final-goal-line.html",
       "week": 4,
-      "version": 4,
-      "generator": "ROUND 3"
+      "version": 5,
+      "generator": "ASSISTANT",
+      "sha256": "01aeb741720271e83e18c136ee44f6634af18ed8ef3fe9b51c6ab16480f2f6f5"
     },
     {
       "id": "week4-rocket-leagues-brother",
@@ -852,41 +855,44 @@
     {
       "id": "week4-e-bike-life",
       "title": "E-bike life",
-      "description": "Ride the redrawn e-motos, steer from a quieter cockpit, and unlock the absurdly fast Cosmic 1T.",
+      "description": "Ride and customize two extreme-speed prototype e-bikes alongside the existing stunt and trick lineup.",
       "tags": [
         "bikes",
         "tricks"
       ],
       "path": "game-final-e-bike-life.html",
       "week": 4,
-      "version": 5,
-      "generator": "ROUND 3"
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "7424fccd445609ac1c6ef9273d063af6926e5898daea8b0c81c9a17e80f40d73"
     },
     {
       "id": "week4-motocross-life",
       "title": "Motocross Life",
-      "description": "Customize each bike with colors and patterns. Win ten straight drag races to unlock the 4000cc Meteor.",
+      "description": "Race circuits and the drag strip, or drop a ramp in front of your bike for a high-arcing stunt.",
       "tags": [
         "bikes",
         "racing"
       ],
       "path": "game-final-motocross-life.html",
       "week": 4,
-      "version": 5,
-      "generator": "ROUND 3"
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "5d791832b13d9214e0dace2e3281504c089d387d485f1aa0a86733fee31c8dba"
     },
     {
       "id": "week4-hospital-steps",
       "title": "Hospital Steps",
-      "description": "Hide in supply closets, explore treatment rooms, avoid noisy spills, and make it from the ward exit to the car.",
+      "description": "Explore enclosed hospital rooms and improved doors, then escape the original-looking creature inside the ward.",
       "tags": [
         "horror",
         "exploration"
       ],
       "path": "game-final-hospital-steps.html",
       "week": 4,
-      "version": 5,
-      "generator": "ROUND 3"
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "a00362c23c25f0df5eca7ea716b889165a76d4a19c88c83334f17194435f4ecc"
     },
     {
       "id": "week4-temple-run",
@@ -930,28 +936,31 @@
     {
       "id": "week4-subway-runner",
       "title": "Subway Surfers",
-      "description": "Pick up speed boosts along coin trails. Watch out for orange turbos that also speed up oncoming trains.",
+      "description": "Dodge detailed railcars, find spring coils for bigger jumps, and fly above the trains with winged shoes.",
       "tags": [
         "runner",
         "arcade"
       ],
       "path": "game-final-subway-runner.html",
       "week": 4,
-      "version": 5,
-      "generator": "ROUND 3"
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "0a44927085d3f5b9d9daea4b78ac0d3d731cdc23d19b332c71b5b78c427e3ba9"
     },
     {
       "id": "week4-cute-anime-verity",
-      "title": "Cute anime verity",
-      "description": "Play the original illustrated mystery or try El Friggin’ City 6, a separate 3D district prototype with a vault challenge.",
+      "title": "Breakwater City",
+      "description": "Explore a stylized 3D harbor city by foot or scooter, take on four festival jobs, and customize your rider with color wheels.",
       "tags": [
-        "visual novel",
-        "dialogue"
+        "Open city",
+        "Scooter",
+        "Color customization"
       ],
       "path": "game-final-cute-anime-verity.html",
       "week": 4,
-      "version": 5,
-      "generator": "ROUND 3"
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "bf3bceb204d557738db315253057700b83050baebf64abd7726bd954deccd36a"
     },
     {
       "id": "week4-south-park-simulator",
@@ -982,7 +991,7 @@
     {
       "id": "week4-football-fusion",
       "title": "Football Fusion",
-      "description": "Return kickoffs, play quarterback, read halftime stats, and watch passes track downfield to receivers.",
+      "description": "Play an Eagles–Chiefs championship or an exhibition with seven-player formations, interception returns and touchdown celebrations.",
       "tags": [
         "football",
         "sports",
@@ -990,13 +999,14 @@
       ],
       "path": "game-final-football-fusion.html",
       "week": 4,
-      "version": 4,
-      "generator": "ROUND 3"
+      "version": 5,
+      "generator": "ASSISTANT",
+      "sha256": "a37980b7ec0a2a922037ecf72e5bc8697e864f6775657686ca79176da047e708"
     },
     {
       "id": "week4-speed-glory",
       "title": "Speed Glory",
-      "description": "Take new routes through the harbor and cherry blossoms, race with collisions and boost colors, or try solo Pursuit and Hot Potato.",
+      "description": "Buy and customize six vehicle classes, unlock Cedar Ridge bike racing, and take banked ramps through Lantern House Run.",
       "tags": [
         "racing",
         "driving",
@@ -1004,8 +1014,39 @@
       ],
       "path": "game-final-speed-glory.html",
       "week": 4,
-      "version": 2,
-      "generator": "FIRST DRAFT"
+      "version": 3,
+      "generator": "ASSISTANT",
+      "sha256": "e38e3694ec9a11ec80d7dcd85c5e24bdde00e81e7c1744e049252d6230dfa73a"
+    },
+    {
+      "title": "Bread Tower Defense 2.0",
+      "description": "Defend the bread box on randomized lanes with mist-spraying Warriors and Legends and a crumb-growing Bread Maker.",
+      "tags": [
+        "Tower defense",
+        "Strategy",
+        "Procedural routes"
+      ],
+      "id": "week4-bread-tower-defense",
+      "path": "game-final-bread-tower-defense.html",
+      "version": 1,
+      "week": 4,
+      "generator": "ASSISTANT",
+      "sha256": "834488090e134938661fbd534e5c6f45fba8855e983e6d1b2aa083e113587e69"
+    },
+    {
+      "title": "Motor Grounds",
+      "description": "Race motorcycles in a 3D city or roam at your own pace. Unlock wraps and upgrade your nitrous.",
+      "tags": [
+        "Racing",
+        "Motorcycles",
+        "Free roam"
+      ],
+      "id": "week4-motor-grounds",
+      "path": "game-final-motor-grounds.html",
+      "version": 1,
+      "week": 4,
+      "generator": "ASSISTANT",
+      "sha256": "5416c6c1ea13f91d99ee36559da9fe83d0456a586a798496a3da8b1a1ac250a3"
     }
   ]
 }

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bread Tower Defense 2.0</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--paper:#fff1d4;--sub:#dfc7a8;--dark:#261225;--edge:#815765;--gold:#ffce72;--mint:#a2efaa} body{margin:0;background:radial-gradient(ellipse at top,#563143,#241325 65%);color:var(--paper);font:15px/1.35 system-ui,sans-serif} main{max-width:1300px;margin:auto;padding:16px} header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px} h1{font:900 clamp(1.65rem,4vw,3rem)/1 Georgia,serif;margin:4px 0}.cap{font-size:.68rem;font-weight:900;letter-spacing:.17em;color:var(--gold)} .stats{display:flex;gap:7px;flex-wrap:wrap;font-weight:800}.stats span{background:var(--dark);border:1px solid var(--edge);border-radius:8px;padding:8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,252px);gap:12px;align-items:start} .arena,aside{border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--dark)} .arena{position:relative} canvas{width:100%;display:block;cursor:crosshair;touch-action:none} button,select{font:inherit;font-weight:750;color:inherit;border:1px solid var(--edge);background:#442539;border-radius:7px;min-height:36px;padding:5px 10px;cursor:pointer} button:disabled{opacity:.5;cursor:default} button:focus-visible,canvas:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:-2px} .selected,#start{background:var(--gold);color:#2b1722;border-color:var(--gold)} aside{padding:10px}.shelf{display:grid;gap:6px}.tower{text-align:left}.tower b,.tower small{display:block}.tower small{opacity:.92}.controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.notice{min-height:3em;color:var(--sub);margin:8px 0 0}.forecast{border-left:3px solid var(--mint);background:#18332d;padding:7px 9px;margin-top:9px;border-radius:4px;color:#d9f4e0;font-size:.76rem;min-height:3.4em}.forecast b{display:block;color:var(--mint)}.inspect{padding-top:9px;border-top:1px solid var(--edge);margin-top:9px}.hint{color:var(--sub);font-size:.78em;margin:0 0 8px} footer{margin-top:8px;color:var(--sub);font-size:.77rem} #end{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#271427ee;padding:20px} #end[hidden]{display:none} #end h2{font:900 2.2em Georgia,serif;margin:0}@media(max-width:760px){.layout{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}main{padding:8px}}
+</style></head><body><main>
+<header><div><div class="cap">ACTIS ARCADE &nbsp; / &nbsp; THE TOAST FRONT</div><h1>Bread Tower Defense 2.0</h1></div><div class="stats"><span id="wave"></span><span id="hp"></span><span id="cash"></span><span id="map"></span></div></header>
+<div class="layout"><div class="arena"><canvas id="field" width="900" height="480" tabindex="0" aria-label="Defense board. Use arrow keys to choose a tile and Enter to place or inspect."></canvas><div id="end" hidden><h2 id="ending"></h2><p id="endDetail"></p><button id="again">Fresh route</button></div></div>
+<aside><div class="cap">BREAD BRIGADE</div><p class="hint">Pick a defender and place it on an empty tile beside the route.</p>
+<div class="shelf" id="shelf"></div><div class="controls"><button id="start">Send wave</button><button id="pause" disabled>Pause</button><select id="speed" aria-label="Game speed"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select></div>
+<div id="forecast" class="forecast"></div><div class="controls"><label><input id="auto" type="checkbox"> Auto-send next wave</label></div><div class="inspect"><b id="inspect">Bread Box briefing</b><p class="hint" id="detail">Stop the mold before it reaches the box. A leak costs 60 HP.</p><div class="controls"><button id="upgrade" hidden></button><button id="sell" hidden></button></div></div>
+<p class="notice" id="notice" aria-live="polite"></p><div class="controls"><button id="mapReset">New route</button></div></aside></div>
+<footer>1 / 2 / 3 select defenders · Arrow keys + Enter place on the board · Space sends a wave or pauses · Escape clears selection. Your run resumes if you close the tab.</footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), c=$("field"), g=c.getContext("2d"), N=15,M=8,T=60, maxWave=10000, key="actis-bread-defense-2";
+const units=[
+ {name:"Bread Warrior",price:50,dmg:20,cd:2,range:116,color:"#86deaa",info:"20 damage / 2s"},
+ {name:"Bread Legend",price:120,dmg:40,cd:3,range:150,color:"#83d8f9",info:"40 damage / 3s"},
+ {name:"Bread Maker",price:90,dmg:0,cd:0,range:0,color:"#ffcc6c",info:"+30 crumbs / cleared wave"}
+];
+let s,route, points, tileSet, anim=[],pointer={x:4,y:2},picked=0,ins=-1,fx=0,last=null,hudAt=0, autoAt=0;
+const cap=(n,a,b)=>Math.min(b,Math.max(a,n)), tile=(x,y)=>y*N+x, center=(x,y)=>[x*T+T/2,y*T+T/2];
+function newSeed(){return Math.floor(Math.random()*2147483646)+1}
+function rng(seed){let k=seed>>>0;return ()=>{k^=k<<13;k^=k>>>17;k^=k<<5;return (k>>>0)/4294967296}}
+function path(seed){
+ const r=rng(seed), pick=(a,b)=>a+Math.floor(r()*(b-a+1)), kind=seed%3, a=pick(1,2), b=pick(5,6);
+ const flip=r()<.5, rr=y=>flip?M-1-y:y;
+ const A=pick(2,3), B=pick(6,7), C=pick(10,11);
+ const anchors=kind===0?[[0,a],[A,a],[A,b],[B,b],[B,a+1],[C,a+1],[C,b+1],[14,b+1]]:
+ kind===1?[[0,a],[A,a],[A,b],[12,b],[12,a-1],[A+2,a-1],[A+2,b-2],[9,b-2]]:
+ [[0,b],[A,b],[A,a],[B,a],[B,b],[C,b],[C,a],[14,a]];
+ const q=anchors.map(([x,y])=>[x,rr(y)]), cells=[q[0]];
+ for(const [x,y] of q.slice(1)){let [i,j]=cells.at(-1);while(i!==x||j!==y){i+=Math.sign(x-i);j+=Math.sign(y-j);cells.push([i,j])}}
+ return {kind,cells};
+}
+function construct(fresh){route=path(s.seed);points=route.cells.map(([x,y])=>center(x,y));tileSet=new Set(route.cells.map(([x,y])=>tile(x,y)));anim=[];if(fresh){ins=-1;picked=0}refresh()}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function reset(){const old=s?.seed;let seed=newSeed();if(old&&seed%3===old%3)seed=seed===2147483646?seed-1:seed+1;s={seed,wave:0,hp:800,cash:100,towers:[],enemies:[],pending:0,delay:0,active:false,paused:false,done:false,best:s?.best||0,kills:0};autoAt=0;construct(true);save();note("Defend the bread box. Start with a Warrior, then earn crumbs for a Legend.")}
+try {s=JSON.parse(localStorage.getItem(key)||"null")}catch{}
+if(!s||!Number.isInteger(s.seed)||!Array.isArray(s.towers)||!Array.isArray(s.enemies)) reset(); else {if(s.active)s.paused=true;construct(true);note(s.active?"Run restored. Resume whenever you’re ready.":"Place defenders, then send the next wave.")}
+function note(t){$("notice").textContent=t}
+function stats(t){const u=units[t.kind],n=t.level-1;return {dmg:Math.round(u.dmg*(1+n*.48)),cd:u.cd*(1-n*.085),range:u.range+n*10,mint:30+n*15,streams:1+(t.kind===1)+Math.floor(n/2)}}
+function cost(t){return Math.ceil(units[t.kind].price*(.5 + .24*(t.level-1))/5)*5}
+function refresh(){
+ const q=s.active?s.wave:s.wave+1, threat=difficulty(q);
+ const remaining=s.pending+s.enemies.length;
+ $("forecast").innerHTML=s.done?"<b>Run complete</b>Best cleared: "+s.best.toLocaleString():"<b>"+(s.active?remaining+" mold remaining":"Next wave: "+population(q)+" mold")+"</b>"+Math.floor(100+10*threat)+" HP each · "+(1+threat).toFixed(2)+"× movement · "+s.best.toLocaleString()+" best";
+ $("wave").textContent="Wave "+s.wave.toLocaleString()+" / 10,000";
+ $("hp").textContent=s.hp+" / 800 HP";
+ $("cash").textContent=s.cash.toLocaleString()+" crumbs";
+ $("map").textContent=["Dogleg","Spiral","Switchbacks"][route.kind];
+ $("start").disabled=s.active||s.done;$("pause").disabled=!s.active||s.done;
+ $("pause").textContent=s.paused?"Resume":"Pause";
+ $("end").hidden=!s.done;$("ending").textContent=s.hp>0?"Bakery saved":"The mold got through";
+ $("endDetail").textContent="Best cleared wave: "+s.best.toLocaleString()+" · Mold defeated: "+s.kills.toLocaleString();
+ if(!$("shelf").children.length)units.forEach((u,i)=>{const b=document.createElement("button");b.className="tower";b.innerHTML="<b>"+(i+1)+" · "+u.name+" · "+u.price+"</b><small>"+u.info+"</small>";b.onclick=()=>pick(i);$("shelf").append(b)});
+ [...$("shelf").children].forEach((b,i)=>{b.classList.toggle("selected",picked===i);b.setAttribute("aria-pressed",picked===i);b.disabled=s.done});
+ const t=s.towers.find(t=>t.i===ins), up=$("upgrade"), sell=$("sell");
+ up.hidden=sell.hidden=!t;
+ if(t){const a=stats(t);$("inspect").textContent=units[t.kind].name+" · Level "+t.level+" / 5";$("detail").textContent=t.kind===2?"+"+a.mint+" crumbs each clear":a.dmg+" damage / "+a.cd.toFixed(2)+"s · "+a.streams+" mist jets";up.textContent=t.level===5?"Max level":"Upgrade · "+cost(t);up.disabled=t.level===5||s.cash<cost(t)||s.done;sell.textContent="Sell · "+Math.floor(t.spent*.7);sell.disabled=s.done}
+ else {$("inspect").textContent="Bread Box briefing";$("detail").textContent="Warriors are cheap; Legends have longer reach. Trees print crumbs, not mist."}
+}
+function pick(i){picked=i;ins=-1;refresh();note("Place "+units[i].name+" on an empty tile beside the route.");c.focus()}
+function click(x,y){
+ if(s.done)return;const i=tile(x,y),t=s.towers.find(t=>t.i===i);
+ if(t){ins=i;picked=-1;refresh();return}
+ if(picked<0){ins=-1;refresh();return}
+ if(tileSet.has(i))return note("Keep the lane and bread box clear.");
+ if(s.cash<units[picked].price)return note("Not enough crumbs. Defeating mold pays 20 each.");
+ s.cash-=units[picked].price;s.towers.push({i,kind:picked,level:1,ready:0,spent:units[picked].price,angle:0});note(units[picked].name+" deployed.");save();refresh();
+}
+$("upgrade").onclick=()=>{const t=s.towers.find(t=>t.i===ins);if(!t||t.level>=5||s.cash<cost(t)||s.done)return;const p=cost(t);s.cash-=p;t.spent+=p;t.level++;save();refresh();note("Upgrade installed.")};
+$("sell").onclick=()=>{const t=s.towers.find(t=>t.i===ins);if(!t||s.done)return;s.cash+=Math.floor(t.spent*.7);s.towers=s.towers.filter(u=>u!==t);ins=-1;save();refresh();note("Defender retired.")};
+function difficulty(w){return cap(Math.log(Math.max(1,w))/Math.log(maxWave),0,1)}
+function population(w){return Math.min(64,4+Math.ceil(Math.sqrt(w)*2.4))}
+function start(){if(s.active||s.done)return;s.wave++;s.pending=population(s.wave);autoAt=0;s.delay=.15;s.active=true;s.paused=false;for(const t of s.towers)t.ready=0;save();refresh();note("Incoming mold. Speed can be changed mid-wave.")}
+function pause(){if(!s.active||s.done)return;s.paused=!s.paused;save();refresh();note(s.paused?"Wave paused. You can still build or upgrade.":"Wave resumed.")}
+$("start").onclick=start;$("pause").onclick=pause;
+$("again").onclick=reset;$("mapReset").onclick=()=>{if(!s.wave||s.done||confirm("Abandon this run and bake a different route?"))reset()};
+c.onpointermove=e=>{const b=c.getBoundingClientRect();pointer={x:cap(Math.floor((e.clientX-b.left)/b.width*N),0,N-1),y:cap(Math.floor((e.clientY-b.top)/b.height*M),0,M-1)}};
+c.onpointerdown=e=>{c.onpointermove(e);c.focus();click(pointer.x,pointer.y)};
+document.addEventListener("keydown",e=>{if(e.target.matches("select,input"))return;const k=e.key;if("123".includes(k)&&k.length===1)pick(+k-1);else if(k==="Escape"){picked=-1;ins=-1;refresh()}else if(k===" "&&!e.target.matches("button")){e.preventDefault();s.active?pause():start()}else if(e.target===c){if(k==="Enter"){e.preventDefault();click(pointer.x,pointer.y)}else if(k.startsWith("Arrow")){e.preventDefault();pointer.x=cap(pointer.x+(k==="ArrowRight")-(k==="ArrowLeft"),0,N-1);pointer.y=cap(pointer.y+(k==="ArrowDown")-(k==="ArrowUp"),0,M-1)}}});
+function pos(d){const n=cap(Math.floor(d/T),0,points.length-2),f=cap((d-n*T)/T,0,1);return [points[n][0]+(points[n+1][0]-points[n][0])*f,points[n][1]+(points[n+1][1]-points[n][1])*f]}
+function tick(dt){
+ const pressure=difficulty(s.wave);
+ s.delay-=dt;
+ if(s.pending>0&&s.delay<=0){const hp=100+Math.floor(10*pressure);s.enemies.push({hp,max:hp,d:0,step:s.pending});s.pending--;s.delay=Math.max(.25,.88-pressure*.54)}
+ for(const e of s.enemies)e.d+=dt*47*(1+pressure);
+ for(const t of s.towers){if(t.kind===2)continue;t.ready=Math.max(0,t.ready-dt);if(t.ready>0)continue;
+  const a=stats(t),[x,y]=center(t.i%N,Math.floor(t.i/N));let target=null,best=-1;
+  for(const e of s.enemies){if(e.hp<=0||e.d<best)continue;const [u,v]=pos(e.d);if((u-x)**2+(v-y)**2<a.range**2){target=e;best=e.d}}
+  if(target){target.hp-=a.dmg;t.ready=a.cd;const [u,v]=pos(target.d);t.angle=Math.atan2(v-y,u-x);anim.push({x,y,u,v,ttl:.32,streams:a.streams,color:units[t.kind].color})}
+ }
+ s.enemies=s.enemies.filter(e=>{if(e.hp<=0){s.cash+=20;s.kills++;return false}if(e.d>=T*(points.length-1)){s.hp=Math.max(0,s.hp-60);return false}return true});
+ if(!s.hp){s.done=true;s.active=false;save();refresh()}
+ else if(!s.pending&&!s.enemies.length){s.active=false;s.best=Math.max(s.best,s.wave);const income=s.towers.reduce((sum,t)=>sum+(t.kind===2?stats(t).mint:0),0);s.cash+=income;if(s.wave===maxWave)s.done=true;else autoAt=fx+2.3;save();refresh();note("Wave "+s.wave+" cleared."+(income?" Trees added "+income+" crumbs.":" Upgrade or start the next wave."))}
+}
+function rounded(x,y,w,h,r,fill,stroke){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function disk(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function line(x,y,a,b,col,w){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=w;g.strokeStyle=col;g.stroke()}
+function label(txt,x,y,font,col){g.font=font;g.textAlign="center";g.lineWidth=3;g.strokeStyle="#2d1f21";g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y)}
+function bread(x,y,mold,tier=0,wob=0){g.save();g.translate(x,y+wob);
+ g.fillStyle="#25172575";g.beginPath();g.ellipse(1,16,19,5,0,0,7);g.fill();
+ g.beginPath();g.moveTo(-15,15);g.lineTo(-15,-1);g.bezierCurveTo(-30,-21,29,-25,16,-1);g.lineTo(16,15);g.quadraticCurveTo(2,22,-15,15);
+ g.fillStyle=mold?"#a0a776":"#ffe1a1";g.strokeStyle=mold?"#655d46":"#a55c37";g.lineWidth=4;g.fill();g.stroke();
+ if(mold){disk(-9,-8,5,"#618b59");disk(9,0,5,"#55784d");disk(5,-11,2,"#c9e2a4");g.fillStyle="#dfef89";g.fillRect(-9,3,5,3);g.fillRect(4,3,5,3)}
+ else {g.fillStyle=tier?"#437682":"#465867";g.fillRect(-16,-7,33,8);g.fillStyle="#e6f9f9";g.fillRect(-8,-5,5,3);g.fillRect(4,-5,5,3);line(-11,8,-4,13,"#bf7351",2);line(8,7,12,13,"#bb7958",2)}
+ g.restore();
+}
+function draw(){
+ g.clearRect(0,0,900,480);
+ for(let y=0;y<M;y++)for(let x=0;x<N;x++){g.fillStyle=(x+y)%2?"#69464a":"#704d50";g.fillRect(x*T,y*T,T,T);g.fillStyle="#93646377";g.fillRect(x*T,y*T,59,1);g.fillRect(x*T,y*T,1,59);if((x*7+y*13)%4===0&&!tileSet.has(tile(x,y))){disk(x*T+13,y*T+16,1.6,"#a67768");disk(x*T+25,y*T+38,1.2,"#a67768")}}
+ g.beginPath();g.lineJoin="round";g.lineCap="round";points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle="#503031";g.lineWidth=57;g.stroke();g.strokeStyle="#ca9060";g.lineWidth=48;g.stroke();g.strokeStyle="#edb77a";g.lineWidth=2;g.setLineDash([6,13]);g.stroke();g.setLineDash([]);
+ for(let i=1;i<points.length-1;i+=3){const [x,y]=points[i], [u,v]=points[i+1];g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));line(-5,-5,0,0,"#ffe0ac",2);line(0,0,-5,5,"#ffe0ac",2);g.restore()}
+ const [sx,sy]=points[0], [bx,by]=points.at(-1);rounded(sx-22,sy-19,44,38,5,"#475744","#223831");label("MOLD",sx,sy+4,"800 11px system-ui","#f1ffbc");
+ rounded(bx-25,by-20,50,37,8,"#96634b","#503026");rounded(bx-24,by-18,48,17,7,"#ffcd7f","#88533e");line(bx-7,by-6,bx+7,by-6,"#84543c",2);label("BREAD BOX",bx,by+31,"800 9px system-ui","#fff2d4");
+ const selected=s.towers.find(t=>t.i===ins);
+ if(selected||picked>=0){const t=selected||{kind:picked,level:1};const [x,y]=selected?center(t.i%N,Math.floor(t.i/N)):center(pointer.x,pointer.y);const r=stats(t).range;if(r)disk(x,y,r,"#a2efaa19");g.strokeStyle=tileSet.has(tile(pointer.x,pointer.y))?"#ff9687":"#ffcf72";g.lineWidth=2;g.strokeRect(x-28,y-28,56,56)}
+ for(const t of s.towers){const [x,y]=center(t.i%N,Math.floor(t.i/N));disk(x,y,22,"#2a2531");if(t.kind===2){line(x,y+15,x,y-13,"#a97140",7);disk(x-11,y-4,11,"#779b63");disk(x+10,y-7,12,"#8fae64");disk(x,y-14,12,"#afc772");for(let n=0;n<3;n++)rounded(x-13+n*10,y-7-(n%2)*9,8,7,2,"#edbf78")}
+ else {bread(x,y,false,t.kind);g.save();g.translate(x,y);g.rotate(t.angle);for(let i=0;i<=t.kind;i++){const offset=i*11-5;rounded(8,offset,19,8,3,units[t.kind].color,"#36645d");g.fillStyle="#e5fff7";g.fillRect(21,offset+1,7,2)}g.restore()}
+ label(units[t.kind].name,x,y-23,"800 9px system-ui","#fff");if(t.level>1)label("★".repeat(t.level-1),x,y+24,"700 9px system-ui","#ffdb8b");
+ }
+ for(const e of s.enemies){const [x,y]=pos(e.d);bread(x,y,true,0,Math.sin(e.d*.12+e.step)*2);g.fillStyle="#442925";g.fillRect(x-15,y-25,30,4);g.fillStyle="#b7e895";g.fillRect(x-15,y-25,30*e.hp/e.max,4)}
+ for(const f of anim){g.globalAlpha=Math.max(0,f.ttl/.42);for(let i=0;i<f.streams;i++){const d=(i-(f.streams-1)/2)*6;line(f.x,f.y+d,f.u,f.v+d,f.color,4);for(let j=1;j<5;j++)disk(f.x+(f.u-f.x)*j/5,f.y+(f.v-f.y)*j/5+d+Math.sin(fx*23+j)*6,2,f.color)}g.globalAlpha=1}
+ if(s.active&&s.paused)label("PAUSED",450,250,"900 47px Georgia","#fff0cf");
+}
+function frame(ms){const dt=last===null?0:Math.min(.05,(ms-last)/1000);last=ms;fx+=dt;for(const f of anim)f.ttl-=dt;anim=anim.filter(f=>f.ttl>0);if(s.active&&!s.paused){const boost=Number($("speed").value);for(let i=0;i<boost&&s.active;i++)tick(dt);if(ms-hudAt>300){hudAt=ms;refresh()}}if(autoAt&&autoAt<fx&&!s.active&&$("auto").checked)start();draw();requestAnimationFrame(frame)}
+window.addEventListener("pagehide",save);setInterval(()=>{if(s.active&&!s.paused)save()},4000);requestAnimationFrame(frame);
+</script></body></html>

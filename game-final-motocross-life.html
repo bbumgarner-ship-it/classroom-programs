@@ -20,8 +20,8 @@ header,.controls,.actions,label,.brand,.touch,.bar{display:flex;align-items:cent
 <header><div class="brand"><h1>Motocross <i>Life</i></h1></div><div><div id="challenge"></div><div id="meter"></div></div></header>
 <div id="maps" class="maps" aria-label="Select a track"></div>
 <div class="controls"><label>BIKE <select id="bike"><option>125 Trail · 30 mph</option><option>250 Sport · 50 mph</option><option>450 Pro · 80 mph</option><option disabled>1000cc · 300 mph (locked)</option><option disabled>4000cc · 2000 mph (locked)</option></select></label><label>RIVALS <select id="ai"><option>Easy · 25 mph</option><option selected>Medium · 40 mph</option><option>Hard · 79 mph</option><option>Extreme · 300 mph</option></select></label><div class="actions"><button id="practice">Practice laps</button><button id="race">Race · 3 laps</button></div></div>
-<div id=paint><label>Factory color <input id=bikeColor type=color value="#66e5a5"></label> <label>Pattern <select id=bikePattern><option>Factory</option><option>Lightning</option><option>Checker</option><option>Rally stripes</option><option>Flare</option></select></label> <button id=resetPaint type=button>Reset paint</button></div><div class="view" id="view"><canvas tabindex="0" id="course" width="1000" height="500" aria-label="Motocross Life: first-person track. Enter starts a race, P pauses, Escape returns to the garage."></canvas></div>
-<div class="touch"><button data-key="a">◀ Left</button><button data-key="s">Brake</button><button id="shift" data-key=" ">Shift</button><button data-key="w">Gas</button><button data-key="d">Right ▶</button></div>
+<div id=paint><label>Factory color <input id=bikeColor type=color value="#66e5a5"></label> <label>Pattern <select id=bikePattern><option>Factory</option><option>Lightning</option><option>Checker</option><option>Rally stripes</option><option>Flare</option></select></label> <button id=resetPaint type=button>Reset paint</button></div><div class="view" id="view"><canvas tabindex="0" id="course" width="1000" height="500" aria-label="Motocross Life: first-person track. Enter starts a race, T drops a stunt ramp on circuits, P pauses, Escape returns to the garage."></canvas></div>
+<div class="touch"><button data-key="a">◀ Left</button><button data-key="s">Brake</button><button id="shift" data-key=" ">Shift</button><button data-key="w">Gas</button><button data-key="d">Right ▶</button><button type=button id="rampTouch" data-key="t">Ramp [T]</button></div>
 <div class="bar"><p id="out" role="status"></p><div id="tools"><button id="home">Garage</button><button id="pause">Pause</button><button id="recover">Rejoin</button><button id="sound">Sound off</button><button id="expand">Full screen</button></div></div>
 <p id="help"></p>
 </main>
@@ -80,6 +80,39 @@ function trackOptions(){
 const clean=new Set();let paused=false,count=0,lean=0,lapNo=0,lapTime=0,record=false,flash='',flashT=0,gear=1,shifts=0,bonus=0,shiftLock=0,reaction=null,peakMph=0,finishSpeed=0,nextSplit=500,engine=null,audio=null,vol=null,enabled=false,confirmLeave=0,tip='',tipT=0,PB=0;
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,wrapAngle=x=>Math.atan2(Math.sin(x),Math.cos(x)),fmt=v=>v>0?Math.floor(v/60)+':'+(v%60).toFixed(2).padStart(5,'0'):'–:––.––';
 const timeKey=()=>selected+':'+currentBike;
+const rampLength=5.2,rampHeight=2.15,halfRamp=2.15,gravity=12.8;
+let ramp=null,air=0,upSpeed=0,suspension=0,peakAir=0;
+function clearStunt(){ramp=null;air=upSpeed=suspension=peakAir=0;}
+function placeRamp(){
+ if(!mode||paused||done||count||R.drag)return;
+ if(ramp||air>0){tell(air>0?'LAND BEFORE DROPPING ANOTHER RAMP':'RAMP ALREADY ON THE TRACK',.75);return;}
+ if(offTime||wrong){tell('REJOIN THE COURSE TO DROP A RAMP',.9);return;}
+ const base=R.at(P.s),side=(P.y-base.y)*Math.cos(base.h)-(P.x-base.x)*Math.sin(base.h);
+ const lead=clamp(7+P.v*.56,9,36);
+ ramp={start:P.p+lead,s:P.s+lead,lane:clamp(side,-R.width+halfRamp+.33,R.width-halfRamp-.33),born:clock};
+ tell('RAMP AHEAD  /  HOLD GAS',1.05);tone(415,.12);
+}
+function rampOffset(s,lane){
+ const t=R.at(s);return {x:t.x-Math.sin(t.h)*lane,y:t.y+Math.cos(t.h)*lane,h:t.h};
+}
+function stunt(dt,was){
+ suspension=Math.max(0,suspension-dt);
+ if(air>0){
+  air+=upSpeed*dt;upSpeed-=gravity*dt;peakAir=Math.max(peakAir,air);
+  if(air<=0){air=upSpeed=0;suspension=.34;tell('LANDED  /  '+peakAir.toFixed(1)+' M HIGH',1.65);tone(160,.19);}
+ }
+ if(!ramp)return;
+ const end=ramp.start+rampLength;
+ if(was<end&&P.p>=end&&P.p>was&&!wrong){
+  const m=rampOffset(ramp.s+rampLength,ramp.lane),fraction=clamp((end-was)/(P.p-was),0,1),x=ramp.prevX+(P.x-ramp.prevX)*fraction,y=ramp.prevY+(P.y-ramp.prevY)*fraction;
+  if(Math.hypot(x-m.x,y-m.y)<halfRamp+.48&&Math.cos(P.h-m.h)>.40){
+   if(P.v>=3.6){air=rampHeight;upSpeed=clamp(14.2+P.v*.19,15,22);peakAir=air;suspension=0;tell('BIG AIR!',1.12);tone(610,.19);}
+   else tell('NEED MORE SPEED — TRY ANOTHER RAMP',1.45);
+  }else tell('MISSED THE RAMP  /  T TO TRY AGAIN',1.35);
+ }
+ if(P.p>end+.55||clock-ramp.born>16){ramp=null;}
+}
+
 function tell(s,t=1.3){flash=s;flashT=t}
 function tone(freq,dur=.12){
  if(!enabled)return;const o=audio.createOscillator(),v=audio.createGain();o.frequency.value=freq;v.gain.value=.066;v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(v);v.connect(audio.destination);o.start();o.stop(audio.currentTime+dur);
@@ -90,11 +123,11 @@ function release(){for(const k of Object.keys(keys))keys[k]=false}
 function buttons(){
  const active=!!mode&&!done;
  bike.disabled=ai.disabled=active;$('pause').disabled=$('recover').disabled=$('home').disabled=!active;$('recover').disabled=!active||paused||count>0;
- $('pause').textContent=paused?'Resume':'Pause';$('practice').textContent=R.drag?'Practice launch':'Practice laps';$('race').textContent=R.drag?'Drag race · 2.6 km':'Race · 3 laps';$('shift').style.display=R.drag?'':'none';
- $('help').innerHTML='<b>W / ↑</b> gas · <b>S / ↓</b> brake · <b>A D / ← →</b> steer · <b>R</b> rejoin · <b>P</b> pause · <b>Esc</b> garage. '+(R.drag?'<b>Space</b> in the green for a faster shift, or let it shift automatically.':'Follow the racing line. Circuit wins unlock the 1000cc; ten straight drag wins unlock the 4000cc. Practice never affects either streak.');
+ $('pause').textContent=paused?'Resume':'Pause';$('practice').textContent=R.drag?'Practice launch':'Practice laps';$('race').textContent=R.drag?'Drag race · 2.6 km':'Race · 3 laps';$('shift').style.display=R.drag?'':'none';$('rampTouch').hidden=R.drag;$('rampTouch').disabled=!active||paused||count>0;
+ $('help').innerHTML='<b>W / ↑</b> gas · <b>S / ↓</b> brake · <b>A D / ← →</b> steer · <b>R</b> rejoin · <b>P</b> pause · <b>Esc</b> garage. '+(R.drag?'<b>Space</b> in the green for a faster shift, or let it shift automatically.':'<b>T</b> drops a ramp ahead. Ride over the yellow lip to launch. Follow the racing line. Circuit wins unlock the 1000cc; ten straight drag wins unlock the 4000cc. Practice never affects either streak.');
 }
 function start(m){
- const p=R.at(0);P={...p,v:0,p:0,s:0,steer:0};mode=m;paused=false;clock=lapt=offTime=resets=lean=lapTime=lapNo=flashT=bonus=shifts=shiftLock=peakMph=finishSpeed=confirmLeave=tipT=0;gear=1;clean.clear();reaction=null;nextSplit=500;wrong=record=false;done='';finished=[];lastGood={...P};currentBike=bike.selectedIndex;currentAi=ai.selectedIndex;count=m&&(m==='race'||R.drag)?3:0;
+ clearStunt();const p=R.at(0);P={...p,v:0,p:0,s:0,steer:0};mode=m;paused=false;clock=lapt=offTime=resets=lean=lapTime=lapNo=flashT=bonus=shifts=shiftLock=peakMph=finishSpeed=confirmLeave=tipT=0;gear=1;clean.clear();reaction=null;nextSplit=500;wrong=record=false;done='';finished=[];lastGood={...P};currentBike=bike.selectedIndex;currentAi=ai.selectedIndex;count=m&&(m==='race'||R.drag)?3:0;
  PB=Number(stats.times[timeKey()])||0;
  bots=rivalColors.map((c,i)=>({c,i,s:R.drag?0:[3,5,1][i],side:(R.drag?[-5.6,-2.8,2.8]:[-3.8,.9,3.9])[i],v:0,place:0,delay:[.24,.12,.36][i]}));
  release();dirty=true;buttons();syncPaint();if(m)$('course').focus({preventScroll:true});else motor();
@@ -105,7 +138,7 @@ function choose(i){if(!guard())return;selected=i;R=maps[i];stats.map=i;save();st
 function launch(m){if(guard())start(m)}
 function pause(v=!paused){if(!mode||done)return;release();paused=v;confirmLeave=0;buttons();motor();if(!paused)$('course').focus({preventScroll:true})}
 function recover(){if(!mode||paused||done||count)return;
- const a=R.at(lastGood.s);P={...lastGood,...a,v:0,steer:0};offTime=lean=0;wrong=false;resets++;bonus=0;tell('BACK ON TRACK',.8)}
+ clearStunt();const a=R.at(lastGood.s);P={...lastGood,...a,v:0,steer:0};offTime=lean=0;wrong=false;resets++;bonus=0;tell('BACK ON TRACK',.8)}
 $('practice').onclick=()=>launch('practice');$('race').onclick=()=>launch('race');$('home').onclick=()=>launch('');$('pause').onclick=()=>pause();$('recover').onclick=recover;
 $('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('view').requestFullscreen();$('course').focus()}catch{$('expand').textContent='Use F11'}};
 bike.onchange=()=>{stats.bike=currentBike=bike.selectedIndex;save();start('')};ai.onchange=()=>{stats.difficulty=currentAi=ai.selectedIndex;save();start('')};
@@ -118,13 +151,13 @@ window.onkeydown=e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.target?.tagName==='SEL
  if(e.target?.tagName==='BUTTON'&&(k===' '||k==='enter'))return;
  if(['a','s','d','w',' '].includes(k)){e.preventDefault();keys[k]=true}
  if(e.repeat)return;
- if(k===' ')shift();if(k==='p')pause();if(k==='r')recover();if(k==='escape')launch('');if(k==='enter'){if(paused)pause(false);else if(!mode||done)start(mode||'race')}
+ if(k===' ')shift();if(k==='t')placeRamp();if(k==='p')pause();if(k==='r')recover();if(k==='escape')launch('');if(k==='enter'){if(paused)pause(false);else if(!mode||done)start(mode||'race')}
 };
 window.onkeyup=e=>keys[pd(e)]=false;
 window.onblur=()=>{release();pause(true)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)window.onblur()});
 $('course').onclick=()=>!mode||done?start(mode||'race'):pause();
-document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true;if(b.dataset.key===' ')shift()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.key]=false});
+document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true;if(b.dataset.key===' ')shift();if(b.dataset.key==='t')placeRamp()};if(b.dataset.key==='t')b.onclick=e=>{if(!e.detail)placeRamp()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[b.dataset.key]=false});
 function nearest(x,y){if(R.drag)return{d:Math.abs(y),s:x,h:0};let best=Infinity,chosen=0,portion=0;
  for(let i=0;i<R.points.length-1;i++){const a=R.points[i],b=R.points[i+1],dx=b.x-a.x,dy=b.y-a.y,f=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy),0,1),d=(x-a.x-dx*f)**2+(y-a.y-dy*f)**2;
   if(d<best){best=d;chosen=i;portion=f;}
@@ -136,7 +169,7 @@ function finish(){if(done)return;
  const place=finished.length+1;finished.push('player');finishSpeed=P.v/MPH;
  if(R.drag){bestLap(clock);if(!stats.dragBest||clock<stats.dragBest){stats.dragBest=clock;save()}if(mode==='practice')done='Launch complete';else{stats.dragStreak=place===1?stats.dragStreak+1:0;const just=stats.dragStreak>=10&&!stats.meteor;stats.meteor||=just;done=just?'4000cc unlocked!':place===1?'Drag victory':'Drag finish';save();unlockUI()}}
  else if(place===1){stats.streak++;stats.best=Math.max(stats.best,stats.streak);const newBike=stats.streak>=20&&!stats.unlocked;stats.unlocked=stats.unlocked||newBike;done=newBike?'1000cc unlocked!':'Circuit victory';save();unlockUI()}else{lose();done='Race complete'}
- P.v=0;release();buttons();tone(place===1?880:440,.48)
+ clearStunt();P.v=0;release();buttons();tone(place===1?880:440,.48)
 }
 function curve(r,s,d){return wrapAngle(r.at(s+d).h-r.at(s).h)/d}
 function run(dt){
@@ -144,10 +177,10 @@ function run(dt){
  if(!mode||done||paused||!dt)return;
  if(count>0){const prev=count;count=Math.max(0,count-dt);if(Math.ceil(prev)!==Math.ceil(count))tone(count?390:785,count?.10:.30);
  if(count)return;buttons();tell('GO!',.48);dt=Math.max(0,dt-prev)}
- clock+=dt;flashT-=dt;bonus-=dt;shiftLock-=dt;tipT-=dt;
+ const was=P.p;if(ramp){ramp.prevX=P.x;ramp.prevY=P.y;}clock+=dt;flashT-=dt;bonus-=dt;shiftLock-=dt;tipT-=dt;
  const m=bikes[currentBike],limit=m.mph*MPH,steer=Number(!!keys.d)-Number(!!keys.a);P.steer=steer;
  lean+=(steer-lean)*(1-Math.exp(-dt*10));
- if(steer)P.h+=steer*dt*(R.drag?.46:clamp(1.62-P.v*.009,.74,1.62))*(.55+.45*Math.abs(lean));
+ if(steer)P.h+=steer*dt*(R.drag?.46:clamp(1.62-P.v*.009,.74,1.62))*(.55+.45*Math.abs(lean))*(air>0?.76:1);
  if(keys.s)P.v=Math.max(0,P.v-dt*(P.v>42?54:24));
  else if(keys.w){
  if(reaction===null){reaction=clock;if(R.drag&&clock<.22){bonus=.55;tell('FAST LAUNCH',.55)}}
@@ -164,7 +197,8 @@ function run(dt){
  if(!R.drag&&P.p>=(lapNo+1)*R.L){
  lapNo++;bestLap(clock-lapt);lapt=clock;tell((record?'NEW BEST   ':'LAP '+lapNo+'   ')+fmt(lapTime),2);tone(660)}
  if(R.drag&&P.p>=nextSplit){tip=nextSplit+' m   /   '+clock.toFixed(2)+' s';tipT=1.85;nextSplit+=500}
- }else{offTime+=dt;if(offTime>=3)recover()}
+ }else if(air<=0){offTime+=dt;if(offTime>=3)recover()}
+ if(!R.drag)stunt(dt,was);
  const target=R.L*(R.drag?1:3);
  if(mode==='race'){for(const b of bots){if(b.place||clock<b.delay)continue;
  const max=rivalMph[currentAi]*MPH,grip=1-[.053,0,.025][b.i];
@@ -186,7 +220,17 @@ function ellipse(x,y,a,b,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,Math.abs(a
 function grad(y,yy,colors){const a=g.createLinearGradient(0,y,0,yy);colors.forEach((c,i)=>a.addColorStop(i/(colors.length-1),c));return a;}
 const fract=x=>x-Math.floor(x),noise=x=>fract(Math.sin(x*98.721+17.319)*4187.36);
 function view(x,y){const dx=x-P.x,dy=y-P.y,s=Math.sin(P.h),c=Math.cos(P.h);return {x:dx*(-s)+dy*c,z:dx*c+dy*s+(R.drag?6.65:3.4)};}
-function project(v,y=0){const sc=F/Math.max(.66,v.z);return [W/2+v.x*sc,SKY+(CAM-y)*sc];}
+let frameLift=0;
+function project(v,y=0){const sc=F/Math.max(.66,v.z);return [W/2+v.x*sc,SKY+(CAM+frameLift-y)*sc];}
+function cameraLift(){
+ if(R.drag)return 0;
+ let z=air;
+ if(!z&&ramp&&P.p>=ramp.start&&P.p<ramp.start+rampLength){
+  const f=(P.p-ramp.start)/rampLength,t=rampOffset(P.s,ramp.lane);
+  if(Math.hypot(t.x-P.x,t.y-P.y)<halfRamp+.3)z=rampHeight*(.3*f+.7*f*f);
+ }
+ return (reduced?Math.min(z,5)*.66:z)-(reduced?0:Math.sin(suspension/.34*PI)*.21);
+}
 function roadVert(s,side){return view(s.x-Math.sin(s.h)*side,s.y+Math.cos(s.h)*side);}
 function clipPoly(vs){const res=[];for(let i=0;i<vs.length;i++){const a=vs[i],b=vs[(i+1)%vs.length];if(a.z>=.66)res.push(a);if((a.z>=.66)!==(b.z>=.66)){const t=(.66-a.z)/(b.z-a.z);res.push({x:a.x+(b.x-a.x)*t,z:.66});}}return res.map(v=>project(v));}
 function strip(a,b,l,r,c){const q=clipPoly([roadVert(a,l),roadVert(a,r),roadVert(b,r),roadVert(b,l)]);if(q.length>2)path(q,c);}
@@ -320,6 +364,26 @@ function gate(s){
  }
  const m=view(a.x,a.y),[x,y]=project(m,5.53);text(R.drag||lapNo>=2?'FINISH':'MX   /   04',x,y,F/m.z*1.18,orange,'center',true,F/m.z*6)
 }
+function drawRamp(){
+ if(!ramp)return;
+ const lip=rampOffset(ramp.s+rampLength,ramp.lane),mouth=rampOffset(ramp.s,ramp.lane);
+ const center=view(lip.x,lip.y);if(center.z<.72||center.z>108)return;
+ const at=(f,k,h)=>{const t=rampOffset(ramp.s+rampLength*f,ramp.lane+k);return project(view(t.x,t.y),h)};
+ const ok=f=>{const m=rampOffset(ramp.s+rampLength*f,ramp.lane);return view(m.x,m.y).z>.9;};
+ const deck=f=>rampHeight*(.3*f+.7*f*f);
+ for(let i=0;i<12;i++){
+  const a=i/12,b=(i+1)/12;if(!ok(a)||!ok(b))continue;
+  for(const k of [-halfRamp,halfRamp]){
+   path([at(a,k,0),at(b,k,0),at(b,k,deck(b)),at(a,k,deck(a))],i%2?'#b36d30':'#955529','#342733',1);
+  }
+  path([at(a,-halfRamp,deck(a)),at(a,halfRamp,deck(a)),at(b,halfRamp,deck(b)),at(b,-halfRamp,deck(b))],i<10?(i%2?'#2b3640':'#34424e'):'#f9aa24','#1b2633',1);
+  for(const k of [-1,1])line([at(a,k*(halfRamp-.12),deck(a)+.035),at(b,k*(halfRamp-.12),deck(b)+.035)],'#ffd568',2.3);
+  if(i===3||i===7){const y=deck(a)+.04;line([at(a,-.85,y),at(b,0,deck(b)+.04),at(a,.85,y)],'#fffabd',3.2);}
+ }
+ if(view(mouth.x,mouth.y).z>9){
+  const [x,y]=project(center,rampHeight+1.2);slab(x-48,y-22,96,24,'#151c2bdd',8);text('STUNT RAMP',x,y-5,12,'#ffd568','center',true);
+ }
+}
 function courseView(){
  const segs=R.segments,render=[],lo=R.drag?Math.max(0,Math.floor(P.x/2.4)-64):0,hi=R.drag?Math.min(segs.length-1,lo+134):segs.length;
  if(R.drag&&P.x<15)strip(R.at(-18),R.at(.1),-R.width,R.width,R.road[0]);
@@ -342,12 +406,13 @@ function courseView(){
  }
  if(R.drag)for(let x=100;x<=2600;x+=100)for(const side of [-1,1]){const q=view(x,side*(R.width+1));if(q.z>=2&&q.z<=128)render.push({d:q.z,fn:()=>marker(q,x)})}
  if(mode==='race')for(const b of bots){if(b.place)continue;const v=roadVert(R.at(b.s),b.side);render.push({d:v.z,fn:()=>rider(v,b)})}
+ if(ramp){const t=rampOffset(ramp.s,ramp.lane);render.push({d:view(t.x,t.y).z,fn:drawRamp});}
  gate(R.drag?R.L:0);
  render.sort((a,b)=>b.d-a.d);for(const o of render)o.fn()
 }
 function cockpit(){
  const c=paintColor(),f=P.v/(bikes[currentBike].mph*MPH),rpm=R.drag?clamp(f*6-gear+1,0,1):f;
- g.save();g.translate(500,500+(reduced?0:(Math.sin(clock*21)*2+Math.cos(clock*35))*Math.min(1,P.v/14)));g.rotate(lean*.061);
+ g.save();g.translate(500,500+(reduced?0:(Math.sin(clock*21)*2+Math.cos(clock*35))*Math.min(1,P.v/14)));g.rotate(lean*.061);if(air>0&&!reduced)g.translate(0,clamp(-upSpeed*.66,-11,12));
  path([[-91,10],[-31,-152],[-19,-162],[19,-162],[31,-152],[91,10]],ink);
  path([[-82,10],[-26,-151],[-15,-159],[15,-159],[26,-151],[82,10]],c);
  path([[-53,-39],[-20,-150],[-13,-154],[-24,-39]],'#ffffff75');path([[54,-39],[20,-150],[13,-154],[24,-39]],'#0e152450');
@@ -399,6 +464,8 @@ function hud(){
  if(!count&&Math.abs(dir)>.12&&!wrong&&!offTime){
  const j=Math.sign(dir),hard=Math.abs(dir)>.43;
  slab(402,36,196,42,'#0f1622df');text((j<0?'‹‹   ':'')+(hard?'TIGHT ':'')+(j<0?'LEFT':'RIGHT')+(j>0?'   ››':''),500,64,19,hard?'#ffad69':paper,'center',true)}
+ if(air>0){slab(14,376,192,42,'#122133e8');text('AIR  '+air.toFixed(1)+' m',108,402,18,'#ffd568','center',true);}
+ else if(ramp&&ramp.start>P.p){slab(14,376,192,42,'#122133e8');text('RAMP  '+Math.round(ramp.start-P.p)+' m',108,402,18,'#ffd568','center',true);}
  if(lapTime){slab(12,428,167,43,ink);text('LAST  '+fmt(lapTime),94,456,15,paper,'center')}
  }
  if(count){slab(360,136,280,97,'#0b1420f2',18);for(let i=0;i<3;i++){ellipse(432+68*i,173,22,22,2-i<count&&count<=3-i?orange:3-i>count?'#ff4231':'#343e49');ellipse(426+68*i,166,9,5,'#ffffff40')}
@@ -419,10 +486,10 @@ function hud(){
 }
 let shown='',dirty=true;
 function draw(){
- if(!mode)garage();else{
+ frameLift=cameraLift();if(!mode)garage();else{
  background();courseView();cockpit();hud()
  }
- const line=(!writable?'Saving unavailable. ':'')+(done?done+'  /  '+fmt(clock):paused?'Paused':!mode?'Choose a bike and course, then race or practice. '+(writable?'Progress saves on this browser.':''):R.drag?'Hold W. Tap Space when the needle reaches green for quicker acceleration.':'Follow the road. Three seconds off track returns you to the course.');
+ const line=(!writable?'Saving unavailable. ':'')+(done?done+'  /  '+fmt(clock):paused?'Paused':!mode?'Choose a bike and course, then race or practice. '+(writable?'Progress saves on this browser.':''):R.drag?'Hold W. Tap Space when the needle reaches green for quicker acceleration.':air>0?'Airborne. Steer toward the course for landing.':ramp?'Stunt ramp ahead. Drive straight over the lip.':'Follow the road. Press T to drop a ramp ahead.');
  if(line!==shown)out.textContent=shown=line;motor()
 }
 unlockUI();bike.selectedIndex=stats.bike;ai.selectedIndex=stats.difficulty;selected=stats.map;R=maps[selected];start('');trackOptions();

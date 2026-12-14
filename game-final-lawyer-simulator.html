@@ -5,15 +5,17 @@ main{width:min(1200px,98%);margin:auto;padding:10px 0 16px}header,.bar,.tools,.v
 #result{font-size:13px;font-weight:650;color:#135951;margin:7px 0 0}#result:empty{display:none}#result.bad{color:#9a3937}#timer{font-weight:850;font-variant-numeric:tabular-nums;color:#136255;display:flex;align-items:center;gap:8px}#timer:empty{display:none}#timer.low{color:#ac3224}#timer i{width:clamp(55px,11vw,160px);height:6px;border-radius:3px;background:#d6ccba;overflow:hidden}#timer i:before{content:"";background:currentColor;display:block;width:var(--time);height:100%}textarea{display:block;resize:vertical;background:white;color:#173243;padding:10px;border:1px solid #baa681;min-height:72px;width:100%}#dialog[data-phase=opening] #menu,#dialog[data-phase=closing] #menu{grid-template-columns:1fr minmax(145px,21%)}#dialog[data-phase=shop] #menu{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}#dialog[data-phase=shop] #menu button{font-size:13px}#dialog[data-phase=shop] button:before{content:'';width:16px;height:16px;border-radius:50%;background:var(--sw,#dbbb8a);border:1px solid #ffffff66}#dialog[data-phase=defend] button:before,#dialog[data-phase=cross] button:before{content:attr(data-key);font:700 14px system-ui;border:1px solid #ffffff66;border-radius:4px;padding:4px 7px}#record{margin-left:auto;color:#f9d99c}.tip{font-size:12px;text-align:center;color:#cfdfda;margin-top:9px}.meter{flex:none;width:100px;height:6px;background:#455463;border-radius:3px;position:relative;overflow:hidden}.meter:after{position:absolute;content:'';top:0;bottom:0;left:80%;background:white;width:2px}.meter i{height:100%;display:block;background:#efae5b;transition:width .25s}#score{font-weight:700;color:#ffdb94;white-space:nowrap}
 @media(max-height:760px){canvas{height:43vh}main{padding-top:6px}#dialog{padding:10px 16px}header{margin-bottom:5px}#menu button{padding:8px 12px}body{font-size:14px}}
 @media(max-width:800px){#track,.meter,#record,.mark{display:none}#ledger{font-size:11px}header{gap:6px}#menu{grid-template-columns:1fr}#menu button{font-size:14px;padding:8px}#dialog{padding:10px 12px}#dialog[data-phase] #menu:has(textarea){grid-template-columns:1fr}canvas{height:34vh}#cue{font-size:10px}.view{top:6px;bottom:auto;right:5px;flex-direction:column;align-items:end}.view button{padding:5px 8px}.tools{left:7px;bottom:6px}#brief{font-size:14px}.bar{padding:6px 10px}#room{font-size:11px}h1{font-size:20px}#sound{padding:6px;font-size:11px}#tag{font-size:10px}#timer{font-size:13px}#timer i{width:45px}}
+.reviewCard{background:#fffdfa;border:1px solid #b8a98b;border-left:5px solid #a77840;border-radius:5px;padding:7px 12px;display:flex;align-items:center;gap:12px;margin-bottom:9px;color:#15394d}.reviewCard strong{flex:0 0 155px;line-height:1.1}.reviewCard span{flex:1}.reviewCard meter{width:100%;height:12px}.reviewCard[hidden]{display:none}#menu button.examined{background:#285e61}#stage:has(#dialog[data-duty]) .meter{display:none}#dialog[data-duty] #menu{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}#dialog[data-duty] button{padding:8px 11px}#dialog[data-duty] #brief{margin:5px 0 8px}#stage:has(#dialog[data-duty]) canvas{height:clamp(185px,39vh,445px)}
+@media(max-width:720px){#dialog[data-duty] #menu{grid-template-columns:1fr 1fr}.reviewCard{display:block}.reviewCard strong{display:block}.reviewCard meter{display:none}#stage:has(#dialog[data-duty]) canvas{height:30vh}}
 </style>
 <main><header><div class=mark>⚖</div><div><small>District Court &nbsp; / &nbsp; 05</small><h1>Lawyer Simulator</h1></div><span id=ledger></span><button id=sound>Sound: off</button><button id=help>How to play</button></header>
 <div id=stage><div class=bar><span id=room></span><div id=track></div><span id=record></span><span id=score></span><span class=meter><i id=fill></i></span></div>
 <div class=scene><canvas tabindex=0 id=roomView aria-label="3D courtroom. Drag to look, WASD to walk."></canvas><div id=cue></div>
 <div class=tools><button data-move=q aria-label="Look left">↶</button><button data-move=a aria-label="Step left">←</button><button data-move=w aria-label="Move forward">↑</button><button data-move=s aria-label="Step back">↓</button><button data-move=d aria-label="Step right">→</button><button data-move=e aria-label="Look right">↷</button></div>
 <div class=view><button id=bench>Bench</button><button id=client>Client</button><button id=stand>Stand</button><button id=home>My seat</button></div></div>
-<section id=dialog><div class=line><span id=tag></span><span id=timer></span></div><h2 id=heading></h2><p id=brief></p><div id=menu></div><p role=status id=result></p></section></div>
+<section id=dialog><div class=line><span id=tag></span><span id=timer></span></div><h2 id=heading></h2><p id=brief></p><div class=reviewCard id=testimony aria-live=polite hidden></div><div id=menu></div><p role=status id=result></p></section></div>
 <div class=tip>W A S D &nbsp; walk &nbsp; · &nbsp; Q / E or drag &nbsp; look around &nbsp; · &nbsp; 1 / 2 / 3 &nbsp; answer &nbsp; · &nbsp; Esc &nbsp; pause</div></main>
-<dialog id=guide style="max-width:min(92vw,510px);border:3px solid #c4964f;border-radius:12px;background:#fff6e6;color:#193747;padding:24px"><small style="color:#785425">Counsel’s handbook • Paused</small><h2>Make your case</h2><p>Reach <b>80% accuracy</b> to win the fee. A loss costs 40% of your cash. Wins unlock new cases and suits. Defense also offers Smile Round for triple fees.</p><p><b>1. Open.</b> Read the record. Include two facts and explain why they support your side. Written statements have no time limit.</p><p><b>2. Examine.</b> Pick a witness. More reliability means a stronger boost. You have 20 seconds per spoken choice: click an answer or press 1, 2 or 3. Silence counts as a miss.</p><p><b>3. Close.</b> After three direct and three cross questions, call another witness or make your final argument. The judge will announce the verdict.</p><p>Drag the view or use Q/E to turn. WASD moves you when you’re not typing. Use “My seat” to get back.</p><button id=resume>Resume</button></dialog>
+<dialog id=guide style="max-width:min(92vw,510px);border:3px solid #c4964f;border-radius:12px;background:#fff6e6;color:#193747;padding:24px"><small style="color:#785425">Counsel’s handbook • Paused</small><h2>Make your case</h2><p>Reach <b>80% accuracy</b> to win the fee. A loss costs 40% of your cash. Wins unlock new cases and suits. Defense also offers Smile Round for triple fees.</p><p><b>1. Open.</b> Read the record. Include two facts and explain why they support your side. Written statements have no time limit.</p><p><b>2. Examine.</b> Pick a witness. More reliability means a stronger boost. You have 20 seconds per spoken choice: click an answer or press 1, 2 or 3. Silence counts as a miss.</p><p><b>3. Close.</b> After three direct and three cross questions, call another witness or make your final argument. The judge will announce the verdict.</p><p>Drag the view or use Q/E to turn. WASD moves you when you’re not typing. Use “My seat” to get back.</p><p><b>Five wins:</b> Choose Jury to compare how reasonable each side’s argument is, or Judge to rule on objections. Sustain means the objection stands. Overrule means the question is allowed. These three-case sessions are untimed and won’t change your fees or wins.</p><button id=resume>Resume</button></dialog>
 <script>
 const $=id=>document.getElementById(id),cv=$('roomView'),g=cv.getContext('2d');
 const cases=[
@@ -52,6 +54,7 @@ function stat(){
  $('fill').style.width=(file?acc:0)+'%';$('fill').style.background=acc>=80?'#68c7ab':'#efae5b';
 }
 function set(p,tag,h,b){
+ $('testimony').hidden=true;delete $('dialog').dataset.duty;
  phase=p;clearInterval(deadlineTimer);expire=null;until=0;dirty=rebuild=true;
  $('timer').replaceChildren();$('dialog').dataset.phase=p;
  $('tag').textContent=tag;$('heading').textContent=h;$('brief').textContent=b;$('menu').replaceChildren();$('result').textContent='';$('result').className='';
@@ -64,8 +67,11 @@ function set(p,tag,h,b){
  stat();
 }
 function btn(label,fn,disabled=false){let b=document.createElement('button');b.textContent=label;b.onclick=fn;b.disabled=disabled;if(label.startsWith('✦'))b.className='bonus';if(/^(Switch|Back|Visit|Suit shop)/.test(label))b.className='ghost';$('menu').append(b);return b}
-function chooseRole(){side='';file=null;view(0,10.45,0,3.06);set('role','Choose role','Which side are you on?','Defend a client or argue for a conviction. Reach 80% accuracy to win. You have 20 seconds for each spoken choice, but take your time writing both arguments.');btn('Defense',()=>{side='Defense';invites()});btn('Prosecution',()=>{side='Prosecution';invites()});}
-function invites(){file=null;view(0,11,0,3);set('invites','Office computer','Case invitations','Choose by difficulty or fee. More invitations appear after wins; the base fee is $1,000.');for(const c of cases.slice(0,Math.min(cases.length,2+wins)))btn(c.name+' · '+c.d+' · $'+c.fee,()=>enter(c));if(side==='Defense'){const bonus=smileCases[wins%smileCases.length];btn('✦ SMILE ROUND! · 3× fees · '+bonus.name,()=>enter(bonus));}btn('Suit shop',shop);btn('Switch sides',chooseRole);}
+function chooseRole(){duty=null;side='';file=null;view(0,10.45,0,3.06);set('role','Choose role','Which side are you on?','Defend a client or argue for a conviction. Reach 80% accuracy to win. You have 20 seconds for each spoken choice, but take your time writing both arguments.');btn('Defense',()=>{side='Defense';invites()});btn('Prosecution',()=>{side='Prosecution';invites()});
+ for(const role of ['Judge','Jury'])btn((wins>=5?'✦ ':'')+role+(wins<5?' · '+wins+'/5 wins':''),()=>beginDuty(role),wins<5);
+ $('result').textContent=wins>=5?'Five wins unlocked court service. Try three cases as Judge or Jury without risking your fees.':'Win five cases as a lawyer to unlock Judge and Jury.';
+}
+function invites(){file=null;view(0,11,0,3);set('invites','Office computer','Case invitations','Choose by difficulty or fee. More invitations appear after wins; the base fee is $1,000.');for(const c of cases.slice(0,Math.min(cases.length,2+wins)))btn(c.name+' · '+c.d+' · $'+c.fee,()=>enter(c));if(side==='Defense'){const bonus=smileCases[wins%smileCases.length];btn('✦ SMILE ROUND! · 3× fees · '+bonus.name,()=>enter(bonus));}btn('Suit shop',shop);btn(wins>=5?'Switch roles':'Switch sides',chooseRole);}
 function shop(){file=null;view(0,7.1,0,3.06);set('shop','Office shop','Court attire','Twenty suits. The starter suit is free. Suits change your look, not the court’s assessment.');for(const [i,n] of suits.entries())btn((owned.includes(i)?i===worn?'Wearing ':'Equip ':'Buy ')+n+(owned.includes(i)?'':' · $'+(100+i*60)),()=>{if(!owned.includes(i)){money-=100+i*60;owned.push(i)}worn=i;save();shop()},!owned.includes(i)&&money<100+i*60).style.setProperty('--sw',colors[i]);btn('Back to invitations',invites);}
 function enter(c){file=c;acc=side==='Defense'?72:70;px=side==='Defense'?2.5:-2.5;pz=10.4;yaw=Math.atan2(-px,pz-3.06);correct=total=timeouts=0;used=[];witnessCount=0;
  judgeBloom=!!c.smile&&Math.random()<.55;juryReed=!!c.smile&&Math.random()<.55;
@@ -131,6 +137,78 @@ function verdict(){
  const win=acc>=80,loss=Math.round(money*.40),fee=file.fee*(file.smile?3:1);if(win){wins++;money+=fee}else money-=loss;save();
  const guilty=(side==='Prosecution')===win;
  set('verdict','Verdict · '+(win?'won':'lost'),'Judge says… '+(guilty?'Guilty.':'Not guilty.'),win?'You reached '+acc+'% and earned $'+fee+' in fees.'+(file.smile?' SMILE ROUND paid triple!':' More wins unlock more invitations.'):'You ended at '+acc+'%, below 80%. You lost $'+loss+' (40% of your fees on hand).');$('result').textContent=correct+' of '+total+' spoken choices supported by the record · '+timeouts+' timed out · '+witnessCount+' witness'+(witnessCount===1?'':'es')+' called.';drum();btn('Return to your computer',invites);btn('Visit suit shop',shop);
+ if(wins>=5)btn((wins===5&&win?'✦ New roles unlocked! ':'')+'Choose Judge or Jury',chooseRole);
+}
+// Each docket item links an argument pair and a ruling to a specific piece of evidence.
+const hearings=[
+ {d:['The camera shows a different entrance. It cannot rule out a delivery at the loading door.',93],p:['The lobby camera missed the delivery, so no delivery occurred anywhere.',28],
+ question:'“The driver obviously stole the package, didn’t they?”',objection:'The question assumes something the record does not show.',sustain:true,why:'The log and camera refer to different entrances. Neither establishes a theft.'},
+ {d:['The original image may have been cropped, which means every date on it must be false.',33],p:['Compare both versions. If the original already shows damage, we should investigate when it happened.',88],
+ question:'“When was the uncropped photograph taken?”',objection:'The original has nothing to do with this case.',sustain:false,why:'The date can establish whether the display was damaged earlier. The question asks for a checkable fact.'},
+ {d:['If the receipt belongs to my client, the 20-minute trip could not fit into five minutes.',97],p:['The witness sounded confident. That matters more than the travel time.',39],
+ question:'“What was the cashier thinking when they printed this receipt?”',objection:'The transit dispatcher would have to guess.',sustain:true,why:'The dispatcher can testify to travel times, not another person’s thoughts.'},
+ {d:['Anyone can wear that jacket, so there is no reason to look at the second recording.',47],p:['The jacket is a weak clue. Compare the face on the corridor recording with the timing of the alarm.',86],
+ question:'“Does the second recording show a face or just the jacket?”',objection:'We have already discussed the first camera.',sustain:false,why:'The second recording is different evidence. A visible face could clarify identity.'},
+ {d:['The sensor fired eight minutes before sign-out. The log alone cannot link that key to the earlier entry.',94],p:['The key was signed out that afternoon. A few minutes cannot matter.',51],
+ question:'“What time did the sensor log the entry?”',objection:'An exact time might weaken our case.',sustain:false,why:'Being unhelpful to one side is not a reason to exclude a relevant timestamp.'}
+];
+let duty=null;
+function beginDuty(role){
+ if(wins<5||!['Judge','Jury'].includes(role))return;
+ const order=hearings.map((_,i)=>i);
+ for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ side=role;judgeBloom=juryReed=false;
+ duty={order:order.slice(0,3),index:0,points:0,seen:new Set(),focus:null};
+ nextHearing();
+}
+function dutyView(){
+ if(side==='Judge')view(0,4.62,0,9.6);else view(-3.18,7.14,.3,9.56);
+}
+function nextHearing(){
+ file=cases[duty.order[duty.index]];duty.focus=null;duty.seen.clear();dutyView();presentHearing()
+}
+function dutyPanel(phaseName,label,title,body){
+ set(phaseName,label,title,body);$('dialog').dataset.duty=side;
+ $('score').textContent=duty.points+' / 3 correct';
+ $('record').textContent=side+' · Case '+(duty.index+1)+' of 3';
+ $('cue').textContent=side==='Jury'?'Jury box · Compare both sides before voting':'From the bench · Rule on the objection';
+}
+function presentHearing(){
+ const h=hearings[duty.order[duty.index]],jury=side==='Jury';
+ dutyPanel('hearing',jury?'Deliberation · Review the record':'Objection · Review the record',jury?'Which side makes the more reasonable argument?':'Should the objection stand?',file.ref);
+ const card=$('testimony');card.replaceChildren();card.hidden=false;
+ const head=document.createElement('strong'),text=document.createElement('span');card.append(head,text);
+ if(jury){
+  const names={d:'Defense',p:'Prosecution'};
+  if(duty.focus){
+   const k=duty.focus,[claim,n]=h[k];head.textContent=names[k]+' · '+n+'%';
+   const m=document.createElement('meter');m.min=1;m.max=100;m.value=n;m.setAttribute('aria-label','Reasonability');head.append(m);text.textContent='“'+claim+'”';
+  }else{head.textContent='Reasonability';text.textContent='Click each side to hear its argument and see its rating from 1% to 100%. Then vote for the stronger case.'}
+  for(const k of ['d','p']){
+   const seen=duty.seen.has(k);
+   const b=btn((seen?names[k]+' · '+h[k][1]+'%':'Inspect '+names[k]),()=>{
+    duty.seen.add(k);duty.focus=k;
+    const x=k==='d'?2.4:-2.45;view(x*.48,7.1,x,9.6);presentHearing()
+   });
+   if(seen)b.className='examined';b.setAttribute('aria-pressed',String(k===duty.focus))
+  }
+  for(const k of ['d','p'])btn('Vote '+names[k],()=>rule(k),duty.seen.size<2);
+ }else{
+  head.textContent='Counsel asks';text.textContent=h.question+'   Objection: '+h.objection;
+  btn('Sustain · Block the question',()=>rule(true));btn('Overrule · Allow the question',()=>rule(false));
+ }
+ btn('Back to roles',chooseRole)
+}
+function rule(pick){
+ if(!duty||phase!=='hearing'||(side==='Jury'&&duty.seen.size<2))return;
+ const h=hearings[duty.order[duty.index]],jury=side==='Jury',winner=h.d[1]>h.p[1]?'d':'p',ok=pick===(jury?winner:h.sustain);
+ if(ok)duty.points++;
+ const last=duty.index===2;
+ dutyPanel('ruling',ok?'Decision supported':'Review the evidence',jury?(winner==='d'?'Defense':'Prosecution')+' made the stronger case.':h.sustain?'Sustain the objection.':'Overrule the objection.',jury?'Defense '+h.d[1]+'% · Prosecution '+h.p[1]+'%. '+h[winner][0]:h.why);
+ $('result').textContent=last?'Session complete: '+duty.points+' of 3 correct. Your lawyer record is unchanged.':(ok?'Correct. ':'Not quite. ')+(2-duty.index)+' remaining.';
+ if(last){drum();btn('Play again as '+side,()=>beginDuty(side))}
+ else btn('Next case',()=>{duty.index++;nextHearing()});
+ btn('Back to roles',chooseRole)
 }
 function drum(){if(!effects||!ac)return;try{for(let k=0;k<10;k++){const t=ac.currentTime+.042*k,o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=77+13*(k%3);v.gain.setValueAtTime(.13,t);v.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.09)}}catch{}}
 $('sound').onclick=()=>{effects=!effects;if(effects)try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}$('sound').textContent='Sound: '+(effects?'on':'off')};
@@ -143,7 +221,7 @@ function view(x,z,tx,tz){px=x;pz=z;yaw=Math.atan2(tx-x,z-tz);dirty=true}
 $('bench').onclick=()=>view(0,5.55,0,3.06);
 $('client').onclick=()=>view(2.38,7.86,3.57,9.73);
 $('stand').onclick=()=>view(2.15,5.02,4.4,5.47);
-$('home').onclick=()=>view(side==='Defense'?2.5:side?-2.5:0,10.4,0,3.06);
+$('home').onclick=()=>duty?dutyView():view(side==='Defense'?2.5:side?-2.5:0,10.4,0,3.06);
 let drag=null;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=e.clientX};
 cv.onpointermove=e=>{if(drag!==null&&allowed()){yaw+=(drag-e.clientX)*.006;drag=e.clientX;dirty=true}};
 cv.onlostpointercapture=()=>drag=null;
@@ -308,7 +386,7 @@ function courtScene(){
  desk(-1.42,3.34,2.84,1.04,.65);seat(0,3.13);
  if(phase==='shop'){
    character(0,5.12,'judge',Array(6).fill(colors[worn]),0,suits[worn].toUpperCase());
-  }else character(0,3.06,judgeBloom?'bloom':'judge',blue,.34,judgeBloom?'JUDGE PIM':'JUDGE');
+  }else if(side!=='Judge')character(0,3.06,judgeBloom?'bloom':'judge',blue,.34,judgeBloom?'JUDGE PIM':'JUDGE');
  cube(-5.4,0,4.1,1.80,.21,4.12,wood);cube(-3.68,.16,4.1,.11,.57,4.12,wood);cube(-3.76,.71,4.06,.25,.07,4.22,wood);
  for(let i=0;i<4;i++){
   const z=4.5+i*.96;
@@ -319,6 +397,7 @@ function courtScene(){
  desk(-3.96,8.64);desk(1.43,8.64);
  seat(-2.72,9.67);seat(2.61,9.67);
  character(side==='Prosecution'?2.4:-2.45,9.60,'juror',navy,0,side==='Prosecution'?'DEFENSE':'PROSECUTION');
+ if(duty)character(2.4,9.60,'juror',blue,0,'DEFENSE');
  if(file?.smile){seat(3.57,9.74);character(3.57,9.73,'sunny',['#6e8b41','#8eb050','#719149','#789b48'],0,'CHARLIE DOMPLER / CLIENT');}
  cube(-5.65,0,12.46,3.4,.46,.43,wood);cube(2.25,0,12.46,3.4,.46,.43,wood);
  cube(-5.61,.44,12.51,3.33,.56,.079,wood);cube(2.29,.44,12.51,3.33,.56,.079,wood);
@@ -366,7 +445,7 @@ function triangle(a,b,c,color){
  }
 }
 function draw(){
- camX=px;camZ=pz;camCos=Math.cos(yaw);camSin=Math.sin(yaw);eye=1.45;
+ camX=px;camZ=pz;camCos=Math.cos(yaw);camSin=Math.sin(yaw);eye=duty&&side==='Judge'&&pz<4.7?1.93:1.45;
  if(rebuild){mesh=[];labels=[];courtScene();for(const f of mesh)f.paint=pack(f.color);rebuild=false}
  depth.fill(0);pixels.fill(0xff363042);
  for(const f of mesh){
