@@ -1064,6 +1064,23 @@
       "linkOnly": true,
       "standalone": true,
       "sha256": "3c9a634e56bb02753137711f1d24149d5bab67aaf695deab44c0e2c24acf4ada"
+    },
+    {
+      "id": "week4-deepworks",
+      "title": "Copperdown Expedition",
+      "description": "Drill through three underground layers, haul ore back to the workshop, and upgrade your rig to reach rarer finds.",
+      "tags": [
+        "Mining",
+        "Exploration",
+        "Upgrades"
+      ],
+      "path": "game-final-deepworks-v2.html",
+      "version": 2,
+      "week": 9,
+      "generator": "GPT-6.3 ASTRA MEDIUM",
+      "linkOnly": true,
+      "standalone": true,
+      "sha256": "bacd48e521a263b9d81594c6a4c9f34103ca9b811ed58b7cf879258760279e8d"
     }
   ]
 }
