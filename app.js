@@ -18,7 +18,9 @@ function weekLabel(week, heading = false) {
 function renderWeeks() {
   const available = new Set(games.filter(g => g.week > 0).map(g => g.week));
   if (!available.has(selectedWeek) && available.size) selectedWeek = Math.min(...available);
-  for (const week of [...available].sort((a, b) => a - b)) {
+  // Link-only releases can be opened by week URL without changing the navigation.
+  const visibleWeeks = new Set(games.filter(g => g.week > 0 && g.linkOnly !== true).map(g => g.week));
+  for (const week of [...visibleWeeks].sort((a, b) => a - b)) {
     if (!weekTabs.querySelector(`[data-week="${week}"]`)) {
       const button = text("button", weekLabel(week), "week-tab");
       button.type = "button";
@@ -28,10 +30,10 @@ function renderWeeks() {
   }
   for (const button of weekTabs.querySelectorAll("button")) {
     const week = Number(button.dataset.week);
-    button.disabled = !available.has(week);
+    button.disabled = !visibleWeeks.has(week);
     button.textContent = weekLabel(week);
-    button.classList.toggle("active", week === selectedWeek);
-    if (week === selectedWeek) button.setAttribute("aria-current", "page");
+    button.classList.toggle("active", week === selectedWeek && !button.disabled);
+    if (week === selectedWeek && !button.disabled) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   }
   document.querySelector("#games-title").textContent = weekLabel(selectedWeek, true);
@@ -88,7 +90,7 @@ function render() {
     standalone.rel = "noopener noreferrer";
     standalone.style.cssText = "display:block;margin-top:12px;font-size:.82rem;color:inherit;text-decoration:underline;text-underline-offset:3px";
     // Recent builds use full pages so browser saves and dialogs work.
-    if ((game.week === 3 && game.version >= 2) || game.week === 4) {
+    if (game.standalone === true || (game.week === 3 && game.version >= 2) || game.week === 4) {
       const direct = text("a", "", "play");
       direct.href = standaloneURL.href;
       direct.target = "_blank";
