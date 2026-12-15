@@ -1020,7 +1020,7 @@
     },
     {
       "title": "Bread Tower Defense 2.0",
-      "description": "Defend the bread box on randomized lanes with mist-spraying Warriors and Legends and a crumb-growing Bread Maker.",
+      "description": "Defend the bread box on randomized lanes with three upgradeable towers, placement previews, and a fairer opening.",
       "tags": [
         "Tower defense",
         "Strategy",
@@ -1028,10 +1028,10 @@
       ],
       "id": "week4-bread-tower-defense",
       "path": "game-final-bread-tower-defense.html",
-      "version": 1,
+      "version": 2,
       "week": 4,
-      "generator": "ASSISTANT",
-      "sha256": "834488090e134938661fbd534e5c6f45fba8855e983e6d1b2aa083e113587e69"
+      "generator": "GPT-6.3 ASTRA MEDIUM",
+      "sha256": "13dfabc7ebc79533611b81e8475a458d4255b91fcbe3e0a325bf04c05f500cf5"
     },
     {
       "title": "Motor Grounds",
