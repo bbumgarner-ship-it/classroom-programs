@@ -1253,7 +1253,7 @@
     {
       "id": "week4-speed-glory",
       "title": "Speed Glory",
-      "description": "Buy and customize six vehicle classes, unlock Cedar Ridge bike racing, and take banked ramps through Lantern House Run.",
+      "description": "Drive six Tokyo neighborhoods, tackle five street jobs, customize your ride, and unlock the All-City Grand Tour.",
       "tags": [
         "racing",
         "driving",
@@ -1263,7 +1263,7 @@
       "week": 4,
       "version": 4,
       "generator": "ASSISTANT",
-      "sha256": "cee815256271c36c2f95f1fe868aa4dd61984e5237fcbbb6ddc1236ec1fcba08"
+      "sha256": "d4e68a6ff7a12b1842fee4e62812e2050e87a050bed9b5b3a819150a93c236a1"
     },
     {
       "id": "week4-subway-runner",
