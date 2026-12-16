@@ -1063,6 +1063,235 @@
       "generator": "GPT-6.3 ASTRA MEDIUM",
       "standalone": true,
       "sha256": "8e9731aff2333c2b9fec9e2e2dae4852bb6c6a65c524b706482bdd6ef91aad85"
+    },
+    {
+      "title": "Bread Tower Defense 2.0",
+      "description": "Defend the bread box on randomized lanes with three upgradeable towers, placement previews, and a fairer opening.",
+      "tags": [
+        "Tower defense",
+        "Strategy",
+        "Procedural routes"
+      ],
+      "id": "week4-bread-tower-defense",
+      "path": "game-final-bread-tower-defense.html",
+      "version": 3,
+      "week": 4,
+      "generator": "GPT-6.3 ASTRA MEDIUM",
+      "sha256": "128766d5fe80699524962f2efa1f23bb97e74c17f189d21c534b735dc44df0bf"
+    },
+    {
+      "id": "week4-cute-anime-verity",
+      "title": "Breakwater City",
+      "description": "Explore a stylized 3D harbor city by foot or scooter, take on four festival jobs, and customize your rider with color wheels.",
+      "tags": [
+        "Open city",
+        "Scooter",
+        "Color customization"
+      ],
+      "path": "game-final-cute-anime-verity.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ASSISTANT",
+      "sha256": "27b28b797f1350fb18dac3767a61837d68acdcd670f8aebf1d44c51b46d9fb25"
+    },
+    {
+      "id": "week4-e-bike-life",
+      "title": "E-bike life",
+      "description": "Ride and customize two extreme-speed prototype e-bikes alongside the existing stunt and trick lineup.",
+      "tags": [
+        "bikes",
+        "tricks"
+      ],
+      "path": "game-final-e-bike-life.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ASSISTANT",
+      "sha256": "9e9b9c25503ded19ff06328633480788626613068714ae4f93ce17b56fe8b561"
+    },
+    {
+      "id": "week4-football-fusion",
+      "title": "Football Fusion",
+      "description": "Play an Eagles–Chiefs championship or an exhibition with seven-player formations, interception returns and touchdown celebrations.",
+      "tags": [
+        "football",
+        "sports",
+        "single-player"
+      ],
+      "path": "game-final-football-fusion.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "931b4efc027c6f738169e25969dc9c75eba959227d9372801842411aec68b119"
+    },
+    {
+      "id": "week4-gather-defend-survie",
+      "title": "Gather, Defend, Survive",
+      "description": "Mine the deep vault, survive unpredictable waves and defend the dome through a final siege after docking the relic.",
+      "tags": [
+        "defense",
+        "mining"
+      ],
+      "path": "game-final-gather-defend-survie.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "b10fe1ac66809f0c6631602d38554c3c7a00ebb7d4c447e14e1bbc4b3b1234f4"
+    },
+    {
+      "id": "week4-goal-line",
+      "title": "Goal Line",
+      "description": "First-person football with a ball-flight camera, distinct routes, timed blocks and live interception returns.",
+      "tags": [
+        "sports",
+        "first-person"
+      ],
+      "path": "game-final-goal-line.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ASSISTANT",
+      "sha256": "77c15a48abe422805433d2f6d219c8460b6e26b7f2bab4e7875253da4122aaa5"
+    },
+    {
+      "id": "week4-hospital-steps",
+      "title": "Velocity Check",
+      "description": "Three parkour and survival maps, plus the original Hospital Steps escape challenge.",
+      "tags": [
+        "horror",
+        "exploration"
+      ],
+      "path": "game-final-hospital-steps.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ASSISTANT",
+      "sha256": "190b71c5d97fd316efb1d89d1aca80d6a202985eb6565300dcea41df7a4ccdcc"
+    },
+    {
+      "id": "week4-lawyer-simulator",
+      "title": "Lawyer Simulator",
+      "description": "Win five trials to unlock the bench and jury box. Review both sides, read the evidence and deliver verdicts.",
+      "tags": [
+        "management",
+        "dialogue"
+      ],
+      "path": "game-final-lawyer-simulator.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ASSISTANT",
+      "sha256": "a676b750cc3c26a416414aa05f82c0833823563692c6644854a7ca2bceb104ce"
+    },
+    {
+      "id": "week4-motocross-life",
+      "title": "Motocross Life",
+      "description": "Race circuits and the drag strip, or drop a ramp in front of your bike for a high-arcing stunt.",
+      "tags": [
+        "bikes",
+        "racing"
+      ],
+      "path": "game-final-motocross-life.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ASSISTANT",
+      "sha256": "d78ed881245e32e0e90dbb3d1c28ff9a3588d1964ec741bf1806b5ef5ab505a9"
+    },
+    {
+      "title": "Motor Grounds",
+      "description": "Race motorcycles in a 3D city or roam at your own pace. Unlock wraps and upgrade your nitrous.",
+      "tags": [
+        "Racing",
+        "Motorcycles",
+        "Free roam"
+      ],
+      "id": "week4-motor-grounds",
+      "path": "game-final-motor-grounds.html",
+      "version": 2,
+      "week": 4,
+      "generator": "ASSISTANT",
+      "sha256": "c59e5be61a70b79b701eb4ce7070fdc677e5a168b07bdf17c91a7903b336bb23"
+    },
+    {
+      "id": "week4-race-cat",
+      "title": "Race Cat",
+      "description": "Pick the original circuit or navigate branching Whisker Woods with an optional red route map.",
+      "tags": [
+        "racing",
+        "cats"
+      ],
+      "path": "game-final-race-cat.html",
+      "week": 4,
+      "version": 5,
+      "generator": "ROUND 3",
+      "sha256": "e1cc783a69fa95870600f1a8994ba0987568ffad7218a740b7a29f38fdd842d1"
+    },
+    {
+      "id": "week4-rocket-leagues-brother",
+      "title": "The Rocket League’s Brother",
+      "description": "Race to five goals, use three garage powers, and preview dozens of rims and reactive ball wraps.",
+      "tags": [
+        "sports",
+        "cars"
+      ],
+      "path": "game-final-rocket-leagues-brother.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ROUND 3",
+      "sha256": "4a0c72c9fb74ea1d43f33669880654e0440b3c0137f12228a727e72fe97690d8"
+    },
+    {
+      "id": "week4-south-park-simulator",
+      "title": "South Park Simulator",
+      "description": "Meet the rounded, shaded 3D cast on a redesigned snowy campus and play the original five-day story.",
+      "tags": [
+        "adventure",
+        "school sim"
+      ],
+      "path": "game-final-south-park-simulator.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ROUND 3",
+      "sha256": "b33cc427a645d4d6510f4bde6c57c18623f58389e853e9501c46c453ea55281f"
+    },
+    {
+      "id": "week4-speed-glory",
+      "title": "Speed Glory",
+      "description": "Buy and customize six vehicle classes, unlock Cedar Ridge bike racing, and take banked ramps through Lantern House Run.",
+      "tags": [
+        "racing",
+        "driving",
+        "customization"
+      ],
+      "path": "game-final-speed-glory.html",
+      "week": 4,
+      "version": 4,
+      "generator": "ASSISTANT",
+      "sha256": "cee815256271c36c2f95f1fe868aa4dd61984e5237fcbbb6ddc1236ec1fcba08"
+    },
+    {
+      "id": "week4-subway-runner",
+      "title": "Subway Surfers",
+      "description": "Dodge detailed railcars, find spring coils for bigger jumps, and fly above the trains with winged shoes.",
+      "tags": [
+        "runner",
+        "arcade"
+      ],
+      "path": "game-final-subway-runner.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ASSISTANT",
+      "sha256": "cd5b649b022d7a5bdaf43c4019975bf808785a5ecbe14cd4910d956ce6ee1280"
+    },
+    {
+      "id": "week4-temple-run",
+      "title": "Temple Run",
+      "description": "Follow the temple’s curved corridors, jump broken floors, and duck into tunnels to stay ahead of the monster.",
+      "tags": [
+        "runner",
+        "platforming"
+      ],
+      "path": "game-final-temple-run.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ROUND 3",
+      "sha256": "08d2acb3ead41043d8cc810b3c159061863ff8879ba4c6e293e4d293311cec66"
     }
   ]
 }

@@ -30,6 +30,7 @@ header,.controls,.actions,label,.brand,.touch,.bar{display:flex;align-items:cent
 const $=id=>document.getElementById(id), g=$('course').getContext('2d'), bike=$('bike'), ai=$('ai'), out=$('out'), keys={};
 const W=1000,H=500,SKY=207,F=470,CAM=2.63,MPH=.44704,PI=Math.PI,TAU=2*PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=(x,l)=>(x%l+l)%l;
 const bikes=[{mph:30,power:6.6,c:'#66e5a5'},{mph:50,power:8.4,c:'#59cbff'},{mph:80,power:10.3,c:'#ffaf52'},{mph:300,power:21,c:'#ee4aff'},{mph:2000,power:154,c:'#ff604a'}];
+bikes.push({mph:2380,displayMph:100000000000,power:235,c:'#a8fcff'});
 const rivalMph=[25,40,79,300],rivalColors=['#eb494b','#f1d34e','#8d85ff'];
 const themes=[
  {name:'Red Mesa',label:'Dry canyon · sweeping bends', color:'#fa9d61',sky:['#243d62','#fbd499'],ground:['#a45e43','#704231'],road:['#b27c57','#84523a'],edge:'#e2a974',mount:['#96786c','#815046','#573f47'],prop:'cactus',width:8.1,pts:[[0,0],[46,0],[117,38],[139,102],[77,151],[4,134],[-46,97],[-58,51],[-36,14]]},
@@ -52,14 +53,18 @@ function route(theme){
 }
 const maps=themes.map(route);
 const dragLength=2600,dragTheme={...themes[2],name:'Bonneville Drag',label:'2.6 km straight • one finish',width:10.5,drag:true,points:[{x:0,y:0},{x:dragLength,y:0}],marks:[0,dragLength],L:dragLength,at(s){return{x:s,y:0,h:0}},segments:Array.from({length:1107},(_,i)=>({s:i*2.4,x:i*2.4,y:0,h:0}))};maps.push(dragTheme);
+const longL=600000; maps.push({...dragTheme,name:'Horizon 600',label:'600 km · endurance drag',L:longL,points:[{x:0,y:0},{x:longL,y:0}],marks:[0,longL],
+// A lazy sampled straight avoids allocating 250,000 road objects.
+segments:new Proxy({length:Math.ceil(longL/2.4)+2},{get:(o,k)=> k==='length'?o.length:{s:+k*2.4,x:+k*2.4,y:0,h:0}})});
+bike.add(new Option('2,000,000cc · 100,000,000,000 mph · FREE'));
 let selected=0,R=maps[0],mode='',P,clock=0,lapt=0,last=0,bots=[],finished=[],done='',resets=0,offTime=0,lastGood,wrong=false,currentBike=0,currentAi=1;
-const names=['Trail','Sport','Pro','Apex','Meteor'],cc=[125,250,450,1000,4000],grid=['Vega','Blaze','Indigo'],champ='motocross-life-championship';
+const names=['Trail','Sport','Pro','Apex','Meteor','Singularity'],cc=[125,250,450,1000,4000,2000000],grid=['Vega','Blaze','Indigo'],champ='motocross-life-championship';
 let stats={streak:0,best:0,unlocked:false,bike:0,dragBest:0,dragStreak:0,meteor:false,paint:{},times:{},map:0,difficulty:0},writable=true;
 try{const s=JSON.parse(localStorage.getItem('motocross-life-championship')||'null');
- if(s){stats.streak=clamp(s.streak|0,0,9999);stats.best=clamp(s.best|0,stats.streak,9999);stats.unlocked=!!s.unlocked||stats.best>=20;stats.dragStreak=clamp(s.dragStreak|0,0,9999);stats.meteor=!!s.meteor||stats.dragStreak>=10;stats.paint=s.paint&&typeof s.paint==="object"?s.paint:{};stats.bike=clamp(s.bike|0,0,4);if(stats.bike===3&&!stats.unlocked||stats.bike===4&&!stats.meteor)stats.bike=2;stats.dragBest=Math.max(0,Number(s.dragBest)||0);if(s.times&&typeof s.times==='object')stats.times=s.times;stats.map=clamp(s.map|0,0,4);stats.difficulty=clamp(s.difficulty??0,0,3)|0;}
+ if(s){stats.streak=clamp(s.streak|0,0,9999);stats.best=clamp(s.best|0,stats.streak,9999);stats.unlocked=!!s.unlocked||stats.best>=1;stats.dragStreak=clamp(s.dragStreak|0,0,9999);stats.meteor=!!s.meteor||stats.dragStreak>=10;stats.paint=s.paint&&typeof s.paint==="object"?s.paint:{};stats.bike=clamp(s.bike|0,0,5);if(stats.bike===3&&!stats.unlocked||stats.bike===4&&!stats.meteor)stats.bike=2;stats.dragBest=Math.max(0,Number(s.dragBest)||0);if(s.times&&typeof s.times==='object')stats.times=s.times;stats.map=clamp(s.map|0,0,5);stats.difficulty=clamp(s.difficulty??0,0,3)|0;}
 }catch{writable=false}
 function save(){try{localStorage.setItem('motocross-life-championship',JSON.stringify(stats));writable=true}catch{writable=false}}
-function unlockUI(){bike.options[4].disabled=!stats.meteor;bike.options[4].textContent='4000cc · 2000 mph'+(stats.meteor?'':' (locked)');bike.options[3].disabled=!stats.unlocked;bike.options[3].textContent=stats.unlocked?'1000cc · 300 mph':'1000cc · 300 mph (locked)';$('challenge').textContent=(stats.unlocked?'1000cc unlocked  /  '+stats.streak+' wins':'1000cc  /  '+stats.streak+' of 20 straight wins')+'  ·  Best '+stats.best+'  |  '+(stats.meteor?'4000cc unlocked':'4000cc: '+stats.dragStreak+'/10 drag wins');$('meter').style.setProperty('--p',stats.unlocked?'100%':(stats.streak*5)+'%')}
+function unlockUI(){bike.options[4].disabled=!stats.meteor;bike.options[4].textContent='4000cc · 2000 mph'+(stats.meteor?'':' (locked)');bike.options[3].disabled=!stats.unlocked;bike.options[3].textContent=stats.unlocked?'1000cc · 300 mph':'1000cc · 300 mph (locked)';$('challenge').textContent=(stats.unlocked?'1000cc unlocked  /  '+stats.streak+' wins':'1000cc  /  '+stats.streak+' of 1 win')+'  ·  Best '+stats.best+'  |  '+(stats.meteor?'4000cc unlocked':'4000cc: '+stats.dragStreak+'/10 drag wins');$('meter').style.setProperty('--p',stats.unlocked?'100%':(stats.streak*100)+'%')}
 function lose(){if(stats.streak){stats.streak=0;save();unlockUI()}}
 const paintColor=() => /^#[a-f0-9]{6}$/i.test(stats.paint[currentBike]?.c)?stats.paint[currentBike].c:bikes[currentBike].c;
 const paintPattern=()=>clamp(stats.paint[currentBike]?.p|0,0,4);
@@ -84,11 +89,11 @@ const rampLength=5.2,rampHeight=2.15,halfRamp=2.15,gravity=12.8;
 let ramp=null,air=0,upSpeed=0,suspension=0,peakAir=0;
 function clearStunt(){ramp=null;air=upSpeed=suspension=peakAir=0;}
 function placeRamp(){
- if(!mode||paused||done||count||R.drag)return;
+ if(!mode||paused||done||count)return;
  if(ramp||air>0){tell(air>0?'LAND BEFORE DROPPING ANOTHER RAMP':'RAMP ALREADY ON THE TRACK',.75);return;}
  if(offTime||wrong){tell('REJOIN THE COURSE TO DROP A RAMP',.9);return;}
  const base=R.at(P.s),side=(P.y-base.y)*Math.cos(base.h)-(P.x-base.x)*Math.sin(base.h);
- const lead=clamp(7+P.v*.56,9,36);
+ const lead=clamp(7+P.v*.56,9,R.drag?120:36);if(R.drag&&P.s+lead+rampLength>=R.L)return;
  ramp={start:P.p+lead,s:P.s+lead,lane:clamp(side,-R.width+halfRamp+.33,R.width-halfRamp-.33),born:clock};
  tell('RAMP AHEAD  /  HOLD GAS',1.05);tone(415,.12);
 }
@@ -123,7 +128,7 @@ function release(){for(const k of Object.keys(keys))keys[k]=false}
 function buttons(){
  const active=!!mode&&!done;
  bike.disabled=ai.disabled=active;$('pause').disabled=$('recover').disabled=$('home').disabled=!active;$('recover').disabled=!active||paused||count>0;
- $('pause').textContent=paused?'Resume':'Pause';$('practice').textContent=R.drag?'Practice launch':'Practice laps';$('race').textContent=R.drag?'Drag race · 2.6 km':'Race · 3 laps';$('shift').style.display=R.drag?'':'none';$('rampTouch').hidden=R.drag;$('rampTouch').disabled=!active||paused||count>0;
+ $('pause').textContent=paused?'Resume':'Pause';$('practice').textContent=R.drag?'Practice launch':'Practice laps';$('race').textContent=R.drag?('Drag race · '+(R.L/1000)+' km'):'Race · 3 laps';$('shift').style.display=R.drag?'':'none';$('rampTouch').hidden=R.drag;$('rampTouch').disabled=!active||paused||count>0;
  $('help').innerHTML='<b>W / ↑</b> gas · <b>S / ↓</b> brake · <b>A D / ← →</b> steer · <b>R</b> rejoin · <b>P</b> pause · <b>Esc</b> garage. '+(R.drag?'<b>Space</b> in the green for a faster shift, or let it shift automatically.':'<b>T</b> drops a ramp ahead. Ride over the yellow lip to launch. Follow the racing line. Circuit wins unlock the 1000cc; ten straight drag wins unlock the 4000cc. Practice never affects either streak.');
 }
 function start(m){
@@ -167,8 +172,8 @@ function nearest(x,y){if(R.drag)return{d:Math.abs(y),s:x,h:0};let best=Infinity,
 function bestLap(dt){lapTime=dt;record=!PB||dt<PB;if(record){PB=stats.times[timeKey()]=dt;save()}}
 function finish(){if(done)return;
  const place=finished.length+1;finished.push('player');finishSpeed=P.v/MPH;
- if(R.drag){bestLap(clock);if(!stats.dragBest||clock<stats.dragBest){stats.dragBest=clock;save()}if(mode==='practice')done='Launch complete';else{stats.dragStreak=place===1?stats.dragStreak+1:0;const just=stats.dragStreak>=10&&!stats.meteor;stats.meteor||=just;done=just?'4000cc unlocked!':place===1?'Drag victory':'Drag finish';save();unlockUI()}}
- else if(place===1){stats.streak++;stats.best=Math.max(stats.best,stats.streak);const newBike=stats.streak>=20&&!stats.unlocked;stats.unlocked=stats.unlocked||newBike;done=newBike?'1000cc unlocked!':'Circuit victory';save();unlockUI()}else{lose();done='Race complete'}
+ if(R.drag){bestLap(clock);if(selected===4&&(!stats.dragBest||clock<stats.dragBest)){stats.dragBest=clock;save()}if(mode==='practice')done='Launch complete';else{stats.dragStreak=place===1?stats.dragStreak+1:0;const just=stats.dragStreak>=10&&!stats.meteor;stats.meteor||=just;done=just?'4000cc unlocked!':place===1?'Drag victory':'Drag finish';save();unlockUI()}}
+ else if(place===1){stats.streak++;stats.best=Math.max(stats.best,stats.streak);const newBike=stats.streak>=1&&!stats.unlocked;stats.unlocked=stats.unlocked||newBike;done=newBike?'1000cc unlocked!':'Circuit victory';save();unlockUI()}else{lose();done='Race complete'}
  clearStunt();P.v=0;release();buttons();tone(place===1?880:440,.48)
 }
 function curve(r,s,d){return wrapAngle(r.at(s+d).h-r.at(s).h)/d}
@@ -196,7 +201,7 @@ function run(dt){
  offTime=0;P.p+=diff;wrong=Math.cos(P.h-n.h)<-.35;P.s=n.s;lastGood={...P};
  if(!R.drag&&P.p>=(lapNo+1)*R.L){
  lapNo++;bestLap(clock-lapt);lapt=clock;tell((record?'NEW BEST   ':'LAP '+lapNo+'   ')+fmt(lapTime),2);tone(660)}
- if(R.drag&&P.p>=nextSplit){tip=nextSplit+' m   /   '+clock.toFixed(2)+' s';tipT=1.85;nextSplit+=500}
+ if(R.drag&&P.p>=nextSplit){tip=nextSplit+' m   /   '+clock.toFixed(2)+' s';tipT=1.85;nextSplit+=selected===5?10000:500}
  }else if(air<=0){offTime+=dt;if(offTime>=3)recover()}
  if(!R.drag)stunt(dt,was);
  const target=R.L*(R.drag?1:3);
@@ -430,7 +435,8 @@ function cockpit(){
  path([[183,-106],[228,-111],[231,-101],[208,-86]],c);line([[213,-81],[240,-98]],'#8497a6',4);
  path([[166,-113],[156,-131],[249,-141],[265,-115],[233,-124]],c);g.restore()}
  slab(-94,-90,188,78,ink,10);rect(-67,-80,134,6,'#3c4654');if(R.drag&&gear<6)rect(25,-80,42,6,mint);rect(-67,-80,rpm*134,6,rpm>.69&&R.drag&&gear<6?mint:c);
- text(Math.round(P.v/MPH),-7,-28,44,paper,'center',true,82);text('MPH',47,-30,12,c,'center');text(R.drag?'G'+gear:'04',-56,-48,14,c,'center',true);g.restore();
+ const shown=bikes[currentBike].displayMph?Math.min(bikes[currentBike].displayMph,(P.v/MPH)/bikes[currentBike].mph*bikes[currentBike].displayMph):P.v/MPH;
+ text(shown>=1e6?shown.toExponential(1):Math.round(shown),-7,-28,shown>=1e6?29:44,paper,'center',true,82);text('MPH',47,-30,12,c,'center');text(R.drag?'G'+gear:'04',-56,-48,14,c,'center',true);g.restore();
 }
 function mini(){
  slab(806,349,182,138,'#0f1622ef',16);const f=fit(R,837,370,122,95);const route=R.points.map(p=>f(p.x,p.y));

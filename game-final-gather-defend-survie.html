@@ -73,7 +73,7 @@ const pal=[
  {name:'Amber Below',sky:['#42262f','#211626'],high:'#a26863',land:['#784b53','#59353e','#3e2934'],stone:['#664449','#533642','#3d2a3d'],seam:'#a07064',bg:'#231a2b',star:'#ffd9a2',fog:'#462c3c99'},
  {name:'Cobalt Night',sky:['#1d334a','#131e33'],high:'#547ca3',land:['#3e5776','#253c5e','#1d2b49'],stone:['#345170','#293f60','#1e304e'],seam:'#517a95',bg:'#141c33',star:'#a9dfff',fog:'#20365899'}
 ];
-const ore={mini:{name:'Mini relic',c:'#ff9a5f'},iron:{name:'Iron',c:'#b1cad7'},cobalt:{name:'Cobalt',c:'#70aaff'},water:{name:'Water',c:'#70edf0'},gadget:{name:'Gadget cache',c:'#e0bcff'},relic:{name:'Major relic',c:'#ffd36b'}};
+const ore={mini:{name:'Mini relic',c:'#ff9a5f'},iron:{name:'Iron',c:'#faffff'},cobalt:{name:'Cobalt',c:'#ff494d'},water:{name:'Water',c:'#368bff'},gadget:{name:'Gadget cache',c:'#e0bcff'},relic:{name:'Major relic',c:'#ffd36b'}};
 const creatures=[
  {name:'Dark man',type:'ground',hp:30,speed:43,hue:'#ef8eaa'},
  {name:'Dark obsidian',type:'heavy',hp:74,speed:23,hue:'#c698f3'},
@@ -173,7 +173,7 @@ function restart(active){
  if(active)prevPalette=pi;palette=pal[pi];matrix=gen();items=[];bugs=[];bolts=[];sparks=[];
  bank={iron:0,cobalt:0,water:0,gadget:0};cargo=[];up={drill:1,speed:1,cargo:0,laser:1,blade:1,flash:1};
  run=active;phase=active?'active':'idle';station='dome';weapon=1;aim=-Math.PI/2;heat=0;overheat=false;hp=100;t=0;wave=0;
- next=active?rand(10,40):0;warning=0;kills=0;player={tx:SX,ty:-2,x:SXW,y:tileY(-2),facing:1};step=0;
+ next=active?rand(15,45):0;warning=0;kills=0;player={tx:SX,ty:-2,x:SXW,y:tileY(-2),facing:1};step=0;
  protect=0;cx=DOME-W/2;cy=0;attack=0;laser=clickAnim=flash=repairPulse=0;nowBand=0;
  heldAction=null;holdDrop=null;keys.clear();held.clear();$('shop').hidden=true;
  $('start').textContent=active?'Restart expedition':'Begin expedition';
@@ -273,7 +273,7 @@ function upgradeList(){
  ['Flash +1 ('+up.flash+' loaded)',{cobalt:1,water:1},()=>up.flash++],
  ['Activate relic gadget', {gadget:1},()=>{up.drill++;up.speed++;}],
  ['Patch dome +38%',{water:2},()=>{hp=Math.min(100,hp+38);repairPulse=.5;},()=>hp>=100],
- ['Rebuild dome',{iron:6,cobalt:1},()=>{phase='active';run=true;hp=100;bugs=[];bolts=[];station='dome';next=t+rand(10,40);protect=t+4;repairPulse=1;if(extraction)startSiege();},()=>phase!=='lost']
+ ['Rebuild dome',{iron:6,cobalt:1},()=>{phase='active';run=true;hp=100;bugs=[];bolts=[];station='dome';next=t+rand(15,45);protect=t+4;repairPulse=1;if(extraction)startSiege();},()=>phase!=='lost']
  ];
 }
 function canSpend(cost){return Object.keys(cost).every(k=>bank[k]>=cost[k]);}
@@ -417,7 +417,7 @@ const entries=[
  ['05  Hold the line','At the airlock press A. Point and hold on the sky, or use A/D to swivel and hold E. Let the laser cool before it overheats.'],
  ['06  Survive','1 laser • 2 sword • 3 flash. Sword hits close targets. Flash clears nearby fire. Q leaves battle. Water patches 38 hull at the fabricator.'],
  ['07  Load management','Tap E to pick up a load. Hold to gather several. Tap Q to drop one, hold to drop all. Dock at the top with E or recall with R.'],
- ['08  Beacon','Recall takes ten seconds to recharge. Patrol waves arrive on unpredictable 10–40 second intervals. The relay only gives you a five-second warning. N still calls a patrol early from battle. Docking banks ore automatically.'],
+ ['08  Beacon','Recall takes ten seconds to recharge. Patrol waves arrive on unpredictable 15–45 second intervals. The relay only gives you a five-second warning. N still calls a patrol early from battle. Docking banks ore automatically.'],
  ['09  Last chance','If the dome falls, the fabricator can rebuild it with 6 iron and 1 cobalt. Otherwise restart to generate a different cave.']
 ];
 function drawPanel(){
@@ -504,7 +504,7 @@ function spawnWave(){
  const q=waves[wave-1]||Array.from({length:Math.min(5+Math.floor((wave-7)/3),9)},(_,i)=>(i*5+wave)%12);
  q.forEach((id,i)=>{const b=creature(id,i%2?-1:1);if(!['hive','worm'].includes(b.type.type))b.x+=b.side*i*10;bugs.push(b);});
  if(has('charge'))up.flash++;
- next=t+rand(10,40);
+ next=t+rand(15,45);
  inform('Wave '+wave+' • '+Array.from(new Set(q.map(i=>creatures[i].name))).join(' / ')+(station==='mine'?' • R to recall!':''));
  refresh();
 }
@@ -715,7 +715,16 @@ function tick(dt){
 function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function line(x,y,x2,y2,c,w=1){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();}
 function txt(s,x,y,c='#eff8ff',size=8){g.font='700 '+size+'px monospace';g.fillStyle=c;g.fillText(s,x,y);}
+let caveSeen=new Set(), seenMine=null;
+function revealCave(){
+ if(matrix!==seenMine){caveSeen.clear();seenMine=matrix;}
+ if(station!=='mine')return;
+ for(let y=Math.max(0,player.ty-2);y<=Math.min(NY-1,player.ty+2);y++)
+ for(let x=Math.max(0,player.tx-2);x<=Math.min(NX-1,player.tx+2);x++)
+ if(Math.abs(x-player.tx)+Math.abs(y-player.ty)<=2&&!caveSeen.has(y*NX+x)){caveSeen.add(y*NX+x);matrix.chartDirty=true;}
+}
 function renderWorld(dt){
+ revealCave();
  const targetX=station==='mine'?clamp(player.x-W/2,0,NX*T-W):DOME-W/2;
  const targetY=station==='mine'?clamp(player.y-H*.55,0,SURF+NY*T-H):0;
  const follow=1-Math.pow(.00002,dt);cx+=(targetX-cx)*follow;cy+=(targetY-cy)*follow;
@@ -738,7 +747,7 @@ function renderWorld(dt){
  continue;
  }
  box(wx,wy,T,T,palette.stone[band]);box(wx+a.noise%12,wy+2,a.noise%5+3,2,palette.land[2]);
- if(a.noise%4===0)box(wx+2,wy+9,6,1,palette.seam);
+ if(a.noise%4===0)box(wx+2,wy+9,6,1,palette.seam); for(let z=0;z<3;z++){const key=(a.noise*37+z*157)%223;box(wx+1+key%14,wy+1+(key*13)%14,1,1,z%2?palette.land[0]:palette.land[2]);}
  if(!matrix.tiles[y-1]?.[x].hard)box(wx,wy,T,2,palette.seam);
  if(!matrix.tiles[y]?.[x-1]?.hard)box(wx,wy,1,T,palette.seam);
  if(a.hard<a.max){line(wx+2,wy+4,wx+7,wy+9,palette.bg);line(wx+7,wy+9,wx+13,wy+6,palette.bg);line(wx+7,wy+9,wx+9,wy+15,palette.bg);}
@@ -749,6 +758,9 @@ function renderWorld(dt){
  drawRoots();
  for(const it of items){if(it.kind==='mini')continue;const b=Math.sin(t*4+it.x)*1.8,q=ore[it.kind].c;
  box(it.x-3,it.y-3+b,6,6,'#090e1a');box(it.x-2,it.y-3+b,5,5,q);box(it.x,it.y-5+b,2,2,q);}
+ for(let y=Math.max(0,Math.floor((cy-SURF)/T));y<Math.min(NY,Math.ceil((cy+H-SURF)/T));y++)
+ for(let x=Math.max(0,Math.floor(cx/T));x<Math.min(NX,Math.ceil((cx+W)/T));x++)
+ if(!caveSeen.has(y*NX+x))box(x*T,SURF+y*T,T,T,'#070911');
  if(cy<SURF)drawDome();
  for(const p of sparks)box(p.x,p.y,2,1,p.c);
  if(station==='mine'){
@@ -957,15 +969,15 @@ function drawScanner(){
    const map=document.createElement('canvas');map.width=NX;map.height=NY;const q=map.getContext('2d');
    q.fillStyle='#121524';q.fillRect(0,0,NX,NY);
    for(let y=0;y<NY;y++)for(let x=1;x<NX-1;x++){
-    const tile=matrix.tiles[y][x];
+    if(!caveSeen.has(y*NX+x))continue;const tile=matrix.tiles[y][x];
     if(!tile.hard){q.fillStyle='#485476';q.fillRect(x,y,1,1);}
     else if(has('probe')&&tile.kind){q.fillStyle=ore[tile.kind].c;q.fillRect(x,y,1,1);}
    }
    matrix.chart=map;matrix.scanned=has('probe');matrix.chartDirty=false;
   }
   g.drawImage(matrix.chart,mx,my);
-  for(const r of matrix.roots){const color=r.used?'#675250':'#ff925b';for(const [x,y] of r.points)box(mx+x,my+y,1,1,color);
-   box(mx+r.x-1,my+r.y-1,3,3,color);}
+  for(const r of matrix.roots){const color=r.used?'#675250':'#ff925b';for(const [x,y] of r.points)if(caveSeen.has(y*NX+x))box(mx+x,my+y,1,1,color);
+   if(caveSeen.has(r.y*NX+r.x))box(mx+r.x-1,my+r.y-1,3,3,color);}
   box(mx+matrix.relicX-1,my+NY-3,3,3,'#ffdd78');
   box(mx+player.tx-2,my+Math.max(0,player.ty)-2,5,5,'#0b1a25');box(mx+player.tx-1,my+Math.max(0,player.ty)-1,3,3,'#a0ffed');
   txt(Math.max(0,player.ty*4)+' m',mx+1,my+NY+11,'#a4ebed');

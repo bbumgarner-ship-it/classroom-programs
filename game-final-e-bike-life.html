@@ -6,6 +6,8 @@ const tones=["#f2c79d","#a46c49","#623e31"];
 const bikes=[{n:'Tuttio Arc 1',cost:0,max:25,c:'#e1553c'},{n:'Yozma IN10',cost:2000,max:50,c:'#20242b'},{n:'Sur-Ron Ultra Bee',cost:5000,max:90,c:'#e5bd54'},{n:'Stark Varg',cost:14000,max:200,c:'#ec68a7'},{n:'Sur-Ron Light Bee X',cost:3800,max:65,c:'#88c8ef'},{n:'Yozma IN11',cost:6000,max:60,c:'#ec7b36'},{n:'Qronge X1 Spark',cost:6500,max:66,c:'#87c794'},{n:'Talaria X3',cost:7500,max:70,c:'#324047'},{n:'Eride Pro DJ',cost:8000,max:75,c:'#46b8a9'},{n:'Eride Pro Mini R',cost:8500,max:80,c:'#a23246'},{n:'Jetson',cost:500000,max:1000,c:'#77d7ec'},{n:'Tuttio 67 God Pro XXX',cost:1000000,max:4000,c:'#a987ff'},{n:'Cosmic 1T',cost:1000,max:1e12,c:'#ff4c49'}];
 // Fantasy speed is a dashboard scale; road movement stays stable on school laptops.
 bikes.push({n:'Lebikcuh Comet',cost:1800000,max:7e33,drive:730,accel:340,c:'#57dafa',badge:'COMET / Top-end prototype'},{n:'Night Eyes',cost:1400000,max:6e26,drive:665,accel:540,c:'#ff8d69',badge:'NIGHT EYES / Quick-launch prototype'});
+bikes.push({n:'67 Cosmic Ultra Instinct Super Saiyan God Hacker Pro',cost:1000,max:1e250,drive:860,accel:690,c:'#e9dcff',badge:'ULTRA / Cosmic fantasy speed'});
+bikes.forEach(b=>b.cost=1000);
 const speedText=m=>m>=1e15?m.toExponential(2).replace(/\.00e\+/,' × 10^').replace(/e\+/,' × 10^'):Math.floor(m).toLocaleString();
 const rideLimit=b=>b.drive||(b.max===1e12?615:b.max);
 function store(){try{localStorage.setItem('ebike-life-round2',JSON.stringify({bank,bike,owned,paint,paints,skin,shirt,shorts,camera,map}));}catch{}}

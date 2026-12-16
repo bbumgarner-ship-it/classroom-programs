@@ -21,16 +21,19 @@ aside{padding:14px;background:#fff5dc;color:var(--ink);border:2px solid #dbb687;
 <p class="notice" id="notice" aria-live="polite"></p></section>
 <aside><div class="cap">The bread brigade</div><p class="hint">Choose a defender, then tap a green tile. Tap a placed defender to improve it.</p><div class="shelf" id="shelf"></div>
 <div class="inspect"><div class="inspectTop"><b id="inspect"></b><span id="level"></span></div><p class="hint" id="detail"></p><div id="compare"></div><div class="controls"><button id="upgrade" hidden></button><button id="sell" hidden></button></div></div></aside></div>
-<footer><span>1 / 2 / 3 select &nbsp; · &nbsp; Arrows + Enter place or inspect &nbsp; · &nbsp; U upgrade &nbsp; · &nbsp; Space send / pause &nbsp; · &nbsp; Esc clear</span><div id="best"></div><button id="mapReset">New route</button></footer></main>
+<footer><span>1–6 select &nbsp; · &nbsp; Arrows + Enter place or inspect &nbsp; · &nbsp; U upgrade &nbsp; · &nbsp; Space send / pause &nbsp; · &nbsp; Esc clear</span><div id="best"></div><button id="mapReset">New route</button></footer></main>
 <script>
 "use strict";
-const $=id=>document.getElementById(id), c=$("field"), N=15,M=8,T=60, maxWave=10000, key="actis-bread-defense-2";
+const $=id=>document.getElementById(id), c=$("field"), N=15,M=8,T=60, maxWave=Number.MAX_SAFE_INTEGER, key="actis-bread-defense-2";
 let g=c.getContext("2d"),dirty=true,board,coverage,maxCoverage;
 const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const units=[
  {name:"Bread Warrior",price:50,dmg:20,cd:2,range:143,color:"#86deaa",info:"20 damage / 2s"},
- {name:"Bread Legend",price:120,dmg:40,cd:3,range:178,color:"#83d8f9",info:"40 damage / 3s"},
- {name:"Bread Maker",price:90,dmg:0,cd:0,range:0,color:"#ffcc6c",info:"+30 crumbs / cleared wave"}
+ {name:"Bread Legend",price:140,dmg:40,cd:3,range:178,color:"#83d8f9",info:"40 damage / 3s"},
+ {name:"Bread Maker",price:90,dmg:0,cd:0,range:0,color:"#ffcc6c",info:"+30 crumbs / cleared wave"},
+ {name:"Bread Myth",price:300,dmg:4,cd:1,range:168,color:"#ccb2f5",info:"4 damage each second"},
+ {name:"Bread Sniper",price:180,dmg:60,cd:6,range:230,color:"#97d4ff",info:"60 damage / 6s"},
+ {name:"Bread Healer",price:120,dmg:20,cd:4,range:150,color:"#fe9fc2",info:"Restores 20 HP / 4s"}
 ];
 let s,route, points, tileSet, anim=[],pointer={x:4,y:2},picked=0,ins=-1,fx=0,last=null,hudAt=0, autoAt=0;
 const cap=(n,a,b)=>Math.min(b,Math.max(a,n)), tile=(x,y)=>y*N+x, center=(x,y)=>[x*T+T/2,y*T+T/2];
@@ -51,12 +54,12 @@ function construct(fresh){route=path(s.seed);points=route.cells.map(([x,y])=>cen
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
 function reset(){const old=s?.seed;let seed=newSeed();if(old&&seed%3===old%3)seed=seed===2147483646?seed-1:seed+1;s={seed,wave:0,hp:800,cash:100,towers:[],enemies:[],pending:0,delay:0,active:false,paused:false,done:false,best:s?.best||0,kills:0};autoAt=0;$("auto").checked=false;construct(true);save();note("Place two Warriors on gold dots before wave 1. Each leak costs 60 HP.")}
 function boot(){try {s=JSON.parse(localStorage.getItem(key)||"null")}catch{}
-if(!s||!Number.isInteger(s.seed)||!Array.isArray(s.towers)||!Array.isArray(s.enemies)) reset(); else {if(s.active)s.paused=true;construct(true);note(s.active?"Run restored. Resume whenever you’re ready.":"Place defenders, then send the next wave.")}}
+if(!s||!Number.isInteger(s.seed)||!Array.isArray(s.towers)||!Array.isArray(s.enemies)) reset(); else {if(s.active)s.paused=true;for(const t of s.towers)t.hp??=120;construct(true);note(s.active?"Run restored. Resume whenever you’re ready.":"Place defenders, then send the next wave.")}}
 function note(t,bad=false){$("notice").textContent=t;$("notice").classList.toggle('bad',bad)}
 function stats(t){const u=units[t.kind],n=t.level-1;return {dmg:Math.round(u.dmg*(1+n*.48)),cd:u.cd*(1-n*.085),range:t.kind===2?0:u.range+n*10,mint:30+n*15,streams:1+(t.kind===1)+Math.floor(n/2)}}
 function cost(t){return Math.ceil(units[t.kind].price*(.5 + .24*(t.level-1))/5)*5}
-function readout(k,a){return k===2?'+'+a.mint+' crumbs per clear':a.dmg+' damage every '+Number(a.cd.toFixed(2))+'s · '+(a.range/T).toFixed(1)+' tile range'}
-const roles=['Low-cost mist. Cover a bend to land more hits.','Long-range twin mist. Cover two stretches of the lane.','Grows crumbs instead of fighting. Use a remote corner.'];
+function readout(k,a){return k===2?'+'+a.mint+' crumbs per clear':(k===5?'Heal ':'')+a.dmg+' damage every '+Number(a.cd.toFixed(2))+'s · '+(a.range/T).toFixed(1)+' tile range'}
+const roles=['Low-cost mist. Cover a bend to land more hits.','Long-range twin mist. Cover two stretches of the lane.','Grows crumbs instead of fighting. Use a remote corner.','Black hat · continuous mist.','Long sprayer · heavy precision hits.','Medic hat · heals damaged defenders.'];
 function describe(){
  const t=s.towers.find(t=>t.i===ins), up=$("upgrade"), sell=$("sell"), cmp=$("compare"),level=$("level");
  up.hidden=sell.hidden=!t;cmp.classList.remove('warn');level.hidden=false;
@@ -79,15 +82,15 @@ function describe(){
  cmp.textContent=problem||(picked===2?'Build here for +30 per clear.':(n/10).toFixed(1)+' tiles of lane covered · '+(n>=maxCoverage[picked]*.76?'Strong position.':'Try a bend for more coverage.'));
 }
 function refresh(){
- const q=Math.min(maxWave,s.active?s.wave:s.wave+1),threat=difficulty(q),remaining=s.pending+s.enemies.length;
- $("forecast").innerHTML=s.done?"<b>Run complete</b>":'<b>'+(s.active?remaining+' / '+population(q)+' mold left':'Next: '+population(q)+' mold')+'</b>'+Math.floor(100+10*threat)+' HP each · '+(1+threat).toFixed(2)+'× pace';
- $("wave").textContent=s.wave.toLocaleString()+" / 10,000";
+ const q=Math.min(maxWave,s.wave+1),threat=difficulty(q),remaining=s.pending+s.enemies.length;
+ $("forecast").innerHTML=s.done?"<b>Run complete</b>":'<b>'+(s.active?remaining+' mold remaining':'Next: '+population(q)+' mold')+'</b>'+(q%30===0?'Boss next · 400 HP':q>4?'Normal 140 · Fast 80 · Burnt 130':'Normal mold · 140 HP');
+ $("wave").textContent=s.wave.toLocaleString();
  $("hp").textContent=s.hp+" / 800";$("health").style.width=s.hp/8+'%';$("health").style.background=s.hp<260?'#f58c74':'var(--mint)';
  $("cash").textContent=s.cash.toLocaleString();
  $("best").textContent='Best: '+s.best.toLocaleString()+' · '+s.kills.toLocaleString()+' defeated';
  $("map").textContent=["Dogleg","Spiral","Switchbacks"][route.kind];
- $("start").disabled=s.active||s.done;$("pause").disabled=!s.active||s.done;
- $("start").textContent=s.done?"Complete":s.active?'Wave '+s.wave.toLocaleString():'▶ Send wave '+q.toLocaleString();
+ $("start").disabled=s.done;$("pause").disabled=!s.active||s.done;
+ $("start").textContent=s.done?"Complete":s.active?'＋ Send wave '+q.toLocaleString():'▶ Send wave '+q.toLocaleString();
  $("pause").textContent=s.paused?"Resume":"Pause";$("pause").classList.toggle('ready',!!s.paused);
  $("end").hidden=!s.done;$("ending").textContent=s.hp>0?"Bakery saved":"The mold got through";
  $("endDetail").textContent="Best cleared wave: "+s.best.toLocaleString()+" · Mold defeated: "+s.kills.toLocaleString();
@@ -112,7 +115,7 @@ function click(x,y){
  if(tileSet.has(i))return note("Keep the lane and bread box clear.",true);
  if(s.cash<units[picked].price)return note("Need "+(units[picked].price-s.cash)+" more crumbs. Each mold defeated pays 20.",true);
  if(picked!==2&&!coverage[picked][i])return note('Mist cannot reach the lane from here. Choose a tile with a dot.',true);
- const u=units[picked];s.cash-=u.price;s.towers.push({i,kind:picked,level:1,ready:0,spent:u.price,angle:0});
+ const u=units[picked];s.cash-=u.price;s.towers.push({hp:120,i,kind:picked,level:1,ready:0,spent:u.price,angle:0});
  burst(...center(x,y),'built',u.color);note(u.name+' deployed. '+(s.cash>=u.price?'Place another or tap it to upgrade.':'Tap a defender to inspect or upgrade.'));
  if(s.cash<u.price){picked=-1;ins=i}else suggest();
  save();refresh()
@@ -124,10 +127,10 @@ $("upgrade").onclick=()=>{
  burst(...center(t.i%N,Math.floor(t.i/N)),'Lv '+t.level,'#ffd066');save();refresh();note(units[t.kind].name+' upgraded to level '+t.level+' · '+readout(t.kind,stats(t))+'.')
 };
 $("sell").onclick=()=>{const t=s.towers.find(t=>t.i===ins);if(!t||s.done)return;const refund=Math.floor(t.spent*.7);s.cash+=refund;s.towers=s.towers.filter(u=>u!==t);ins=-1;save();refresh();note('Defender sold · '+refund+' crumbs returned.')};
-function difficulty(w){return cap(Math.log(Math.max(1,w))/Math.log(maxWave),0,1)}
-function population(w){return Math.min(64,2+Math.ceil(Math.sqrt(w)*2.4*Math.min(1,.25+w*.07)))}
-function start(){if(s.active||s.done)return;s.wave++;s.pending=population(s.wave);autoAt=0;s.delay=.15;s.active=true;s.paused=false;for(const t of s.towers)t.ready=0;save();refresh();note(s.towers.some(t=>t.kind!==2)?"Defeat mold for 20 crumbs each. You can upgrade during a wave.":"No mist defense! Pause to build a Warrior. Sell a Maker if needed.",!s.towers.some(t=>t.kind!==2))}
-function pause(){if(!s.active||s.done)return;s.paused=!s.paused;save();refresh();note(s.paused?"Wave paused. You can still build or upgrade.":"Wave resumed.")}
+function difficulty(w){return cap(Math.log(Math.max(1,w))/Math.log(10000),0,1)}
+function population(w){return Math.min(64,2+Math.ceil(Math.sqrt(w)*2.7*Math.min(1,.25+w*.08)))}
+function start(){if(s.done)return;s.wave++;const add=population(s.wave);s.spawnQueue??=Array.from({length:s.pending},()=>0);for(let i=0;i<add;i++)s.spawnQueue.push(s.wave%30===0&&i===0?3:s.wave>4&&i%7===3?2:s.wave>2&&i%4===1?1:0);s.pending=s.spawnQueue.length;autoAt=0;if(!s.active){s.delay=.15;for(const t of s.towers)t.ready=0;}s.active=true;s.paused=false;save();refresh();note(s.towers.some(t=>t.kind!==2)?"Defeat mold for 20 crumbs each. You can upgrade during a wave.":"No mist defense! Pause to build a Warrior. Sell a Maker if needed.",!s.towers.some(t=>t.kind!==2))}
+function pause(){if(!s.done)return;s.paused=!s.paused;save();refresh();note(s.paused?"Wave paused. You can still build or upgrade.":"Wave resumed.")}
 $("start").onclick=start;$("pause").onclick=pause;
 $("again").onclick=reset;$("mapReset").onclick=()=>{if((!s.wave&&!s.towers.length)||s.done||confirm("Abandon this run and bake a different route?"))reset()};
 function movePointer(x,y){
@@ -141,7 +144,7 @@ document.addEventListener("keydown",e=>{
  const k=e.key;
  if(k.startsWith("Arrow")&&e.target===c){e.preventDefault();movePointer(pointer.x+(k==="ArrowRight")-(k==="ArrowLeft"),pointer.y+(k==="ArrowDown")-(k==="ArrowUp"));return}
  if(e.repeat)return;
- if(/^[123]$/.test(k))pick(+k-1);
+ if(/^[1-6]$/.test(k))pick(+k-1);
  else if(k==='u'||k==='U'){if(ins>=0)$('upgrade').click()}
  else if(k==="Escape"){picked=-1;ins=-1;refresh();note("Tap a defender to inspect or upgrade.")}
  else if(k===" "&&!e.target.matches("button")){e.preventDefault();s.active?pause():start()}
@@ -151,16 +154,24 @@ function pos(d){const n=cap(Math.floor(d/T),0,points.length-2),f=cap((d-n*T)/T,0
 function tick(dt){
  const pressure=difficulty(s.wave);
  s.delay-=dt;
- if(s.pending>0&&s.delay<=0){const hp=100+Math.floor(10*pressure);s.enemies.push({hp,max:hp,d:0,step:s.pending});s.pending--;s.delay=Math.max(.25,.88-pressure*.54)+3.62*Math.exp(-(s.wave-1)*.30)}
- for(const e of s.enemies)e.d+=dt*47*(1+pressure);
- for(const t of s.towers){if(t.kind===2)continue;t.ready=Math.max(0,t.ready-dt);if(t.ready>0)continue;
+ if(s.pending>0&&s.delay<=0){const kind=s.spawnQueue?.shift()??0, hp=[140,80,130,400][kind];s.enemies.push({kind,hp,max:hp,d:0,step:s.pending});s.pending--;s.delay=Math.max(.19,.88-pressure*.54)+2.9*Math.exp(-(s.wave-1)*.36)}
+ for(const e of s.enemies)e.d+=dt*[47,86,45,20][e.kind||0]*(1+pressure);
+ for(const t of s.towers){t.hp??=120;if(t.kind===2||t.hp<=0)continue;t.ready=Math.max(0,t.ready-dt);if(t.ready>0)continue;
   const a=stats(t),[x,y]=center(t.i%N,Math.floor(t.i/N));let target=null,best=-1;
+  if(t.kind===5){const hurt=s.towers.filter(q=>q!==t&&q.hp>0&&q.hp<120&&Math.hypot((q.i%N-t.i%N)*T,((q.i/N|0)-(t.i/N|0))*T)<a.range).sort((a,b)=>a.hp-b.hp)[0];if(hurt){hurt.hp=Math.min(120,hurt.hp+a.dmg);t.ready=a.cd;burst(...center(hurt.i%N,hurt.i/N|0),'+'+a.dmg+' HP','#8bffc7')}continue}
   for(const e of s.enemies){if(e.hp<=0||e.d<best)continue;const [u,v]=pos(e.d);if((u-x)**2+(v-y)**2<a.range**2){target=e;best=e.d}}
-  if(target){target.hp-=a.dmg;t.ready=a.cd;const [u,v]=pos(target.d);t.angle=Math.atan2(v-y,u-x);anim.push({x,y,u,v,ttl:.31,duration:.31,streams:a.streams,color:units[t.kind].color})}
+  if(target){target.hp-=a.dmg;t.ready=a.cd;const [u,v]=pos(target.d);t.angle=Math.atan2(v-y,u-x);anim.push({x,y,u,v,ttl:.31,duration:.31,streams:t.kind===3?5:a.streams,color:units[t.kind].color})}
  }
- s.enemies=s.enemies.filter(e=>{if(e.hp<=0){s.cash+=20;s.kills++;burst(...pos(e.d),"+20","#fff09e");return false}if(e.d>=T*(points.length-1)){s.hp=Math.max(0,s.hp-60);burst(...points.at(-1),"−60","#ff9774");return false}return true});
+ const children=[];
+ s.enemies=s.enemies.filter(e=>{
+  if(e.hp<=0){s.cash+=20;s.kills++;const [x,y]=pos(e.d);burst(x,y,"+20","#fff09e");
+   if(e.kind===3)for(let i=0;i<5;i++)children.push({kind:1,hp:80,max:80,d:Math.max(0,e.d-i*12),step:i});
+   if(e.kind===2){burst(x,y,"HOT CRUST!",'#ff8946');for(const q of s.towers){const [a,b]=center(q.i%N,q.i/N|0);if(Math.hypot(a-x,b-y)<=96)q.hp=(q.hp??120)-20}}
+   return false}
+  if(e.d>=T*(points.length-1)){s.hp=Math.max(0,s.hp-60);burst(...points.at(-1),"−60","#ff9774");return false}return true});
+ s.enemies.push(...children);s.towers=s.towers.filter(x=>(x.hp??120)>0);
  if(!s.hp){s.done=true;s.active=false;save();refresh()}
- else if(!s.pending&&!s.enemies.length){s.active=false;s.best=Math.max(s.best,s.wave);const income=s.towers.reduce((sum,t)=>sum+(t.kind===2?stats(t).mint:0),0);s.cash+=income;if(income)for(const t of s.towers)if(t.kind===2)burst(...center(t.i%N,t.i/N|0),'+'+stats(t).mint,'#ffdc84');if(s.wave===maxWave)s.done=true;else autoAt=fx+2.3;save();refresh();note("Wave "+s.wave+" cleared."+(income?" Makers added "+income+" crumbs.":" Upgrade or start the next wave."))}
+ else if(!s.pending&&!s.enemies.length){s.active=false;s.best=Math.max(s.best,s.wave);const income=s.towers.reduce((sum,t)=>sum+(t.kind===2?stats(t).mint:0),0);s.cash+=income;if(income)for(const t of s.towers)if(t.kind===2)burst(...center(t.i%N,t.i/N|0),'+'+stats(t).mint,'#ffdc84');autoAt=fx+2.3;save();refresh();note("Wave "+s.wave+" cleared."+(income?" Makers added "+income+" crumbs.":" Upgrade or start the next wave."))}
 }
 function rounded(x,y,w,h,r,fill,stroke){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
 function disk(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
@@ -272,8 +283,8 @@ function draw(){
   if(blocked){line(x-8,y-8,x+8,y+8,color,4);line(x-8,y+8,x+8,y-8,color,4)}
  }
  if(selected&&document.activeElement===c&&hover!==ins)rounded(pointer.x*T+3,pointer.y*T+3,54,54,8,null,'#f8ebc4');
- for(const tower of s.towers)defender(tower,...center(tower.i%N,tower.i/N|0));
- for(const e of s.enemies){const [x,y]=pos(e.d);bread(x,y,true,0,quiet?0:Math.sin(e.d*.12+e.step)*1.6);rounded(x-16,y-26,32,5,2,'#402922');g.fillStyle='#bbf588';g.fillRect(x-15,y-25,30*e.hp/e.max,3)}
+ for(const tower of s.towers){const [x,y]=center(tower.i%N,tower.i/N|0);defender(tower,x,y);if(tower.kind>=3){rounded(x-14,y-30,28,9,3,['#17151d','#416480','#ffe8ec'][tower.kind-3]);label(['•••','━','+'][tower.kind-3],x,y-22,'900 11px system-ui',tower.kind===5?'#e95a71':'#d6dbef')}for(let k=1;k<tower.level;k++)disk(x-12+k*5,y+17,2,'#ffe094');if((tower.hp??120)<120){rounded(x-15,y+21,30,4,2,'#5c3534');rounded(x-15,y+21,30*tower.hp/120,4,2,'#94e9b2')}}
+ for(const e of s.enemies){const [x,y]=pos(e.d);g.save();g.translate(x,y);const scale=[1,.69,.96,1.42][e.kind||0];g.scale(scale,scale);bread(0,0,true,0,quiet?0:Math.sin(e.d*.12+e.step)*1.6);if(e.kind===2)for(let k=0;k<4;k++){disk(-11+k*7,-13-Math.sin(e.d*.16+k)*5,4,'#ff834b');disk(-11+k*7,-13,2,'#ffde87');}g.restore();rounded(x-16,y-26,32,5,2,'#402922');g.fillStyle='#bbf588';g.fillRect(x-15,y-25,30*e.hp/e.max,3)}
  for(const f of anim){
   const k=1-f.ttl/f.duration;g.save();g.globalAlpha=cap(1-k*k,0,1);
   if(f.txt){

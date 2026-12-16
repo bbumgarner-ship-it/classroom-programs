@@ -67,7 +67,17 @@ const events=[
   route:points(houseStart.x,houseStart.z,[[0,0],[96,0],[170,32],[206,102],[195,198],[265,244],[358,244],[455,211]]),
   ramps:[{segment:4,t:.57,lane:-6}],banks:[2,4,5],houses:[0,3,6]}
 ];
-let build={car:-1,credits:0,motor:0,tires:0,paint:"",stripe:false,level:0,wins:0,cleared:[],armor:0,spikes:0,boostColor:"#70dcff",owned:[],flames:false};
+const coreRaces=events.map((e,i)=>e.kind==='race'?i:-1).filter(i=>i>=0);
+const championship=events.length;
+events.push({name:"All-City Grand Tour",zone:2,start:at(0,0),kind:"race",cash:950,color:"#f8e47f",route:[[0,0],[4,0],[4,3],[7,3],[7,5],[10,5],[10,8],[14,8],[14,1],[8,1],[8,0],[0,0]].map(p=>at(...p))});
+const forestEvents=events.length;
+const woodruns=[
+ ["Bog Run · mud racing",[[0,0],[24,70],[80,100],[130,122],[147,202],[225,240],[284,267]]],
+ ["Pine Peak · mountain racing",[[0,0],[-43,65],[-36,128],[38,160],[84,202],[55,262],[111,300]]],
+ ["Whitewater · boat racing",[[0,0],[22,64],[-18,112],[25,170],[64,208],[137,240],[200,221]]]
+];
+woodruns.forEach(([name,points2],i)=>events.push({name,zone:2,land:"forest",kind:"race",forestExtra:true,boat:i===2,start:at(5+i,2),route:points(at(5+i,2).x,at(5+i,2).z,points2),ramps:[],banks:[],cash:380+i*65,color:['#c18d50','#b4e68f','#61d6ff'][i]}));
+let build={superWon:false,superMode:false,superCleared:[],car:-1,credits:0,motor:0,tires:0,paint:"",stripe:false,level:0,wins:0,cleared:[],armor:0,spikes:0,boostColor:"#70dcff",owned:[],flames:false};
 try{let saved=JSON.parse(localStorage.getItem("speed-glory-save"));if(saved&&Number.isInteger(saved.car)&&saved.car>=0&&saved.car<cars.length){build={...build,...saved};build.level=c(build.level,0,2);if(!Array.isArray(build.cleared))build.cleared=[];
  if(!Array.isArray(build.owned))build.owned=[];build.owned=[...new Set([...build.owned.filter(i=>Number.isInteger(i)&&i>=0&&i<cars.length),build.car])];}}catch{}
 const save=()=>{try{localStorage.setItem("speed-glory-save",JSON.stringify(build));}catch{}};
@@ -86,7 +96,8 @@ function toggleLights(){lights=!lights;text("lightbtn",lights?"Z Lights On":"Z L
 function goGarage(){if(state==="garage")return;if(race||pit){announce("Finish or leave the event first.");return;}if(!on(p,garagePoint,33)){announce("Return to the wrench on the map, or press H to tow.");return;}ids.garage.hidden=!ids.garage.hidden;}
 function tow(){if(arc){arc=null;state="drive";p.hp=p.boost=100;}if(pit){leavePit(false);announce("Left The Pit and towed to the garage.");}else if(race){race=null;state="drive";announce("Race abandoned. Back at the garage.");}else if(state==="drive")announce("Car towed to the mechanic shop.");else return;resetPosition();p.boost=100;p.hp=100;raceCooldown=3;ids.garage.hidden=false;renderGarage();}
 const mountain=()=>build.owned.some(i=>cars[i]?.mountain);
-const unlocked=e=>e.zone<=build.level&&(e.land!=="forest"||mountain());
+const forestReady=()=>coreRaces.every(i=>build.superCleared?.includes(i));
+const unlocked=e=>e.forestExtra?forestReady():e===events[championship]?coreRaces.every(i=>build.cleared.includes(i)):e.zone<=build.level&&(e.land!=="forest"||mountain());
 function pickMark(i){const e=events[i];if(!e||race||pit||arc)return;if(!unlocked(e)){if(e.land==="forest")announce("Buy any bike from the dealership to unlock the mountain road.");return;}mark=i;announce(e.name+" marked. Drive to the gate to enter.");renderEvents();}
 function mk(tag,str){const el=document.createElement(tag);el.textContent=str;return el;}
 function btn(label,cb,disabled=false,cls=""){const el=mk("button",label);el.type="button";el.disabled=disabled;el.className=cls;el.onclick=cb;return el;}
@@ -122,12 +133,15 @@ function renderGarage(){
 function renderEvents(){
  ids.events.replaceChildren();
  const modes=mk("div","");modes.className="row";modes.append(btn("Pursuit · evade",()=>startArc("evade"),!!(race||pit||arc)||build.car<0),btn("Pursuit · patrol",()=>startArc("patrol"),!!(race||pit||arc)||build.car<0),btn("Hot Potato · solo",()=>startArc("tag"),!!(race||pit||arc)||build.car<0));ids.events.append(modes);
+ if(build.superWon)modes.append(btn(build.superMode?'Super mode ON':'Super mode OFF',()=>{build.superMode=!build.superMode;save();renderEvents();},!!(race||pit||arc)));
+ if(forestReady())modes.append(btn('Enter Cedar Basin · Forest',forestHub,!!(race||pit||arc)));
+ if(build.superWon&&!forestReady())modes.append(mk('span','Super wins '+coreRaces.filter(i=>build.superCleared?.includes(i)).length+'/'+coreRaces.length));
  events.forEach((e,i)=>{const row=mk("div","");row.className="event";row.append(mk("span",e.name+(!unlocked(e)?e.land==="forest"?" · buy a bike":" · locked":"")),btn(mark===i?"Marked ✓":!unlocked(e)?"Locked":"Set route",()=>pickMark(i),!unlocked(e)||!!race||!!pit||!!arc));ids.events.append(row);});
 }
 ids.mapbtn.onclick=()=>{ids.mapping.hidden=!ids.mapping.hidden;renderEvents();};
 ids.garagebtn.onclick=goGarage;ids.cambtn.onclick=()=>setCamera(camera===3?1:3);ids.lightbtn.onclick=toggleLights;
 const key=e=>({ArrowUp:"w",ArrowDown:"s",ArrowLeft:"a",ArrowRight:"d"}[e.key]||e.key.toLowerCase());
-window.addEventListener("keydown",e=>{const k=key(e);if(!["w","a","s","d","shift","q","e","1","3","z","m","h"].includes(k))return;e.preventDefault();if(!keys[k]){if(k==="1"||k==="3")setCamera(+k);if(k==="z")toggleLights();if(k==="h")tow();if(k==="m"&&build.car>=0)ids.mapbtn.onclick();}keys[k]=true;});
+window.addEventListener("keydown",e=>{const k=key(e);if(k==="4"&&!keys[k]&&!race&&!pit&&!arc&&forestReady()){forestHub();return;}if(!["w","a","s","d","shift","q","e","1","3","z","m","h"].includes(k))return;e.preventDefault();if(!keys[k]){if(k==="1"||k==="3")setCamera(+k);if(k==="z")toggleLights();if(k==="h")tow();if(k==="m"&&build.car>=0)ids.mapbtn.onclick();}keys[k]=true;});
 window.addEventListener("keyup",e=>{keys[key(e)]=false;});window.addEventListener("blur",()=>{keys=Object.create(null);});
 document.querySelectorAll("[data-k]").forEach(b=>{b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.k]=true;});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{keys[b.dataset.k]=false;});});
 const mod=(a,n)=>((a%n)+n)%n;
@@ -162,10 +176,11 @@ function drive(dt){
  const max=model.top+build.motor*6+(p.wall?7:0)+ (boost?18:0),dir=Number(!!keys.d)-Number(!!keys.a),d=Number(!!keys.e)-Number(!!keys.q);
  p.rampCool??=0;p.boosting=boost;if(gas)p.v+=gas*(gas<0?(p.v>1?56:18):model.acc+build.motor*5+(boost?30:0))*dt;
  else p.v*=Math.pow(.37,dt);
- p.v=c(p.v,-19,max);if(Math.abs(p.v)<.1)p.v=0;if(boost)p.boost=Math.max(0,p.boost-24*dt);
+ p.v=c(p.v,-19,max*(race?.i===championship?1.42:race?.i===forestEvents ? .77 : 1));if(Math.abs(p.v)<.1)p.v=0;if(boost)p.boost=Math.max(0,p.boost-24*dt);
  else if(!pit)p.boost=Math.min(100,p.boost+(race||arc?4:9)*dt);
  p.drift=blend(p.drift,d&&Math.abs(p.v)>13?d:0,Math.min(1,dt*7));
  const turn=c((Math.abs(p.v)+5)/19,.28,1.1)*(model.grip+build.tires*.16);
+ p.lean=blend(p.lean||0,dir*c(Math.abs(p.v)/22,0,1)*.34,Math.min(1,dt*6));
  p.a=wrap(p.a+(dir*turn+p.drift*1.25)*dt*(p.v<0?-1:1));
  const travel=p.a-p.drift*.42;
  const response=Math.min(1,dt*(p.drift?3.4+build.tires*.4:12));
@@ -223,6 +238,8 @@ function startRace(i){
 function endRace(){
  const r=race,e=events[r.i],position=1+r.ai.filter(a=>a.done||a.n>=r.track.total).length,prize=position===1?e.cash:Math.max(24,Math.floor(e.cash*(.68-position*.034)));
  build.credits+=prize;if(position===1)build.wins++;
+ if(position===1&&r.i===championship){build.superWon=true;build.superMode=true;}
+ if(position===1&&build.superMode&&coreRaces.includes(r.i)){build.superCleared??=[];if(!build.superCleared.includes(r.i))build.superCleared.push(r.i);}
  let unlocked=false;if(!build.cleared.includes(r.i)){build.cleared.push(r.i);const old=build.level;build.level=Math.max(old,Math.min(2,build.cleared.filter(i=>!events[i]?.land).length));unlocked=old!==build.level;}
  save();race=null;state="drive";raceCooldown=4;p.boost=100;p.v*=.4;
  if(e.land)resetPosition();
@@ -237,9 +254,9 @@ function tickRace(dt){
  r.t+=dt;
  for(const a of r.ai){if(a.done)continue;const pos=routeSample(r.track,a.n,a.l);a.hit=Math.max(0,a.hit-dt);a.spin=Math.max(0,a.spin-dt);if(a.hp<=0)continue;
  const nitro=(r.t+a.v*.09)%9<1.3;
- const laneTarget=Math.sin(r.t*.31+a.v)*10+(on(p,pos,13)?(p.x>pos.x?-5:5):0),laneMax=e.land==="houses"?9.2:15;
+ const laneTarget=Math.sin(r.t*(build.superMode?.95:.31)+a.v)*(build.superMode?13:10)+(on(p,pos,13)?(p.x>pos.x?-5:5):0),laneMax=e.land==="houses"?9.2:15;
  a.l=blend(a.l,c(laneTarget,-laneMax,laneMax),Math.min(1,dt*(a.spin?4.2:.76)));
- a.n+=dt*a.v*(a.spin?.35:(nitro?1.27:.94)+.09*Math.sin(r.t*.57+a.l));if(a.n>=r.track.total)a.done=true;
+ a.n+=dt*a.v*(build.superMode?1.18:1)*(r.i===championship?1.16:1)*(a.spin?.35:(nitro?1.27:.94)+.09*Math.sin(r.t*.57+a.l));if(a.n>=r.track.total)a.done=true;
  const q=routeSample(r.track,a.n,a.l), gap=len(p,q), clearance=(profile().mountain?3.8:4.8)+(a.style==="truck"?.8:0);
  if(!a.done&&gap<clearance&&p.y+(p.rideY||0)<1.8){
   const dx=gap>.001?(p.x-q.x)/gap:Math.cos(p.a),dz=gap>.001?(p.z-q.z)/gap:-Math.sin(p.a),delta=clearance-gap+.45;
@@ -395,7 +412,7 @@ function streets(){
  }
 }
 function landscape(r){
- const e=events[r.i],forest=e.land==="forest",dirt=forest?"#536054":"#585264",border=forest?"#8ba87a":"#ab836f";
+ const e=events[r.i],forest=e.land==="forest",dirt=e.boat?"#397f9b":e===events[forestEvents]?"#755846":forest?"#536054":"#585264",border=e.boat?"#a1e6e2":forest?"#8ba87a":"#ab836f";
  poly(quad(p.x-410,p.z-410,p.x+410,p.z+410),forest?"#324a3e":"#43394a",null,590);
  for(let i=0;i<r.track.segments.length;i++){
   const seg=r.track.segments[i];
@@ -404,7 +421,7 @@ function landscape(r){
   for(let k=0;k<8;k++){
    const f=k/8,j=(k+1)/8;
    poly([pt(f,-25,.015),pt(j,-25,.015),pt(j,25,.015),pt(f,25,.015)],dirt,null,360);
-   poly([pt(f,-.38,.055),pt(f,.38,.055),pt(f+.057,.38,.055),pt(f+.057,-.38,.055)],forest?"#e4c27b":"#fff4b2",null,351);
+   poly([pt(f,-.38,.055),pt(f,.38,.055),pt(f+.057,.38,.055),pt(f+.057,-.38,.055)],e.boat?"#8ecfeb":forest?"#e4c27b":"#fff4b2",null,351);
    for(const side of [-1,1]){
     stroke3(pt(f,side*19,.06),pt(j,side*19,.06),border,.33,350);
     if(e.banks.includes(i)&&side===1){
@@ -507,8 +524,10 @@ function building(b){
 }
 function vehicle(v,col,{player=false,wreck=false,style="coupe",stripe=false}={}){
  if(!v)return;
- const sa=Math.sin(v.a),ca=Math.cos(v.a);const pnt=(x,y,z)=>({x:v.x+ca*x+sa*z,y:y+(v.y||0)+(v.rideY||0),z:v.z+ca*z-sa*x});
+ const sa=Math.sin(v.a),ca=Math.cos(v.a),tilt=["moto","dirt","bicycle"].includes(style)?(player?v.lean||0:.18*Math.sin(v.a*3+time*.7)):0;
+ const pnt=(x,y,z)=>{let rx=x*Math.cos(tilt)+y*Math.sin(tilt),ry=y*Math.cos(tilt)-x*Math.sin(tilt);return{x:v.x+ca*rx+sa*z,y:ry+(v.y||0)+(v.rideY||0),z:v.z+ca*z-sa*rx}};
  const q=(a)=>a.map(q=>pnt(...q));
+ if(race&&events[race.i].boat){const boat=[[-1.4,.4,-3],[1.4,.4,-3],[1.35,.5,2],[0,.85,3],[-1.35,.5,2]];poly(q(boat),col);poly(q([[-.8,.62,-1.9],[.8,.62,-1.9],[.72,.65,1],[-.72,.65,1]]),'#344c6c');return;}
  if(["moto","dirt","bicycle"].includes(style)){
   const ped=style==="bicycle",dirt=style==="dirt",wheel=dirt?.94:.75,l=ped?1.7:2;
   for(const cz of [-l,l]){
@@ -685,6 +704,39 @@ function updateHud(){
  text("speed",String(Math.round(Math.abs(p.v)*1.55)));const energy=Math.round(p.boost);ids.boostbar.style.width=energy+"%";text("energy","BOOST "+energy+"%");
  text("journal",build.car<0?"Race, earn credits, make your car yours, and unlock the rest of the city.":build.wins+" wins · "+build.cleared.length+" unique street routes completed · "+["Shibuya","Shibuya + Akasaka","All districts"][build.level]+(night()&&!lights?" · Z turns on the headlights.":""));
 }
+
+function forestHub(){
+ if(!forestReady()||document.getElementById('basin'))return;
+ const d=document.createElement('dialog');d.id='basin';d.style.cssText='background:#183c37;color:#effbd9;border:3px solid #8db681;border-radius:14px;width:min(760px,90vw)';
+ d.innerHTML='<h2>Cedar Basin</h2><p>Out of the car. Walk with WASD or arrows. E interacts near the colored trail signs.</p>';
+ const c=document.createElement('canvas');c.width=680;c.height=330;c.style.cssText='max-width:100%;background:#284a3d';c.tabIndex=0;d.append(c);
+ const msg=mk('p','Walk to a station and press E.');d.append(msg);
+ for(let i=0;i<woodruns.length;i++)d.append(btn(woodruns[i][0],()=>{d.close();startRace(forestEvents+i);}));
+ d.append(btn('Back to the car',()=>d.close()));document.body.append(d);
+ const g=c.getContext('2d'), spots=[[155,218,'Fish'],[160,267,'Swim'],[345,74,'Run'],[510,111,'Climb'],[535,244,'Archery'],[388,265,'Eating contest']], held=new Set();
+ const a={x:315,y:177};let play='',progress=0,t=0,last=0,flash=0,recorded=false;
+ const help={Fish:'Press E when the float is near the gold mark.','Swim':'Keep moving with the arrows to swim three lengths.',Run:'Hit alternating A/D steps quickly.',Climb:'Use W to climb and E to latch.','Archery':'Press E when the aim crosses the bullseye.','Eating contest':'Tap E to take bites. Pace yourself to avoid a stall.'};
+ const near=()=>spots.find(([x,y])=>Math.hypot(a.x-x,a.y-y)<32);
+ function click(){if(!play){const here=near();if(!here)return;play=here[2];progress=t=flash=0;recorded=false;msg.textContent=help[play];return;}
+ if(play==='Fish'||play==='Archery'){if(Math.abs(Math.sin(t*(play==='Fish'?2.8:3.65)))<.25)progress++;else msg.textContent='Missed the timing; watch the moving marker.';}
+ if(play==='Climb'&&held.has('w'))progress++;
+ if(play==='Eating contest'&&t-flash>.18){progress++;flash=t;}
+ }
+ d.addEventListener('keydown',e=>{const k=({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'})[e.key]||e.key.toLowerCase();if(!'wasde'.includes(k)||k.length!==1)return;e.preventDefault();e.stopPropagation();held.add(k);if(e.repeat)return;if(k==='e')click();if(play==='Run'&&'ad'.includes(k)&&a.key!==k){a.key=k;progress++;}});
+ d.addEventListener('keyup',e=>{const k=({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'})[e.key]||e.key.toLowerCase();held.delete(k);});
+ d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();c.focus();
+ function paint(ms){if(!d.open)return;const dt=Math.min(.033,(ms-(last||ms))/1000);last=ms;
+ if(!play){a.x=cClamp(a.x+dt*144*(+held.has('d')-+held.has('a')),15,665);a.y=cClamp(a.y+dt*144*(+held.has('s')-+held.has('w')),15,315);const q=near();msg.textContent=q?'E · '+q[2]:'Walk to a trail sign.';}else{t+=dt;if(play==='Swim'&&['w','s','a','d'].some(x=>held.has(x)))progress+=dt*3;const target={Fish:3,Swim:15,Run:18,Climb:5,Archery:4,'Eating contest':12}[play];
+ if(progress>=target&&!recorded){recorded=true;build.credits+=65;save();renderGarage();msg.textContent=play+' complete · +65 credits';setTimeout(()=>{play='';},1500);}}
+ g.fillStyle='#284a3d';g.fillRect(0,0,680,330);g.fillStyle='#417d81';g.beginPath();g.ellipse(121,255,116,68,0,0,7);g.fill();
+ for(let i=0;i<30;i++){g.fillStyle=i%2?'#639073':'#3e704d';g.beginPath();g.arc((i*73)%680,(i*89)%330,5+i%7,0,7);g.fill();}
+ for(const [x,y,name] of spots){g.fillStyle='#efce72';g.fillRect(x-4,y-4,9,9);g.font='bold 14px system-ui';g.fillText(name,x+8,y+4);}
+ g.fillStyle='#fbefcc';g.beginPath();g.arc(a.x,a.y,8,0,7);g.fill();
+ if(play){g.fillStyle='#192c35ed';g.fillRect(193,100,295,112);g.fillStyle='#f3eab6';g.font='bold 21px system-ui';g.fillText(play,219,136);g.font='bold 16px system-ui';g.fillText('Progress: '+Math.floor(progress),219,164);if(play==='Fish'||play==='Archery'){g.fillRect(221,186,245,3);g.fillStyle='#ffe070';g.fillRect(336,180,14,12);g.fillStyle='#9bffde';g.fillRect(341+Math.sin(t*(play==='Fish'?2.8:3.65))*116,178,5,15);}}
+ requestAnimationFrame(paint);}
+ const cClamp=(n,a,b)=>Math.max(a,Math.min(n,b));requestAnimationFrame(paint);
+}
+
 function advance(dt){
  time+=dt;
  if(bannerTimer>0){bannerTimer-=dt;if(bannerTimer<=0)ids.banner.hidden=true;}

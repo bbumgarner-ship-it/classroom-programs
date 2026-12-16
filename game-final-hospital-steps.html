@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hospital Steps • Night Shift</title>
+<title>Velocity Check • Night Shift</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--sea:#8dd9bd;--mint:#bbecd8;--line:#283b3b;--gold:#f1c484}
@@ -37,8 +37,8 @@ footer svg{flex:none}.keys{color:#bdd6cb}
 </style></head>
 <body><main>
 <header><div class="bar"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="9" fill="#102a28" stroke="#42695f"/><path fill="#8ed8b5" d="M18 7h12v11h11v12H30v11H18V30H7V18h11z"/><path d="M3 25h13l3-7 4 15 4-21 4 13h14" fill="none" stroke="#102a28" stroke-width="2.4"/></svg>
-<div><div class="eyebrow">Night shift &nbsp;/&nbsp; Ward 04</div><h1>Hospital <span>Steps</span></h1></div></div>
-<div class="bar" id="menu"><button id="launch">Play</button><select id="difficulty" aria-label="Difficulty"></select><button id="pause" disabled>Pause</button><button id="audioToggle">Sound on</button><button id="stormToggle">Lightning on</button></div></header>
+<div><div class="eyebrow">Night shift &nbsp;/&nbsp; Ward 04</div><h1>Velocity <span>Check</span></h1></div></div>
+<div class="bar" id="menu"><button id="jumpVelocity" onclick="document.getElementById('velocity').scrollIntoView({block:'start'})">Parkour / Survival</button><button id="launch">Hospital Steps · Classic</button><select id="difficulty" aria-label="Difficulty"></select><button id="pause" disabled>Pause</button><button id="audioToggle">Sound on</button><button id="stormToggle">Lightning on</button></div></header>
 <section class="frame" aria-label="Ward monitor">
 <div id="hud"><div class="tools"><span id="toolCount">Tools 0/4</span><span class="badge">Key A</span><span class="badge">Key B</span><span class="badge">Cutters</span><span class="badge">Card</span></div><div class="meters"><span id="charge"></span><span id="stamina"></span><span id="noiseMeter"></span></div></div>
 <div class="scene"><canvas id="view" width="880" height="464" tabindex="0" aria-label="First-person hospital. Press Enter to play. Use WASD to move, left and right arrows to turn, E to interact and F for light."></canvas><div id="notice" hidden>Movement nearby</div></div>
@@ -709,4 +709,49 @@ function loop(ts){
  requestAnimationFrame(loop);
 }
 start(0,false);btns();requestAnimationFrame(loop);
-</script></body></html>
+</script>
+<section id="velocity" style="margin:18px auto;max-width:900px;padding:12px;border:1px solid #92bdc5;background:#17202a;color:#eef8e9;border-radius:12px">
+<h2>Velocity Check · Parkour and Survival</h2><label>Map <select id="vmap"><option>Car lot</option><option>Park</option><option>School</option></select></label>
+<button id="vpark">Parkour</button> <button id="vsurvival">Survival</button> <button id="vexit" hidden>Exit mode</button>
+<p id="vmsg">Choose a map. Move with A/D or arrows, Space to leap, Up/E to grab or vault, R to ragdoll. While ragdolled, A/D move arms and W/S move legs.</p><canvas id="vcanvas" width="800" height="350" tabindex="0" hidden style="max-width:100%;width:100%;background:#182528;border-radius:8px"></canvas></section>
+<script>
+(()=>{
+const $=i=>document.getElementById(i), c=$('vcanvas'),g=c.getContext('2d'), status=$('vmsg');
+const maps=[
+ {name:'Car lot',sky:'#9c7585',ground:'#354451',ledges:[[180,52,108],[360,92,125],[560,126,118],[760,94,128],[970,145,110],[1185,95,110],[1405,72,136]],title:'Fender Row'},
+ {name:'Park',sky:'#6d9c81',ground:'#315747',ledges:[[150,43,120],[332,90,139],[548,55,91],[715,110,120],[918,146,110],[1104,101,108],[1360,58,110]],title:'Redwood Run'},
+ {name:'School',sky:'#7c8ca8',ground:'#364260',ledges:[[168,65,104],[330,109,111],[512,146,133],[723,104,100],[931,65,134],[1149,105,130],[1360,141,136]],title:'After the Bell'}];
+let m,round,p,monster,mode,last=0,start=0,cam=0,frameId=0,keys=new Set(),done=false;
+const now=()=>performance.now()/1000;
+function run(n){cancelAnimationFrame(frameId);m=maps[$('vmap').selectedIndex];mode=n;if(typeof pauseGame==='function'&&typeof active!=='undefined'&&active&&!paused)pauseGame();last=0;start=now();cam=0;keys.clear();done=false;c.hidden=false;$('vexit').hidden=false;p={x:74,y:286,vx:0,vy:0,g:true,grip:0,rag:false,a:0,l:0};monster=0;round=0;c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'});status.textContent=m.title+' · '+(n==='survival'?'Outlast the shadow for 45 seconds.':'Reach the flag at the far end.');frameId=requestAnimationFrame(frame);}
+$('vpark').onclick=()=>run('parkour');$('vsurvival').onclick=()=>run('survival');$('vexit').onclick=()=>{cancelAnimationFrame(frameId);mode='';c.hidden=true;$('vexit').hidden=true;keys.clear();status.textContent='Choose a map or return to the original hospital game.'};
+function key(k){if(k==='r'){p.rag=!p.rag;p.grip=0;if(p.rag){p.vy=-65;p.a=0;p.l=0;}}
+ if(k===' '&&(p.g||p.grip)&&!p.rag){p.vy=-460;p.g=false;p.grip=0;}}
+c.onkeydown=e=>{if(!mode||done||!['a','d','w','s','ArrowLeft','ArrowRight','ArrowUp','r','e',' '].includes(e.key))return;e.preventDefault();e.stopPropagation();keys.add(e.key);if(!e.repeat)key(e.key)};
+c.onkeyup=e=>{keys.delete(e.key);e.stopPropagation()};c.onblur=()=>keys.clear();
+function frame(ms){if(!mode)return;const dt=Math.min(.035,(ms-(last||ms))*.001),elapsed=now()-start;last=ms;
+ if(!done){const move=(keys.has('d')||keys.has('ArrowRight')?1:0)-(keys.has('a')||keys.has('ArrowLeft')?1:0),grab=keys.has('e')||keys.has('ArrowUp');
+ p.a+=((keys.has('d')?1:0)-(keys.has('a')?1:0))*dt*9;p.l+=((keys.has('s')?1:0)-(keys.has('w')?1:0))*dt*9;
+ p.vx+=((p.rag?Math.sin(p.l)*32+Math.sin(p.a)*28:move*240)-p.vx)*dt*9;
+ const oldX=p.x,oldY=p.y;p.x=Math.max(15,Math.min(1545,p.x+p.vx*dt));p.vy+=dt*760;p.y+=dt*p.vy;p.g=false;
+ for(const [x,h,w] of m.ledges){const top=286-h,side=p.x>x-13&&p.x<x+w+13;
+   if(side&&oldY<=top+1&&p.y>=top&&p.vy>=0){p.y=top;p.vy=0;p.g=true;}
+   else if(!p.rag&&side&&grab&&Math.abs(p.y-top-31)<25){p.grip=.2;p.vy=-84;p.y=Math.max(top-4,p.y-95*dt);if(p.y<top+9){p.x=Math.max(x+12,Math.min(x+w-12,p.x));p.y=top;p.vy=0;p.g=true;}}
+   else if(side&&p.y>top+27&&(oldX<x-12||oldX>x+w+12)&&!grab){p.x=oldX;p.vx=0;}
+ }
+ if(p.y>286){p.y=286;p.vy=0;p.g=true;}p.grip=Math.max(0,p.grip-dt);
+ if(mode==='survival'){monster+=Math.sign(p.x-monster)*(89+Math.min(38,elapsed))*dt;if(Math.abs(p.x-monster)<21&&p.y>252&&elapsed>1){done=true;status.textContent='The shadow caught you. Try vaulting or jumping over it.';}else if(elapsed>=45){done=true;status.textContent='Survived 45 seconds!';}else status.textContent=m.title+' · '+Math.ceil(45-elapsed)+' seconds left';}
+ else if(p.x>1480){done=true;status.textContent='Course cleared in '+elapsed.toFixed(1)+' seconds!';}
+ }
+ cam+= (Math.max(0,Math.min(750,p.x-290))-cam)*Math.min(1,dt*9);g.fillStyle=m.sky;g.fillRect(0,0,800,350);
+ for(let i=0;i<28;i++){const x=i*69-cam*.4;g.fillStyle=m.ground+'80';g.fillRect(x,104-i%4*17,44+i%3*10,182+i%4*17);}
+ g.fillStyle=m.ground;g.fillRect(0,286,800,64);g.fillStyle='#c4d4b5';g.fillRect(0,286,800,4);
+ for(const [x,h,w] of m.ledges){g.fillStyle=['#526682','#476747','#675c77'][maps.indexOf(m)];g.fillRect(x-cam,286-h,w,h);g.fillStyle='#d9cd8e';g.fillRect(x-cam,286-h,w,6);g.fillStyle='#ffffff26';for(let i=10;i<w;i+=20)g.fillRect(x-cam+i,294-h,8,6);}
+ g.fillStyle='#dfe6c4';g.fillRect(1500-cam,170,3,114);g.fillStyle='#8ef9b3';g.fillRect(1502-cam,174,36,27);
+ const line=(x,y,u,v,w,color)=>{g.lineCap='round';g.lineWidth=w;g.strokeStyle=color;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()};
+ if(mode==='survival'){const x=monster-cam;line(x,233,x,267,19,'#161424');line(x-28,234,x+28,234,8,'#161424');line(x-3,263,x-16,284,9,'#161424');line(x+3,263,x+16,284,9,'#161424');g.fillStyle='#161424';g.beginPath();g.arc(x,219,11,0,7);g.fill();}
+ const x=p.x-cam,y=p.y,s=p.rag?Math.sin(p.a+elapsed*4)*19:Math.sin(elapsed*19)*Math.min(12,Math.abs(p.vx)*.07),h=p.rag?19:35;
+ line(x,y-h,x+(p.rag?s:0),y-10,13,'#bd714f');line(x,y-h+8,x-10+s,y-h+26,6,'#f3c59d');line(x,y-h+8,x+11-s,y-h+26,6,'#f3c59d');line(x,y-13,x-7+Math.sin(p.l)*9,y,7,'#27394f');line(x,y-13,x+7-Math.sin(p.l)*9,y,7,'#27394f');g.fillStyle='#efc5a3';g.beginPath();g.arc(x,y-h-8,8,0,7);g.fill();if(!done)frameId=requestAnimationFrame(frame);}
+})();
+</script>
+</body></html>

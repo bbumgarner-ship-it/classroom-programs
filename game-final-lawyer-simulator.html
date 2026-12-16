@@ -40,10 +40,10 @@ const witnessFacts=[
  ['The sign-in lists Charlie at rehearsal at 3:06.','The sound was recorded at 3:02 across the hall.','The volunteer heard the bell but did not see anyone ring it.'],
  ['A purple backlight colored the banner in the photo.','The packing record identifies a blue banner.','The cleanup volunteer only saw the banner under stage lights.']
 ];
-const suits=['Charcoal','Navy','Slate','Cordovan','Forest','Deep Plum','Mariner','Sandstone','Midnight','Tweed','Sage','Cocoa','Royal Blue','Silver','Goldenrod','Wine','Teal','Pinstripe','Cream','Bench Black'];
-const colors=['#626177','#38477d','#687985','#8c4c59','#426057','#655077','#40627e','#ae835f','#454353','#766857','#7f9379','#77584c','#516ece','#9da8b9','#cca05c','#8b455b','#53a399','#486278','#d5c29f','#363238'];
+const suits=['Charcoal','Navy','Slate','Cordovan','Forest','Deep Plum','Mariner','Sandstone','Midnight','Tweed','Sage','Cocoa','Royal Blue','Silver','Goldenrod','Wine','Teal','Pinstripe','Cream','Bench Black','Insanity','Neighbor'];
+const colors=['#626177','#38477d','#687985','#8c4c59','#426057','#655077','#40627e','#ae835f','#454353','#766857','#7f9379','#77584c','#516ece','#9da8b9','#cca05c','#8b455b','#53a399','#486278','#d5c29f','#363238','#c94c51','#447cc4'];
 let side='',phase='role',file=null,money=0,wins=0,acc=70,chosen=0,reliability=0,px=0,pz=9,closAt=0,worn=0,owned=[0],effects=false,ac=null,keyboard={},last=0,deadlineTimer=0,yaw=0,qIndex=0,used=[],witnessCount=0,juryReed=false,judgeBloom=false;
-try{let s=JSON.parse(localStorage.getItem('lawyer-court-r2'));if(s){money=s.money||0;wins=s.wins||0;owned=s.owned?.filter(n=>Number.isInteger(n)&&n>=0&&n<20)||[0];if(!owned.includes(0))owned.unshift(0);worn=owned.includes(s.worn)?s.worn:0;}}catch{}
+try{let s=JSON.parse(localStorage.getItem('lawyer-court-r2'));if(s){money=s.money||0;wins=s.wins||0;owned=s.owned?.filter(n=>Number.isInteger(n)&&n>=0&&n<suits.length)||[0];if(!owned.includes(0))owned.unshift(0);worn=owned.includes(s.worn)?s.worn:0;}}catch{}
 function save(){try{localStorage.setItem('lawyer-court-r2',JSON.stringify({money,wins,owned,worn}))}catch{}}
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 let dirty=true,rebuild=true,until=0,pausedAt=0,expire=null,correct=0,total=0,timeouts=0;
@@ -71,8 +71,49 @@ function chooseRole(){duty=null;side='';file=null;view(0,10.45,0,3.06);set('role
  for(const role of ['Judge','Jury'])btn((wins>=5?'✦ ':'')+role+(wins<5?' · '+wins+'/5 wins':''),()=>beginDuty(role),wins<5);
  $('result').textContent=wins>=5?'Five wins unlocked court service. Try three cases as Judge or Jury without risking your fees.':'Win five cases as a lawyer to unlock Judge and Jury.';
 }
-function invites(){file=null;view(0,11,0,3);set('invites','Office computer','Case invitations','Choose by difficulty or fee. More invitations appear after wins; the base fee is $1,000.');for(const c of cases.slice(0,Math.min(cases.length,2+wins)))btn(c.name+' · '+c.d+' · $'+c.fee,()=>enter(c));if(side==='Defense'){const bonus=smileCases[wins%smileCases.length];btn('✦ SMILE ROUND! · 3× fees · '+bonus.name,()=>enter(bonus));}btn('Suit shop',shop);btn(wins>=5?'Switch roles':'Switch sides',chooseRole);}
-function shop(){file=null;view(0,7.1,0,3.06);set('shop','Office shop','Court attire','Twenty suits. The starter suit is free. Suits change your look, not the court’s assessment.');for(const [i,n] of suits.entries())btn((owned.includes(i)?i===worn?'Wearing ':'Equip ':'Buy ')+n+(owned.includes(i)?'':' · $'+(100+i*60)),()=>{if(!owned.includes(i)){money-=100+i*60;owned.push(i)}worn=i;save();shop()},!owned.includes(i)&&money<100+i*60).style.setProperty('--sw',colors[i]);btn('Back to invitations',invites);}
+function invites(){file=null;view(0,11,0,3);set('invites','Office computer','Case invitations','Choose by difficulty or fee. More invitations appear after wins; the base fee is $1,000.');for(const c of cases.slice(0,Math.min(cases.length,2+wins)))btn(c.name+' · '+c.d+' · $'+c.fee,()=>enter(c));if(wins>0)btn('✦ PEPSI ROUND! · The soda-cat case',pepsiRound);if(side==='Defense'){const bonus=smileCases[wins%smileCases.length];btn('✦ SMILE ROUND! · 3× fees · '+bonus.name,()=>enter(bonus));}btn('Suit shop',shop);btn(wins>=5?'Switch roles':'Switch sides',chooseRole);}
+function shop(){file=null;view(0,7.1,0,3.06);set('shop','Office shop','Court attire','Twenty suits. The starter suit is free. Suits change your look, not the court’s assessment.');for(const [i,n] of suits.entries())if(i<20||owned.includes(i))btn((owned.includes(i)?i===worn?'Wearing ':'Equip ':'Buy ')+n+(owned.includes(i)?'':' · $'+(100+i*60)),()=>{if(!owned.includes(i)){money-=100+i*60;owned.push(i)}worn=i;save();shop()},!owned.includes(i)&&money<100+i*60).style.setProperty('--sw',colors[i]);btn('Fitting room locker',locker);btn('Back to invitations',invites);}
+function locker(){
+ file=null;set('locker','Fitting Room','Your suit locker','Select any outfit you own. Bonus suits stay unlocked.');
+ for(const i of owned){const b=btn(suits[i]+(worn===i?' · Wearing':''),()=>{worn=i;save();locker()});
+ const sw=document.createElement('span');sw.textContent='◆ ';sw.style.background=i===20?'linear-gradient(90deg,#c94c51 50%,#888 50%)':i===21?'linear-gradient(90deg,#447cc4 50%,#83ae4b 50%)':colors[i];sw.style.cssText+=';display:inline-block;width:28px;margin-right:7px;color:#fff;border:1px solid white;border-radius:3px';b.prepend(sw);}
+ btn('Back to invitations',invites);
+}
+let colaEarn=1,colaBonus=false;
+function colaArt(baby=false){const c=document.createElement('canvas');c.width=160;c.height=112;c.style.cssText='width:160px;background:#e9e1cf;border-radius:8px;display:block;margin:0 auto 8px';const a=c.getContext('2d');a.translate(80,57);if(baby)a.scale(.66,.66);a.fillStyle='#2177c6';a.beginPath();a.roundRect(-24,-5,48,47,7);a.fill();a.fillStyle='#eae5dc';a.fillRect(-20,37,40,5);a.fillStyle='#fff';a.beginPath();a.arc(0,17,12,0,7);a.fill();a.fillStyle='#e73644';a.beginPath();a.arc(0,17,12,Math.PI,2*Math.PI);a.fill();a.fillStyle='#ac7f58';a.beginPath();a.moveTo(-20,-19);a.lineTo(-18,-45);a.lineTo(-2,-33);a.lineTo(7,-33);a.lineTo(20,-45);a.lineTo(23,-18);a.ellipse(1,-20,24,17,0,0,7);a.fill();a.fillStyle='#211e31';for(const x of [-9,10])a.fillRect(x,-25,4,7);a.fillRect(-2,-17,5,3);$('menu').prepend(c);}
+function pepsiRound(){colaEarn=1;colaBonus=false;file=null;set('cola','PEPSI ROUND!','The soda-cat case','Is this a real soda cat, or just a clever disguise? Both sides argue over when the can body first appeared.');colaArt();btn('Call witness: Freddy',freddy);btn('Back to invitations',invites);}
+function freddy(){set('freddy','Witness stand · green tie','Freddy','Long brown hair, black suit, green tie. He says he has the original baby pictures.');
+ btn('Can we see the baby photos?',()=>{set('evidence','Evidence A','Baby photos','The family album has the original photo with the can body visible years earlier.');colaArt(true);btn('Keep questioning',freddy);btn('Finish interviewing',colaChoice)});
+ btn('Raii, ree, roo, ren.',()=>{$('result').textContent='Freddy repeats it. No new evidence.';});
+ btn('Please let me out, I don’t wish to be in an AI game.',parkour);btn('Finish interviewing',colaChoice);}
+function colaChoice(){set('colachoice','Witnesses','Call one more?', 'You can close the case or call the witness in the red suit.');
+ btn('Call Red Suit witness',()=>{set('redWitness','Witness stand','The witness in red','They straighten their black tie and look around the courtroom.');
+ btn('Hey, how did I get here?!',()=>{$('result').textContent='They throw both arms up and sprint out the doors.';});
+ btn('I swear I just saw Freddy.',()=>{$('result').textContent='Freddy rushes through the door and ushers them out.';});
+ btn('Can we play Hello Neighbor?',neighbor);btn('Close the case',colaClose)});btn('Close the case',colaClose);}
+function colaClose(){set('colaClose','Closing arguments',side==='Defense'?'Defend the soda cat':'Test the soda cat’s claim','Choose the argument that tests the claim using the dated originals.');
+ btn(side==='Defense'?'The dated baby photo shows the same can body.':'Compare the dated baby photo to the current photo before accusing the cat.',()=>colaVerdict(true));
+ btn('Ignore the original; everyone knows that cats can’t have cans.',()=>colaVerdict(false));}
+function colaVerdict(correct){const score=Math.min(100,(correct?84:44)*(worn===20&&Math.random()<.5?2:1)),won=score>=80,fee=1000*colaEarn;if(won){money+=fee;wins++;save();}set('colaresult','Verdict',won?'You won the soda-cat case!':'Case lost','Accuracy: '+score+'%. '+(won?'Fee earned: $'+fee.toLocaleString()+' ('+colaEarn+'×).':'Check the original photo before drawing a conclusion.'));btn('Back to invitations',invites);btn('Visit the suit locker',locker);}
+function bonusSuit(i,m){if(!owned.includes(i)){owned.push(i);money+=m;}worn=i;save();}
+function neighbor(){let hp=80,rival=100;
+ const drawFight=()=>{set('neighbor','Glitched courtroom','Hello Neighbor challenge','Your HP: '+hp+' / 80 · Neighbor: '+rival+' / 100');btn('Slap · 50 damage',()=>{rival-=50;if(rival<=0){bonusSuit(21,0);colaEarn=2;set('return','Reward','Neighbor suit unlocked','Blue and green. This case pays 2× if you win.');btn('Return to court',colaClose);return;}hp-=40;drawFight()});btn('Return to court',colaClose);};drawFight();}
+function parkour(){set('parkour','Glitched courtroom','FRICKBEARS PARKOUR!', 'Use Left/Right or A/D and Space to jump. Reach Fritz and press E.');
+ const c=document.createElement('canvas');c.width=690;c.height=210;c.tabIndex=0;c.style.cssText='max-width:100%;background:#1d1735;display:block;border:2px solid #ad80ff;border-radius:8px';$('menu').append(c);const g=c.getContext('2d'), k=new Set();
+ const pads=[[0,123,188,0,0],[157,83,157,24,1.7],[280,95,135,34,2.2],[422,86,154,30,1.5],[552,138,188,0,0]];
+ let x=45,y=188,dy=0,t=0,last=0,ground=true,riding=0;
+ function talk(){if(x<585||!ground)return;bonusSuit(20,5000);colaEarn=4;colaBonus=true;set('fritz','Secret reward','Fritz','Hey, my name is Fritz. I want to give you a special suit. Insanity is half red and half gray. It has a 50% chance to double accuracy.');btn('Return to court',colaClose);}
+ const pressed=(key)=>{k.add(key);if(key===' '&&ground){dy=-319;ground=false;}if(key==='e')talk();};
+ c.onkeydown=e=>{if(['ArrowLeft','ArrowRight','a','d',' ','e'].includes(e.key)){e.preventDefault();if(!e.repeat)pressed(e.key)}};c.onkeyup=e=>k.delete(e.key);c.onblur=()=>k.clear();
+ btn('←',()=>{x=Math.max(12,x-19);c.focus()});btn('Jump',()=>{pressed(' ');c.focus()});btn('→',()=>{x=Math.min(674,x+19);c.focus()});btn('Talk to Fritz (E)',talk);btn('Leave parkour',colaChoice);c.focus();
+ function frame(ms){if(!c.isConnected)return;const dt=Math.min(.033,(ms-(last||ms))/1000);last=ms;t+=dt;const old=y,prev=x;x=Math.max(9,Math.min(681,x+dt*185*((k.has('d')||k.has('ArrowRight')?1:0)-(k.has('a')||k.has('ArrowLeft')?1:0))));
+ if(ground&&riding>=0){const p=pads[riding];x+=p[3]*(Math.sin(t*p[4])-Math.sin((t-dt)*p[4]));}dy+=775*dt;y+=dy*dt;ground=false;riding=-1;g.fillStyle='#211934';g.fillRect(0,0,690,210);
+ for(let i=0;i<24;i++){g.fillStyle=i%2?'#3b2759':'#30234a';g.fillRect(i*30,(i*37)%192,22,3);}
+ for(const [i,p] of pads.entries()){const [b,w,h,amp,f]=p,q=b+amp*Math.sin(t*f);g.fillStyle=i===4?'#82c497':'#936bd3';g.fillRect(q,h,w,9);if(x>q+4&&x<q+w-4&&old<=h+1&&y>=h&&dy>=0){ground=true;riding=i;y=h;dy=0;}}
+ g.fillStyle='#7791c9';g.fillRect(633,158,23,29);g.fillStyle='#f5d6b6';g.fillRect(639,146,12,13);g.fillStyle='#ebd1bc';g.fillRect(x-6,y-31,12,11);g.fillStyle='#ef856a';g.fillRect(x-7,y-20,14,19);if(y>226){x=45;y=188;dy=0;ground=true;riding=0;}
+ if(x>583){g.fillStyle='#fff';g.font='bold 15px system-ui';g.fillText('Press E to talk to Fritz',510,123);}requestAnimationFrame(frame);}
+ requestAnimationFrame(frame);
+}
 function enter(c){file=c;acc=side==='Defense'?72:70;px=side==='Defense'?2.5:-2.5;pz=10.4;yaw=Math.atan2(-px,pz-3.06);correct=total=timeouts=0;used=[];witnessCount=0;
  judgeBloom=!!c.smile&&Math.random()<.55;juryReed=!!c.smile&&Math.random()<.55;
  set('opposition',c.smile?'Smile Round · Defense · Triple fee':'Proceedings · '+side,'Judge: “Court is in session.”',side==='Defense'?'The prosecution says the record ties your client to the incident. Find the gap in that claim.':'The defense disputes the evidence. Explain what the record establishes and what still needs checking.');
@@ -279,7 +320,7 @@ function character(x,z,kind='juror',coat=blue,base=0,tag=''){
  const first=mesh.length;const isCharlie=kind==='sunny',isBloom=kind==='bloom',isAll=kind==='all';
  const skin=isCharlie?gold:isBloom?pink:isAll?red:kind==='juror'&&x<0&&z<6.9?(z<5?['#915e46','#bd8860','#aa7556','#986044']:['#623d30','#8a5748','#996650','#7d4936']):peach, width=isCharlie?.28:isBloom?.21:isAll?.15:.19;
  const y=base+(isAll?1.56:isBloom?1.14:1.29), ry=isAll?.33:isBloom?.215:.201, rz=isCharlie?.209:.149;
- cube(x-.205,base+.43,z-.115,.41,.55,.23,coat);
+ const styles=['#627b92','#834653','#365d4e','#a46f49','#665c93','#903f54'];if(kind==='juror')coat=styles[Math.abs(Math.floor(x*19+z*13))%styles.length];ellipsoid(x,base+.705,z,.238,.305,.148,[coat],9);
  cube(x-.30,base+.58,z-.096,.092,.35,.21,coat);cube(x+.21,base+.58,z-.096,.092,.35,.21,coat);
  cube(x-.20,base+.33,z+.07,.15,.12,.24,coat);cube(x+.047,base+.33,z+.07,.15,.12,.24,coat);
  cube(x-.075,base+.89,z-.053,.15,y-base-.89,.13,skin);
@@ -315,7 +356,7 @@ function character(x,z,kind='juror',coat=blue,base=0,tag=''){
   cube(x-.031,base+.75,z+.116,.062,.25,.016,'#ba9b6e');
  }else{
   const hair=kind==='judge'?['#acacae','#dbd6cf','#bdbbb9']:z>7?['#342435','#482e36','#322433']:['#684437','#4d3331','#754735'];
-  ellipsoid(x,y+.118,z-.016,.196,.120,.157,hair,12);
+  const cut=Math.abs(Math.floor(x*21+z*18))%5;ellipsoid(x,y+.118,z-.016,.166+cut*.012,.072+cut*.018,.147,hair,12);
   ellipsoid(x,y+.044,z-.085,.178,.148,.096,hair,12);
   for(let s of [-1,1]){
     ellipsoid(x+s*.166,y+.064,z-.014,.035,.084,.088,hair);

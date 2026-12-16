@@ -23,6 +23,8 @@ try{const prev=JSON.parse(localStorage.getItem('verity-city-v1')||'{}'),d=JSON.p
 function save(){try{localStorage.setItem('breakwater-city-v6',JSON.stringify(state))}catch{}}
 for(const c of ['skin','coat','pants','paint','cap','fit']){$(c).value=state[c];$(c).oninput=()=>{state[c]=$(c).value;save()}}
 for(const [i,h] of ['#f8d9be','#dfae86','#b57859','#955d48','#704334','#4f2e2b'].entries()){const b=document.createElement('button');b.type='button';b.style.background=h;b.setAttribute('aria-label','Skin preset '+(i+1));b.onclick=()=>{$('skin').value=state.skin=h;save()};$('tones').append(b)}
+const phone=document.createElement('dialog');phone.id='cityPhone';phone.innerHTML='<h2>Breakwater phone</h2><p id="phoneRoute"></p><button id="phoneNav">Pin a point of interest</button> <button id="phoneReset">Call a ride to the plaza</button> <button id="phoneClose">Close</button>';document.body.append(phone);
+const phoneBtn=document.createElement('button');phoneBtn.textContent='Phone (P)';$('use').parentElement.append(phoneBtn);
 const open=id=>{keys.clear();$(id).showModal()};$('style').onclick=()=>open('wardrobe');$('guide').onclick=()=>{updateGuide();open('fieldGuide')};for(const el of document.querySelectorAll('dialog'))el.addEventListener('close',()=>canvas.focus());
 const p={x:45,z:44,heading:0,scoot:false,speed:0},scooter={x:49,z:45,heading:0};
 const city=120,roads=[0,30,60,90,120],buildings=[],trees=[],pads=[],windows=[],fences=[];
@@ -44,12 +46,19 @@ const jobs=[
  {id:'rally',name:'Cone Zone',x:74,z:73,color:'#83ffe5',desc:'Follow five marked gates on the sanctioned scooter course. Hold a clean line to earn a fast time.',points:[{x:88,z:72},{x:90,z:50},{x:103,z:30},{x:112,z:47},{x:107,z:60}],limit:49},
  {id:'ducks',name:'Duck Detour',x:111,z:116,color:'#b2c9ff',desc:'The harbor parade lost three wind-up ducks. Find the runaway toys and bring them back to the booth.',points:[{x:88,z:104},{x:64,z:112},{x:44,z:100}]}
 ];
+let pinPlace=null,pinIndex=0,trafficBump=0;
+const patrol=Array.from({length:8},(_,i)=>({row:[0,30,60,90][i%4]+(i%2?2.35:4),dir:i%2?-1:1,phase:17*i,c:['#b35446','#69838d','#f6ce81','#c2b4ad'][i%4]}));
+function carAt(a){return {x:2+((a.phase+t*a.dir*7)%116+116)%116,z:a.row}}
+function showPhone(){ $('phoneRoute').textContent=job?job.def.name:pinPlace?'Pinned: '+pinPlace.name:'No active route';open('cityPhone') }
+phoneBtn.onclick=showPhone;$('phoneClose').onclick=()=>phone.close();$('phoneNav').onclick=()=>{pinPlace=jobs[pinIndex++%jobs.length];$('phoneRoute').textContent='Pinned: '+pinPlace.name;};$('phoneReset').onclick=()=>{if(job){$('phoneRoute').textContent='Finish your job before fast travel.';return;}Object.assign(p,{x:45,z:44,scoot:false,speed:0});phone.close();flash('Back at the plaza.');};
 let job=null,paused=false,notice='',noticeT=0,t=0,walk=0;
 function updateGuide(){$('guideJobs').replaceChildren(...jobs.map(j=>{const li=document.createElement('li');li.textContent=(state.done[j.id]?'✓ ':'')+j.name+': '+j.desc;return li}))}
 function flash(m){notice=m;noticeT=4}function setPause(v){paused=v;keys.clear();$('pause').setAttribute('aria-pressed',String(v));$('pause').textContent=v?'Resume':'Pause'}$('pause').onclick=()=>setPause(!paused);$('leave').onclick=()=>{if(job){job=null;flash('Job ended. You can start it again from its marker.')}focus()};
-function goal(){if(!job)return null;const j=job.def;if(j.id==='courier')return j.target;if(j.id==='rally')return j.points[job.count];return job.count===j.points.length?j:j.points.find((_,i)=>!job.found.has(i))}
+function goal(){if(!job)return pinPlace;const j=job.def;if(j.id==='courier')return j.target;if(j.id==='rally')return j.points[job.count];return job.count===j.points.length?j:j.points.find((_,i)=>!job.found.has(i))}
 function interact(){
  if(paused)return;
+ if(!job&&D(p,{x:92,z:84})<4){pinPlace={x:74,z:73,name:'Course marshal'};flash('After-hours scooter shortcut: go to the marshal to clear the warning.');return;}
+ if(!job&&pinPlace?.name==='Course marshal'&&D(p,pinPlace)<5){pinPlace=null;flash('Warning cleared. Stay on the marked scooter course.');return;}
  if(!job){const j=jobs.find(j=>D(p,j)<5.5);if(!j){flash('Move closer to a colored job marker.');return}job={def:j,count:0,found:new Set(),left:j.limit||0};if(j.id==='rally'&&!p.scoot){p.scoot=true;p.speed=0}flash(j.name+' started.');return}
  const j=job.def;if(j.id==='rally'){flash('Drive through the highlighted gate.');return}
  if(j.id==='courier'){if(D(p,j.target)<5)finish();else flash('Take the parcel to the marked pier booth.');return}
@@ -65,7 +74,7 @@ $('use').onclick=()=>{interact();focus()};$('wheel').onclick=()=>{ride();focus()
 const kmap={arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'};
 window.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key.toLowerCase();k=kmap[k]||k;
  if('wasd'.includes(k)&&k.length===1){e.preventDefault();keys.add(k)}
- else if(!e.repeat){if(k==='e')interact();if(k==='f')ride();if(k==='escape')setPause(!paused)}});
+ else if(!e.repeat){if(k==='e')interact();if(k==='f')ride();if(k==='p')showPhone();if(k==='escape')setPause(!paused)}});
 window.addEventListener('keyup',e=>keys.delete(kmap[e.key.toLowerCase()]||e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();if(job)setPause(true)});
 for(const b of document.querySelectorAll('[data-key]')){const k=b.dataset.key;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(k)}
 function inside(x,z,r){return x>2&&x<118&&z>2&&z<118&&!buildings.some(a=>x>a.x-r&&x<a.x+a.w+r&&z>a.z-r&&z<a.z+a.d+r)}
@@ -74,6 +83,8 @@ function move(dt){
  const hor=+keys.has('d')-+keys.has('a'),ver=+keys.has('s')-+keys.has('w'),dx=(ver+hor)*Math.SQRT1_2,dz=(ver-hor)*Math.SQRT1_2,mag=Math.hypot(dx,dz),target=Math.min(mag,1)*(p.scoot?13.5:6.4);
  p.speed+=(target-p.speed)*Math.min(1,dt*(p.scoot?4.5:15));if(mag)p.heading=Math.atan2(dx,dz);
  if(mag){const tx=p.x+dx/mag*p.speed*dt,tz=p.z+dz/mag*p.speed*dt,r=p.scoot?.65:.36;if(inside(tx,p.z,r))p.x=tx;if(inside(p.x,tz,r))p.z=tz;walk+=p.speed*dt;}
+ trafficBump=Math.max(0,trafficBump-dt);
+ if(!trafficBump&&patrol.some(a=>D(p,carAt(a))<1.1)){trafficBump=2.2;Object.assign(p,{x:45,z:44,scoot:false,speed:0});flash('Watch for traffic! A safe ride took you back to the plaza.');}
  if(!job)return;const j=job.def;
  if(j.limit&&(job.left-=dt)<=0){job=null;flash('Time’s up. You can retry from the starting marker.');return}
  if(j.id==='rally'&&p.scoot&&D(p,j.points[job.count])<3.3){job.count++;if(job.count===j.points.length)finish();else flash('Gate '+job.count+' cleared.')}
@@ -119,7 +130,9 @@ function avatar(x,z,person,pace,scoot=false){
  box(x-.37,z-.225,.74,.45,.63,person.coat,y+.47);
  if(person.fit!=='vest'){box(x-.45,z-.18-dir*.65,.14,.32,.53,person.coat,y+.46);box(x+.31,z-.18+dir*.65,.14,.32,.53,person.coat,y+.46)}
  if(person.fit==='sport'){box(x-.32,z+.221,.64,.025,.075,'#e3ebcd',y+.88)}else if(person.fit==='work'){box(x+.13,z+.228,.16,.025,.15,'#506360',y+.66)}
- box(x-.26,z-.22,.52,.44,.39,person.skin,y+1.1);
+ const [ax,ay]=project(x,y+1.37,z);const side=sc*.25;g.fillStyle=person.skin;g.beginPath();g.ellipse(ax,ay,side,side*1.26,0,0,7);g.fill();g.fillStyle='#372927';g.beginPath();g.ellipse(ax+side*.24,ay,sc*.025,sc*.055,0,0,7);g.fill();
+ box(x-.32,z-.23+dir,.25,.38,.13,'#3d4241',y);box(x+.08,z-.23-dir,.25,.38,.13,'#3d4241',y);
+ box(x-.46,z-.15-dir*.65,.14,.20,.14,person.skin,y+.42);box(x+.31,z-.15+dir*.65,.14,.20,.14,person.skin,y+.42);
  box(x-.26,z-.235,.52,.45,.11,person.cap==='hair'?'#2a2626':'#b6bfad',y+1.46);if(person.cap==='cap')box(x-.18,z+.20,.37,.16,.05,'#a7b195',y+1.46);
 }
 const citizens=Array.from({length:12},(_,i)=>({coat:carColors[i%5],skin:i%2?'#d5a381':'#88624e',pants:'#343f46',cap:i%3===0?'cap':'hair',fit:'sport'}));
@@ -143,6 +156,7 @@ function draw(){
   if(covers)g.globalAlpha=.24;structure(b);g.globalAlpha=1;
  },1);
  for(const q of trees)put(q.x,q.z,()=>{ellipseAt(q.x,q.z,1.15,.43,'#1d3f3860');box(q.x-.12,q.z-.12,.24,.24,1.5*q.scale,'#696856');const pt=project(q.x,1.9*q.scale,q.z);for(let i=0;i<3;i++){g.beginPath();g.ellipse(pt[0]+(i-1)*sc*.48,pt[1]-(i===1?sc*.44:0),sc*.7*q.scale,sc*.88*q.scale,0,0,7);g.fillStyle=['#496c57','#6d9368','#426951'][i];g.fill()}});
+ for(const a of patrol){const q=carAt(a);put(q.x,q.z,()=>car(q.x,q.z,1,a.c));}
  for(let i=0;i<10;i++){const axis=i%2,x=axis?(t*(3+i%3)+i*21)%114+3:roads[(i%3)+1]-1.25,z=axis?roads[(i%3)+1]+1.25:(t*(3+i%3)+i*21)%114+3;put(x,z,()=>car(x,z,axis,carColors[i%5]))}
  for(let i=0;i<citizens.length;i++){const axis=i%2,x=axis?5+(t*.6+i*22)%109:roads[(i%3)+1]-4.0,z=axis?roads[(i%3)+1]+4.0:5+(t*.65+i*19)%109;if(inside(x,z,.3))put(x,z,()=>avatar(x,z,citizens[i],t*2));}
  for(let i=0;i<roads.length-1;i++)for(let j=0;j<roads.length-1;j++){
@@ -150,6 +164,8 @@ function draw(){
  put(x,z,()=>{box(x,z,.11,.11,2.5,'#536668');box(x,z,.53,.18,.13,'#d1c694',2.5)});
  }
  if(!p.scoot)put(scooter.x,scooter.z,()=>car(scooter.x,scooter.z,0,state.paint,true));
+ if(!job&&pinPlace)put(pinPlace.x,pinPlace.z,()=>pin(pinPlace,'#fff0b8',pinPlace.name,true));
+ if(!job)put(92,84,()=>pin({x:92,z:84},'#ffa76d','Shortcut'));
  if(!job)for(const j of jobs)put(j.x,j.z,()=>pin(j,j.color,(state.done[j.id]?'✓ ':'')+j.name));
  if(job){const j=job.def, q=goal();if(q)put(q.x,q.z,()=>pin(q,j.color,j.id==='rally'?'Gate '+(job.count+1):job.count===j.points?.length?'Return':j.id==='courier'?'Pier booth':'Find it',true));if(j.points&&(j.id==='ducks'||j.id==='stamps'))j.points.forEach((v,i)=>{if(v!==q&&!job.found.has(i))put(v.x,v.z,()=>ellipseAt(v.x,v.z,.6,.28,j.color,.06))});}
  put(p.x,p.z,()=>{if(p.scoot)car(p.x,p.z,0,state.paint,true);avatar(p.x,p.z,state,p.speed>.7?walk:0,p.scoot)},2);
