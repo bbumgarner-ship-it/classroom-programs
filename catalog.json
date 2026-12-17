@@ -1464,6 +1464,20 @@
       "version": 8,
       "generator": "ASSISTANT",
       "sha256": "0df027ffb7e7549f9f363a115948a353ccd1e189a289c9f78f37f8b302879d41"
+    },
+    {
+      "id": "week4-subway-runner",
+      "title": "Subway Surfers",
+      "description": "Run through dusk-lit tracks with redrawn trains, outfits and guard dogs, and a clearer heads-up display.",
+      "tags": [
+        "runner",
+        "arcade"
+      ],
+      "path": "game-final-subway-runner.html",
+      "week": 4,
+      "version": 9,
+      "generator": "ASSISTANT",
+      "sha256": "ab26215bc892cbe89e369c368adc406e5fafd6ce5caeb94b0bac19287197032d"
     }
   ]
 }
