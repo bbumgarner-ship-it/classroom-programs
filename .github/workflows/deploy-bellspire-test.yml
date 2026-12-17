@@ -1,0 +1,34 @@
+name: Deploy Bellspire multiplayer test only
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/bellspire-multiplayer-test.zip'
+      - '.github/workflows/deploy-bellspire-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bellspire-multiplayer-test-only
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Unpack and validate separate Bellspire test build
+        run: |
+          unzip -q .github/bellspire-multiplayer-test.zip -d "$RUNNER_TEMP/bellspire"
+          cd "$RUNNER_TEMP/bellspire/bellspire-multiplayer-test"
+          node --test test/*.test.mjs
+          cat wrangler.toml
+      - name: Deploy only the Bellspire test Worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: '635cb842cccbb3f4a6f839d2dfe5d1b0'
+          workingDirectory: ${{ runner.temp }}/bellspire/bellspire-multiplayer-test
+          command: deploy --config wrangler.toml --name bellspire-multiplayer-test
