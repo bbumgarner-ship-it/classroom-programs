@@ -66,6 +66,15 @@ function render() {
   const query = document.querySelector("#search").value.toLowerCase().trim();
   renderWeeks();
   const weekGames = games.filter(g => g.week === selectedWeek);
+  if (selectedWeek === 4) {
+    const copperdown = weekGames.findIndex(g => g.id === "week4-deepworks");
+    weekGames.splice(copperdown < 0 ? weekGames.length : copperdown + 1, 0, {
+      id: "bellspire-multiplayer-test", title: "Bellspire Multiplayer Test",
+      description: "Host a room or join by code. Play Campus or Courtyard with bots filling empty seats.",
+      tags: ["multiplayer", "peer-to-peer", "playtest"], generator: "TEACHER PROJECT",
+      version: 1, week: 4, standalone: true, externalTest: "https://bellspire-multiplayer-test.bbumgarner-635.workers.dev/"
+    });
+  }
   const shown = weekGames.filter(g => [g.title, ...g.tags].join(" ").toLowerCase().includes(query));
   document.querySelector("#week4-history").hidden = selectedWeek !== 4;
   list.replaceChildren();
@@ -82,8 +91,8 @@ function render() {
     button.append(text("span", "Play game"), text("span", "↗"));
     button.addEventListener("click", () => launch(game, button));
     const standalone = text("a", "Open in new tab", "standalone-link");
-    const standaloneURL = new URL(game.path, document.baseURI);
-    standaloneURL.searchParams.set("build", game.sha256 || String(game.version || 1));
+    const standaloneURL = new URL(game.externalTest || game.path, document.baseURI);
+    if (!game.externalTest) standaloneURL.searchParams.set("build", game.sha256 || String(game.version || 1));
     standalone.href = standaloneURL.href;
     standalone.target = "_blank";
     standalone.title = "Standalone play supports browser saves and dialogs when the game provides them.";
@@ -98,7 +107,7 @@ function render() {
       direct.title = "Opens a new tab to support saves and dialogs.";
       direct.style.cssText = "border-radius:8px;padding:12px 18px;background:var(--lime);color:var(--bg);font-size:13px;font-weight:750;text-decoration:none";
       const hasGdsComparison = game.id === "week4-gather-defend-survie" && game.version === 7;
-      direct.append(text("span",hasGdsComparison ? "Play V7 A" : "Play game"),text("span","↗"));
+      direct.append(text("span",game.externalTest ? "Open multiplayer test" : hasGdsComparison ? "Play V7 A" : "Play game"),text("span","↗"));
       body.append(tags, direct);
       if (hasGdsComparison) {
         const comparison = text("a", "", "play");
