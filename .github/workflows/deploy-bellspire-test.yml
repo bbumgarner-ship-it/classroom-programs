@@ -1,10 +1,5 @@
 name: Deploy Bellspire multiplayer test only
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/bellspire-multiplayer-test.zip'
-      - '.github/workflows/deploy-bellspire-test.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +23,7 @@ jobs:
       - name: Deploy only the Bellspire test Worker
         uses: cloudflare/wrangler-action@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.BELLSPIRE_TEST_WORKERS_TOKEN }}
           accountId: '635cb842cccbb3f4a6f839d2dfe5d1b0'
           workingDirectory: ${{ runner.temp }}/bellspire/bellspire-multiplayer-test
           command: deploy --config wrangler.toml --name bellspire-multiplayer-test
