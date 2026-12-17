@@ -97,8 +97,18 @@ function render() {
       direct.rel = "noopener noreferrer";
       direct.title = "Opens a new tab to support saves and dialogs.";
       direct.style.cssText = "border-radius:8px;padding:12px 18px;background:var(--lime);color:var(--bg);font-size:13px;font-weight:750;text-decoration:none";
-      direct.append(text("span","Play game"),text("span","↗"));
+      const hasGdsComparison = game.id === "week4-gather-defend-survie" && game.version === 7;
+      direct.append(text("span",hasGdsComparison ? "Play V7 A" : "Play game"),text("span","↗"));
       body.append(tags, direct);
+      if (hasGdsComparison) {
+        const comparison = text("a", "", "play");
+        comparison.href = "game-final-gather-defend-survie-v7b.html?build=a7d654f1bd94c2a37ab8b7b155dcf022951c593016f8f4102728d8cc731b69e5";
+        comparison.target = "_blank";
+        comparison.rel = "noopener noreferrer";
+        comparison.style.cssText = direct.style.cssText + ";display:flex;margin-top:8px";
+        comparison.append(text("span", "Play V7 B"), text("span", "↗"));
+        body.append(comparison);
+      }
       if (game.week === 4 && /^week4-[a-z0-9-]+$/.test(game.id)) {
         const historyLink = text("a", "Version history", "standalone-link");
         historyLink.href = "week-4-history.html#" + game.id;
