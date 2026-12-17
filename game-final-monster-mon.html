@@ -137,15 +137,27 @@ try{const q=JSON.parse(localStorage.getItem(SAVE));if(q&&Array.isArray(q.caught)
  if(q.routeRecords&&typeof q.routeRecords==="object")routeRecords=q.routeRecords;
  current=Math.max(0,Math.min(cleared.length,routes.length-1,Number.isInteger(q.current)?q.current:0));restored=!!(caught.length||cleared.length||routeAttempts.some(x=>x));
 }}catch{}
-function saveProgress(){try{routeAttempts[current]=attempts;localStorage.setItem(SAVE,JSON.stringify({current,caught,cleared,routeAttempts,routeRecords}));}catch{}}
-function townName(i=current){return "Route "+(i+1)+" · "+routes[i].name}
-function routeCount(i=current){return routes[i].mons.filter(m=>caught.includes(m.name)).length}
+function saveProgress(){if(survey)return;try{routeAttempts[current]=attempts;localStorage.setItem(SAVE,JSON.stringify({current,caught,cleared,routeAttempts,routeRecords}));}catch{}}
+function townName(i=current){return survey?"Field Route "+survey.id.toLocaleString():"Route "+(i+1)+" · "+routes[i].name}
+function routeCount(i=current){return (survey?mons:routes[i].mons).filter(m=>caught.includes(m.name)).length}
 const closeScene=()=>{keys.clear();held=null};
 function setMode(s){closeScene();scene=s;$("hud").hidden=s!=="map";$("touch").hidden=s!=="map";$("foot").hidden=true;$("notice").hidden=true;over.hidden=s==="map";over.className=s==="duel"?"capture":""}
 function card(k,title,body,kind=""){over.replaceChildren();let box=el("section","","box"+(kind?" "+kind:"")),text=kind==="start"?el("div"):box;if(kind==="start")box.append(text);text.append(el("div",k,"kicker"),el(kind==="start"?"h1":"h2",title),el("p",body));over.append(box);return [box,text]}
 function row(box,...nodes){let r=el("div","","row");r.append(...nodes);box.append(r);return r}
 function art(box,svgText){let a=el("div");a.innerHTML=svgText;box.append(a);return a}
-function title(){setMode("title");paused=false;const [box,t]=card("Field notebook · Expanded expedition","Monster Mon","Explore six routes. Time each catch, complete the local collection and earn a badge from its Route Keeper.","start");row(t,btn(restored?"Continue expedition":"Start",()=>go(current),true),btn("Controls",controls));if(restored)t.append(el("p",caught.length+" of "+allMons.length+" discovered · "+cleared.length+"/"+routes.length+" badges","muted"));else if(previousBest)t.append(el("p","Original Route 1 best: "+previousBest.attempts+" throws","muted"));art(box,trainer());}
+let survey=null;let surveyDone=0;
+try{surveyDone=Number(localStorage.getItem("monsterMonSurveyWins"))||0;}catch{}
+function seeded(n){let v=n>>>0;return()=>{v=(Math.imul(v,1664525)+1013904223)>>>0;return v/4294967296}}
+function surveyRoute(id){const random=seeded(id*789221+3),zone=routes[(id-1)%routes.length],start={x:1,y:8},gate=[16,2],blocked=[[1,8],[16,2]],mons=[];
+ const picks=[...allMons];for(let i=0;i<4;i++){const q=picks.splice(Math.floor(random()*picks.length),1)[0],x=3+i*4,y=2+Math.floor(random()*6);blocked.push([x,y]);mons.push({...q,x,y,zone:"Field Route "+id});}
+ const water=[],rocks=[],trees=[],bridge=[];const col=6+Math.floor(random()*6),cross1=2+Math.floor(random()*2),cross2=6+Math.floor(random()*3);for(let y=1;y<rows-1;y++){if(y===cross1||y===cross2||blocked.some(c=>c[0]===col&&c[1]===y))bridge.push([col,y]);else water.push([col,y]);}
+ for(let x=2;x<16;x++)for(let y=1;y<rows-1;y++){if(y===8||x===col||blocked.some(c=>Math.abs(c[0]-x)+Math.abs(c[1]-y)<2)||random()>.14)continue;(random()<.55?trees:rocks).push([x,y]);}
+ return {...zone,name:zone.name+" Survey",badge:"Survey Ribbon",start,gate,mons,trees,rocks,water,bridge,paths:[[1,8,16,1],[1,2,16,1]]};}
+function surveys(){setMode("routes");let [b]=card("Field expedition","Procedural field routes","Choose a route number from 1 to 1,000,000. Route numbers are reusable. Document four sightings and beat the Keeper. Survey catches do not change the main expedition.");const input=el("input");input.type="number";input.min="1";input.max="1000000";input.value="1";input.setAttribute("aria-label","Field route number");row(b,input,btn("Explore",()=>startSurvey(Number(input.value)),true),btn("Surprise me",()=>startSurvey(1+Math.floor(Math.random()*1000000))),btn("Main expedition",title));b.append(el("p",surveyDone+" survey runs cleared."));}
+function startSurvey(id){if(!Number.isInteger(id)||id<1||id>1000000)return;const r=surveyRoute(id);if(!survey)survey={current,caught,attempts,ranked,restored};survey.id=id;const slot=routes.length;routes.push(r);terrainNow=terrain(slot);routes.pop();mons=r.mons;guard={x:r.gate[0],y:r.gate[1],name:"Survey Keeper"};pos={...r.start};caught=[];ranked=false;attempts=0;totalTime=0;effect=[];duel=null;paused=false;movedAt=0;noteUntil=0;$("routeName").textContent=townName().toUpperCase();canvas.setAttribute("aria-label",townName()+". Use arrow keys to move and C to catch.");map();toast("Find four wild creatures and then the Survey Keeper.");}
+function finishSurvey(){surveyDone++;try{localStorage.setItem("monsterMonSurveyWins",surveyDone)}catch{}setMode("victory");const [b]=card(townName(),"Survey ribbon earned","All four sightings logged. Keeper challenge finished in "+attempts+" throws.");row(b,btn("Try another route",surveys,true),btn("Main expedition",title));}
+function endSurvey(){if(!survey)return;const prior=survey;survey=null;caught=prior.caught;current=prior.current;loadRoute(current);attempts=prior.attempts;ranked=prior.ranked;restored=prior.restored;}
+function title(){endSurvey();setMode("title");paused=false;const [box,t]=card("Field notebook · Expanded expedition","Monster Mon","Explore six routes. Time each catch, complete the local collection and earn a badge from its Route Keeper.","start");row(t,btn(restored?"Continue expedition":"Start",()=>go(current),true),btn("Controls",controls),btn("Million-route Field Survey",surveys));if(restored)t.append(el("p",caught.length+" of "+allMons.length+" discovered · "+cleared.length+"/"+routes.length+" badges","muted"));else if(previousBest)t.append(el("p","Original Route 1 best: "+previousBest.attempts+" throws","muted"));art(box,trainer());}
 function controls(){setMode("controls");let [b]=card("Field training","How to play","Use arrows or WASD to explore. Stand beside a monster and press C. Then press C again as the yellow marker enters the green band. Fill a route’s page and beat the Keeper to open the next habitat. Earlier routes stay open.");const level=btn(difficulty==="normal"?"Timing: Standard":"Timing: Relaxed",()=>{difficulty=difficulty==="normal"?"calm":"normal";controls()});row(b,level,btn("Back",title,true));}
 function loadRoute(i){
  current=i;mons=routes[i].mons;const [x,y]=routes[i].gate;guard={x,y,name:"Route Keeper"};terrainNow=terrain(i);
@@ -157,9 +169,9 @@ function go(i){if(!Number.isInteger(i)||i<0||i>=routes.length||i>cleared.length)
 function reset(){caught=[];cleared=[];routeAttempts=Array(routes.length).fill(0);routeRecords={};go(0);}
 function map(){setMode("map");canvas.focus({preventScroll:true});hud();}
 function toast(s){$("notice").textContent=s;$("notice").hidden=false;noteUntil=totalTime+2.8}
-function hud(){const found=routeCount();let o=found<mons.length?found+" / "+mons.length+" caught · Find the wild monsters":ranked?routes[current].badge+" earned":"Collection complete · Find the Route Keeper";if($("objective").textContent!==o)$("objective").textContent=o;
+function hud(){const found=routeCount();let o=found<mons.length?found+" / "+mons.length+" caught · Find the wild monsters":ranked?(survey?"Survey Ribbon":routes[current].badge)+" earned":"Collection complete · Find the Route Keeper";if($("objective").textContent!==o)$("objective").textContent=o;
  let target=near();$("foot").hidden=!target;if(target){$("action").textContent=(target===guard?(ranked?"View badge":"Challenge"):("Catch "+target.name))+" [C]"}}
-function journal(){
+function journal(){if(survey){setMode("guide");const [b]=card(townName(),"Survey sightings",caught.length+" of four sightings logged.");for(const m of mons)b.append(el("p",(caught.includes(m.name)?"✓ ":"○ ")+m.name));row(b,btn("Back to route",map,true));return;}
  setMode("guide");let [b]=card("Expedition / collection","Field Guide",caught.length+" of "+allMons.length+" creatures caught. Search by name, type or habitat, or filter by route.");
  const bar=el("div","","guideBar"),query=el("input"),routeSel=el("select"),filter=el("select");
  query.type="search";query.placeholder="Search monsters or habitats";query.setAttribute("aria-label","Search field guide");routeSel.setAttribute("aria-label","Filter by route");filter.setAttribute("aria-label","Filter by status");
@@ -172,19 +184,19 @@ function journal(){
  query.oninput=render;routeSel.onchange=filter.onchange=render;render();
  row(b,btn("Back to trail",map,true),btn("Route map",routePicker));
 }
-function routePicker(){
+function routePicker(){if(survey){surveys();return}
  setMode("routes");let [b]=card("Expedition / travel","Route map","Travel between unlocked habitats. Fill the local Field Guide and beat its Keeper to open the next route.");
  const cards=el("div","","routelist");routes.forEach((r,i)=>{const open=i<=cleared.length,here=i===current,button=btn("",()=>go(i),here);button.className="route-card"+(here?" primary":"");
  button.append(el("strong","Route "+(i+1)+" · "+r.name),el("small",!open?"Locked":(cleared.includes(i)?"✓ "+r.badge:routeCount(i)+" / "+r.mons.length+" caught")+(here?" · You’re here":"")));button.disabled=!open;cards.append(button);});b.append(cards);row(b,btn("Back to trail",map,true));
 }
-function pause(){setMode("pause");let [b]=card("On the trail","Paused","Your catches, badges and unlocked trails are saved on this browser.");row(b,btn("Resume",map,true),btn("Field Guide",journal),btn("Route map",routePicker),btn("Back to title",title),btn("Start over",confirmReset));}
+function pause(){if(survey){setMode("pause");const [b]=card(townName(),"Survey paused","Resume this route or pick a new route number.");row(b,btn("Resume",map,true),btn("Choose another route",surveys),btn("Main expedition",title));return;}setMode("pause");let [b]=card("On the trail","Paused","Your catches, badges and unlocked trails are saved on this browser.");row(b,btn("Resume",map,true),btn("Field Guide",journal),btn("Route map",routePicker),btn("Back to title",title),btn("Start over",confirmReset));}
 function confirmReset(){setMode("confirm");let [b]=card("Restart expedition?","Clear saved progress","Starting over removes all catches, badges and unlocked routes on this browser.");row(b,btn("Keep playing",map,true),btn("Clear and restart",reset))}
 const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 function near(){return [...mons.filter(m=>!caught.includes(m.name)),guard].filter(m=>dist(m,pos)<=1).sort((a,b)=>dist(a,pos)-dist(b,pos))[0]}
 function walk(k){const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[k];if(!d||scene!=="map")return;const x=pos.x+d[0],y=pos.y+d[1],id=key(x,y),{trees,rocks,water}=terrainNow;if(x<1||y<1||x>=cols-1||y>=rows-1||trees.has(id)||rocks.has(id)||water.has(id)||guard.x===x&&guard.y===y)return;pos={x,y};movedAt=totalTime;hud()}
 function act(){if(scene==="duel"){throwOrb();return}if(scene!=="map")return;let m=near();if(!m){toast("Walk beside a monster before pressing C.");return}
  if(m!==guard){begin(m);return}
- if(ranked){victory();return}
+ if(ranked){if(survey){surveys();return}victory();return}
  if(routeCount()<mons.length){toast("Route Keeper: Find all "+mons.length+" local creatures first.");return}
  setMode("keeper");let [b]=card("Challenge / Route Keeper","Earn the "+routes[current].badge,"Your local guide is complete! Now hit three timing windows in a row. Missing resets the streak, not your collection.");row(b,btn("Start challenge",()=>begin(guard),true),btn("Not yet",map));art(b,trainer(true));
 }
@@ -218,7 +230,7 @@ function throwOrb(){
 }
 function resolveThrow(){
  const d=duel;if(!d.done){duelUI();return;}
- if(d.m===guard){ranked=true;if(!cleared.includes(current))cleared.push(current);if(!routeRecords[current]||attempts<routeRecords[current])routeRecords[current]=attempts;
+ if(d.m===guard){ranked=true;if(survey){duel=null;finishSurvey();return;}if(!cleared.includes(current))cleared.push(current);if(!routeRecords[current]||attempts<routeRecords[current])routeRecords[current]=attempts;
  if(current===0&&(!previousBest||attempts<previousBest.attempts)){previousBest={attempts};try{localStorage.setItem("monsterMonRoute1Best",JSON.stringify(previousBest))}catch{}}
  saveProgress();duel=null;victory();return;}
  const hit=caught.includes(d.m.name);setMode("catchResult");let [b]=card(townName()+" / Field report",hit?d.m.name+" caught!":"It slipped away",hit?d.m.desc:"Return to its habitat and try again. Your other catches are safe.");art(b,monster(d.m));

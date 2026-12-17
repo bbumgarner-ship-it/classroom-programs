@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Velocity Check • Night Shift</title>
+<title>Hospital Steps • Night Shift</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--sea:#8dd9bd;--mint:#bbecd8;--line:#283b3b;--gold:#f1c484}
@@ -37,8 +37,8 @@ footer svg{flex:none}.keys{color:#bdd6cb}
 </style></head>
 <body><main>
 <header><div class="bar"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="9" fill="#102a28" stroke="#42695f"/><path fill="#8ed8b5" d="M18 7h12v11h11v12H30v11H18V30H7V18h11z"/><path d="M3 25h13l3-7 4 15 4-21 4 13h14" fill="none" stroke="#102a28" stroke-width="2.4"/></svg>
-<div><div class="eyebrow">Night shift &nbsp;/&nbsp; Ward 04</div><h1>Velocity <span>Check</span></h1></div></div>
-<div class="bar" id="menu"><button id="jumpVelocity" onclick="document.getElementById('velocity').scrollIntoView({block:'start'})">Parkour / Survival</button><button id="launch">Hospital Steps · Classic</button><select id="difficulty" aria-label="Difficulty"></select><button id="pause" disabled>Pause</button><button id="audioToggle">Sound on</button><button id="stormToggle">Lightning on</button></div></header>
+<div><div class="eyebrow">Night shift &nbsp;/&nbsp; Ward 04</div><h1>Hospital <span>Steps</span></h1></div></div>
+<div class="bar" id="menu"><button id="launch">Play Hospital Steps</button><select id="difficulty" aria-label="Difficulty"></select><button id="pause" disabled>Pause</button><button id="audioToggle">Sound on</button><button id="stormToggle">Lightning on</button></div></header>
 <section class="frame" aria-label="Ward monitor">
 <div id="hud"><div class="tools"><span id="toolCount">Tools 0/4</span><span class="badge">Key A</span><span class="badge">Key B</span><span class="badge">Cutters</span><span class="badge">Card</span></div><div class="meters"><span id="charge"></span><span id="stamina"></span><span id="noiseMeter"></span></div></div>
 <div class="scene"><canvas id="view" width="880" height="464" tabindex="0" aria-label="First-person hospital. Press Enter to play. Use WASD to move, left and right arrows to turn, E to interact and F for light."></canvas><div id="notice" hidden>Movement nearby</div></div>
@@ -69,6 +69,7 @@ osc.connect(low);low.connect(vol);vol.connect(audio.destination);osc.start(t);os
 const launch=byId('launch'),levelSelect=byId('difficulty'),pauseButton=byId('pause'),soundButton=byId('audioToggle'),stormButton=byId('stormToggle');
 const badges=[...document.querySelectorAll('.badge')];
 const clearKeys=()=>{for(const k in K)K[k]=false;document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));};
+let injuries=0,brace=0,blackout=0,safeUntil=0,doorDrag=null,floorDrag=null,dragMoved=false;
 let roomProps=[],closets=[],hiddenAt=null,shots=0,stim=0,trip=0,dead=0,staminaDelay=0,cap=70;
 let paused=false,escaped=false,menuTime=0,footPhase=0,stride=0,sway=0,lean=0,handKick=0,monsterPhase=0;
 lightning=!stillMotion;
@@ -109,13 +110,14 @@ function layout(){
 }
 function randomSpot(x,y,w,h){for(let t=0;t<400;t++){const X=x+Math.floor(Math.random()*w),Y=y+Math.floor(Math.random()*h);if(cell(X,Y)==='.'&&(X%9===1||X%9===2||Y%9===1||Y%9===2)&&!items.some(o=>Math.hypot(o.x-X-.5,o.y-Y-.5)<1))return{x:X+.5,y:Y+.5};}return{x:10.5,y:10.5};}
 function start(i,run){
-stage=i;active=run;paused=escaped=false;footPhase=stride=sway=lean=handKick=monsterPhase=0;clearKeys();Cam={x:220,y:111};clock=0;caught=false;angle=.1;p={x:1.5,y:1.5};z={x:19.5,y:10.5};mTarget=aimAt=null;nextPath=0;stun=flash=noise=thunder=0;cap=stage===4?40:70;stam=cap;staminaDelay=shots=stim=trip=dead=0;hiddenAt=null;crouch=false;crouchBlend=0;footTime=0;weatherTime=7;charges=stage===4?5:7;doors=new Map();photos=[];snapshotLeft=match=walking=bobAmt=alerted=0;mFoot=.32;pendingExposure=false;waking=run?(stillMotion?.15:1.40):0;target=null;map=layout();
+injuries=brace=blackout=safeUntil=0;doorDrag=floorDrag=null;stage=i;active=run;paused=escaped=false;footPhase=stride=sway=lean=handKick=monsterPhase=0;clearKeys();Cam={x:220,y:111};clock=0;caught=false;angle=.1;p={x:1.5,y:1.5};z={x:19.5,y:10.5};mTarget=aimAt=null;nextPath=0;stun=flash=noise=thunder=0;cap=stage===4?40:70;stam=cap;staminaDelay=shots=stim=trip=dead=0;hiddenAt=null;crouch=false;crouchBlend=0;footTime=0;weatherTime=7;charges=stage===4?5:7;doors=new Map();photos=[];snapshotLeft=match=walking=bobAmt=alerted=0;mFoot=.32;pendingExposure=false;waking=run?(stillMotion?.15:1.40):0;target=null;map=layout();
 items=[];roomProps=[];closets=[];tables=[];
 const pick=ids=>bays[ids[Math.floor(Math.random()*ids.length)]];
 for(const [n,c,ids] of [['Key A','#fac465',[0,1]],['Key B','#fac465',[2,3,7]],['Wire cutters','#fb8f7b',[4,8,9]],['Keycard','#86e8e0',[5,6,10,11]]]){
  const room=pick(ids);items.push({n,c,x:room.x+.5,y:room.y+.5,room});
 }
 items.push({x:38.43,y:28.5,n:'Exit',c:'#a9fab7',exit:true});
+for(const q of [bays[0],bays[5],bays[10]])items.push({x:q.x+.5-q.ny*1.4,y:q.y+.5+q.nx*1.4,n:'Splint',c:'#bde8c1',splint:true,room:q});
 if(stage!==4)items.push({x:10.5,y:10.5,n:'Batteries',c:'#b7df78',extra:true});
 for(const room of bays){
  const {i,x,y,nx,ny}=room;
@@ -139,7 +141,7 @@ noise=Math.min(1,noise+v);const d=Math.hypot(x-z.x,y-z.y),r=2.25+v*20+stage*.6;
 if(d<r){const old=mTarget;mTarget={x,y};alerted=Math.max(alerted,1.8+v*5);if(!old||near(mTarget,old)>1||clock>nextPath+.2)nextPath=0;}
 }
 function openDoor(hit){
-const id=key(hit.x,hit.y);if(doors.has(id))return;
+const id=key(hit.x,hit.y);if(doors.has(id)){const d=doors.get(id);if(d.manual){d.manual=false;d.age=.15+d.slide*.96;audioTick('latch',.55);disturb(.7,d.x,d.y);}return;}
 doors.set(id,{x:Math.floor(hit.x),y:Math.floor(hit.y),slide:0,latch:false,age:0,motor:false});
 audioTick('latch',.55);disturb(.84,hit.x,hit.y);const room=entrances.get(id);msg.textContent='Room '+room.number+' · '+room.unit+' — the latch snaps open.';
 }
@@ -148,12 +150,12 @@ if(obj.kind==='closet'){if(!obj.opened){obj.opened=true;disturb(.21);audioTick('
  else{hiddenAt=obj;msg.textContent='Hidden. Press E to leave the closet.';}return;}
  if(obj.stimPack){obj.got=true;shots++;msg.textContent='Adrenaline collected. R gives five seconds of extra speed.';audioTick('pickup');return;}
  if(obj.exit){
-if(items.some(o=>!o.exit&&!o.extra&&!o.got)){msg.textContent='Exit locked: collect both keys, cutters and the card.';return;}
+if(items.some(o=>!o.exit&&!o.extra&&!o.splint&&!o.got)){msg.textContent='Exit locked: collect both keys, cutters and the card.';return;}
 audioTick('latch');escapeRun();return;
 }collectItemBody(obj);}
 function escapeRun(){active=false;escaped=true;clearKeys();open=Math.min(4,Math.max(open,stage+1));try{localStorage.setItem('hs-open',open);}catch{}btns();msg.textContent=stage===4?'Escaped on Hell. All levels cleared.':`Escaped on ${levels[stage]} · ${levels[stage+1]} unlocked.`;return;
 }
-function collectItemBody(obj){if(obj.got)return;obj.got=true;if(obj.extra)charges+=3;audioTick('pickup');disturb(.12);msg.textContent=obj.n+' collected.';
+function collectItemBody(obj){if(obj.got)return;obj.got=true;if(obj.splint){if(injuries){injuries=0;safeUntil=clock+7;msg.textContent='Leg splinted. You can walk again, with a limp.';brace=1}else{brace=2;msg.textContent='Splint packed. Press X to apply it after an injury.'}audioTick('pickup');return}if(obj.extra)charges+=3;audioTick('pickup');disturb(.12);msg.textContent=obj.n+' collected.';
 }
 function hitAt(x,y){
 const d=doorList.find(t=>Math.abs(t.x-x)<t.w&&Math.abs(t.y-y)<t.h);if(d)return {door:d.hit,label:'Door handle'};
@@ -167,7 +169,7 @@ function centerAction(){
  const centered=itemList.filter(t=>!t.obj.got&&220>=t.left-8&&220<=t.right+8).at(-1);
  if(centered)return {item:centered.obj};
  const f=ray(angle);
- return f.c==='D'&&f.d<1.6&&!doors.has(key(f.x,f.y))?{door:f}:null;
+ return f.c==='D'&&f.d<1.6&&(doors.get(key(f.x,f.y))?.slide??0)<.98?{door:f}:null;
 }
 function interact(click){
 if(!active||paused||waking>0||snapshotLeft>0||dead||trip>.9)return;
@@ -192,14 +194,17 @@ msg.textContent='Camera exposed · a print falls onto the tile.';
 int.onclick=interact;fl.onclick=light;cr.onclick=()=>{if(active&&!paused&&!waking)crouch=!crouch;};
 view.addEventListener('pointermove',e=>{const r=view.getBoundingClientRect();Cam={x:(e.clientX-r.left)*440/r.width,y:(e.clientY-r.top)*232/r.height};});
 view.addEventListener('pointerleave',()=>{Cam={x:220,y:horizon};});
-view.addEventListener('click',e=>{if(!active){runGame();return;}if(paused){pauseGame();return;}view.focus({preventScroll:true});interact(e);});
+view.addEventListener('pointerdown',e=>{if(!active||paused||waking||blackout)return;dragMoved=false;const r=view.getBoundingClientRect(),h=hitAt((e.clientX-r.left)*440/r.width,(e.clientY-r.top)*232/r.height)||centerAction();if(h?.door){const q=h.door,id=key(q.x,q.y);if(near(p,{x:Math.floor(q.x)+.5,y:Math.floor(q.y)+.5})>1.95)return;const d=doors.get(id)||{x:Math.floor(q.x),y:Math.floor(q.y),slide:0,age:0,latch:false,motor:true,manual:true};if(d.slide>=.98)return;d.manual=true;doors.set(id,d);doorDrag={d,x:e.clientX};view.setPointerCapture?.(e.pointerId);}else if(injuries===2){floorDrag={y:e.clientY};view.setPointerCapture?.(e.pointerId);}});
+view.addEventListener('pointermove',e=>{if(doorDrag){const amount=Math.abs(e.clientX-doorDrag.x);if(amount>4){doorDrag.d.slide=Math.min(1,doorDrag.d.slide+amount/153);doorDrag.x=e.clientX;dragMoved=true;if(doorDrag.d.slide>.98)msg.textContent='Door open. The latch stayed quiet.';}}if(floorDrag&&injuries===2){const dy=e.clientY-floorDrag.y;if(dy>2){const ft=Math.min(.28,dy/230);move(p,Math.cos(angle)*ft,Math.sin(angle)*ft);floorDrag.y=e.clientY;dragMoved=true;}else if(dy<0)floorDrag.y=e.clientY;}});
+for(const v of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(v,()=>{doorDrag=null;floorDrag=null;});
+view.addEventListener('click',e=>{if(dragMoved){dragMoved=false;return}if(!active){runGame();return;}if(paused){pauseGame();return;}view.focus({preventScroll:true});interact(e);});
 window.addEventListener('keydown',e=>{
 const k=e.key.toLowerCase();if(e.target?.tagName==='SELECT'&&!active)return;
 if(k==='enter'&&!active&&e.target?.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)runGame();return;}
 if(k==='escape'||k==='p'){e.preventDefault();if(!e.repeat)pauseGame();return;}
 if(!active||paused)return;
 if(['w','a','s','d','e','f','c','shift','arrowleft','arrowright','r'].includes(k)){e.preventDefault();K[k]=true;}
-if(e.repeat)return;if(k==='e')interact();if(k==='f')light();if(k==='c')cr.click();if(k==='r'&&shots>0&&!hiddenAt&&!stim&&!dead){shots--;stim=5;msg.textContent='Adrenaline · speed boost for five seconds.';}
+if(e.repeat)return;if(k==='e')interact();if(k==='x'&&injuries&&brace===2){injuries=0;brace=1;safeUntil=clock+7;msg.textContent='Leg splinted. Move carefully.';}if(k==='f')light();if(k==='c')cr.click();if(k==='r'&&shots>0&&!hiddenAt&&!stim&&!dead){shots--;stim=5;msg.textContent='Adrenaline · speed boost for five seconds.';}
 });
 window.addEventListener('keyup',e=>K[e.key.toLowerCase()]=false);
 window.addEventListener('blur',clearKeys);
@@ -218,6 +223,7 @@ return best||z;
 function update(dt){
 if(!active||paused)return;clock+=dt;
 
+ if(blackout>0){blackout=Math.max(0,blackout-dt);if(!blackout)msg.textContent=injuries===2?'Leg injured. Drag downward on the floor to pull yourself, or hold W to crawl. X uses a packed splint.':'Get away before it comes back.';return;}
  if(dead){dead+=dt;if(dead>1.7){active=false;caught=true;clearKeys();btns();msg.textContent='Caught. Press Play to try again.';}return;}
  trip=Math.max(0,trip-dt);stim=Math.max(0,stim-dt);staminaDelay=Math.max(0,staminaDelay-dt);
 crouchBlend+=(Number(crouch)-crouchBlend)*Math.min(1,dt*8);
@@ -227,10 +233,10 @@ thunder=Math.max(0,thunder-dt);if(clock>=weatherTime){weatherTime=clock+6+Math.r
 flash=Math.max(0,flash-dt);noise=Math.max(0,noise-dt*.65);stun-=dt;alerted=Math.max(0,alerted-dt);
 if(match>0){match-=dt;if(match<=0){match=0;flash=18;msg.textContent='Candle lit. The flame won’t last.';}}
 if(stage===4&&!flash&&!match&&!charges&&msg.textContent==='Candle lit. The flame won’t last.')msg.textContent='The last flame has gone out. Move quietly.';
-const fr=snapshotLeft||hiddenAt||trip>0?0:+!!K.w-+!!K.s,side=snapshotLeft||hiddenAt||trip>0?0:+!!K.d-+!!K.a,running=!!(fr||side)&&!crouch&&K.shift&&stam>1;
+const fr=snapshotLeft||hiddenAt||trip>0?0:+!!K.w-+!!K.s,side=snapshotLeft||hiddenAt||trip>0?0:+!!K.d-+!!K.a,running=!!(fr||side)&&!crouch&&K.shift&&stam>1&&!injuries&&!brace;
 if(!snapshotLeft)angle+=(+!!K.arrowright-+!!K.arrowleft)*dt*2.4;
 if(running)staminaDelay=.55;stam=Math.max(0,Math.min(cap,stam+dt*(running?-23:staminaDelay?0:cap/20)));
-const speed=(running?3.92:2.20-(crouchBlend*1.11))*(stim?1.30:1)*dt/(fr&&side?1.414:1),px=p.x,py=p.y;
+const speed=(running?3.92:2.20-(crouchBlend*1.11))*(stim?1.30:1)*(injuries===2?.23:injuries?.54:brace===1?.71:1)*dt/(fr&&side?1.414:1),px=p.x,py=p.y;
 move(p,(Math.cos(angle)*fr-Math.sin(angle)*side)*speed,(Math.sin(angle)*fr+Math.cos(angle)*side)*speed);
 const moved=Math.hypot(p.x-px,p.y-py),moving=moved>.0004;
 const pulse=1-Math.exp(-dt*11);
@@ -248,7 +254,7 @@ if(moving){
 sway=stillMotion?0:Math.sin(footPhase)*stride;
 bobAmt=stillMotion?0:(Math.cos(footPhase*2)*1.28-Math.cos(footPhase*4)*.27)*stride-handKick*1.2;
 for(const d of doors.values()){
-  if(d.slide>=1)continue;
+  if(d.slide>=1||d.manual)continue;
   d.age+=dt;
   const t=limit((d.age-.15)/(stillMotion?.28:.96),0,1);
   // Release seal, accelerate both panels, then brake into the wall pockets.
@@ -269,7 +275,7 @@ const burst=(Math.sin(clock*7.1)>-.14?1:.78),v=(.94+stage*.34+(alerted?(.93+stag
 if(near(f,z)>.07){move(z,Math.cos(a)*v,Math.sin(a)*v);z.heading=a+Math.PI;}if(Math.hypot(z.x-zx,z.y-zy)<.0002)nextPath=Math.min(nextPath,clock+.06);
 if(Math.hypot(z.x-zx,z.y-zy)>.0005){monsterPhase+=Math.hypot(z.x-zx,z.y-zy)*5.9;mFoot-=dt;if(mFoot<=0){audioTick('stalker',Math.max(0,1-near(p,z)/16));mFoot=alerted?.25:.50;}}
 }
-if(!hiddenAt&&near(p,z)<.42&&ray(Math.atan2(z.y-p.y,z.x-p.x)).d>near(p,z)){dead=.01;clearKeys();audioTick('growl');msg.textContent='The ward goes dark…';}
+if(clock>=safeUntil&&!hiddenAt&&near(p,z)<.42&&ray(Math.atan2(z.y-p.y,z.x-p.x)).d>near(p,z)){const az=Math.atan2(p.y-z.y,p.x-z.x);for(let j=0;j<12;j++)move(p,Math.cos(az)*.12,Math.sin(az)*.12);blackout=3;safeUntil=clock+13;stun=9;injuries=Math.min(2,injuries+1+(Math.random()<.55));clearKeys();audioTick('growl');msg.textContent='The impact knocked you out…';}
 }
 function ray(a){
 const dx=Math.cos(a),dy=Math.sin(a),max=23;let x=Math.floor(p.x),y=Math.floor(p.y),t=0,side=0;
@@ -689,14 +695,14 @@ function draw(){
 
  if(snapshotLeft>0&&!pendingExposure&&!caught){
   g.drawImage(exposure,0,0,W,H);g.fillStyle='#cfe8da';g.font='8px monospace';g.fillText('EXPOSURE  '+snapshotLeft.toFixed(1)+'s',12,17);g.fillRect(12,23,46*snapshotLeft/2,2);
- }else renderScene();
+ }else{g.save();if(!stillMotion&&(injuries||brace===1)&&!blackout){g.translate(220,116);g.rotate(injuries===2?.065:.023);g.scale(1.10,1.10);g.translate(-220,-116);}renderScene();g.restore();}
  if(active&&!waking&&!snapshotLeft){
   const room=bays.find(b=>Math.abs(p.x-b.x-.5)<2.5&&Math.abs(p.y-b.y-.5)<2.5);
   if(room){g.save();g.font='bold 8px monospace';g.fillStyle='#061820d6';g.fillRect(8,9,118,15);g.fillStyle='#c2e1d7';g.fillText(room.number+'  /  '+room.unit.toUpperCase(),14,19);g.restore()}
   hand();if(!paused)prompt();}
  if(trip>0&&!stillMotion){const v=Math.sin(trip/1.65*Math.PI);path(g,[[0,232],[36,199-23*v],[62,181],[74,184],[68,195],[97,190],[87,204],[60,219],[54,232]],'#826b53','#48382e',2);path(g,[[440,232],[405,200-20*v],[380,181],[371,185],[376,195],[349,190],[355,204],[380,220],[388,232]],'#826b53','#48382e',2);}
  if(hiddenAt){g.fillStyle='#131c22dd';g.fillRect(0,0,195,232);g.fillRect(245,0,195,232);g.fillStyle='#d9e5db';g.font='9px monospace';g.fillText('HIDDEN · [E] LEAVE',167,190);}
- if(dead){g.fillStyle='rgba(16,4,8,'+Math.min(.98,dead*.67)+')';g.fillRect(0,0,440,232);}
+ if(blackout>0){g.fillStyle='#07070c';g.fillRect(0,0,440,232);}if(dead){g.fillStyle='rgba(16,4,8,'+Math.min(.98,dead*.67)+')';g.fillRect(0,0,440,232);}
  if(!active||paused)wardOverlay();
  activeHUD();
 }
@@ -709,49 +715,4 @@ function loop(ts){
  requestAnimationFrame(loop);
 }
 start(0,false);btns();requestAnimationFrame(loop);
-</script>
-<section id="velocity" style="margin:18px auto;max-width:900px;padding:12px;border:1px solid #92bdc5;background:#17202a;color:#eef8e9;border-radius:12px">
-<h2>Velocity Check · Parkour and Survival</h2><label>Map <select id="vmap"><option>Car lot</option><option>Park</option><option>School</option></select></label>
-<button id="vpark">Parkour</button> <button id="vsurvival">Survival</button> <button id="vexit" hidden>Exit mode</button>
-<p id="vmsg">Choose a map. Move with A/D or arrows, Space to leap, Up/E to grab or vault, R to ragdoll. While ragdolled, A/D move arms and W/S move legs.</p><canvas id="vcanvas" width="800" height="350" tabindex="0" hidden style="max-width:100%;width:100%;background:#182528;border-radius:8px"></canvas></section>
-<script>
-(()=>{
-const $=i=>document.getElementById(i), c=$('vcanvas'),g=c.getContext('2d'), status=$('vmsg');
-const maps=[
- {name:'Car lot',sky:'#9c7585',ground:'#354451',ledges:[[180,52,108],[360,92,125],[560,126,118],[760,94,128],[970,145,110],[1185,95,110],[1405,72,136]],title:'Fender Row'},
- {name:'Park',sky:'#6d9c81',ground:'#315747',ledges:[[150,43,120],[332,90,139],[548,55,91],[715,110,120],[918,146,110],[1104,101,108],[1360,58,110]],title:'Redwood Run'},
- {name:'School',sky:'#7c8ca8',ground:'#364260',ledges:[[168,65,104],[330,109,111],[512,146,133],[723,104,100],[931,65,134],[1149,105,130],[1360,141,136]],title:'After the Bell'}];
-let m,round,p,monster,mode,last=0,start=0,cam=0,frameId=0,keys=new Set(),done=false;
-const now=()=>performance.now()/1000;
-function run(n){cancelAnimationFrame(frameId);m=maps[$('vmap').selectedIndex];mode=n;if(typeof pauseGame==='function'&&typeof active!=='undefined'&&active&&!paused)pauseGame();last=0;start=now();cam=0;keys.clear();done=false;c.hidden=false;$('vexit').hidden=false;p={x:74,y:286,vx:0,vy:0,g:true,grip:0,rag:false,a:0,l:0};monster=0;round=0;c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'});status.textContent=m.title+' · '+(n==='survival'?'Outlast the shadow for 45 seconds.':'Reach the flag at the far end.');frameId=requestAnimationFrame(frame);}
-$('vpark').onclick=()=>run('parkour');$('vsurvival').onclick=()=>run('survival');$('vexit').onclick=()=>{cancelAnimationFrame(frameId);mode='';c.hidden=true;$('vexit').hidden=true;keys.clear();status.textContent='Choose a map or return to the original hospital game.'};
-function key(k){if(k==='r'){p.rag=!p.rag;p.grip=0;if(p.rag){p.vy=-65;p.a=0;p.l=0;}}
- if(k===' '&&(p.g||p.grip)&&!p.rag){p.vy=-460;p.g=false;p.grip=0;}}
-c.onkeydown=e=>{if(!mode||done||!['a','d','w','s','ArrowLeft','ArrowRight','ArrowUp','r','e',' '].includes(e.key))return;e.preventDefault();e.stopPropagation();keys.add(e.key);if(!e.repeat)key(e.key)};
-c.onkeyup=e=>{keys.delete(e.key);e.stopPropagation()};c.onblur=()=>keys.clear();
-function frame(ms){if(!mode)return;const dt=Math.min(.035,(ms-(last||ms))*.001),elapsed=now()-start;last=ms;
- if(!done){const move=(keys.has('d')||keys.has('ArrowRight')?1:0)-(keys.has('a')||keys.has('ArrowLeft')?1:0),grab=keys.has('e')||keys.has('ArrowUp');
- p.a+=((keys.has('d')?1:0)-(keys.has('a')?1:0))*dt*9;p.l+=((keys.has('s')?1:0)-(keys.has('w')?1:0))*dt*9;
- p.vx+=((p.rag?Math.sin(p.l)*32+Math.sin(p.a)*28:move*240)-p.vx)*dt*9;
- const oldX=p.x,oldY=p.y;p.x=Math.max(15,Math.min(1545,p.x+p.vx*dt));p.vy+=dt*760;p.y+=dt*p.vy;p.g=false;
- for(const [x,h,w] of m.ledges){const top=286-h,side=p.x>x-13&&p.x<x+w+13;
-   if(side&&oldY<=top+1&&p.y>=top&&p.vy>=0){p.y=top;p.vy=0;p.g=true;}
-   else if(!p.rag&&side&&grab&&Math.abs(p.y-top-31)<25){p.grip=.2;p.vy=-84;p.y=Math.max(top-4,p.y-95*dt);if(p.y<top+9){p.x=Math.max(x+12,Math.min(x+w-12,p.x));p.y=top;p.vy=0;p.g=true;}}
-   else if(side&&p.y>top+27&&(oldX<x-12||oldX>x+w+12)&&!grab){p.x=oldX;p.vx=0;}
- }
- if(p.y>286){p.y=286;p.vy=0;p.g=true;}p.grip=Math.max(0,p.grip-dt);
- if(mode==='survival'){monster+=Math.sign(p.x-monster)*(89+Math.min(38,elapsed))*dt;if(Math.abs(p.x-monster)<21&&p.y>252&&elapsed>1){done=true;status.textContent='The shadow caught you. Try vaulting or jumping over it.';}else if(elapsed>=45){done=true;status.textContent='Survived 45 seconds!';}else status.textContent=m.title+' · '+Math.ceil(45-elapsed)+' seconds left';}
- else if(p.x>1480){done=true;status.textContent='Course cleared in '+elapsed.toFixed(1)+' seconds!';}
- }
- cam+= (Math.max(0,Math.min(750,p.x-290))-cam)*Math.min(1,dt*9);g.fillStyle=m.sky;g.fillRect(0,0,800,350);
- for(let i=0;i<28;i++){const x=i*69-cam*.4;g.fillStyle=m.ground+'80';g.fillRect(x,104-i%4*17,44+i%3*10,182+i%4*17);}
- g.fillStyle=m.ground;g.fillRect(0,286,800,64);g.fillStyle='#c4d4b5';g.fillRect(0,286,800,4);
- for(const [x,h,w] of m.ledges){g.fillStyle=['#526682','#476747','#675c77'][maps.indexOf(m)];g.fillRect(x-cam,286-h,w,h);g.fillStyle='#d9cd8e';g.fillRect(x-cam,286-h,w,6);g.fillStyle='#ffffff26';for(let i=10;i<w;i+=20)g.fillRect(x-cam+i,294-h,8,6);}
- g.fillStyle='#dfe6c4';g.fillRect(1500-cam,170,3,114);g.fillStyle='#8ef9b3';g.fillRect(1502-cam,174,36,27);
- const line=(x,y,u,v,w,color)=>{g.lineCap='round';g.lineWidth=w;g.strokeStyle=color;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()};
- if(mode==='survival'){const x=monster-cam;line(x,233,x,267,19,'#161424');line(x-28,234,x+28,234,8,'#161424');line(x-3,263,x-16,284,9,'#161424');line(x+3,263,x+16,284,9,'#161424');g.fillStyle='#161424';g.beginPath();g.arc(x,219,11,0,7);g.fill();}
- const x=p.x-cam,y=p.y,s=p.rag?Math.sin(p.a+elapsed*4)*19:Math.sin(elapsed*19)*Math.min(12,Math.abs(p.vx)*.07),h=p.rag?19:35;
- line(x,y-h,x+(p.rag?s:0),y-10,13,'#bd714f');line(x,y-h+8,x-10+s,y-h+26,6,'#f3c59d');line(x,y-h+8,x+11-s,y-h+26,6,'#f3c59d');line(x,y-13,x-7+Math.sin(p.l)*9,y,7,'#27394f');line(x,y-13,x+7-Math.sin(p.l)*9,y,7,'#27394f');g.fillStyle='#efc5a3';g.beginPath();g.arc(x,y-h-8,8,0,7);g.fill();if(!done)frameId=requestAnimationFrame(frame);}
-})();
-</script>
-</body></html>
+</script></body></html>

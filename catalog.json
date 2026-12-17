@@ -1292,6 +1292,178 @@
       "version": 6,
       "generator": "ROUND 3",
       "sha256": "08d2acb3ead41043d8cc810b3c159061863ff8879ba4c6e293e4d293311cec66"
+    },
+    {
+      "title": "Bread Tower Defense 2.0",
+      "description": "Move your bread towers, face a minion-spawning miniboss every 20 rounds, and defeat the Mold King on wave 10,000.",
+      "tags": [
+        "Tower defense",
+        "Strategy",
+        "Procedural routes"
+      ],
+      "id": "week4-bread-tower-defense",
+      "path": "game-final-bread-tower-defense.html",
+      "version": 4,
+      "week": 4,
+      "generator": "GPT-6.3 ASTRA MEDIUM",
+      "sha256": "911e8f956746702e96a3917a04013ba921ab772405968909b833899ba46b5564"
+    },
+    {
+      "id": "week4-cute-anime-verity",
+      "title": "Breakwater City",
+      "description": "Explore Breakwater City, search the in-game phone for six careers, try new outfits, and save your progress.",
+      "tags": [
+        "Open city",
+        "Scooter",
+        "Color customization"
+      ],
+      "path": "game-final-cute-anime-verity.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ASSISTANT",
+      "sha256": "3014e65b6d0e8762db7c2718aaa68d9c10b7ce1bfb35be6ca22d72ada570e39b"
+    },
+    {
+      "id": "week4-gather-defend-survie",
+      "title": "Gather, Defend, Survive",
+      "description": "Mine and defend in Expedition, learn the dome in Tutorial, or face chance-spawned relic monsters in Endless.",
+      "tags": [
+        "defense",
+        "mining"
+      ],
+      "path": "game-final-gather-defend-survie.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ASSISTANT",
+      "sha256": "a140026b83218d82d18d429422a0e8ddb3b021abfb163e535cd7cc00da3c1491"
+    },
+    {
+      "id": "week4-hospital-steps",
+      "title": "Hospital Steps",
+      "description": "Escape the original hospital: slide doors quietly, crawl after an impact, and find medical splints.",
+      "tags": [
+        "horror",
+        "exploration"
+      ],
+      "path": "game-final-hospital-steps.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ASSISTANT",
+      "sha256": "3edc837f2c6a6301a7d093f68f745098bef9f1d0d7f7a77963cfd5d6d859b56a"
+    },
+    {
+      "id": "week4-lawyer-simulator",
+      "title": "Lawyer Simulator",
+      "description": "Try the Roi evidence challenge, face the Neighbor in a turn-based showdown, and visit the court’s new witnesses.",
+      "tags": [
+        "management",
+        "dialogue"
+      ],
+      "path": "game-final-lawyer-simulator.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ASSISTANT",
+      "sha256": "fd0fd09a864421b5f14feeee53c25a6cf921ec1acab3337281e9fed47c7d46e9"
+    },
+    {
+      "id": "week4-monster-mon",
+      "title": "Monster Mon",
+      "description": "Explore the six-route expedition or choose a seed from a million numbered field surveys.",
+      "tags": [
+        "monster catching",
+        "adventure"
+      ],
+      "path": "game-final-monster-mon.html",
+      "week": 4,
+      "version": 3,
+      "generator": "ROUND 3",
+      "sha256": "c8d221d1e60ca662b847816c67ca4993cc2c108a9e0bf8636a62b01248663a68"
+    },
+    {
+      "title": "Motor Grounds",
+      "description": "Ride motorcycles across an expanded city with more traffic, varied buildings, and a new Outer Belt race.",
+      "tags": [
+        "Racing",
+        "Motorcycles",
+        "Free roam"
+      ],
+      "id": "week4-motor-grounds",
+      "path": "game-final-motor-grounds.html",
+      "version": 3,
+      "week": 4,
+      "generator": "ASSISTANT",
+      "sha256": "5b606911296479b9c711a269cb69e757b4e166cf039db2abaa7fecfbff83c66e"
+    },
+    {
+      "id": "week4-race-cat",
+      "title": "Race Cat",
+      "description": "Race solo or buy a permanent Yarn Team pass and finish an AI partner race without breaking the string.",
+      "tags": [
+        "racing",
+        "cats"
+      ],
+      "path": "game-final-race-cat.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ROUND 3",
+      "sha256": "abaa4b63d1300aefaad006db1f59c2d2afcd947715b80e596c2c9052b497d2bc"
+    },
+    {
+      "id": "week4-rocket-leagues-brother",
+      "title": "The Rocket League’s Brother",
+      "description": "Earn engine tokens from goals, upgrade your motor, and customize spoilers, exhaust, tires and roof accessories.",
+      "tags": [
+        "sports",
+        "cars"
+      ],
+      "path": "game-final-rocket-leagues-brother.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ROUND 3",
+      "sha256": "f4d7fc310dbcbb909fe0ae3781074ebef8f946157f388e6696dd1a6a49d21115"
+    },
+    {
+      "id": "week4-south-park-simulator",
+      "title": "South Park Simulator",
+      "description": "Play the original five-day school story in a low-resolution, faceted 1990s console style.",
+      "tags": [
+        "adventure",
+        "school sim"
+      ],
+      "path": "game-final-south-park-simulator.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ROUND 3",
+      "sha256": "2c4b76814eb4d95685c536906ffc5bc7f9e3a1ecb017f7f0eebe685840b42577"
+    },
+    {
+      "id": "week4-speed-glory",
+      "title": "Speed Glory",
+      "description": "Customize your car and take on city jobs or races with three armor tiers and optional jet boosters.",
+      "tags": [
+        "racing",
+        "driving",
+        "customization"
+      ],
+      "path": "game-final-speed-glory.html",
+      "week": 4,
+      "version": 5,
+      "generator": "ASSISTANT",
+      "sha256": "db582688350eeee83e6a008c3787c5d45a9dc38a42a863ce8581bd7b13ad0a18"
+    },
+    {
+      "id": "week4-subway-runner",
+      "title": "Subway Surfers",
+      "description": "Dodge trains, mix and match your runner’s clothes, and choose the guard’s dog breed.",
+      "tags": [
+        "runner",
+        "arcade"
+      ],
+      "path": "game-final-subway-runner.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ASSISTANT",
+      "sha256": "0df027ffb7e7549f9f363a115948a353ccd1e189a289c9f78f37f8b302879d41"
     }
   ]
 }

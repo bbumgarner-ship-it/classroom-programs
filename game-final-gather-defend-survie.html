@@ -55,7 +55,7 @@ button{font-size:.88rem}
 <body><main>
 <p class="eyebrow">DOME SYSTEM  /  THE ROOT NETWORK</p><h1>Gather, Defend, Survive</h1>
 <p class="intro">Follow four copper roots for upgrades. Drill out the gold relic at 572 m and bring it home. Defend it through the relic siege.</p>
-<div class="bar"><div class="control"><button id="start">Begin expedition</button><label>Threat <select id="threat"><option>Normal</option><option>Easy</option><option>Hard</option></select></label></div><div class="tools"><button id="journal">Field guide (M)</button><button id="sound" aria-pressed="false">Sound off</button><button id="dock">Enter dome</button><button id="battle">Battle station</button><button id="upgrades" aria-expanded="false">Upgrades</button></div></div>
+<div class="bar"><div class="control"><button id="start">Begin expedition</button><label>Mode <select id="campaign"><option value="story">Expedition</option><option value="endless">Endless</option><option value="tutorial">Tutorial</option></select></label><label>Threat <select id="threat"><option>Normal</option><option>Easy</option><option>Hard</option></select></label></div><div class="tools"><button id="journal">Field guide (M)</button><button id="sound" aria-pressed="false">Sound off</button><button id="dock">Enter dome</button><button id="battle">Battle station</button><button id="upgrades" aria-expanded="false">Upgrades</button></div></div>
 <p id="stats"></p><div id="shell"><canvas id="c" width="448" height="252" tabindex="0" aria-label="Side-view pixel art of the dome and alien cave"></canvas><section id="panel" role="dialog" aria-label="Expedition console" hidden><h2 id="headline"></h2><p id="brief"></p><div id="tabs"></div><div id="grid"></div></section></div>
 <p id="msg" role="status">Four mini relics and one major relic lie below. Open the field guide for controls and enemy signals.</p>
 <div class="controls" aria-label="Direction, interaction, and weapon controls"><button data-k="w" aria-label="Up">↑</button><button data-k="a" aria-label="Left">←</button><button data-k="s" aria-label="Down">↓</button><button data-k="d" aria-label="Right">→</button><button id="nextWave" hidden>Next wave (N)</button><button id="recall">Recall (R)</button><button data-k="e" id="act">Pick up (E)</button><button data-k="q" id="leave">Drop (Q)</button><div class="tools"><button data-weapon="1" aria-pressed="true">1 · Laser</button><button data-weapon="2" aria-pressed="false">2 · Light sword</button><button data-weapon="3" aria-pressed="false">3 · Flashbang</button></div></div>
@@ -164,7 +164,9 @@ function gen(){
  a[relicY][relicX]={hard:5,max:5,kind:'relic',noise:89};
  return {tiles:a,roots,signalSign:sign,signalDepth:relicY,relicX};
 }
+let campaign="story",tutorialBoss=null;
 function restart(active){
+ campaign=$("campaign").value;tutorialBoss=null;
  powers=new Set();fireFX=[];breach=false;extraction=false;siege=null;surfaceClock={stun:0,turret:0,shock:0,tick:0,arc:0,gas:0,helper:0,warp:0,boost:0};
  guide=false;selected=null;menuPage=0;highWater=0;arrival=0;impact=0;clearKeys();$('panel').hidden=true;
  $('relics').textContent='';$('journal').textContent='Field guide (M)';
@@ -173,11 +175,11 @@ function restart(active){
  if(active)prevPalette=pi;palette=pal[pi];matrix=gen();items=[];bugs=[];bolts=[];sparks=[];
  bank={iron:0,cobalt:0,water:0,gadget:0};cargo=[];up={drill:1,speed:1,cargo:0,laser:1,blade:1,flash:1};
  run=active;phase=active?'active':'idle';station='dome';weapon=1;aim=-Math.PI/2;heat=0;overheat=false;hp=100;t=0;wave=0;
- next=active?rand(15,45):0;warning=0;kills=0;player={tx:SX,ty:-2,x:SXW,y:tileY(-2),facing:1};step=0;
+ next=active?(campaign==='tutorial'?38:rand(15,45)):0;warning=0;kills=0;player={tx:SX,ty:-2,x:SXW,y:tileY(-2),facing:1};step=0;
  protect=0;cx=DOME-W/2;cy=0;attack=0;laser=clickAnim=flash=repairPulse=0;nowBand=0;
  heldAction=null;holdDrop=null;keys.clear();held.clear();$('shop').hidden=true;
  $('start').textContent=active?'Restart expedition':'Begin expedition';
- inform(active?'Q to mine. Drill the iron and water beside the shaft, pick them up with E, then R to return.':startText);refresh();
+ if(active&&campaign==='tutorial'){bank.iron=12;bank.water=5;bank.cobalt=3;inform('Tutorial: Q to mine, E to pick up resources, R to recall. D opens upgrades. A opens defense: aim with arrows and hold E to fire.');refresh();return;}inform(active?'Q to mine. Drill the iron and water beside the shaft, pick them up with E, then R to return.':startText);refresh();
 }
 function docked(){return station==='dome'||station==='battle';}
 function atAirlock(){return player.ty<=-1&&Math.abs(player.tx-SX)<=3;}
@@ -190,7 +192,7 @@ function enterDome(){
  if(!run||offDuty()||station!=='mine'||!atAirlock()){if(run&&station==='mine')inform('The airlock is at the top of the central shaft.');return;}
  station='dome';mouseFire=false;player.tx=SX;player.ty=-2;player.x=SXW;player.y=tileY(-2);
  const found=hasRelic();let count=0;for(const it of cargo)if(it.kind!=='relic'){bank[it.kind]+=it.n;count+=it.n;if(has('refine')&&it.kind==='iron')bank.iron+=it.n;}
- cargo=[];if(found){
+ cargo=[];if(found&&campaign==='story'){
   startSiege();
  }
  else inform(count?count+' resources banked. A for defense, D for upgrades, Q to mine.':'Airlock sealed. A for defense, D for upgrades, Q to mine.');
@@ -497,15 +499,19 @@ function creature(index,side,x){
   h,max:h,speed:type.speed*modeT(),attack:kind==='worm'?2.8:kind==='hive'?1.45:rand(.8,2),age:0,charge:0,stun:0,burst:0,shots:0,seed:rand(0,6),
   state:kind==='burrow'?'dig':'in',pass:0,cycles:0,stamp:0};
 }
+function waveRelic(type, side, hpScale=1){const health=type.hp*hpScale;const b={type,side,x:DOME+side*205,y:SURF-10,h:health,max:health,speed:type.speed*modeT(),attack:0,age:0,charge:0,stun:0,stamp:0,state:'in',boss:true,interruptAt:0,cycles:0};bugs.push(b);return b}
 function spawnWave(){
  wave++;warning=0;
  // The first two tiers introduce the new silhouettes before combining them.
  const waves=[[0,0],[5,4,4,2],[6,7,0,4],[8,9,3,6],[10,11,0],[7,8,5,9,6],[10,2,11,7,1]];
- const q=waves[wave-1]||Array.from({length:Math.min(5+Math.floor((wave-7)/3),9)},(_,i)=>(i*5+wave)%12);
+ const q=(campaign==='tutorial'?[0]:waves[wave-1])||Array.from({length:Math.min(5+Math.floor((wave-7)/3),9)},(_,i)=>(i*5+wave)%12);
  q.forEach((id,i)=>{const b=creature(id,i%2?-1:1);if(!['hive','worm'].includes(b.type.type))b.x+=b.side*i*10;bugs.push(b);});
+ let relic=null;
+ if(campaign==='endless'&&wave>=5){const roll=Math.floor(Math.random()*10);if(roll<4)relic=waveRelic(bosses[roll],wave%2?1:-1);}
+ if(campaign==='tutorial'&&wave===2){tutorialBoss=relic=waveRelic(bosses[1],1,.6);up.flash=Math.max(up.flash,2);}
  if(has('charge'))up.flash++;
- next=t+rand(15,45);
- inform('Wave '+wave+' • '+Array.from(new Set(q.map(i=>creatures[i].name))).join(' / ')+(station==='mine'?' • R to recall!':''));
+ next=campaign==='tutorial'&&wave>=2?Infinity:t+(campaign==='tutorial'?29:rand(15,45));
+ inform('Wave '+wave+' • '+Array.from(new Set(q.map(i=>creatures[i].name))).join(' / ')+(relic?' • Relic: '+relic.type.name:'')+(station==='mine'?' • R to recall!':''));
  refresh();
 }
 function aimDifference(a,b){return Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));}
@@ -705,7 +711,7 @@ function tick(dt){
  if(has('farm')&&t>surfaceClock.gas){surfaceClock.gas=t+10;hp=Math.min(100,hp+5);refresh();}
 
  if(!extraction&&!warning&&next-t<=5){warning=1;inform('Sky relay: wave in 5 seconds. R recalls you and your cargo. A takes the battle station.');chirp(470,225);}
- if(!extraction&&t>=next){if(bugs.length>=10){next=t+8;warning=0;}else spawnWave();}
+ if(campaign==='tutorial'&&tutorialBoss&&tutorialBoss.h<=0&&!bugs.length&&!bolts.length){tutorialBoss=null;phase='won';run=false;station='dome';clearKeys();inform('Tutorial complete. You mined, upgraded and defended the dome. Try Expedition or Endless!');refresh();return;}if(!extraction&&t>=next){if(bugs.length>=10){next=t+8;warning=0;}else spawnWave();}
  if(station==='mine')mine(dt);
  if(!run||offDuty())return;
  defend(dt);
@@ -781,7 +787,9 @@ function drawDome(){
  for(let x=-42;x<=42;x+=12)box(DOME+x,SURF-6,5,2,x%3===0?accent:'#9ec9d2');
  box(DOME-10,SURF-18,20,15,'#192739');box(DOME-5,SURF-17,10,14,accent);box(DOME-4,SURF-14,8,11,'#41506a');
  box(DOME-22,SURF-26,44,7,'#506d82');box(DOME-13,SURF-32,26,5,accent);
- glassDetails();if(repairPulse>0){g.strokeStyle='#a0ffb8';g.lineWidth=1;g.beginPath();g.arc(DOME,SURF-1,56+10*repairPulse,Math.PI,0);g.stroke();}
+ glassDetails();const fractureCount=(hp<85)+(hp<65)+(hp<45)+(hp<25);
+ const fractures=[[[-30,-41],[-23,-33],[-27,-25],[-18,-19]],[ [23,-47],[17,-36],[21,-29],[16,-22]],[[-46,-28],[-41,-19],[-33,-20],[-28,-14]],[[46,-28],[38,-22],[40,-16],[33,-11]]];for(let i=0;i<fractureCount;i++){const f=fractures[i];for(let j=1;j<f.length;j++)line(DOME+f[j-1][0],SURF+f[j-1][1],DOME+f[j][0],SURF+f[j][1],'#ffd8cb',1.4);}
+ if(repairPulse>0){g.strokeStyle='#a0ffb8';g.lineWidth=1;g.beginPath();g.arc(DOME,SURF-1,56+10*repairPulse,Math.PI,0);g.stroke();}
  if(station==='battle'){
  const xx=Math.cos(aim),yy=Math.sin(aim),base=SURF-28;
  line(DOME,base,DOME+xx*26,base+yy*26,'#e6f8fd',2);

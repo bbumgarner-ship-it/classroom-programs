@@ -103,7 +103,7 @@ const woodruns=[
  ["Whitewater · boat racing",[[0,0],[22,64],[-18,112],[25,170],[64,208],[137,240],[200,221]]]
 ];
 woodruns.forEach(([name,points2],i)=>events.push({name,zone:2,land:"forest",kind:"race",forestExtra:true,boat:i===2,start:at(5+i,2),route:points(at(5+i,2).x,at(5+i,2).z,points2),ramps:[],banks:[],cash:380+i*65,color:['#c18d50','#b4e68f','#61d6ff'][i]}));
-let build={superWon:false,superMode:false,superCleared:[],car:-1,credits:0,motor:0,tires:0,paint:"",stripe:false,level:0,wins:0,cleared:[],armor:0,spikes:0,boostColor:"#70dcff",owned:[],flames:false};
+let build={superWon:false,superMode:false,superCleared:[],car:-1,credits:0,motor:0,tires:0,paint:"",stripe:false,level:0,wins:0,cleared:[],armor:0,jet:0,spikes:0,boostColor:"#70dcff",owned:[],flames:false};
 try{let saved=JSON.parse(localStorage.getItem("speed-glory-save"));if(saved&&Number.isInteger(saved.car)&&saved.car>=0&&saved.car<cars.length){build={...build,...saved};build.level=c(build.level,0,2);if(!Array.isArray(build.cleared))build.cleared=[];
  if(!Array.isArray(build.owned))build.owned=[];build.owned=[...new Set([...build.owned.filter(i=>Number.isInteger(i)&&i>=0&&i<cars.length),build.car])];}}catch{}
 const save=()=>{try{localStorage.setItem("speed-glory-save",JSON.stringify(build));}catch{}};
@@ -287,7 +287,7 @@ const unlocked=e=>e.forestExtra?forestReady():e===events[championship]?coreRaces
 function pickMark(i){const e=events[i];if(!e||race||pit||arc)return;if(job){announce("Cancel the active job with F before marking a race.");return;}if(!unlocked(e)){if(e.land==="forest")announce("Buy any bike from the dealership to unlock the mountain road.");return;}job=null;pin=-1;showJobs();mark=i;announce(e.name+" marked. Drive to the gate to enter.");renderEvents();}
 function mk(tag,str){const el=document.createElement(tag);el.textContent=str;return el;}
 function btn(label,cb,disabled=false,cls=""){const el=mk("button",label);el.type="button";el.disabled=disabled;el.className=cls;el.onclick=cb;return el;}
-function buy(field,cost){if(!on(p,garagePoint,33)||build.credits<cost)return;build.credits-=cost;build[field]++;save();renderGarage();announce(field==="motor"?"Engine upgraded. Higher top speed and acceleration.":"Tires upgraded. Sharper turns and shorter slides.");}
+function buy(field,cost){if(!on(p,garagePoint,33)||build.credits<cost)return;build.credits-=cost;build[field]++;save();renderGarage();announce(({motor:"Engine upgraded. Higher top speed and acceleration.",tires:"Tires upgraded. Sharper turns and shorter slides.",armor:"Armor upgraded. Less damage on impact.",jet:"Jet boosters installed. Hold Shift while accelerating."})[field]);}
 function useVehicle(i){
  if(!on(p,garagePoint,33)||race||pit||arc||i===build.car)return;
  const car=cars[i];if(!build.owned.includes(i)){const cost=car.cost??145;if(build.credits<cost)return;build.credits-=cost;build.owned.push(i);}
@@ -306,7 +306,7 @@ function renderGarage(){
  swatches.append(btn(build.stripe?"Remove stripe":"Add stripe",()=>{if(!on(p,garagePoint,33))return;build.stripe=!build.stripe;save();renderGarage();},false,"small"));swatches.append(btn(build.flames?"Remove flame vinyl":"Add flame vinyl",()=>{if(!on(p,garagePoint,33))return;build.flames=!build.flames;save();renderGarage();},false,"small"));const custom=mk("label","Custom body color ");custom.style.cssText="font-size:12px;display:inline-flex;align-items:center;gap:5px";
  const pick=mk("input","");pick.type="color";pick.value=build.paint||profile().paint;pick.oninput=()=>{if(on(p,garagePoint,33)){build.paint=pick.value;save();}};custom.append(pick);swatches.append(custom);panel.append(swatches);
  const extra=mk("div","");extra.className="row";
- extra.append(btn(build.armor?"Armor installed":"Armor · 125 credits",()=>buy("armor",125),!!build.armor||build.credits<125),btn(build.spikes?"Tire spikes installed":"Tire spikes · 160 credits",()=>buy("spikes",160),!!build.spikes||build.credits<160));
+ const armorCost=[125,210,340][build.armor]??340;extra.append(btn(build.armor>=3?"Armor III installed":("Armor "+["I","II","III"][build.armor]+" · "+armorCost+" credits"),()=>buy("armor",armorCost),build.armor>=3||build.credits<armorCost),btn(build.jet?"Jet boosters installed":"Jet boosters · 280 credits",()=>buy("jet",280),!!build.jet||build.credits<280),btn(build.spikes?"Tire spikes installed":"Tire spikes · 160 credits",()=>buy("spikes",160),!!build.spikes||build.credits<160));
  const l=mk("label","Boost color ");const q=mk("input","");q.type="color";q.value=build.boostColor;q.oninput=()=>{build.boostColor=q.value;save();};l.append(q);extra.append(l);panel.append(extra);
  const dealer=mk("details","");dealer.open=!!panel.dataset.dealer;
  dealer.ontoggle=()=>{panel.dataset.dealer=dealer.open?"yes":"";};
@@ -361,19 +361,19 @@ function drive(dt){
  p.bump=Math.max(0,p.bump-dt);const oldY=p.y;p.y=Math.max(0,p.y+p.jump*dt);p.jump=p.y>0?p.jump-dt*34:0;
  if(oldY>0&&!p.y){p.boost=Math.min(100,p.boost+(profile().body==="dirt"?18:11));addSpark(p.x,p.z,"#dbc69e");}
  const model=profile(),gas=keys.s?-1:keys.w?1:0,boost=!!keys.shift&&gas>0&&p.boost>0;
- const max=model.top+build.motor*6+(p.wall?7:0)+ (boost?18:0),dir=Number(!!keys.d)-Number(!!keys.a),d=Number(!!keys.e)-Number(!!keys.q);
+ const max=model.top+build.motor*6+(p.wall?7:0)+ (boost?(build.jet?47:18):0),dir=Number(!!keys.d)-Number(!!keys.a),d=Number(!!keys.e)-Number(!!keys.q);
  // Steering rises progressively, self-centers on release and never spins a parked car.
  const damp=(from,to,k)=>blend(from,to,1-Math.exp(-k*dt)),bike=!!model.mountain,spd=Math.abs(p.v);
  p.rampCool??=0;p.boosting=boost;
  p.brake=keys.s&&p.v>0?1:damp(p.brake||0,0,13);
  const ceiling=max*(race?.i===championship?1.42:race?.i===forestEvents?.77:1);
  if(keys.s&&p.v>0){p.v=Math.max(0,p.v-(75+build.tires*5+spd*.26)*dt);p.reverseWait=.15;}
- else if(gas>0){p.reverseWait=0;p.v+=dt*(p.v<0?72:model.acc*(1-.16*c(spd/ceiling,0,1))+build.motor*5+(boost?33:0));}
+ else if(gas>0){p.reverseWait=0;p.v+=dt*(p.v<0?72:model.acc*(1-.16*c(spd/ceiling,0,1))+build.motor*5+(boost?(build.jet?79:33):0));}
  else if(gas<0&&p.reverseWait>0)p.reverseWait-=dt;
  else if(gas<0)p.v=Math.max(-19,p.v-21*dt);
  else{p.reverseWait=0;p.v=Math.sign(p.v)*Math.max(0,spd-(4.2+spd*.34)*dt);}
  if(p.v>ceiling)p.v=Math.max(ceiling,p.v-(45+spd*.19)*dt);
- if(boost)p.boost=Math.max(0,p.boost-24*dt);else if(!pit)p.boost=Math.min(100,p.boost+(race||arc?4:9)*dt);
+ if(boost)p.boost=Math.max(0,p.boost-(build.jet?35:24)*dt);else if(!pit)p.boost=Math.min(100,p.boost+(race||arc?4:9)*dt);
  p.steer=damp(p.steer||0,dir,dir===0?18:dir*p.steer<0?17:10.5);
  p.drift=damp(p.drift,d&&spd>12?d:0,d?7:10);
  if(Math.abs(p.drift)<.006)p.drift=0;
@@ -408,7 +408,7 @@ function drive(dt){
  if(!pit&&!arc){
   if(Math.abs(p.v)>22&&!p.y&&ramps.some(r=>on(r,p,5))&&p.rampCool<time){p.jump=13+Math.min(9,p.v*.1);p.y=.01;p.rampCool=time+1.6;pulse("AIRBORNE",.65);}
   for(const h of glass)if(!h.open&&on(p,h,7)&&Math.abs(p.v)>18){h.open=true;for(let i=0;i<4;i++)addSpark(h.x,h.z,"#b1edfb");p.v*=.91;pulse("GLASS SHORTCUT",.75);}
-  for(const h of hazards)if(!p.bump&&!p.y&&on(p,h,5+Math.sin(time*2)*2)){p.bump=.7;p.hp-=build.armor?7:13;p.v*=.62;addSpark(p.x,p.z,"#ffb885");}
+  for(const h of hazards)if(!p.bump&&!p.y&&on(p,h,5+Math.sin(time*2)*2)){p.bump=.7;p.hp-=([13,7,5,3][build.armor]??3);p.v*=.62;addSpark(p.x,p.z,"#ffb885");}
  }
  if(p.boosting&&Math.random()<dt*24)addSpark(p.x-Math.sin(p.a)*4,p.z-Math.cos(p.a)*4,build.boostColor);
  if(Math.abs(p.drift)>.12&&Math.abs(p.v)>24&&Math.random()<dt*13)addSpark(p.x-Math.sin(p.a)*3,p.z-Math.cos(p.a)*3,"#abc2da");
@@ -465,7 +465,7 @@ function tickRace(dt){
   const approach=p.vx*dx+p.vz*dz;
   if(approach<0){p.vx-=approach*dx;p.vz-=approach*dz;p.v*=.91;}
  }
- if(!a.done&&!a.hit&&!p.bump&&p.y+(p.rideY||0)<1.4&&on(p,pos,clearance+.7)&&Math.abs(p.v)>13){a.hit=.63;p.bump=.48;const impact=13+Math.abs(p.v-a.v)*.57;a.hp-=impact+(build.spikes?13:0);p.hp-=impact*(build.armor?.28:profile().body==="truck"?.43:.63);p.v*=.68;
+ if(!a.done&&!a.hit&&!p.bump&&p.y+(p.rideY||0)<1.4&&on(p,pos,clearance+.7)&&Math.abs(p.v)>13){a.hit=.63;p.bump=.48;const impact=13+Math.abs(p.v-a.v)*.57;a.hp-=impact+(build.spikes?13:0);p.hp-=impact*(build.armor?([0,.28,.20,.13][build.armor]??.13):profile().body==="truck"?.43:.63);p.v*=.68;
   if(build.spikes||impact>28){a.spin=1.45;a.l=c(a.l+Math.sign(a.l||1)*7,-18,18);}
   addSpark(pos.x,pos.z,"#ffd195");if(a.hp<=0){burst.push({x:pos.x,z:pos.z,t:1});pulse("RIVAL WRECKED",.7);}
  }
@@ -503,7 +503,7 @@ function tickArc(dt){
   o.a=wrap(o.a+c(wrap(yaw(o,aim)-o.a),-dt*3.5,dt*3.5));const v=a.mode==="tag"?35:patrol?(a.jam?8:39):30;
   o.x=c(o.x+Math.sin(o.a)*v*dt,a.x-76,a.x+76);o.z=c(o.z+Math.cos(o.a)*v*dt,a.z-76,a.z+76);
   if(a.mode!=="tag"&&!a.contact&&on(o,p,5.2)){
-   if(a.mode==="evade"&&patrol&&!a.veil){p.hp-=build.armor?8:14;a.contact=.65;addSpark(p.x,p.z,"#ffd3ac");}
+   if(a.mode==="evade"&&patrol&&!a.veil){p.hp-=([14,8,6,4][build.armor]??4);a.contact=.65;addSpark(p.x,p.z,"#ffd3ac");}
    if(a.mode==="patrol"&&!patrol&&Math.abs(p.v)>11){o.hp-=39+(build.spikes?14:0);a.contact=.47;if(o.hp<=0){burst.push({x:o.x,z:o.z,t:1});pulse("RUNNER STOPPED",.65);}else addSpark(o.x,o.z,"#ffe2a9");}
   }
  }
@@ -1529,7 +1529,7 @@ function vehicle(v,col,{player=false,wreck=false,style="coupe",stripe=false}={})
   poly(q([[x+side*.012,.64,l*.59],[x+side*.012,.94,l*.53],[x+side*.012,.78,l*.18],[x+side*.012,.96,-l*.2],[x+side*.012,.68,-l*.1],[x+side*.012,.53,-l*.27]]),"#ffd56e",null,-2.8);
  }
  for(const side of [-1,1]){const x=w*side;stroke3(pnt(x,.91,-l*.6),pnt(x,1.05,l*.52),"#d2d5e588",.25,-2);stroke3(pnt(x,.53,-l*.48),pnt(x,.53,l*.47),"#1b2536",1.12,-2);}
- if(player&&p.boosting){for(const x of [-.95,.95]){const dx=3+Math.sin(time*29)*1.1;poly(q([[x-.3,.71,-l],[x+.3,.71,-l],[x,.92,-l-dx]]),build.boostColor,null,-5);poly(q([[x-.12,.74,-l],[x+.12,.74,-l],[x,.83,-l-dx*.75]]),"#f6faff",null,-6);}}
+ if(player&&p.boosting){for(const x of [-.95,.95]){const dx=(build.jet?6:3)+Math.sin(time*29)*1.1;poly(q([[x-.3,.71,-l],[x+.3,.71,-l],[x,.92,-l-dx]]),build.boostColor,null,-5);poly(q([[x-.12,.74,-l],[x+.12,.74,-l],[x,.83,-l-dx*.75]]),"#f6faff",null,-6);}}
  if(player&&build.armor)stroke3(pnt(-w,.55,l+.1),pnt(w,.55,l+.1),"#a2b6c4",1.4,-3);
  if(player&&Math.abs(p.drift)>.1)stroke3(pnt(-w,.18,-l),pnt(w,.18,-l),"#ffe4a6",.14,-6);
 }
@@ -1688,7 +1688,7 @@ function updateHud(){
   text("objective",arrow+" "+Math.round(d)+" m  /  "+(!next?"Finish":Math.abs(turn)<.1?"Straight":turn>0?"Right turn":"Left turn"));
  }
  text("position",pit?pit.ai.filter(x=>x.hp>0).length+" rivals remain":race?race.position+" / "+(race.ai.length+1)+" racers":"Credits "+build.credits);
- text("speed",String(Math.round(Math.min(Math.abs(p.v),Math.hypot(p.vx,p.vz))*1.55)));const energy=Math.round(p.boost);ids.boostbar.style.width=energy+"%";text("energy","BOOST "+energy+"%");
+ text("speed",String(Math.round(Math.min(Math.abs(p.v),Math.hypot(p.vx,p.vz))*1.55)));const energy=Math.round(p.boost);ids.boostbar.style.width=energy+"%";text("energy",(build.jet?"JET ":"BOOST ")+energy+"%");
  jobHud();
  text("journal",build.car<0?"Race, earn credits, make your car yours, and unlock the rest of the city.":build.wins+" wins · "+build.cleared.length+" unique street routes completed · "+["Starter races open","Akasaka races open","Harbor races open"][build.level]+(night()&&!lights?" · Z turns on the headlights.":""));
 }
