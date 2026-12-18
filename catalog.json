@@ -1707,6 +1707,20 @@
       "version": 10,
       "generator": "ROUND 8",
       "sha256": "a661c41fab59cfa109c4755c89f1a7f4d47a05bd5d329ab402c98256c265c54e"
+    },
+    {
+      "id": "week4-goal-line",
+      "title": "Goal Line",
+      "description": "Play first-person football with a world-anchored stadium, smoother movement, and improved tackling, blocking, and kickoff controls.",
+      "tags": [
+        "sports",
+        "first-person"
+      ],
+      "path": "game-final-goal-line.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ROUND 8",
+      "sha256": "006310dbee5868239e32aa77f83a0c85497c35d5e6f139e52b95430cbc229883"
     }
   ]
 }
