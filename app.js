@@ -106,10 +106,17 @@ function render() {
       direct.rel = "noopener noreferrer";
       direct.title = "Opens a new tab to support saves and dialogs.";
       direct.style.cssText = "border-radius:8px;padding:12px 18px;background:var(--lime);color:var(--bg);font-size:13px;font-weight:750;text-decoration:none";
-      const hasGdsComparison = game.id === "week4-gather-defend-survie" && game.version === 7;
-      direct.append(text("span",game.externalTest ? "Open multiplayer test" : hasGdsComparison ? "Play V7 A" : "Play game"),text("span","↗"));
+      const hasGdsComparison = game.id === "week4-gather-defend-survie" && game.version >= 7;
+      direct.append(text("span",game.externalTest ? "Open multiplayer test" : hasGdsComparison && game.version === 7 ? "Play V7 A" : "Play game"),text("span","↗"));
       body.append(tags, direct);
       if (hasGdsComparison) {
+        if (game.version > 7) {
+          const prior = text("a", "Play V7 A", "standalone-link");
+          prior.href = "history-week4-gather-defend-survie-v7-a140026b8321.html";
+          prior.target = "_blank";
+          prior.rel = "noopener noreferrer";
+          body.append(prior);
+        }
         const comparison = text("a", "", "play");
         comparison.href = "game-final-gather-defend-survie-v7b.html?build=a7d654f1bd94c2a37ab8b7b155dcf022951c593016f8f4102728d8cc731b69e5";
         comparison.target = "_blank";

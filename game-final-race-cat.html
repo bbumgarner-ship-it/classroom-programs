@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Race Cat</title><style>
 body{margin:0;background:#fff1f2;color:#30224c;font:16px system-ui}main{max-width:1000px;padding:15px;margin:auto}h1{font-size:clamp(2rem,8vw,4rem);line-height:1;margin:.14em 0;color:#782d75}.flag{color:#682d6a;font-weight:800;letter-spacing:.13em;font-size:.8rem}canvas{width:100%;display:block;border-radius:13px;border:2px solid #a85d91;box-sizing:border-box}button{background:#692f72;color:#fff;border:0;border-radius:18px;padding:.62em .85em;font:700 1rem system-ui;margin:5px 5px 5px 0;cursor:pointer}button:disabled{opacity:.55}#shopBox{padding:.7em;background:#f5d8ef;border-radius:10px}#dash{margin:.5em 0;font-weight:800}#msg{color:#5b2658}fieldset{margin:.5em 0;border:1px solid #b46e9c;border-radius:12px;display:inline-block;padding:.35em .7em}legend{font-weight:800}button[aria-pressed=true]{background:#215d4c}#routeNote{margin:.45em 0;color:#422454}</style>
-<main><div class=flag>PAWPRINT CUP / THREE MAPS</div><h1>Race Cat</h1><fieldset><legend>Choose a track</legend><label>Mode <select id="raceMode" aria-label="Race mode"><option value="solo">Solo cup</option><option value="tether" disabled>Yarn team (AI)</option></select></label><label>Partner <select id="yarnMate" aria-label="Yarn partner"><option value="random">Random</option><option value="poppy">Poppy · careful</option><option value="fig">Fig · fast</option><option value="mint">Mint · steady</option></select></label><button id=classic aria-pressed=true>Map 1 · Pawprint Cup</button><button id=forest aria-pressed=false>Map 2 · Whisker Woods</button><button id=desert aria-pressed=false>Map 3 · Sundune Gorge</button></fieldset><div></div><button id=start>Start race</button><button id=shop>Cat Shop</button><strong id=coins></strong><div id=shopBox hidden></div><div id=dash></div><button id=mapBtn hidden aria-pressed=false>Route map (M)</button><p id=routeNote hidden>Steer to either side at a fork. Press M to show the red route to the finish.</p><canvas id=circuit width=900 height=500></canvas><p id=msg role=status>Finish first to unlock the next round, all the way to level 10.</p><p>W/↑ accelerate · S/↓ brake · A/D or ←/→ change lanes. Avoid hairballs. Pass on a different lane. Q drops a treat behind you; E throws yarn ahead.</p><button data-k=w>Throttle</button><button data-k=s>Brake</button><button data-k=a>Lane left</button><button data-k=d>Lane right</button><button id=drop>Treat (Q)</button><button id=toss>Yarn (E)</button></main>
+<main><div class=flag>PAWPRINT CUP / THREE 3D MAPS</div><h1>Race Cat</h1><fieldset><legend>Choose a track</legend><label>Mode <select id="raceMode" aria-label="Race mode"><option value="solo">Solo cup</option><option value="tether" disabled>Yarn team (AI)</option></select></label><label>Partner <select id="yarnMate" aria-label="Yarn partner"><option value="random">Random</option><option value="poppy">Poppy · careful</option><option value="fig">Fig · fast</option><option value="mint">Mint · steady</option></select></label><button id=classic aria-pressed=true>Map 1 · Pawprint Cup</button><button id=forest aria-pressed=false>Map 2 · Whisker Woods</button><button id=desert aria-pressed=false>Map 3 · Sundune Gorge</button></fieldset><div></div><button id=start>Start race</button><button id=shop>Cat Shop</button><strong id=coins></strong><div id=shopBox hidden></div><div id=dash></div><button id=mapBtn hidden aria-pressed=false>Route map (M)</button><p id=routeNote hidden>Steer to either side at a fork. Press M to show the red route to the finish.</p><canvas id=circuit width=900 height=500 aria-label="Tilted three-dimensional view of Race Cat"></canvas><p id=msg role=status>Finish first to unlock the next round, all the way to level 10.</p><p>W/↑ accelerate · S/↓ brake · A/D or ←/→ change lanes. Avoid hairballs. Pass on a different lane. Q drops a treat behind you; E throws yarn ahead.</p><button data-k=w>Throttle</button><button data-k=s>Brake</button><button data-k=a>Lane left</button><button data-k=d>Lane right</button><button id=drop>Treat (Q)</button><button id=toss>Yarn (E)</button></main>
 <script>
 const g=circuit.getContext('2d'),keys={},TAU=6.28318530718;let level=1,fish=0,paw=false,active=false,t=0,prog=0,v=0,lane=0,bots=[],haz=[],last=0,total=1,maxLevel=1,place=1,theme=0,recent=0,points=0,speed=58;
 const paints=[['Red','#ea4d5a'],['Orange','#f68b47'],['Yellow','#ffd652'],['Green','#5bc971'],['Blue','#5269e6'],['Light blue','#7bd8fa'],['Purple','#9b61e5'],['Dark purple','#613994'],['Lavender','#b6a4f1'],['Pink','#f58dbb'],['Baby pink','#ffc7e6'],['Dark pink','#c53486'],['Hot pink','#ff479f']];let paint='#a79bff',treats=0,yarn=0,treatBought=0,yarnBought=0,items=[],shots=[];
@@ -33,22 +33,83 @@ if(!b.nextDrop)b.nextDrop=2.4+b.l;if(t>b.nextDrop){b.nextDrop=t+4.5+Math.random(
 if(tether){const follow=(prog-twin.n-.021)*.51;twin.n=Math.min(total,twin.n+dt*Math.max(.030,twin.rate+Math.max(-.025,Math.min(.038,follow)))*(track?.85:1));twin.l+=((.30+lane*.38)-twin.l)*Math.min(1,dt*4);const gap=Math.abs(twin.n-prog)+Math.abs(twin.l-lane)*.025;strain=gap>.12?strain+dt:Math.max(0,strain-2*dt);if(strain>=.68){active=false;msg.textContent='Yarn snapped! Restart with a steadier pace.';return}if(rivalPairs.every(b=>b.n>=total)&&!(prog>=total&&twin.n>=total)){active=false;fish+=1;save();msg.textContent='The other yarn team finished first.';return}if(prog>=total&&twin.n>=total){active=false;fish+=10;points+=25;save();msg.textContent='Team finish! You and '+twin.name+' earned 10 coins without breaking the yarn.';return}prog=Math.min(prog,total);return}
  place=1+bots.filter(b=>b.n>prog).length;if(prog>=total){active=false;place=1+bots.filter(b=>b.n>=total).length;const win=place===1;const earned=win?Math.max(8,Math.round(54+level*4-t*3.4)):0;points+=earned;fish+=win?Math.max(3,Math.ceil(earned/5)):1;if(win&&level<10){level++;maxLevel=Math.max(maxLevel,level);msg.textContent='First place in '+t.toFixed(1)+'s! +'+earned+' points. Level '+level+' unlocked.';}else msg.textContent=win?'Final Round won! Pawprint Cup champion · +'+earned+' points.':'Place '+place+' / 4. Try the same round again.';save();start.textContent=win&&level<10?'Start next race':'Race again';}}
 function line(path,stroke,width,dash=[],alt=undefined){g.strokeStyle=stroke;g.lineWidth=width;g.setLineDash(dash);g.beginPath();for(let i=0;i<=180;i++){let p=pt(i/180,path,alt);if(i)g.lineTo(p.x,p.y);else g.moveTo(p.x,p.y);}g.stroke();g.setLineDash([]);}
-function car(n,l,c){const p=pt(n,l*43),q=pt(n+.01,l*43);g.save();g.translate(p.x,p.y);g.rotate(Math.atan2(q.y-p.y,q.x-p.x));g.fillStyle='#342744';g.fillRect(-13,-14,25,28);g.fillStyle='#2c26388c';g.beginPath();g.ellipse(-1,8,24,13,0,0,7);g.fill();g.fillStyle='#262331';g.beginPath();g.roundRect(-19,-10,38,22,6);g.fill();const paintGrad=g.createLinearGradient(0,-13,0,12);paintGrad.addColorStop(0,'#fffaea');paintGrad.addColorStop(.28,c);paintGrad.addColorStop(1,'#322439');g.fillStyle=paintGrad;g.beginPath();g.roundRect(-18,-14,37,22,6);g.fill();g.beginPath();g.moveTo(4,-10);g.lineTo(11,-20);g.lineTo(14,-8);g.moveTo(4,10);g.lineTo(11,20);g.lineTo(14,8);g.fill();g.fillStyle='#342744';g.fillRect(7,-6,4,3);g.fillRect(7,3,4,3);g.fillStyle='#fff9';g.fillRect(-13,-5,12,10);g.restore();}
-function draw(){g.fillStyle='#dfadc7';g.fillRect(0,0,900,500);for(let i=0;i<140;i++){g.fillStyle=i%5?'#edc7d8':'#c789ad';g.fillRect((i*127)%900,(i*i*17)%500,4+i%4,4);}
-if(track){
-g.fillStyle=track===2?'#bf7448':'#183d33';g.fillRect(0,0,900,500);
-for(let i=0;i<195;i++){const x=(i*157+21)%900,y=(i*i*19+32)%500;g.fillStyle=(track===2?['#d78d52','#975335','#e4a669','#ae673e']:['#2e6144','#326c4c','#487a48','#244f41'])[i%4];g.beginPath();g.ellipse(x,y,5+i%12,9+i%8,.3,0,TAU);g.fill();}
-line(0,'#acc98b',66,[],true);line(0,'#745a47',58,[],true);
-line(0,'#a2be80',91,[],false);line(0,'#574639',82,[],false);line(0,'#bda477',2,[11,13],false);
-for(const f of forkList){const a=pt(f.at-.027,-9,false);g.fillStyle='#fff0b4';g.font='900 12px system-ui';g.textAlign='center';g.fillText('↖ FORK ↗',a.x,a.y-14);}
-}else{line(0,'#fff0e9',104);line(0,'#54435f',94);line(-13,'#927789',2,[11,14]);line(13,'#927789',2,[11,14]);}let x=pt(total,-45),y=pt(total,45);g.strokeStyle='#fff5d8';g.lineWidth=6;g.setLineDash([7,4]);g.beginPath();g.moveTo(x.x,x.y);g.lineTo(y.x,y.y);g.stroke();g.setLineDash([]);
-for(const h of haz)if(!h.used&&h.n>prog-.035&&h.n<prog+.9){const p=pt(h.n,h.l*43);g.fillStyle='#daab82';g.beginPath();g.arc(p.x,p.y,8,0,7);g.fill();g.strokeStyle='#824e4b';g.lineWidth=1.5;g.stroke();}
-for(const i of items){const p=pt(i.n,i.l*43);g.fillStyle='#efa43f';g.fillRect(p.x-5,p.y-4,10,8);g.fillStyle='#fff5af';g.fillRect(p.x-2,p.y-2,4,4);}
-for(const s of shots){const p=pt(s.n,s.l*43);g.fillStyle='#ff6deb';g.beginPath();g.arc(p.x,p.y,6,0,7);g.fill();}
-if(tether&&twin){const rope=(a,l,b,m,c)=>{const p=pt(a,l*43),q=pt(b,m*43);g.beginPath();g.moveTo(p.x,p.y-4);g.quadraticCurveTo((p.x+q.x)*.5,(p.y+q.y)*.5+10*(1-Math.min(1,strain)),q.x,q.y-4);g.strokeStyle='#302739';g.lineWidth=5;g.stroke();g.strokeStyle=c;g.lineWidth=2.7;g.stroke()};rope(prog,lane,twin.n,twin.l,strain>.2?'#ff505d':'#ffdd8a');if(rivalPairs.length===2)rope(rivalPairs[0].n,rivalPairs[0].l,rivalPairs[1].n,rivalPairs[1].l,'#71e2dd');car(twin.n,twin.l,twin.color)}
- for(const b of bots){car(b.n,b.l,b.c);if(b.trapped>t){let p=pt(b.n,b.l*43);g.strokeStyle='#ff6deb';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,21,0,TAU);g.stroke();}}car(prog,lane,paint);g.textAlign='center';g.fillStyle=track?'#e3f2bb':'#572952';g.font='900 34px system-ui';g.fillText(level===10?'FINAL ROUND':track===2?'SUNDUNE GORGE':track?'WHISKER WOODS':'RACE CAT',450,241);g.font='bold 16px system-ui';g.fillText(recent>0?'SLOWED!':active?'FINISH FIRST':'PAWPRINT CUP',450,269);
+
+// Render actual elevated world coordinates through a perspective projection;
+// all race rules still share the same original pt(), progress and lane values.
+const art3=document.createElement('canvas');art3.width=900;art3.height=500;const a3=art3.getContext('2d');
+const worlds=[
+ ['#e0accb','#ffdabb','#c8a0c4','#b891b7','#624f70','#f8d5e5','#8c5d86','#986c9c'],
+ ['#254863','#eec595','#537453','#3e674d','#57554c','#b8d391','#394c37','#51775f'],
+ ['#ac6f90','#ffd5a3','#ce906d','#be785d','#665057','#f2bd87','#825249','#a36366']
+];
+let cachedTrack=-1;
+function proj(x,y,z=0){const p=1/(1-.235*(y-250)/250);return [450+(x-450)*.81*p,264+(y-250)*.54*p-z*.85*p,p];}
+function p3(ctx,vs,c,line){ctx.beginPath();vs.forEach((v,i)=>{let [x,y]=proj(...v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle=c;ctx.fill();if(line){ctx.strokeStyle=line;ctx.lineWidth=1;ctx.stroke();}}
+function stroke3(ctx,vs,c,w){ctx.beginPath();vs.forEach((v,i)=>{let [x,y]=proj(...v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();}
+function oval3(ctx,x,y,z,rx,ry,c){const q=proj(x,y,z);ctx.beginPath();ctx.ellipse(q[0],q[1],rx*q[2],ry*q[2],0,0,TAU);ctx.fillStyle=c;ctx.fill();}
+function orb3(ctx,x,y,z,r,c,light){const [px,py,s]=proj(x,y,z),q=r*s;const g=ctx.createRadialGradient(px-q*.32,py-q*.32,0,px,py,q);g.addColorStop(0,light);g.addColorStop(1,c);ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,q,0,TAU);ctx.fill();}
+function shade(c,f){return '#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');}
+function quad(x,y,w,h,z,ang=0){const c=Math.cos(ang),s=Math.sin(ang);return [[-w,-h],[w,-h],[w,h],[-w,h]].map(([u,v])=>[x+u*c-v*s,y+u*s+v*c,z]);}
+function prism3(ctx,bot,top,c){const sides=bot.map((_,i)=>i).sort((a,b)=>bot[a][1]+bot[(a+1)%bot.length][1]-bot[b][1]-bot[(b+1)%bot.length][1]);for(const i of sides){const j=(i+1)%bot.length;p3(ctx,[bot[i],bot[j],top[j],top[i]],shade(c,i%2?.66:.84));}p3(ctx,top,shade(c,1.12));}
+const roadZ=7;
+function scene3(){
+ cachedTrack=track;const A=a3,P=worlds[track],sky=A.createLinearGradient(0,0,0,450);
+ sky.addColorStop(0,P[0]);sky.addColorStop(1,P[1]);A.fillStyle=sky;A.fillRect(0,0,900,500);
+ for(let i=0;i<3;i++){A.beginPath();A.moveTo(0,500);for(let x=0;x<=900;x+=20)A.lineTo(x,99+24*i-19*Math.sin(x*.009+i)-12*Math.cos(x*.022+i));A.lineTo(900,500);A.fillStyle=i===2?P[3]:shade(P[7],.89+.12*i);A.fill();}
+ for(let j=0;j<11;j++)for(let i=0;i<19;i++){let x=i*60-100,y=j*58-68;p3(A,[[x,y,0],[x+61,y,0],[x+61,y+59,0],[x,y+59,0]],(i*9+j*5+i*j)%3?P[2]:P[3]);}
+ const near=Array.from({length:121},(_,i)=>pt(i/120,0,false)),alt=track?forkList.flatMap(f=>Array.from({length:16},(_,i)=>pt(f.at+(f.end-f.at)*i/15,0,true))):[];
+ const land=[];for(let i=0;i<178;i++){let x=(i*173+67)%1010-58,y=(i*i*19+i*63+109)%576-47;if(near.some(q=>Math.hypot(q.x-x,q.y-y)<56)||alt.some(q=>Math.hypot(q.x-x,q.y-y)<40))continue;land.push({x,y,i});}
+ for(const {x,y,i} of land.sort((a,b)=>a.y-b.y)){
+  oval3(A,x+6,y+3,0,9+i%7,4+i%3,'#28203537');
+  if(track===1){
+   prism3(A,quad(x,y,2.3,2.3,0),quad(x,y,2.3,2.3,12),'#805847');
+   for(const z of [10,19]){const r=z===10?12:9,base=quad(x,y,r,r,z,.78);for(let j=0;j<4;j++)p3(A,[base[j],base[(j+1)%4],[x,y,z+19]],shade(i%3?'#577d55':'#81965b',j%2?.87:1.09));}
+  }else if(track===2){prism3(A,quad(x,y,7+i%9,5+i%4,0,.38),quad(x-2,y,5+i%5,3+i%4,7+i%21,.38),i%3?'#c48761':'#a06152');if(i%7===0){stroke3(A,[[x+15,y,0],[x+15,y,17]],'#567351',3);stroke3(A,[[x+12,y,8],[x+18,y,11]],'#718353',2);}}
+  else if(i%3===0){prism3(A,quad(x,y,7,6,0,.42),quad(x,y,7,6,8+i%9,.42),i%4?'#bc7fb4':'#69a0a2');if(i%5===0)orb3(A,x,y,17,6,'#ca7ea6','#fce1c4');}
+  else oval3(A,x,y,1,7,3,'#ead0df');
+ }
+ function surface(from,to,count,w,fork){
+  const q=(t,l,z)=>{const q=pt(t,l,fork);return [q.x,q.y,z]},jobs=[];
+  for(let i=0;i<count;i++){const a=from+(to-from)*i/count,b=from+(to-from)*(i+1)/count;jobs.push({a,b,i,y:pt((a+b)/2,0,fork).y});}
+  for(const {a,b,i} of jobs.sort((u,v)=>u.y-v.y)){
+   for(const sg of [-1,1]){p3(A,[q(a,sg*w,0),q(b,sg*w,0),q(b,sg*w,roadZ),q(a,sg*w,roadZ)],P[6]);p3(A,[q(a,sg*w,roadZ),q(b,sg*w,roadZ),q(b,sg*(w-6),roadZ),q(a,sg*(w-6),roadZ)],i%3===0?'#fff1d7':P[5]);}
+   p3(A,[q(a,-w+6,roadZ),q(b,-w+6,roadZ),q(b,w-6,roadZ),q(a,w-6,roadZ)],i%2?P[4]:shade(P[4],1.05));
+   if(i%3===0)stroke3(A,[q(a,0,roadZ+.3),q(b,0,roadZ+.3)],'#efdfbb91',1.5);
+  }
+ }
+ if(track)for(const f of forkList)surface(f.at,f.end,26,28,true);
+ surface(0,1,120,track?42:50,false);
+}
+function car3(n,l,c,me=false){
+ const p=pt(n,l*43),q=pt(n+.006,l*43),ang=Math.atan2(q.y-p.y,q.x-p.x),z=roadZ+1;
+ const j=(x,y,h)=>[p.x+x*Math.cos(ang)-y*Math.sin(ang),p.y+x*Math.sin(ang)+y*Math.cos(ang),z+h];
+ oval3(g,p.x,p.y,z,23,7,'#241a345d');
+ for(const x of [-12,12])for(const y of [-10,10])orb3(g,...j(x,y,4),5,'#272435','#81788a');
+ prism3(g,quad(p.x,p.y,21,11,z+3,ang),quad(p.x,p.y,18,10,z+10,ang),c);
+ prism3(g,[j(-13,-8,10),j(9,-8,10),j(9,8,10),j(-13,8,10)],[j(-9,-6,17),j(3,-6,17),j(3,6,17),j(-9,6,17)],'#586989');
+ p3(g,[j(3,-5.5,17.2),j(9,-7,10.5),j(9,7,10.5),j(3,5.5,17.2)],'#b2dce0');
+ for(const k of [-1,1]){p3(g,[j(-9,k*5,17),j(-8,k*9,26),j(-2,k*6,17)],shade(c,1.17),'#574561');oval3(g,...j(18,k*6,7),3.2,1.7,'#fff4ae');}
+ if(me){const [x,y]=proj(p.x,p.y,z+32);g.beginPath();g.moveTo(x-5,y-7);g.lineTo(x+5,y-7);g.lineTo(x,y);g.fillStyle='#fff4a4';g.fill();}
+}
+function draw(){
+ if(cachedTrack!==track)scene3();g.drawImage(art3,0,0);
+ const q=(n,l,z=0)=>{let p=pt(n,l*43);return [p.x,p.y,roadZ+z]};
+ for(let i=0;i<12;i++){let u=-.96+i*.16,v=u+.16;for(let j=0;j<2;j++){let a=total+j*.004,b=a+.004;p3(g,[q(a,u,1),q(b,u,1),q(b,v,1),q(a,v,1)],(i+j)%2?'#433650':'#fff1da');}}
+ if(track)for(const f of forkList){const [x,y]=proj(...q(f.at-.021,-.17,13));g.font='900 11px system-ui';g.textAlign='center';g.strokeStyle='#352942';g.lineWidth=3;g.strokeText('FORK',x,y);g.fillStyle='#fff1c4';g.fillText('FORK',x,y);}
+ for(const h of haz)if(!h.used&&h.n>prog-.035&&h.n<prog+.9){const [x,y,z]=q(h.n,h.l,5);oval3(g,x,y,roadZ,7,3,'#39243647');orb3(g,x,y,z,7,'#8f6857','#e6b994');}
+ for(const i of items){const [x,y,z]=q(i.n,i.l,2);prism3(g,quad(x,y,5,5,z),quad(x,y,5,5,z+6),'#de9d4e');}
+ for(const s of shots)orb3(g,...q(s.n,s.l,10),6,'#a9368f','#ffc0e9');
+ if(tether&&twin){
+  const rope=(l,n,r,m,c)=>{const p=q(l,n,9),v=q(r,m,9),cvs=[p,[(p[0]+v[0])*.5,(p[1]+v[1])*.5,roadZ+Math.min(6,strain*11)],v];stroke3(g,cvs,'#322737',5);stroke3(g,cvs,c,2.6)};
+  rope(prog,lane,twin.n,twin.l,strain>.2?'#ff505d':'#ffdd8a');if(rivalPairs.length===2)rope(rivalPairs[0].n,rivalPairs[0].l,rivalPairs[1].n,rivalPairs[1].l,'#71e2dd');
+ }
+ const cars=[{n:prog,l:lane,c:paint,me:true},...bots];if(tether&&twin)cars.push({n:twin.n,l:twin.l,c:twin.color});
+ for(const v of cars.sort((a,b)=>pt(a.n,a.l*43).y-pt(b.n,b.l*43).y)){car3(v.n,v.l,v.c,v.me);if(v.trapped>t){const [x,y,d]=proj(...q(v.n,v.l,16));g.strokeStyle='#ff9ce6';g.lineWidth=2;g.beginPath();g.ellipse(x,y,22*d,13*d,0,0,TAU);g.stroke();}}
+ g.textAlign='center';g.font='900 25px system-ui';g.fillStyle='#ffe6dd';g.strokeStyle='#302642';g.lineWidth=4;
+ const banner=level===10?'FINAL ROUND':['PAWPRINT CUP','WHISKER WOODS','SUNDUNE GORGE'][track];g.strokeText(banner,450,52);g.fillText(banner,450,52);
+ if(recent>0){g.font='900 14px system-ui';g.strokeText('SLOWED!',450,74);g.fillText('SLOWED!',450,74);}
 if(track&&showMap){
-g.save();g.translate(18,16);g.fillStyle='#101f1dea';g.beginPath();g.roundRect(0,0,226,142,12);g.fill();g.fillStyle='#f9f1d8';g.textAlign='left';g.font='bold 12px system-ui';g.fillText('WHISKER WOODS  /  ROUTE TO FINISH',10,17);
+g.save();g.translate(18,16);g.fillStyle='#101f1dea';g.beginPath();g.roundRect(0,0,226,142,12);g.fill();g.fillStyle='#f9f1d8';g.textAlign='left';g.font='bold 12px system-ui';g.fillText((track===2?'SUNDUNE GORGE':'WHISKER WOODS')+' / FINISH ROUTE',10,17);
 g.translate(13,25);g.scale(.223,.215);line(0,'#67796c',15,[],true);line(0,'#bac7aa',14,[],false);
 g.beginPath();for(let i=0;i<=120;i++){const n=prog+(Math.max(prog,total)-prog)*i/120,q=pt(n,0);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);}g.strokeStyle='#ff424a';g.lineWidth=12;g.stroke();
 for(const [n,c] of [[prog,'#fbf69a'],[total,'#fff']]){const q=pt(n);g.beginPath();g.arc(q.x,q.y,16,0,TAU);g.fillStyle=c;g.fill();}g.restore();

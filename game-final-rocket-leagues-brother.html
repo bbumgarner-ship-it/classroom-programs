@@ -19,11 +19,67 @@ const partsList=(names)=>["None",...names.flatMap(n=>Array.from({length:10},(_,i
 const partList={spoiler:partsList(["Deck lip","Ducktail","Touring","Twin strut","High wing","Span","Louver","Race arch","Split wing","Low blade"]),exhaust:partsList(["Single","Twin","Quad","Stack","Angle-cut","Box tip","Dual stack","Inboard","Triple","Track pipe"]),tire:partsList(["Slick","Crosscut","Gravel","Touring","Whitewall","Rally","Diamond","Sawtooth","Arrow","Ridge"]),hatCar:partsList(["Cap","Crown","Beanie","Helm","Top hat","Sailor","Antenna","Cone","Fedora","Halo"])};
 const wraps=['Solid','Split Stripe','Circuit','Sunset','Turbo Chevrons','Checker','Tiger','Blizzard','Seafoam','Sunburst','Lightning','Dots','Zebra','Ember','Wave','Ripple','Comet','Digital Grid','Camo','Firefly','Jetstream','Afterburn','Glacier','Meteor'];try{money=+localStorage.getItem('rlb-money')||0;unlocked=localStorage.getItem('rlb-wrap')==='1';const p=JSON.parse(localStorage.getItem('rlb-garage-v2'));if(p){color=p.color||color;model=Math.max(0,Math.min(models.length-1,+p.model||0));power=Math.max(0,Math.min(powers.length-1,+p.power||0));theme=Math.max(0,Math.min(2,+p.theme||0));wrap=wraps.includes(p.wrap)?p.wrap:'Solid';rim=p.rim||0;rimColor=p.rimColor||rimColor;boostColor=p.boostColor||boostColor;ballSkin=p.ballSkin||0;boom=p.boom||0;difficulty=Number.isInteger(p.difficulty)?Math.max(0,Math.min(2,p.difficulty)):1}}catch{}
 try{const q=JSON.parse(localStorage.getItem('rlb-round7')||'{}');tokens=q.tokens||0;engine=q.engine||0;enginesOwned=q.enginesOwned||[0];spoiler=q.spoiler||0;exhaust=q.exhaust||0;tire=q.tire||0;hatCar=q.hatCar||0;}catch{}
+engine=Number.isInteger(engine)&&engine>=0&&engine<motors.length?engine:0;
 function saveMeta(){try{localStorage.setItem('rlb-round7',JSON.stringify({tokens,engine,enginesOwned,spoiler,exhaust,tire,hatCar}))}catch{}}
 function save(){saveMeta();try{localStorage.setItem('rlb-money',money);localStorage.setItem('rlb-wrap',+unlocked);localStorage.setItem('rlb-garage-v2',JSON.stringify({color,model,wrap,rim,rimColor,boostColor,ballSkin,boom,difficulty,power,theme}));}catch{}}
 function bodies(){p={x:252,y:ground-22,vx:0,vy:0,dir:1,hops:0,spin:0,impact:0,phase:0};opp={x:1190,y:ground-22,vx:0,vy:0,dir:-1,hops:0,spin:0,impact:0,phase:0};cornerTime=0;b={x:720,y:250,vx:0,vy:0,spin:0,charge:0};trail=[];fx=0;aim=0;}
+
+const profiles=[
+ ['Stock inline',45,125,'triangle',.50,.09,350,980,4],
+ ['Lamborghini-style V10',57,215,'sawtooth',.34,.21,490,1900,5],
+ ['Corvette C8 ZR1-style V8',32,152,'sawtooth',.67,.11,240,1200,4],
+ ['Bugatti-style W16',39,176,'sawtooth',.72,.20,280,1450,8],
+ ['Plane propeller',41,68,'triangle',.65,.08,370,690,2],
+ ['Rally turbo four',50,150,'square',.29,.23,310,1580,2],
+ ['Track V12',66,199,'sawtooth',.37,.14,420,1510,6],
+ ['Electric sport',75,218,'sine',.32,.15,460,1800,0]
+];
+let voice=0,engineVolume=.32,synth=null,revUntil=0,revStart=0;
+try{const c=JSON.parse(localStorage.getItem('rlb-audio-v1')||'{}');if(Number.isInteger(c.voice)&&profiles[c.voice])voice=c.voice;if(Number.isFinite(c.vol))engineVolume=Math.max(0,Math.min(1,c.vol));}catch{}
+function saveEngineAudio(){try{localStorage.setItem('rlb-audio-v1',JSON.stringify({voice,vol:engineVolume}))}catch{}}
+function awakenEngine(){
+ try{if(!synth){
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return false;
+  const ac=new Audio(),main=ac.createOscillator(),sub=ac.createOscillator(),whine=ac.createOscillator(),beat=ac.createOscillator(),lo=ac.createGain(),hi=ac.createGain(),depth=ac.createGain(),pulse=ac.createGain(),filter=ac.createBiquadFilter(),vol=ac.createGain(),lim=ac.createDynamicsCompressor();
+  vol.gain.value=0;lo.gain.value=.5;hi.gain.value=.08;depth.gain.value=.10;pulse.gain.value=.84;
+  filter.type='lowpass';filter.frequency.value=380;filter.Q.value=.45;lim.threshold.value=-26;lim.knee.value=8;lim.ratio.value=6;lim.attack.value=.015;lim.release.value=.14;
+  main.type='triangle';sub.type=whine.type=beat.type='sine';sub.connect(lo).connect(pulse);main.connect(pulse);whine.connect(hi).connect(pulse);beat.connect(depth).connect(pulse.gain);pulse.connect(filter).connect(vol).connect(lim).connect(ac.destination);
+  [main,sub,whine,beat].forEach(n=>n.start());synth={ac,main,sub,whine,beat,lo,hi,depth,filter,vol,rpm:0,voice:-1};
+ }
+ if(synth.ac.state==='suspended')synth.ac.resume().catch(()=>{});return true;
+ }catch{return false;}
+}
+function previewEngine(){if(engineVolume>0&&awakenEngine()){revStart=performance.now();revUntil=revStart+1550;}}
+function muteEngine(){revUntil=0;if(synth)synth.vol.gain.setTargetAtTime(0,synth.ac.currentTime,.034);}
+function engineFrame(ms,dt){
+ if(!synth)return;
+ const q=synth,t=q.ac.currentTime,[name,idle,peak,kind,bass,treble,closed,open,beat]=profiles[voice],sample=ms<revUntil;
+ const on=!document.hidden&&engineVolume>0&&(active||sample);
+ if(q.voice!==voice){q.main.type=kind;q.voice=voice;}
+ const rpm=sample?.19+.78*Math.sin(Math.PI*Math.max(0,Math.min(1,(ms-revStart)/1550))):p&&!delay?Math.min(1,Math.abs(p.vx)/(530*motors[engine][2])+(p.boosting?.24:0)):0;
+ q.rpm+=(rpm-q.rpm)*Math.min(1,dt*7);
+ const f=idle+(peak-idle)*q.rpm;
+ q.main.frequency.setTargetAtTime(f,t,.056);q.sub.frequency.setTargetAtTime(f*(voice===3?.5:.75),t,.064);
+ q.whine.frequency.setTargetAtTime(f*(voice===7?2.8:voice===5?4.5:2.01),t,.072);
+ q.beat.frequency.setTargetAtTime(4+beat*(2+2*q.rpm),t,.075);q.depth.gain.setTargetAtTime(voice===4?.23:voice===7?.01:.1,t,.08);
+ q.lo.gain.setTargetAtTime(bass,t,.08);q.hi.gain.setTargetAtTime(treble*(.48+.52*q.rpm),t,.08);
+ q.filter.frequency.setTargetAtTime(closed+(open-closed)*q.rpm,t,.075);q.vol.gain.setTargetAtTime(on?engineVolume*(.027+.033*q.rpm):0,t,.055);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)muteEngine();});
+function engineOptions(){
+ const field=document.createElement('fieldset');field.style.cssText='border:1px solid var(--line);border-radius:.45rem;margin:.6rem 0;max-width:36rem';
+ const title=document.createElement('legend');title.textContent='Engine sound';field.append(title);
+ const label=document.createElement('label');label.textContent=' Profile ';
+ const s=document.createElement('select');s.setAttribute('aria-label','Engine sound profile');profiles.forEach(([name],i)=>{const o=document.createElement('option');o.value=i;o.textContent=name;s.append(o);});s.value=voice;s.onchange=()=>{voice=+s.value;saveEngineAudio();previewEngine();};label.append(s);field.append(label);
+ const l=document.createElement('label');l.textContent=' Volume ';
+ const v=document.createElement('input');v.type='range';v.min=0;v.max=100;v.value=Math.round(engineVolume*100);v.setAttribute('aria-label','Engine volume');
+ const pct=document.createElement('output');pct.textContent=v.value+'%';v.oninput=()=>{engineVolume=+v.value/100;pct.textContent=v.value+'%';saveEngineAudio();if(!engineVolume)muteEngine();};
+ l.append(v,pct);field.append(l);const rev=document.createElement('button');rev.textContent='Preview rev';rev.onclick=previewEngine;field.append(rev);
+ const n=document.createElement('p');n.textContent='Sound profiles do not change performance. Set volume to 0 to mute.';field.append(n);box.append(field);
+}
+
 function menu(t){box.hidden=false;box.replaceChildren();const title=document.createElement('strong');title.textContent=t;box.append(title);const btn=(txt,f)=>{const a=document.createElement('button');a.textContent=txt;a.onclick=f;box.append(a);return a;};return btn;}
-function pause(){active=false;delay=0;}
+function pause(){active=false;delay=0;muteEngine();}
 custom.onclick=()=>{pause();const btn=menu('Garage ');const label=document.createElement('label');label.textContent=' Paint color ';const wheel=document.createElement('input');wheel.type='color';wheel.value=color;wheel.oninput=()=>{color=wheel.value;save()};label.append(wheel);box.append(label);const select=(names,idx,fn)=>{const s=document.createElement('select');names.forEach((n,i)=>{const q=document.createElement('option');q.textContent=n;q.value=i;s.append(q);});s.value=idx;s.onchange=()=>{fn(+s.value);save()};box.append(s);return s};select(models,model,n=>model=n).setAttribute('aria-label','Car body');select(wraps,wraps.indexOf(wrap),n=>wrap=wraps[n]).setAttribute('aria-label','Car wrap');select(rims,rim,n=>rim=n).setAttribute('aria-label','Rim style');
 select(ballNames,ballSkin,n=>ballSkin=n).setAttribute('aria-label','Ball skin');
 select(['Solar Burst','Ion Rings','Galaxy Comet','Pixel Confetti','Prism Lightning'],boom,n=>boom=n).setAttribute('aria-label','Goal explosion');select(powers,power,n=>power=n).setAttribute('aria-label','Q power'); const sample=document.createElement('canvas');sample.id='sample';sample.width=240;sample.height=88;sample.setAttribute('aria-label','Live preview of selected car, wheels, and ball');sample.style.cssText='display:block;width:240px;max-width:100%;aspect-ratio:240/88;background:#243854;border-radius:7px;margin:.5rem 0';box.append(sample);
@@ -31,9 +87,9 @@ for(const [name,value,apply] of [['Rim color',rimColor,v=>rimColor=v],['Boost co
 const moneyLine=document.createElement('p');moneyLine.textContent=tokens+' engine tokens · 4 per goal';box.append(moneyLine);
 for(const [key,title,set,value] of [['spoiler','Spoiler',i=>spoiler=i,spoiler],['exhaust','Exhaust',i=>exhaust=i,exhaust],['tire','Tires',i=>tire=i,tire],['hatCar','Roof accessory',i=>hatCar=i,hatCar]]){const l=document.createElement('label');l.style.margin='.3rem';l.textContent=title+' ';l.append(select(partList[key],value,set));box.append(l);}
 for(let i=0;i<motors.length;i++){const [name,cost]=motors[i],owned=enginesOwned.includes(i);const b=btn(name+(engine===i?' equipped':owned?' · Equip':' · '+cost+' tokens'),()=>{if(!owned){if(tokens<cost)return;tokens-=cost;enginesOwned.push(i)}engine=i;save();custom.click()});b.disabled=(engine===i||!owned&&tokens<cost);}
-btn('Close',()=>box.hidden=true);};
+engineOptions();btn('Close',()=>{box.hidden=true;muteEngine()});};
 settings.onclick=()=>{pause();const b=menu('Settings ');b('Goal effects: '+(flash?'on':'off'),()=>{flash=!flash;settings.click();});b('Cursor steering: '+(mouseMode?'on':'off'),()=>{mouseMode=!mouseMode;pointer=null;settings.click();});b('Rival: '+['Rookie','Pro','Elite'][difficulty],()=>{difficulty=(difficulty+1)%3;save();settings.click()});b('Background: '+['Arena','Snow village','Indoor hoops'][theme],()=>{theme=(theme+1)%3;save();backdrop();settings.click()});b('Close',()=>box.hidden=true);};
-play.onclick=()=>{box.hidden=true;active=true;you=ai=0;boostFuel=100;boostHeld=false;cool=0;delay=0;reason='';parts=[];bodies();say.textContent='Press into the ball or jump for a high shot.'};
+play.onclick=()=>{box.hidden=true;revUntil=0;if(engineVolume>0)awakenEngine();active=true;you=ai=0;boostFuel=100;boostHeld=false;cool=0;delay=0;reason='';parts=[];bodies();say.textContent='Press into the ball or jump for a high shot.'};
 function hopCar(c){if(c.hops<2){c.vy=c.hops?-385:-465;c.hops++;}}
 hop.onclick=()=>{if(active)hopCar(p)};
 function usePower(){
@@ -285,5 +341,5 @@ function draw(){
  g.restore();score.textContent=['Rookie','Pro','Elite'][difficulty]+' rival · YOU '+you+'  :  '+ai+' RIVAL';wallet.textContent=money+' tokens · Boost '+Math.floor(boostFuel)+'%';
 }
 
-function loop(ms){const dt=last?Math.min(.03,(ms-last)/1000):0;last=ms;frame++;step(dt);draw();requestAnimationFrame(loop);}bodies();requestAnimationFrame(loop);
+function loop(ms){const dt=last?Math.min(.03,(ms-last)/1000):0;last=ms;frame++;step(dt);engineFrame(ms,dt);draw();requestAnimationFrame(loop);}bodies();requestAnimationFrame(loop);
 </script></html>

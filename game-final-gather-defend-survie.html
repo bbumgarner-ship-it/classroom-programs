@@ -459,12 +459,14 @@ creatures.push(
  {name:'Imperial-dark-diver',type:'diver',hp:72,speed:42,hue:'#ff626e',info:'Its scream and red targeting ray announce a rapid dive. Fire during the windup or the slow retreat.'}
 );
 const bosses=[
- {name:'Beast',type:'beast',hp:300,speed:58,hue:'#ff8860',info:'300 HP. Charges the ground flank. Each bash deals 20 hull HP.'},
- {name:'Scarab',type:'scarab',hp:1200,speed:24,hue:'#ffc06d',info:'1,200 HP. Its armor opens below 60%; below 25% it lands 20-HP hits in paired strikes.'},
- {name:'Stag',type:'stag',hp:800,speed:31,hue:'#7cf4f0',info:'800 HP. Air sparks deal 10 hull HP; destroy or flash away the slow 85-HP ground lance.'},
- {name:'Tormentor',type:'tormentor',hp:1200,speed:18,hue:'#ee93f9',info:'1,200 HP. Focus the charging eye or hit it with a flash to interrupt its 180-HP beam.'}
+ {name:'Beast',type:'beast',hp:300,speed:58,hue:'#ff8860',info:'300 HP. Charges the ground flank. Siege bash: 15% hull before armor.'},
+ {name:'Scarab',type:'scarab',hp:1200,speed:24,hue:'#ffc06d',info:'1,200 HP. Its armor opens below 60%; below 25% it attacks in pairs.'},
+ {name:'Stag',type:'stag',hp:800,speed:31,hue:'#7cf4f0',info:'800 HP. Clear its air sparks and ground lances with Flash.'},
+ {name:'Tormentor',type:'tormentor',hp:1200,speed:18,hue:'#ee93f9',info:'1,200 HP. Focus the charging eye or hit it with a flash to interrupt its beam.'}
 ];
-const unitHull=.1; // Dome's 100% display is 1,000 hull HP for siege damage.
+const unitHull=.1; // Original non-siege tuning.
+ const siegeHit=15; // Percent of maximum unarmored dome hull.
+ function bossHit(b,legacy){return extraction&&siege?.current===b?siegeHit:legacy*unitHull}
 let fireFX=[],breach=false,extraction=false,siege=null;
 function startSiege(){
  extraction=true;station='battle';clearKeys();cx=DOME-W/2;cy=0;warning=0;
@@ -474,13 +476,14 @@ function startSiege(){
 }
 function advanceSiege(){
  if(!extraction||!siege||!run)return;
- if(siege.current&&siege.current.h<=0&&!bolts.length){
+ if(siege.current&&siege.current.h<=0){
+   bolts=bolts.filter(b=>b.kind!==siege.current.type.type);
   const name=siege.current.type.name;siege.current=null;siege.cleared++;
   if(siege.cleared===4&&!bugs.length){finishExtraction();return;}
   if(siege.cleared<4){
    // A short servicing break is earned, not a reset. Keep your crafted upgrades.
-   hp=Math.min(100,hp+12);up.flash++;repairPulse=.75;siege.due=t+5;
-   inform(name+' defeated · '+siege.cleared+'/4. Relic pulse restored 12% hull and one flash. Get ready for the next signature.');
+   hp=Math.min(100,hp+12);up.flash++;repairPulse=.75;siege.due=t+10;
+   inform(name+' defeated · '+siege.cleared+'/4. 10 seconds to repair. Relic pulse restored 12% hull and one flash; use water at the fabricator for more.');
    chirp(430,770,.46);refresh();
   }
  }
@@ -488,7 +491,7 @@ function advanceSiege(){
  if(!siege.current&&siege.cleared<4&&!bugs.length&&!bolts.length&&t>=siege.due){
   const type=bosses[siege.cleared],side=(siege.cleared%2===0?1:-1)*siege.sign;
   const b={type,side,x:DOME+side*205,y:SURF-10,h:type.hp,max:type.hp,speed:type.speed*modeT(),attack:0,age:0,charge:0,stun:0,stamp:0,state:'in',boss:true,interruptAt:0,cycles:0};
-  siege.current=b;bugs.push(b);inform('SIEGE '+(siege.cleared+1)+'/4 · '+type.name+' · '+type.info);chirp(188,93,.47);refresh();
+  siege.current=b;bugs.push(b);inform('SIEGE '+(siege.cleared+1)+'/4 · '+type.name+' · '+'Hits take 15% of full hull before armor.');chirp(188,93,.47);refresh();
  }
 }
 function creature(index,side,x){
@@ -555,8 +558,8 @@ function actBoss(b,dt){
   if(d>edge){b.x-=b.side*b.speed*dt;b.y=SURF-9-Math.abs(Math.sin(b.age*(k==='beast'?16:5)))*2;if(b.state==='in'){b.attack=k==='beast'?1:1.5;}return;}
   b.state=k==='scarab'?(low?'enraged':open?'open':'plated'):'bash';
   b.y=SURF-9;
-  if(b.attack<=0){damage(b,20*unitHull);trail(b.x,b.y,b.type.hue,5);b.cycles++;
-   b.attack=k==='beast'?.87:low?(b.cycles%2?.36:1.45):open?1.25:1.85;}
+  if(b.attack<=0){damage(b,bossHit(b,20));trail(b.x,b.y,b.type.hue,5);b.cycles++;
+   b.attack=extraction?(k==='beast'?2.35:low?(b.cycles%2?.95:3.15):open?2.7:3.3):(k==='beast'?.87:low?(b.cycles%2?.36:1.45):open?1.25:1.85);}
   return;
  }
  if(k==='stag'){
@@ -564,12 +567,12 @@ function actBoss(b,dt){
   if(!['air','ground'].includes(b.state)){b.state='air';b.stamp=0;b.attack=.9;}
   if(b.state==='air'){
    b.y+=(52+Math.sin(b.age*3)*8-b.y)*Math.min(1,dt*4);
-   if(b.attack<=0){bolt(b,103,10*unitHull);b.attack=.64;}
+   if(b.attack<=0){bolt(b,103,bossHit(b,10));b.attack=extraction?1.85:.64;}
    if(b.stamp>=5){b.state='ground';b.stamp=0;b.attack=1.5;}
   }else{
    b.y+=(SURF-11-b.y)*Math.min(1,dt*5);
    if(b.attack<=0&&b.cycles===0){
-    b.cycles=1;bolt(b,63,85*unitHull);trail(b.x,b.y,'#defffc',9);
+    b.cycles=1;bolt(b,63,bossHit(b,85));trail(b.x,b.y,'#defffc',9);
    }
    if(b.stamp>=4.5){b.cycles=0;b.state='air';b.stamp=0;b.attack=.6;}
   }
@@ -581,7 +584,7 @@ function actBoss(b,dt){
  if(b.state==='recover'&&b.stamp>=6){b.state='windup';b.stamp=0;b.interruptAt=b.h-72;inform('Tormentor charging · focus the eye or flash to interrupt.');}
  if(b.state==='windup'){
   if(b.h<=b.interruptAt){b.state='recover';b.stamp=0;stun(b,.65);inform('Tormentor beam interrupted.');chirp(420,210);return;}
-  if(b.stamp>=2.6){b.state='beam';b.stamp=0;damage(b,180*unitHull);chirp(160,55,.42);}
+  if(b.stamp>=2.6){b.state='beam';b.stamp=0;damage(b,bossHit(b,180));chirp(160,55,.42);}
  }else if(b.state==='beam'&&b.stamp>.36){b.state='recover';b.stamp=0;}
 }
 function actEnemy(b,dt){
@@ -931,7 +934,7 @@ function tacticalDeck(){
    box(dx,dy-5,4,4,kind.hue);txt((n>1?n+'x ':'')+kind.name,dx+8,dy,kind.hue,7);j++;
   }
  }else{
-  txt(extraction?'SERVICE WINDOW  /  '+(siege.cleared+1)+' OF 4 NEXT':warning?'INCOMING  /  CHECK YOUR HEAT':'SKY CLEAR',x+11,y+33,warning?'#ffbe87':'#b6ffdd',10);
+  txt(extraction?'SERVICE WINDOW  /  '+Math.max(0,Math.ceil(siege.due-t))+'s':warning?'INCOMING  /  CHECK YOUR HEAT':'SKY CLEAR',x+11,y+33,warning?'#ffbe87':'#b6ffdd',10);
   txt(extraction?'Point + hold to fire. U opens upgrades.':'Point + hold or A/D + E to fire. N calls a patrol.',x+11,y+49,'#bfcee3',8);
  }
  box(x+8,y+68,w-16,1,'#344459');

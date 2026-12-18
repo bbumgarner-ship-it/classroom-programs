@@ -7,7 +7,7 @@ main{width:min(1200px,98%);margin:auto;padding:10px 0 16px}header,.bar,.tools,.v
 @media(max-width:800px){#track,.meter,#record,.mark{display:none}#ledger{font-size:11px}header{gap:6px}#menu{grid-template-columns:1fr}#menu button{font-size:14px;padding:8px}#dialog{padding:10px 12px}#dialog[data-phase] #menu:has(textarea){grid-template-columns:1fr}canvas{height:34vh}#cue{font-size:10px}.view{top:6px;bottom:auto;right:5px;flex-direction:column;align-items:end}.view button{padding:5px 8px}.tools{left:7px;bottom:6px}#brief{font-size:14px}.bar{padding:6px 10px}#room{font-size:11px}h1{font-size:20px}#sound{padding:6px;font-size:11px}#tag{font-size:10px}#timer{font-size:13px}#timer i{width:45px}}
 .reviewCard{background:#fffdfa;border:1px solid #b8a98b;border-left:5px solid #a77840;border-radius:5px;padding:7px 12px;display:flex;align-items:center;gap:12px;margin-bottom:9px;color:#15394d}.reviewCard strong{flex:0 0 155px;line-height:1.1}.reviewCard span{flex:1}.reviewCard meter{width:100%;height:12px}.reviewCard[hidden]{display:none}#menu button.examined{background:#285e61}#stage:has(#dialog[data-duty]) .meter{display:none}#dialog[data-duty] #menu{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}#dialog[data-duty] button{padding:8px 11px}#dialog[data-duty] #brief{margin:5px 0 8px}#stage:has(#dialog[data-duty]) canvas{height:clamp(185px,39vh,445px)}
 @media(max-width:720px){#dialog[data-duty] #menu{grid-template-columns:1fr 1fr}.reviewCard{display:block}.reviewCard strong{display:block}.reviewCard meter{display:none}#stage:has(#dialog[data-duty]) canvas{height:30vh}}
-body.parkourOpen .scene,body.parkourOpen .tools,body.parkourOpen .view,body.parkourOpen .bar,body.parkourOpen .tip{display:none}body.parkourOpen #parkView{max-height:56vh;height:auto;width:100%;grid-column:1/-1;image-rendering:auto}#menu button{touch-action:manipulation}.hit-note{color:#9d293c}
+.case-meter{height:9px;border-radius:6px;background:#e0d4bf;overflow:hidden;display:block}.case-meter i{display:block;height:100%;background:#287575}.case-meter.rival i{background:#a74b57}.fight-status{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.fight-status span{font-weight:750;color:#143d4c;font-size:12px}.case-note{margin:0 0 8px;padding:7px 10px;background:#ede3d3;border-left:4px solid #bf8556;color:#38243a;border-radius:4px}body.parkourOpen .scene,body.parkourOpen .tools,body.parkourOpen .view,body.parkourOpen .bar,body.parkourOpen .tip{display:none}body.parkourOpen #parkView{max-height:56vh;height:auto;width:100%;grid-column:1/-1;image-rendering:auto}#menu button{touch-action:manipulation}.hit-note{color:#9d293c}
 </style>
 <main><header><div class=mark>⚖</div><div><small>District Court &nbsp; / &nbsp; 05</small><h1>Lawyer Simulator</h1></div><span id=ledger></span><button id=sound>Sound: off</button><button id=help>How to play</button></header>
 <div id=stage><div class=bar><span id=room></span><div id=track></div><span id=record></span><span id=score></span><span class=meter><i id=fill></i></span></div>
@@ -55,13 +55,14 @@ function stat(){
  $('fill').style.width=(file?acc:0)+'%';$('fill').style.background=acc>=80?'#68c7ab':'#efae5b';
 }
 function set(p,tag,h,b){
- $('testimony').hidden=true;delete $('dialog').dataset.duty;
+ $('testimony').hidden=true;delete $('dialog').dataset.duty;document.querySelector('[data-battle]')?.remove();
+ if(['fritz','helloNight','helloWitness'].includes(p))motionAt=performance.now();
  document.body.classList.toggle('parkourOpen',p==='parkour');phase=p;clearInterval(deadlineTimer);expire=null;until=0;dirty=rebuild=true;
  $('timer').replaceChildren();$('dialog').dataset.phase=p;
  $('tag').textContent=tag;$('heading').textContent=h;$('brief').textContent=b;$('menu').replaceChildren();$('result').textContent='';$('result').className='';
  $('room').textContent=file?(file.smile?'✦ ':'')+file.name:'District Court';
  $('cue').textContent=file?.smile?'Smile Round · Triple fee · Client: Charlie Dompler':p==='defend'||p==='cross'?'Stand: see the witness · 1 / 2 / 3: answer':'Jury on the left · Judge at center · Witness stand on the right';
- $('client').hidden=!file?.smile;
+ $('client').hidden=!file?.smile&&p!=='helloOpen';
  const step=['opposition','opening','witness','defend','cross','closing','verdict'].indexOf(p);
  $('track').replaceChildren();
  if(!file)judgeBloom=juryReed=false;if(step>=0)['Record','Open','Witness','Direct','Cross','Close','Verdict'].forEach((t,i)=>{let span=document.createElement('span');span.textContent=t;span.className=i===step?'active':i<step?'done':'';$('track').append(span)});
@@ -72,7 +73,7 @@ function chooseRole(){duty=null;side='';file=null;view(0,10.45,0,3.06);set('role
  for(const role of ['Judge','Jury'])btn((wins>=5?'✦ ':'')+role+(wins<5?' · '+wins+'/5 wins':''),()=>beginDuty(role),wins<5);
  $('result').textContent=wins>=5?'Five wins unlocked court service. Try three cases as Judge or Jury without risking your fees.':'Win five cases as a lawyer to unlock Judge and Jury.';
 }
-function invites(){file=null;view(0,11,0,3);set('invites','Office computer','Case invitations','Choose by difficulty or fee. More invitations appear after wins; the base fee is $1,000.');for(const c of cases.slice(0,Math.min(cases.length,2+wins)))btn(c.name+' · '+c.d+' · $'+c.fee,()=>enter(c));if(wins>0)btn('✦ PEPSI ROUND! · The soda-cat case',pepsiRound);if(side==='Defense'){const bonus=smileCases[wins%smileCases.length];btn('✦ SMILE ROUND! · 3× fees · '+bonus.name,()=>enter(bonus));}btn('✦ ROI ROUND! · The missing court record',roiRound);btn('Suit shop',shop);btn(wins>=5?'Switch roles':'Switch sides',chooseRole);}
+function invites(){file=null;view(0,11,0,3);set('invites','Office computer','Case invitations','Choose by difficulty or fee. More invitations appear after wins; the base fee is $1,000.');for(const c of cases.slice(0,Math.min(cases.length,2+wins)))btn(c.name+' · '+c.d+' · $'+c.fee,()=>enter(c));if(wins>0)btn('✦ PEPSI ROUND! · The soda-cat case',pepsiRound);if(side==='Defense'){const bonus=smileCases[wins%smileCases.length];btn('✦ SMILE ROUND! · 3× fees · '+bonus.name,()=>enter(bonus));}btn('✦ ROI ROUND! · The missing court record',roiRound);btn('HELLO, neighbor.. • After-hours special',helloRound);btn('Suit shop',shop);btn(wins>=5?'Switch roles':'Switch sides',chooseRole);}
 function shop(){file=null;view(0,7.1,0,3.06);set('shop','Office shop','Court attire','Twenty suits. The starter suit is free. Suits change your look, not the court’s assessment.');for(const [i,n] of suits.entries())if(i<20||owned.includes(i))btn((owned.includes(i)?i===worn?'Wearing ':'Equip ':'Buy ')+n+(owned.includes(i)?'':' · $'+(100+i*60)),()=>{if(!owned.includes(i)){money-=100+i*60;owned.push(i)}worn=i;save();shop()},!owned.includes(i)&&money<100+i*60).style.setProperty('--sw',colors[i]);btn('Fitting room locker',locker);btn('Back to invitations',invites);}
 function locker(){
  file=null;set('locker','Fitting Room','Your suit locker','Select any outfit you own. Bonus suits stay unlocked.');
@@ -97,7 +98,7 @@ function colaClose(){set('colaClose','Closing arguments',side==='Defense'?'Defen
  btn('Ignore the original; everyone knows that cats can’t have cans.',()=>colaVerdict(false));}
 function colaVerdict(correct){const score=Math.min(100,(correct?84:44)*(worn===20&&Math.random()<.5?2:1)),won=score>=80,fee=1000*colaEarn;if(won){money+=fee;wins++;save();}set('colaresult','Verdict',won?'You won the soda-cat case!':'Case lost','Accuracy: '+score+'%. '+(won?'Fee earned: $'+fee.toLocaleString()+' ('+colaEarn+'×).':'Check the original photo before drawing a conclusion.'));btn('Back to invitations',invites);btn('Visit the suit locker',locker);}
 function bonusSuit(i,m){if(!owned.includes(i)){owned.push(i);money+=m;}worn=i;save();}
-let courtMotion='',motionAt=0,rivalHit=0;
+let courtMotion='',motionAt=0,rivalHit=-1e6,rivalHeal=-1e6;
 function animateCourt(m,message){courtMotion=m;motionAt=performance.now();view(1.7,8.55,4.4,5.75);$('result').textContent=message;}
 function roiRound(){
  let i=0,accuracy=58;const named=side==='Defense'?'Roi is on your side.':'Roi is the opposing defense lawyer.';
@@ -111,36 +112,77 @@ function roiRound(){
  opts.forEach((v,k)=>btn(v,()=>{const objection=k!==right&&Math.random()<.5,stutter=Math.random()<.7;accuracy=Math.max(0,Math.min(100,accuracy+(k===right?11:objection?-8:-3)+(stutter?3:0)));i++;page((objection?'Roi objects: repeated or unsupported. ':'')+(stutter?'Roi hesitates; you get a moment to clarify. +3 accuracy.':''));}));btn('Withdraw to invitations',invites);
  }page();
 }
-function neighbor(){let hp=100,rival=100,guard=false,turns=0;view(.4,10.1,2.35,8.43);
- function drawFight(note=''){set('neighbor','Glitched courtroom','Hello Neighbor showdown','Your HP: '+hp+' / 100 · Neighbor: '+rival+' / 100 · Turn '+(turns+1));$('result').textContent=note;
- function take(action){const events=[];if(action==='slap'){if(Math.random()<.10)events.push('Neighbor dodged.');else{rival=Math.max(0,rival-30);rivalHit=performance.now();events.push('Slap! −30 HP.');}}if(action==='heal'){hp=Math.min(100,hp+30);events.push('You healed 30 HP.');}
- if(action==='block'){guard=true;events.push('Insane Block ready.');}
- if(rival===0){bonusSuit(21,0);colaEarn=2;set('return','Reward','Neighbor suit unlocked','Blue and green. This case pays 2× if you win.');btn('Back to case',colaClose);return;}
- const move=rival<40?'heal':Math.random()<.24&&rival<100?'heal':'hit';
- if(move==='heal'){rival=Math.min(100,rival+24);events.push('Neighbor heals instead of attacking.');}
- else if(guard){guard=false;events.push('Insane Block stopped the hit.');}
- else{hp=Math.max(0,hp-(rival<70?22:25));events.push('Neighbor hit back.');}
- turns++;if(!hp){set('neighborLoss','Glitched courtroom','Out of stamina','Your courtroom case can continue.');btn('Retry showdown',neighbor);btn('Back to case',colaClose);return;}
- drawFight(events.join(' '));}
- btn('Slap! · 30 damage',()=>take('slap'));btn('Heal · +30 HP',()=>take('heal'),hp===100);
- if(worn===20)btn('Insane Block · nullify next hit',()=>take('block'),guard);btn('Back to case',colaClose);}
- drawFight();
+function neighbor(){let hp=100,rival=100,guard=false,turns=0,bandage=2,healWait=0;
+ view(0,11.7,0,8.25);rivalHit=rivalHeal=-1e6;
+ function drawFight(note=''){set('neighbor','Turn-based showdown','Hello Neighbor showdown','Round '+(turns+1)+' • Choose an action.');$('result').textContent=note;
+  const box=document.createElement('div');box.className='fight-status';
+  for(const [label,value,enemy] of [['Your stamina',hp,false],['Neighbor stamina',rival,true]]){const row=document.createElement('span');row.textContent=label+' · '+value+'/100';const meter=document.createElement('span');meter.className='case-meter'+(enemy?' rival':'');const fill=document.createElement('i');fill.style.width=value+'%';meter.append(fill);row.append(meter);box.append(row);}
+  $('menu').before(box);box.dataset.battle='true';
+ }
+ function take(action){
+  const events=[];
+  if(action==='slap'){rival=Math.max(0,rival-30);rivalHit=performance.now();events.push('Hit! Neighbor loses 30 stamina.');}
+  if(action==='heal'&&bandage>0){bandage--;hp=Math.min(100,hp+30);events.push('You recover up to 30 stamina.');}
+  if(action==='block'){guard=true;events.push('Insane Block ready.');}
+  if(rival===0){rivalHit=performance.now();set('neighborWin','KO','Neighbor stamina: 0','The last hit lands.');btn('Claim the Neighbor suit',()=>{bonusSuit(21,0);colaEarn=2;set('return','Reward','Neighbor suit unlocked','Blue and green. This case pays 2x if you win.');btn('Back to case',colaClose);});return;}
+  if(rival<60&&healWait===0){rival=Math.min(100,rival+24);healWait=2;rivalHeal=performance.now();events.push('Under 60 stamina, Neighbor heals instead of hitting.');}
+  else{healWait=Math.max(0,healWait-1);if(guard){guard=false;events.push('Insane Block stopped the counter.');}else{hp=Math.max(0,hp-18);events.push('Neighbor counters for 18.');}}
+  turns++;
+  if(!hp){set('neighborLoss','Glitched courtroom','Out of stamina','Your courtroom case can continue.');btn('Retry showdown',neighbor);btn('Back to case',colaClose);return;}
+  step(events.join(' '));
+ }
+ function step(note){drawFight(note);btn('Hit · 30 stamina',()=>take('slap'));btn('Recover · '+bandage+' left',()=>take('heal'),!bandage||hp===100);
+  if(worn===20)btn('Insane Block · nullify next hit',()=>take('block'),guard);btn('Back to case',colaClose);}
+ step();
+}
+function helloRound(){
+ file=null;const defend=side==='Defense';let tone='',footage=false;
+ const seatX=defend?3.62:-3.62;
+ view(defend?2.4:-2.4,11.65,seatX,9.32);
+ set('helloOpen','HELLO, NEIGHBOR..','Theodore Peterson',defend?'Theodore sits next to you. Your client is charged with third-degree assault for allegedly throwing glue at Freddy Fazbear in Frickbears Market.':'Theodore Peterson sits across from you at the defense table. He is charged with third-degree assault for allegedly throwing glue at Freddy Fazbear in Frickbears Market.');
+ btn('Call Rodney Redbird',witness);btn('Back to invitations',invites);
+ function witness(){
+  view(3.22,8.95,4.45,5.54);
+  set('helloWitness','Day session', 'Rodney Redbird', '“You’re living under a rock if you don’t know me. I used to be a star. I work at Frickbears Market now.” Rodney can access the cameras, but won’t hand over their recording during court.');
+  btn('Ask for the recording',()=>{$('result').textContent='Rodney: “Catch me outside the market after court. When the lights are off, we can talk.”';});btn('Wait for the special session to end',afterHours);
+ }
+ function afterHours(){
+  view(0,12.4,0,8.35);
+  set('helloNight','Special event only • Court adjourned','Outside Frickbears Market','The court day has ended for this special case. Under the market lights, Rodney asks, “So… You’ll help me reach back on top?”');
+  for(const [choice,msg,show] of [['Sure','Rodney shares the side-door footage after you agree to help him with an audition flyer.',true],['NAH','Rodney pockets the archive key. You can still make an argument, but there will be no footage in the record.',false],['okay.','You agree to look at his old stage act. Rodney plays the complete camera clip for you.',true]])btn(choice,()=>{tone=msg;footage=show;closing();});
+ }
+ function closing(){
+  view(0,10.4,0,3.06);set('helloClose','Next session • Evidence review','What can you tell the judge?',tone+(footage?' The clip shows a glue bottle skid across the counter; a shelf blocks the thrower’s hand.':' Witness testimony alone doesn’t show who threw the glue.'));
+  btn(defend?'The evidence does not identify the thrower.':footage?'The clip corroborates the glue incident, but I need proof of who threw it.':'The witness gives us a lead, not enough evidence for a conviction.',()=>finish(true));
+  btn('Tell the judge you can identify the thrower.',()=>finish(false));
+ }
+ function finish(good){if(good){wins++;money+=1400;save();}set('helloResult','HELLO, NEIGHBOR.. • Ruling',good?'Evidence handled correctly':'Evidence overstated',good?'You explained what the record proves without guessing. Fee earned: $1,400.':'The judge won’t let either side claim more than the record supports.');btn('Back to invitations',invites);}
 }
 function parkour(){set('parkour','Glitched courtroom','FRICKBEARS PARKOUR!', 'Use Left/Right or A/D and Space to jump. Reach Fritz and press E.');
  const c=document.createElement('canvas');c.id='parkView';c.width=690;c.height=288;c.tabIndex=0;c.style.cssText='max-width:100%;background:#1d1735;display:block;border:2px solid #ad80ff;border-radius:8px';$('menu').append(c);const g=c.getContext('2d'), k=new Set();
  const pads=[[0,123,188,0,0],[157,83,157,24,1.7],[280,95,135,34,2.2],[422,86,154,30,1.5],[552,138,188,0,0]];
  let x=45,y=188,dy=0,t=0,last=0,ground=true,riding=0;
- function talk(){if(x<585||!ground)return;bonusSuit(20,5000);colaEarn=4;colaBonus=true;set('fritz','Secret reward','Fritz','Hey, my name is Fritz. I want to give you a special suit. Insanity is half red and half gray. It has a 50% chance to double accuracy.');btn('Return to court',colaClose);}
+ function talk(){if(x<585||!ground)return;bonusSuit(20,5000);colaEarn=4;colaBonus=true;view(0,11.05,0,8.15);set('fritz','Secret reward','Fritz','Hey, my name is Fritz. I want to give you a special suit. Insanity is half red and half gray. It has a 50% chance to double accuracy.');btn('Return to court',colaClose);}
  const pressed=(key)=>{k.add(key);if(key===' '&&ground){dy=-319;ground=false;}if(key==='e')talk();};
  c.onkeydown=e=>{if(['ArrowLeft','ArrowRight','a','d',' ','e'].includes(e.key)){e.preventDefault();if(!e.repeat)pressed(e.key)}};c.onkeyup=e=>k.delete(e.key);c.onblur=()=>k.clear();
  btn('←',()=>{x=Math.max(12,x-19);c.focus()});btn('Jump',()=>{pressed(' ');c.focus()});btn('→',()=>{x=Math.min(674,x+19);c.focus()});btn('Talk to Fritz (E)',talk);btn('Leave parkour',colaChoice);c.focus();
- function frame(ms){if(!c.isConnected)return;const dt=Math.min(.033,(ms-(last||ms))/1000);last=ms;t+=dt;const old=y,prev=x;x=Math.max(9,Math.min(681,x+dt*185*((k.has('d')||k.has('ArrowRight')?1:0)-(k.has('a')||k.has('ArrowLeft')?1:0))));
+ function frame(ms){if(!c.isConnected)return;const dt=Math.min(.033,(ms-(last||ms))/1000);last=ms;t+=dt;if(!allowed()){last=ms;requestAnimationFrame(frame);return;}const old=y;x=Math.max(9,Math.min(681,x+dt*185*((k.has('d')||k.has('ArrowRight')?1:0)-(k.has('a')||k.has('ArrowLeft')?1:0))));
  if(ground&&riding>=0){const p=pads[riding];x+=p[3]*(Math.sin(t*p[4])-Math.sin((t-dt)*p[4]));}dy+=775*dt;y+=dy*dt;ground=false;riding=-1;g.fillStyle='#211934';g.fillRect(0,0,690,288);g.save();g.translate(0,63);
  for(let i=0;i<24;i++){g.fillStyle=i%2?'#3b2759':'#30234a';g.fillRect(i*30,(i*37)%192,22,3);}
  for(const [i,p] of pads.entries()){const [b,w,h,amp,f]=p,q=b+amp*Math.sin(t*f);g.fillStyle=i===4?'#82c497':'#936bd3';g.fillRect(q,h,w,9);g.beginPath();g.moveTo(q,h);g.lineTo(q+12,h-12);g.lineTo(q+w+12,h-12);g.lineTo(q+w,h);g.closePath();g.fillStyle=i===4?'#c8ffd6':'#c4a8ff';g.fill();g.fillStyle='#59447a';g.fillRect(q,h+9,w,9);if(x>q+4&&x<q+w-4&&old<=h+1&&y>=h&&dy>=0){ground=true;riding=i;y=h;dy=0;}}
- for(const [px,py,coat,hair] of [[644,186,'#6077c0','#463647'],[x,y,'#a74b42','#3c2531']]){g.fillStyle='#180f2f88';g.beginPath();g.ellipse(px+2,py+2,13,4,0,0,7);g.fill();g.fillStyle='#222638';g.fillRect(px-7,py-11,6,11);g.fillRect(px+2,py-11,6,11);g.fillStyle=coat;g.fillRect(px-9,py-26,19,17);g.fillStyle='#20223a';g.beginPath();g.moveTo(px+10,py-27);g.lineTo(px+15,py-31);g.lineTo(px+15,py-13);g.lineTo(px+10,py-9);g.closePath();g.fill();g.fillStyle='#ebd1bc';g.fillRect(px-6,py-39,14,13);g.fillStyle=hair;g.fillRect(px-7,py-42,15,6);g.fillStyle='#211c29';g.fillRect(px-2,py-35,2,2);g.fillRect(px+4,py-35,2,2);}if(y>226){x=45;y=188;dy=0;ground=true;riding=0;}
+ paintParkActor(g,644,188,'fritz',t);
+ paintParkActor(g,x,y,'runner',t*(k.size?2.2:.45));
+ if(y>226){x=45;y=188;dy=0;ground=true;riding=0;}
  if(x>583){g.fillStyle='#fff';g.font='bold 15px system-ui';g.fillText('Press E to talk to Fritz',510,123);}g.restore();requestAnimationFrame(frame);}
  requestAnimationFrame(frame);
+}
+function paintParkActor(c,x,y,kind,t){
+ const old=mesh;mesh=[];bonusMesh(0,0,kind,t);
+ const parts=mesh;mesh=old;const a=kind==='fritz'?.28+Math.sin(t*1.5)*.38:.42;
+ const project=p=>[x+31*(p[0]*Math.cos(a)+p[2]*Math.sin(a)),y-32*p[1]+6*p[2]];
+ parts.sort((u,v)=>v.points.reduce((p,q)=>p+q[2],0)/v.points.length-u.points.reduce((p,q)=>p+q[2],0)/u.points.length);
+ c.fillStyle='#130e2977';c.beginPath();c.ellipse(x,y+2,13,4,0,0,7);c.fill();
+ for(const part of parts){c.fillStyle=part.color;c.beginPath();part.points.forEach((p,i)=>i?c.lineTo(...project(p)):c.moveTo(...project(p)));c.closePath();c.fill();}
 }
 function enter(c){file=c;acc=side==='Defense'?72:70;px=side==='Defense'?2.5:-2.5;pz=10.4;yaw=Math.atan2(-px,pz-3.06);correct=total=timeouts=0;used=[];witnessCount=0;
  judgeBloom=!!c.smile&&Math.random()<.55;juryReed=!!c.smile&&Math.random()<.55;
@@ -288,14 +330,14 @@ $('help').onclick=pause;$('resume').onclick=resume;$('guide').oncancel=e=>{e.pre
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&file)pause()});
 function view(x,z,tx,tz){px=x;pz=z;yaw=Math.atan2(tx-x,z-tz);dirty=true}
 $('bench').onclick=()=>view(0,5.55,0,3.06);
-$('client').onclick=()=>view(2.38,7.86,3.57,9.73);
+$('client').onclick=()=>{if(phase==='helloOpen'){const x=side==='Defense'?3.62:-3.62;view(side==='Defense'?2.4:-2.4,11.65,x,9.39);}else view(2.38,7.86,3.57,9.73);};
 $('stand').onclick=()=>view(2.15,5.02,4.4,5.47);
 $('home').onclick=()=>duty?dutyView():view(side==='Defense'?2.5:side?-2.5:0,10.4,0,3.06);
 let drag=null;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=e.clientX};
 cv.onpointermove=e=>{if(drag!==null&&allowed()){yaw+=(drag-e.clientX)*.006;drag=e.clientX;dirty=true}};
 cv.onlostpointercapture=()=>drag=null;
 const keys={arrowup:'w',arrowdown:'s',arrowleft:'q',arrowright:'e'},moveKeys=['w','a','s','d','q','e'];
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat&&!pausedAt){e.preventDefault();pause();return}if(!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&allowed()&&expire&&/^[123]$/.test(e.key)){e.preventDefault();$('menu').children[+e.key-1].click();return}if(e.target?.tagName==='TEXTAREA'||!allowed())return;const k=keys[e.key.toLowerCase()]||e.key.toLowerCase();if(moveKeys.includes(k)){e.preventDefault();keyboard[k]=true}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat&&!pausedAt){e.preventDefault();pause();return}if(!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&allowed()&&expire&&/^[123]$/.test(e.key)){e.preventDefault();$('menu').children[+e.key-1].click();return}if(phase==='parkour'||e.target?.tagName==='TEXTAREA'||!allowed())return;const k=keys[e.key.toLowerCase()]||e.key.toLowerCase();if(moveKeys.includes(k)){e.preventDefault();keyboard[k]=true}});
 addEventListener('keyup',e=>delete keyboard[keys[e.key.toLowerCase()]||e.key.toLowerCase()]);
 addEventListener('blur',()=>keyboard={});
 for(const b of document.querySelectorAll('[data-move]')){
@@ -317,7 +359,7 @@ function walk(dt){
 let W,H,horizon,F,depth,frame,pixels;
 const near=.065;
 function resize(){
- W=cv.width=Math.min(1120,Math.round(cv.clientWidth));H=cv.height=Math.round(cv.clientHeight*W/cv.clientWidth);
+ if(cv.clientWidth<2||cv.clientHeight<2)return;W=cv.width=Math.min(1120,Math.round(cv.clientWidth));H=cv.height=Math.round(cv.clientHeight*W/cv.clientWidth);
  horizon=H*.46;F=Math.min(W*.8,H*.94);depth=new Float32Array(W*H);frame=g.createImageData(W,H);pixels=new Uint32Array(frame.data.buffer);dirty=true;
 }
 new ResizeObserver(resize).observe(cv);resize();
@@ -437,7 +479,81 @@ function floor(){
  const line=(x1,y1,x2,y2,w=.025)=>face([[x1-w,y1-w,2.221],[x1+w,y1+w,2.221],[x2+w,y2+w,2.221],[x2-w,y2-w,2.221]],'#e1bf84');
  line(0,2.07,0,2.53);line(-.39,2.43,.39,2.43);line(-.25,2.43,-.40,2.20,.012);line(-.25,2.43,-.11,2.20,.012);line(.25,2.43,.40,2.20,.012);line(.25,2.43,.11,2.20,.012);line(-.41,2.20,-.10,2.20);line(.09,2.20,.41,2.20);line(-.17,2.08,.17,2.08);
 }
+function bonusMesh(x,z,kind,t=0){
+ const bob=Math.sin(t*3)*.023, pos=(vx,vy,vz)=>[x+vx,vy+bob,z+vz];
+ const parts=(vx,vy,vz,rx,ry,rz,c,n=8)=>ellipsoid(...pos(vx,vy,vz),rx,ry,rz,c,n);
+ const block=(vx,vy,vz,a,b,c,k)=>cube(...pos(vx,vy,vz),a,b,c,k);
+ const tri=(pts,c)=>face(pts.map(p=>pos(...p)),c);
+ const skin=['#cb885a','#f1c28c','#dfa574'], navy=['#233748','#395669','#294c62'], gold=['#b97932','#f4bf62','#d29a42'];
+ const hair=['#8e291e','#cf4a28','#a62b26','#df5833'], charcoal=['#212127','#4d4547','#302d35'];
+ const isFritz=kind==='fritz',isBird=kind==='redbird',isRunner=kind==='runner',jacket=isFritz?'#63636c':isBird?'#922d32':isRunner?'#7d3e40':'#2e586b';
+ if(isFritz||isBird||isRunner){
+  for(const k of [-1,1]){
+   block(k*.11-.072,.04,.013+Math.sin(t*4+k)*.026,.144,.62,.132,charcoal);
+   parts(k*.14,.080,.108,.13,.068,.135,isBird?gold:charcoal,6);
+  }
+ }else for(const k of [-1,1]){
+  block(k*.12-.072,.036,.005,.143,.615,.128,['#673a32','#865346','#583b3a']);
+  parts(k*.124,.067,.103,.107,.064,.143,charcoal,6);
+ }
+ parts(0,.805,0,isBird?.27:.227,.338,.16,[jacket],10);
+ for(const k of [-1,1]){
+  const arm=kind==='fritz'&&k>0?.18:0;
+  parts(k*.257,.779+arm+Math.sin(t*4+k)*.039,.059,.109,.226,.083,isFritz?charcoal:isBird?hair:isRunner?[jacket]:gold,7);
+  parts(k*.262,.578+arm,.10,.080,.096,.074,isBird?charcoal:isFritz||isRunner?skin:charcoal,7);
+ }
+ if(isBird){
+  parts(0,1.34,0,.19,.26,.167,hair,11);
+  for(let i=0;i<6;i++)parts(-.14+i*.052,1.55+Math.sin(i*1.18)*.046,-.037,.083,.114,.137,charcoal,7);
+  for(const dx of [-.077,.077]){parts(dx,1.392,.145,.042,.056,.025,['#f7eadd']);parts(dx,1.382,.167,.016,.032,.013,['#262029']);}
+  parts(.035,1.286,.164,.128,.067,.113,gold,8);
+  tri([[-.125,.98,.154],[.125,.98,.154],[0,.71,.175]],'#f6ecd9');parts(0,.974,.178,.127,.056,.04,gold,8);
+  block(-.18,.455,-.33,.36,.34,.09,hair);return;
+ }
+ parts(0,1.345,.016,isFritz?.19:.186,.226,.165,skin,11);
+ for(const dx of [-.064,.065]){parts(dx,1.390,.164,.047,.049,.022,['#fcf3dc'],8);parts(dx+.01,1.386,.182,.022,.033,.011,isFritz?['#6d4c78','#513250']:['#231d26'],7);}
+ if(isFritz){
+  parts(0,1.475,-.015,.23,.146,.184,hair,10);
+  for(const [k,yy] of [[-.18,1.45],[-.115,1.56],[-.032,1.62],[.038,1.53],[.147,1.56]])tri([[k-.066,yy,.142],[k+.066,yy+.055,.161],[k+.012,yy-.169,.195]],'#d4482b');
+  parts(.025,1.280,.169,.105,.055,.033,['#3b211f'],9);block(-.063,1.272,.187,.176,.054,.024,'#fff1d2');
+  parts(0,.991,.154,.122,.041,.051,charcoal);block(-.026,.840,.148,.067,.067,.034,'#e7b74d');
+  parts(.301,.902,.055,.134,.131,.115,['#73452a','#9f592a']);block(.245,1.009,.012,.115,.10,.093,charcoal);
+ }else{
+  parts(0,1.495,-.005,.185,.104,.159,['#483026','#382525','#5f3d2b'],9);
+  if(!isRunner){
+   for(const k of [-1,1]){parts(k*.073,1.313,.170,.077,.039,.041,['#3d2c28','#4e3528'],9);block(k*.071-.048,1.430,.158,.094,.024,.024,'#4e342a');}
+   parts(0,1.346,.174,.036,.04,.031,skin,7);block(-.172,.844,.143,.344,.081,.021,navy);
+   for(const k of [-1,1])block(k*.108-.048,.944,.144,.093,.057,.016,'#ddb26d');
+  }else block(-.11,1.290,.151,.22,.048,.018,'#44303a');
+ }
+}
+function bonusStage(){
+ const t=(performance.now()-motionAt)/1000;
+ if(phase==='helloNight'){
+  face([[-8,0,3],[8,0,3],[8,0,14],[-8,0,14]],'#352d46');
+  cube(-5.3,0,6.18,10.6,4,.42,['#322739','#5c3438','#543e49','#653d52']);
+  cube(-2.58,2.24,6.60,5.16,.63,.084,'#f3c483');labels.push({p:[0,2.57,6.74],tag:'FRICKBEARS MARKET'});
+  for(const x of [-3.8,-1.9,1,2.9]){cube(x,.67,6.60,1.34,1.17,.10,'#c18b57');cube(x+.08,.74,6.712,1.18,1.03,.018,'#5a403e');}
+  for(const x of [-3.8,3.8]){cube(x,0,8.22,.075,2.9,.087,'#655472');cube(x-.20,2.8,8.06,.48,.188,.39,'#ffd08c');}
+  bonusMesh(0,8.35,'redbird',t);return;
+ }
+ face([[-6,0,3],[6,0,3],[6,0,15],[-6,0,15]],'#4b365b');
+ cube(-4.5,0,6.12,9.0,3.58,.23,['#463448','#523c6c','#3e2f4d','#5f4c6b']);
+ for(const [i,x] of [-3.7,-2.6,-1.5,1.5,2.6,3.7].entries()){
+  cube(x,0,6.64,.16,2.72,.16,i%2?'#6a567e':'#5d427e');cube(x-.04,2.51,6.68,.23,.08,.08,'#d59eaa');
+ }
+ cube(-1.18,0,7.6,2.36,.16,1.58,phase==='fritz'?'#76558e':'#547288');
+ const hit=Math.max(0,1-(performance.now()-rivalHit)/350);
+ const x=phase==='fritz'?0:Math.sin(performance.now()/19)*.16*hit;
+ bonusMesh(x,8.34,phase==='fritz'?'fritz':'neighbor',t);
+ if(phase!=='fritz'){
+  const heal=Math.max(0,1-(performance.now()-rivalHeal)/480);
+  if(heal>0)for(let j=0;j<4;j++){const k=.68+j*.15,yy=.24+((1-heal)*1.5+j*.17)%1.48;cube(k-.03,yy,8.48,.16,.065,.045,'#83d99e');cube(k+.018,yy-.044,8.48,.065,.152,.046,'#83d99e');}
+  if(hit>0)for(let j=0;j<3;j++)cube(-.54+j*.11,1.04+j*.19,8.52,.045,.115,.055,'#ffd786');
+ }
+}
 function courtScene(){
+ if(['fritz','neighbor','neighborWin','helloNight'].includes(phase)){bonusStage();return;}
  floor();
  for(const s of [-1,1]){
   for(const x of [1.1,3.27,5.34]){cube(s*x-.14,0,2.13,.28,3.74,.21,wood);for(const y of [.94,3.32,3.57])cube(s*x-.195,y,2.11,.39,.086,.26,brass)}
@@ -469,12 +585,13 @@ function courtScene(){
   if(phase==='neighbor')character(2.35+Math.max(0,1-(performance.now()-rivalHit)/330)*Math.sin(performance.now()/19)*.13,8.22,'neighbor','#cfab5a',0,'NEIGHBOR');
   if(phase!=='roi'&&phase!=='neighbor'){const x=side==='Defense'?2.75:-2.68;cube(x-.17,1.10,8.70,.34,.39,.33,'#1f69a4');ellipsoid(x,1.61,8.85,.20,.15,.18,['#587d91','#648ea0'],8);for(const d of [-1,1])cube(x+d*.12-.035,1.68,8.83,.075,.13,.08,'#587d91');}
  }
- desk(3.79,5.77,1.38,.74,.92);seat(4.40,5.44);
+ desk(3.79,5.77,1.38,.74,.92);seat(4.40,5.44);if(phase==='helloWitness')bonusMesh(4.4,5.49,'redbird');
  if(['defend','cross'].includes(phase))character(4.4,5.47,'juror',navy,0,phase==='defend'?file.w[chosen].toUpperCase():'OTHER SIDE’S WITNESS');
  desk(-3.96,8.64);desk(1.43,8.64);
  seat(-2.72,9.67);seat(2.61,9.67);
  character(side==='Prosecution'?2.4:-2.45,9.60,'juror',navy,0,side==='Prosecution'?'DEFENSE':'PROSECUTION');
  if(duty)character(2.4,9.60,'juror',blue,0,'DEFENSE');
+ if(phase==='helloOpen'){const x=side==='Defense'?3.62:-3.62;seat(x,9.72);bonusMesh(x,9.39,'neighbor');}
  if(file?.smile){seat(3.57,9.74);character(3.57,9.73,'sunny',['#6e8b41','#8eb050','#719149','#789b48'],0,'CHARLIE DOMPLER / CLIENT');}
  cube(-5.65,0,12.46,3.4,.46,.43,wood);cube(2.25,0,12.46,3.4,.46,.43,wood);
  cube(-5.61,.44,12.51,3.33,.56,.079,wood);cube(2.29,.44,12.51,3.33,.56,.079,wood);
@@ -522,7 +639,7 @@ function triangle(a,b,c,color){
  }
 }
 function draw(){
- camX=px;camZ=pz;camCos=Math.cos(yaw);camSin=Math.sin(yaw);eye=duty&&side==='Judge'&&pz<4.7?1.93:1.45;
+ if(!frame||!W||!H||phase==='parkour')return;camX=px;camZ=pz;camCos=Math.cos(yaw);camSin=Math.sin(yaw);eye=duty&&side==='Judge'&&pz<4.7?1.93:1.45;
  if(rebuild){mesh=[];labels=[];courtScene();for(const f of mesh)f.paint=pack(f.color);rebuild=false}
  depth.fill(0);pixels.fill(0xff363042);
  for(const f of mesh){
@@ -540,6 +657,14 @@ function draw(){
   placed.push([x,y,l]);g.fillStyle='#102637ed';g.fillRect(x-l/2,y-10,l,19);g.fillStyle='#ffe1a8';g.fillText(a.tag,x,y)
  }
 }
-function loop(ms){let dt=last?Math.min(.065,(ms-last)/1000):0;last=ms;walk(dt);if((phase==='redWitness'&&courtMotion)||(phase==='neighbor'&&ms-rivalHit<340)){rebuild=true;dirty=true;}if(dirty){draw();dirty=false}requestAnimationFrame(loop)}
+let lastMotionFrame=0,animating=false;
+function loop(ms){const dt=last?Math.min(.065,(ms-last)/1000):0;last=ms;walk(dt);
+ const cut=['fritz','helloNight'].includes(phase);
+ const battle=(phase==='neighbor'||phase==='neighborWin')&&(ms-rivalHit<355||ms-rivalHeal<490);
+ const courtroom=phase==='redWitness'&&courtMotion&&ms-motionAt<1800;
+ const move=!!(cut||battle||courtroom)&&allowed()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if((move||animating&&!move)&&ms-lastMotionFrame>38){dirty=rebuild=true;lastMotionFrame=ms;}animating=move;
+ if(dirty){draw();dirty=false;}requestAnimationFrame(loop);
+}
 chooseRole();requestAnimationFrame(loop);
 </script></html>

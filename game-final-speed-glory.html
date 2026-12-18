@@ -45,9 +45,9 @@ button{background:linear-gradient(161deg,#26364a,#1a293d);border:1px solid #5264
 <header><div><p class="eyebrow">Tokyo &nbsp; / &nbsp; Street circuit &nbsp; 04</p><h1>Speed <span>Glory</span></h1></div><div class="pill" id="district">Mechanic shop</div></header>
 <div class="layout"><section aria-label="Driving view">
   <div class="stage"><canvas id="city" width="960" height="540" aria-label="Tokyo driving game"></canvas><div class="hud"><span><b id="mode">GARAGE</b><br><small id="objective">Pick a starter car</small></span><span class="right"><b id="clock">18:00</b><br><small id="position">Free drive</small></span></div><div class="speed"><strong id="speed">0</strong> <small>mph</small><div class="meter" aria-label="Boost"><i id="boostbar"></i></div><small id="energy">BOOST 100%</small></div><div class="postal" id="camtag">CHASE CAM</div><div id="banner" class="banner" hidden></div></div>
-  <div id="cityActions" hidden><button id="jobBtn" class="action">City jobs</button><button id="towBtn">H · Tow</button><span id="status"></span></div><div id="toast" role="status" class="toast">The city opens up after you select a car.</div>
+  <div id="cityActions" hidden><button id="jobBtn" class="action">City jobs</button><button id="towBtn">H · Tow</button><span id="status"></span></div><section class="panel" id="cedarShop" hidden aria-label="Cedar Basin outfitter"></section><div id="toast" role="status" class="toast">The city opens up after you select a car.</div>
   <div class="touch" aria-label="On-screen driving controls"><button data-k="w" title="Accelerate">▲ Gas</button><button data-k="s" title="Brake and reverse">▼ Brake</button><button data-k="a" title="Steer left">Left</button><button data-k="d" title="Steer right">Right</button><button data-k="shift">Boost</button><button data-k="q">Drift L</button><button data-k="e">Drift R</button></div>
-  <p class="legend"><strong>WASD</strong> drive · <strong>Q / E</strong> drift · <strong>Shift</strong> boost · <strong>1 / 3</strong> dash / chase camera · <strong>Z</strong> headlights · <strong>M</strong> map · <strong>F</strong> city job · <strong>H</strong> tow to garage</p>
+  <p class="legend"><strong>WASD</strong> drive · <strong>Q / E</strong> drift · <strong>Shift</strong> boost · <strong>1 / 3</strong> dash / chase camera · <strong>Z</strong> headlights · <strong>M</strong> map · <strong>F</strong> interact · <strong>H</strong> tow to garage</p>
 </section>
 <aside aria-label="Garage and city controls">
  <nav class="nav"><button id="mapbtn" disabled>▧ City Map</button><button id="garagebtn" disabled>⚙ Garage</button><button id="cambtn" class="small">1 / 3 Camera</button><button id="lightbtn" class="small">Z Lights Off</button></nav>
@@ -58,7 +58,7 @@ button{background:linear-gradient(161deg,#26364a,#1a293d);border:1px solid #5264
 </main>
 <script>
 "use strict";
-const ids=Object.fromEntries(["city","district","mode","objective","clock","position","speed","boostbar","energy","camtag","banner","toast","mapbtn","garagebtn","cambtn","lightbtn","garage","mapping","minimap","events","journal"].map(id=>[id,document.getElementById(id)]));
+const ids=Object.fromEntries(["city","district","mode","objective","clock","position","speed","boostbar","energy","camtag","banner","toast","mapbtn","garagebtn","cambtn","lightbtn","garage","mapping","minimap","events","journal","jobBtn"].map(id=>[id,document.getElementById(id)]));
 const g=ids.city.getContext("2d"),m=ids.minimap.getContext("2d");
 const W=960,H=540,TILE=142,HALF=22,PI=Math.PI,TAU=2*PI;
 const c=(n,lo,hi)=>Math.max(lo,Math.min(hi,n)), wrap=n=>Math.atan2(Math.sin(n),Math.cos(n)),blend=(a,b,t)=>a+(b-a)*t;
@@ -103,7 +103,7 @@ const woodruns=[
  ["Whitewater · boat racing",[[0,0],[22,64],[-18,112],[25,170],[64,208],[137,240],[200,221]]]
 ];
 woodruns.forEach(([name,points2],i)=>events.push({name,zone:2,land:"forest",kind:"race",forestExtra:true,boat:i===2,start:at(5+i,2),route:points(at(5+i,2).x,at(5+i,2).z,points2),ramps:[],banks:[],cash:380+i*65,color:['#c18d50','#b4e68f','#61d6ff'][i]}));
-let build={superWon:false,superMode:false,superCleared:[],car:-1,credits:0,motor:0,tires:0,paint:"",stripe:false,level:0,wins:0,cleared:[],armor:0,jet:0,spikes:0,boostColor:"#70dcff",owned:[],flames:false};
+let build={superWon:false,superMode:false,superCleared:[],car:-1,credits:0,motor:0,tires:0,paint:"",stripe:false,level:0,wins:0,cleared:[],armor:0,jet:0,spikes:0,boostColor:"#70dcff",owned:[],flames:false,cedarShoes:false,cedarBoats:[],cedarBoat:0};
 try{let saved=JSON.parse(localStorage.getItem("speed-glory-save"));if(saved&&Number.isInteger(saved.car)&&saved.car>=0&&saved.car<cars.length){build={...build,...saved};build.level=c(build.level,0,2);if(!Array.isArray(build.cleared))build.cleared=[];
  if(!Array.isArray(build.owned))build.owned=[];build.owned=[...new Set([...build.owned.filter(i=>Number.isInteger(i)&&i>=0&&i<cars.length),build.car])];}}catch{}
 const save=()=>{try{localStorage.setItem("speed-glory-save",JSON.stringify(build));}catch{}};
@@ -148,6 +148,7 @@ function showJobs(){
  el.append(mk("p",job?jobs[job.i].help:pin>=0?jobs[pin].help:"Mark a job or press F at a beacon. Collect all five gold letters for 180 credits."));
 }
 function cityInteract(){
+ if(basinInteract())return;
  if(state!=="drive")return;
  if(job){endJob(false,"JOB CANCELLED");return;}
  const i=nearJob();
@@ -277,14 +278,14 @@ function radar(){
 }
 
 function selectCar(i){if(build.car!==-1)return;build.car=i;build.owned=[i];build.paint=cars[i].paint;build.credits=60;state="drive";resetPosition();save();renderGarage();renderEvents();ids.mapbtn.disabled=ids.garagebtn.disabled=false;ids.mapping.hidden=false;ids.garage.hidden=true;showJobs();announce("Drive straight to the amber beacon for a speed trial, or explore all six neighborhoods.");}
-function setCamera(n){camera=n;text("camtag",n===1?"DASH CAM":"CHASE CAM");}
+function setCamera(n){if(cedarMode!=="drive"&&n!==3)return;camera=n;text("camtag",n===1?"DASH CAM":"CHASE CAM");}
 function toggleLights(){lights=!lights;text("lightbtn",lights?"Z Lights On":"Z Lights Off");}
 function goGarage(){if(state==="garage")return;if(race||pit||arc){announce("Finish or leave the event first.");return;}if(!on(p,garagePoint,33)){announce("Return to the wrench on the map, or press H to tow.");return;}ids.garage.hidden=!ids.garage.hidden;if(!ids.garage.hidden)renderGarage();}
-function tow(){if(job||pin!==-1){job=null;pin=-1;showJobs();}mark=-1;if(arc){arc=null;state="drive";p.hp=p.boost=100;}if(pit){leavePit(false);announce("Left The Pit and towed to the garage.");}else if(race){race=null;state="drive";announce("Race abandoned. Back at the garage.");}else if(state==="drive")announce("Car towed to the mechanic shop.");else return;resetPosition();p.boost=100;p.hp=100;raceCooldown=3;ids.garage.hidden=false;renderGarage();renderEvents();}
+function tow(){leaveBasin();if(job||pin!==-1){job=null;pin=-1;showJobs();}mark=-1;if(arc){arc=null;state="drive";p.hp=p.boost=100;}if(pit){leavePit(false);announce("Left The Pit and towed to the garage.");}else if(race){race=null;state="drive";announce("Race abandoned. Back at the garage.");}else if(state==="drive")announce("Car towed to the mechanic shop.");else return;resetPosition();p.boost=100;p.hp=100;raceCooldown=3;ids.garage.hidden=false;renderGarage();renderEvents();}
 const mountain=()=>build.owned.some(i=>cars[i]?.mountain);
 const forestReady=()=>coreRaces.every(i=>build.superCleared?.includes(i));
 const unlocked=e=>e.forestExtra?forestReady():e===events[championship]?coreRaces.every(i=>build.cleared.includes(i)):e.zone<=build.level&&(e.land!=="forest"||mountain());
-function pickMark(i){const e=events[i];if(!e||race||pit||arc)return;if(job){announce("Cancel the active job with F before marking a race.");return;}if(!unlocked(e)){if(e.land==="forest")announce("Buy any bike from the dealership to unlock the mountain road.");return;}job=null;pin=-1;showJobs();mark=i;announce(e.name+" marked. Drive to the gate to enter.");renderEvents();}
+function pickMark(i){const e=events[i];if(!e||race||pit||arc||cedarMode!=="drive")return;if(job){announce("Cancel the active job with F before marking a race.");return;}if(!unlocked(e)){if(e.land==="forest")announce("Buy any bike from the dealership to unlock the mountain road.");return;}job=null;pin=-1;showJobs();mark=i;announce(e.name+" marked. Drive to the gate to enter.");renderEvents();}
 function mk(tag,str){const el=document.createElement(tag);el.textContent=str;return el;}
 function btn(label,cb,disabled=false,cls=""){const el=mk("button",label);el.type="button";el.disabled=disabled;el.className=cls;el.onclick=cb;return el;}
 function buy(field,cost){if(!on(p,garagePoint,33)||build.credits<cost)return;build.credits-=cost;build[field]++;save();renderGarage();announce(({motor:"Engine upgraded. Higher top speed and acceleration.",tires:"Tires upgraded. Sharper turns and shorter slides.",armor:"Armor upgraded. Less damage on impact.",jet:"Jet boosters installed. Hold Shift while accelerating."})[field]);}
@@ -321,14 +322,14 @@ function renderEvents(){
  ids.events.replaceChildren();
  const modes=mk("div","");modes.className="row";modes.append(btn("Pursuit · evade",()=>startArc("evade"),!!(race||pit||arc)||build.car<0),btn("Pursuit · patrol",()=>startArc("patrol"),!!(race||pit||arc)||build.car<0),btn("Hot Potato · solo",()=>startArc("tag"),!!(race||pit||arc)||build.car<0));ids.events.append(modes);
  if(build.superWon)modes.append(btn(build.superMode?'Super mode ON':'Super mode OFF',()=>{build.superMode=!build.superMode;save();renderEvents();},!!(race||pit||arc)));
- if(forestReady())modes.append(btn('Enter Cedar Basin · Forest',forestHub,!!(race||pit||arc)));
+ modes.append(btn('Enter Cedar Basin · Forest',forestHub,!!(race||pit||arc)));
  if(build.superWon&&!forestReady())modes.append(mk('span','Super wins '+coreRaces.filter(i=>build.superCleared?.includes(i)).length+'/'+coreRaces.length));
  events.forEach((e,i)=>{const row=mk("div","");row.className="event";row.append(mk("span",e.name+(!unlocked(e)?e.land==="forest"?" · buy a bike":" · locked":"")),btn(mark===i?"Marked ✓":!unlocked(e)?"Locked":"Set route",()=>pickMark(i),!unlocked(e)||!!race||!!pit||!!arc));ids.events.append(row);});
 }
 ids.mapbtn.onclick=()=>{ids.mapping.hidden=!ids.mapping.hidden;renderEvents();};
 ids.garagebtn.onclick=goGarage;ids.cambtn.onclick=()=>setCamera(camera===3?1:3);ids.lightbtn.onclick=toggleLights;
 const key=e=>({ArrowUp:"w",ArrowDown:"s",ArrowLeft:"a",ArrowRight:"d"}[e.key]||e.key.toLowerCase());
-window.addEventListener("keydown",e=>{const k=key(e);if(k==="f"&&!e.repeat&&!document.getElementById("basin")){cityInteract();return;}if(k==="4"&&!keys[k]&&!race&&!pit&&!arc&&forestReady()){forestHub();return;}if(!["w","a","s","d","shift","q","e","1","3","z","m","h"].includes(k))return;e.preventDefault();if(!keys[k]){if(k==="1"||k==="3")setCamera(+k);if(k==="z")toggleLights();if(k==="h")tow();if(k==="m"&&build.car>=0)ids.mapbtn.onclick();}keys[k]=true;});
+window.addEventListener("keydown",e=>{const k=key(e);if(k==="f"&&!e.repeat&&!document.getElementById("basin")){cityInteract();return;}if(k==="4"&&!e.repeat&&!race&&!pit&&!arc){forestHub();return;}if(!["w","a","s","d","shift","q","e","1","3","z","m","h"].includes(k))return;e.preventDefault();if(!keys[k]){if(k==="1"||k==="3")setCamera(+k);if(k==="z")toggleLights();if(k==="h")tow();if(k==="m"&&build.car>=0)ids.mapbtn.onclick();}keys[k]=true;});
 window.addEventListener("keyup",e=>{keys[key(e)]=false;});window.addEventListener("blur",()=>{keys=Object.create(null);});
 document.querySelectorAll("[data-k]").forEach(b=>{b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.k]=true;});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{keys[b.dataset.k]=false;});});
 const mod=(a,n)=>((a%n)+n)%n;
@@ -348,7 +349,8 @@ function legal(x,z){
   }
   return true;
  }
- const b=worldBounds;if(x<-HALF+3&&x>-112&&z>122&&z<443&&nearestTrack(marina,{x,z}).off<11.1)return true;
+ const b=worldBounds;if(z>b.z*TILE+HALF-3&&nearestTrack(cedarRoad,{x,z}).off<13.5)return true;
+ if(x<-HALF+3&&x>-112&&z>122&&z<443&&nearestTrack(marina,{x,z}).off<11.1)return true;
  if(x<-HALF+3||x>b.x*TILE+HALF-3||z<-HALF+3||z>b.z*TILE+HALF-3)return false;
  return nearRoad(x)<HALF-3||nearRoad(z)<HALF-3;
 }
@@ -478,6 +480,7 @@ function tickRace(dt){
  if(on(p,target,27)){r.step++;if(r.step>=e.route.length){endRace();return;}pulse("CHECKPOINT "+(r.step-1)+" / "+(e.route.length-1),.85);}
 }
 function startArc(mode){
+ if(cedarMode!=="drive"){announce("Return to your car first.");return;}
  if(job){announce("Finish the city job or cancel with F first.");return;}pin=-1;
  if(build.car<0||race||pit||arc)return;
  const x=-392,z=212,n=mode==="tag"?7:11;
@@ -553,6 +556,7 @@ const districts=[
  {name:"East Harbor",short:"EAST HARBOR",theme:"port",c:"#7ec4cc",rect:[11.5,0,14,9],desc:"Container cranes, seawall and Dock Dispatch"}
 ];
 function districtAt(q){
+ if(q.z>worldBounds.z*TILE+22)return {name:"Cedar Basin"};
  if(q.x<-25&&q.z>121&&q.z<449)return {name:"Boat Basin"};
  const x=c(q.x/TILE,0,13.999),z=c(q.z/TILE,0,8.999);
  return districts.find(d=>x>=d.rect[0]&&x<d.rect[2]&&z>=d.rect[1]&&z<d.rect[3])||districts[0];
@@ -1563,10 +1567,10 @@ function garageBay(){
  
 }
 function draw(){
- renderNight=night();const angle=camera===3?p.camA??p.a:p.a,sa=Math.sin(angle),ca=Math.cos(angle),back=camera===3?19+Math.min(3.6,Math.abs(p.v)*.034):-1.15;
- cam={x:p.x-sa*back,z:p.z-ca*back,y:(camera===3?7.7:2.18)+(p.y+(p.rideY||0))*.8,horizon:camera===3?170:224,f:550-(p.boosting?12:0),si:sa,co:ca};
+ renderNight=night();const angle=camera===3?p.camA??p.a:p.a,sa=Math.sin(angle),ca=Math.cos(angle),back=camera===3?(cedarMode==="foot"?9.1:19+Math.min(3.6,Math.abs(p.v)*.034)):-1.15;
+ cam={x:p.x-sa*back,z:p.z-ca*back,y:(camera===3?(cedarMode==="foot"?4.35:7.7):2.18)+(p.y+(p.rideY||0))*.8,horizon:camera===3?170:224,f:550-(p.boosting?12:0),si:sa,co:ca};
  artColors=renderNight?gradeNight:gradeDusk;glows=[];citySky();
- skyline();
+ if(p.z<1480||race||arc||pit)skyline();
  if(!race||!events[race.i].land) {
   if(!arc&&!pit){
    const ground=g.createLinearGradient(0,cam.horizon,0,H);ground.addColorStop(0,renderNight?"#2a364d":"#7c8097");ground.addColorStop(.21,renderNight?"#252e43":"#6b728c");ground.addColorStop(1,renderNight?"#20353e":"#647c70");
@@ -1574,7 +1578,7 @@ function draw(){
   }else g.fillStyle=renderNight?"#151c32":"#31374e";
  }else g.fillStyle=renderNight?"#263c46":"#53675c";
  g.fillRect(0,cam.horizon+1,W,H-cam.horizon-1);
- queue=[];const special=race&&events[race.i].land;if(special)landscape(race);else streets();if(!pit&&!arc&&!special){drawCityBlocks();garageBay();if(state==="drive")drawJobs();drawRail();
+ queue=[];const special=race&&events[race.i].land;if(special)landscape(race);else streets();if(!pit&&!arc&&!special){drawCityBlocks();garageBay();if(state==="drive")drawJobs();drawRail();if(p.z>1090)drawBasin();
  for(const r of ramps)if(len(p,r)<145){poly([{x:r.x-6,z:r.z-10,y:0},{x:r.x+6,z:r.z-10,y:0},{x:r.x+6,z:r.z+10,y:2.8},{x:r.x-6,z:r.z+10,y:2.8}],"#b77d52","#fff0b0",-5);label({...r,y:4},"RAMP","#fbe2ba",2);}
  for(const h of glass)if(!h.open&&len(p,h)<140)poly([{x:h.x,z:h.z-10,y:0},{x:h.x,z:h.z+10,y:0},{x:h.x,z:h.z+10,y:8},{x:h.x,z:h.z-10,y:8}],"#83d4ed77","#addbec",-2);
  for(const h of hazards)if(len(p,h)<110){const dy=2+Math.sin(time*2.1)*1.2;stroke3({x:h.x-6,z:h.z,y:dy+1},{x:h.x+6,z:h.z,y:dy},"#ff9ea9",3);label({...h,y:5},"SLASH GATE","#ffd5d7",1.8);}
@@ -1592,7 +1596,7 @@ function draw(){
   if(mark>=0)gate(events[mark].start,events[mark].color,events[mark].name,yaw(p,events[mark].start));
   if(len(p,garagePoint)<145&&len(p,garagePoint)>14)gate(garagePoint,"#89e3ef","MECHANIC",0);
  }
- if(camera===3)vehicle(p,build.paint||profile().paint,{player:true,style:profile().body,stripe:build.stripe});
+ if(camera===3){if(cedarMode==="foot")basinAvatar();else if(cedarMode==="boat")basinBoat();else vehicle(p,build.paint||profile().paint,{player:true,style:profile().body,stripe:build.stripe});}
  for(const s of spark){const a=p3({x:s.x,z:s.z,y:.6+s.t*3});if(a&&a.d<300)queue.push({t:"spark",pt:a,d:a.d,col:s.col,size:c(100/a.d,1,5)});}
  for(const b of burst){const pt=p3({x:b.x,z:b.z,y:1.9+(1-b.t)*4.3});if(pt)queue.push({t:"burst",d:pt.d-5,pt,r:c(550*(4+(1-b.t)*6)/pt.d,3,145),a:b.t});}
  queue.sort((a,b)=>b.d-a.d);
@@ -1625,7 +1629,186 @@ function draw(){
   }
  }
 }
-const mapPoint=(p)=>({x:28+(p.x/TILE)*27.2,y:25+(worldBounds.z-p.z/TILE)*30.5});
+
+// Cedar Basin is a connected district rendered by the main 3D world.
+const cedarLake={x:1105,z:1627,rx:136,rz:124},cedarDock={x:1105,z:1504},cedarLaunch={x:1105,z:1516};
+const cedarNodes=[at(6,9),...[[852,1348],[871,1418],[912,1461],[961,1481],[1046,1470],[1113,1470],[1188,1478],[1272,1516],[1334,1587],[1345,1675],[1299,1754],[1217,1796],[1119,1815],[1013,1769],[936,1733],[871,1668],[834,1602],[839,1526],[871,1418]].map(([x,z])=>({x,z}))];
+const cedarRoad=addRoute(cedarNodes),inBasin=q=>q.z>worldBounds.z*TILE+22;
+const cedarWater=q=>((q.x-cedarLake.x)/cedarLake.rx)**2+((q.z-cedarLake.z)/cedarLake.rz)**2<1,cedarOnPier=q=>Math.abs(q.x-cedarDock.x)<4.3&&q.z>=1497&&q.z<1522,cedarWalkable=q=>q.x>681&&q.x<1474&&q.z>1400&&q.z<1855;
+const boats=[{name:"Cedar skiff",price:155,v:16,color:"#efb477"},{name:"Lake launch",price:390,v:30,color:"#52c9d5"}];
+build.cedarBoats=Array.isArray(build.cedarBoats)?build.cedarBoats.filter(i=>i===0||i===1):[];
+build.cedarBoat=build.cedarBoats.includes(build.cedarBoat)?build.cedarBoat:(build.cedarBoats[0]??0);
+const stations=[
+ {name:"Casting dock",kind:"Fish",x:1086,z:1504,c:"#ffe49b",desc:"Tap F on the gold beat to land a fish.",target:3},
+ {name:"Open-water swim",kind:"Swim",x:1155,z:1507,c:"#99e5fc",desc:"Swim out in the lake to fill the distance meter.",target:41},
+ {name:"Pine running trail",kind:"Run",x:1200,z:1472,c:"#e1faad",desc:"Hold Shift to sprint down the trail.",target:66},
+ {name:"Lookout trail",kind:"Climb",x:1326,z:1730,c:"#f1ba83",desc:"Tap F on the highlighted climbing holds.",target:4},
+ {name:"Archery range",kind:"Archery",x:1266,z:1787,c:"#edbdf2",desc:"Tap F on the gold beat to hit practice targets.",target:4},
+ {name:"Picnic challenge",kind:"Eat",x:938,z:1759,c:"#facf99",desc:"Tap F on the gold beats to finish your picnic.",target:6}
+];
+const cedarTrees=[];
+for(let a=0;a<20;a++)for(let b=0;b<15;b++){
+ const r=makeRng(a+77,b+260),x=686+a*41+r()*28,z=1312+b*39+r()*23,q={x,z};
+ if(cedarWater(q)||nearestTrack(cedarRoad,q).off<18||stations.some(v=>on(v,q,12))||on(q,cedarDock,32))continue;
+ cedarTrees.push({...q,h:6+r()*15,w:1.6+r()*3.25,t:r(),lean:r()*.85-.425});
+}
+let cedarMode="drive",cedarPin=false,cedarPark=null,cedarChallenge=null,cedarStride=0,cedarSwimming=false;
+const closestCedarStation=()=>stations.find(v=>on(p,v,10));
+const goldBeat=kind=>Math.abs(Math.sin(time*({Fish:2.8,Climb:2.9,Archery:3.6,Eat:3.8}[kind]??3)))<({Climb:.52,Eat:.66}[kind]??.38);
+function forestHub(){
+ if(build.car<0||race||pit||arc)return;
+ cedarPin=true;mark=-1;pin=-1;ids.mapping.hidden=false;showJobs();announce("Cedar Basin is marked. Drive north from avenue 6 to the forest trailhead.");
+}
+function leaveBasin(){
+ cedarMode="drive";cedarPark=null;cedarChallenge=null;cedarSwimming=false;cedarPin=false;ui("cedarShop").hidden=true;text("jobBtn","City jobs");
+}
+function cedarStore(){
+ const el=ui("cedarShop");el.replaceChildren();el.hidden=cedarMode!=="foot"||!on(p,cedarDock,13);if(el.hidden)return;
+ el.append(mk("h2","Cedar Basin outfitter"),mk("p","Boats and shoes stay unlocked for later visits."));
+ const buy=(cost,ok)=>{if(build.credits<cost){announce("You need "+cost+" credits.");return;}build.credits-=cost;ok();save();cedarStore();};
+ el.append(btn(build.cedarShoes?"Trail runners equipped":"Trail runners / 90 cr",()=>buy(90,()=>{build.cedarShoes=true;announce("Trail runners equipped. Hold Shift to sprint faster.");}),build.cedarShoes||build.credits<90));
+ boats.forEach((b,i)=>{const owned=build.cedarBoats.includes(i),chosen=owned&&build.cedarBoat===i;el.append(btn(b.name+(chosen?" / Equipped":owned?" / Equip":" / "+b.price+" cr"),()=>{if(owned){build.cedarBoat=i;save();cedarStore();}else buy(b.price,()=>{build.cedarBoats.push(i);build.cedarBoat=i;announce(b.name+" purchased. Press F at the dock to launch.");});},chosen||(!owned&&build.credits<b.price)));});
+ if(build.cedarBoats.includes(build.cedarBoat))el.append(btn("Launch boat",()=>{if(on(p,cedarDock,13))launchCedarBoat();}));
+}
+function launchCedarBoat(){cedarMode="boat";cedarChallenge=null;ui("cedarShop").hidden=true;resetPosition(cedarLaunch,.04);announce("WASD pilots the boat. Return to the dock and press F to go ashore.");}
+function basinInteract(){
+ if(!inBasin(p)||race||pit||arc||state!=="drive")return false;
+ if(cedarMode==="drive"){
+  if(job){endJob(false,"JOB CANCELLED");return true;}
+  if(Math.abs(p.v)>4){announce("Stop the car before getting out.");return true;}
+  const beside={x:p.x+Math.cos(p.a)*3.6,z:p.z-Math.sin(p.a)*3.6};if(!cedarWalkable(beside)||cedarWater(beside)){announce("Park at a forest turnout before getting out.");return true;}
+  cedarPark={x:p.x,z:p.z,a:p.a};cedarPin=false;cedarMode="foot";setCamera(3);resetPosition(beside,p.a);cedarStore();announce("Walk with WASD, sprint with Shift. Enter the lake to swim. F interacts.");return true;
+ }
+ if(cedarMode==="boat"){
+  if(on(p,cedarDock,21)&&Math.abs(p.v)<4){cedarMode="foot";cedarSwimming=false;resetPosition(cedarDock,PI);cedarStore();announce("Back on the dock.");}else announce("Return to the dock and slow down to disembark.");
+  return true;
+ }
+ if(cedarPark&&on(p,cedarPark,7)&&(!cedarWater(p)||cedarOnPier(p))){const q=cedarPark;leaveBasin();resetPosition(q,q.a);announce("Back in your car.");return true;}
+ if(cedarChallenge){const {v}=cedarChallenge;if(v.kind==="Swim"||v.kind==="Run"||!on(p,v,11)){cedarChallenge=null;announce("Challenge cancelled.");return true;}
+  if(time-cedarChallenge.last>.35){cedarChallenge.last=time;if(goldBeat(v.kind)){cedarChallenge.score++;if(cedarChallenge.score>=v.target)finishCedarChallenge();else pulse("GOOD TIMING  /  "+cedarChallenge.score,.7);}else pulse("WAIT FOR GOLD",.55);}
+  return true;
+ }
+ if(on(p,cedarDock,9)){if(build.cedarBoats.includes(build.cedarBoat))launchCedarBoat();else{cedarStore();announce("Choose a boat or buy trail runners at the outfitter.");}return true;}
+ const v=closestCedarStation();if(v){cedarChallenge={v,score:0,last:-9};announce(v.desc);pulse(v.name.toUpperCase(),1.1);return true;}
+ announce("Walk to a trail sign, the outfitter, or your parked car.");return true;
+}
+function finishCedarChallenge(){
+ const n=cedarChallenge.v.name;cedarChallenge=null;build.cedarMedals=build.cedarMedals||{};
+ const award=build.cedarMedals[n]?20:65;build.cedarMedals[n]=true;build.credits+=award;save();renderGarage();cedarStore();pulse(n.toUpperCase()+"  /  +"+award+" CR",1.8);announce(n+" complete.");
+}
+function stepBasin(dt){
+ const steer=Number(!!keys.d)-Number(!!keys.a),thrust=Number(!!keys.w)-Number(!!keys.s);let dist=0;
+ if(cedarMode==="boat"){
+  p.v=blend(p.v,thrust*(thrust<0?6:boats[build.cedarBoat].v),Math.min(1,dt*4));
+  p.a=wrap(p.a+steer*dt*(.65+Math.min(1.2,Math.abs(p.v)*.09)));const q={x:p.x+Math.sin(p.a)*p.v*dt,z:p.z+Math.cos(p.a)*p.v*dt};
+  if(cedarWater(q)&&!cedarOnPier(q)){p.x=q.x;p.z=q.z;}else if(cedarWater(q)&&cedarOnPier(p)){p.x=q.x;p.z=q.z;}else p.v*=.42;
+ }else{
+  cedarSwimming=cedarWater(p)&&!cedarOnPier(p);
+  const top=cedarSwimming?4.7:keys.shift?(build.cedarShoes?15:11.6):7.3;
+  p.v=blend(p.v,thrust*top,Math.min(1,dt*10));p.a=wrap(p.a+steer*(cedarSwimming?1.8:2.62)*dt);
+  const q={x:p.x+Math.sin(p.a)*p.v*dt,z:p.z+Math.cos(p.a)*p.v*dt};
+  if(cedarWalkable(q)){dist=len(q,p);p.x=q.x;p.z=q.z;}
+  cedarSwimming=cedarWater(p)&&!cedarOnPier(p);cedarStride+=dist*.97;
+  const show=on(p,cedarDock,13);if(show===ui("cedarShop").hidden)cedarStore();
+  if(cedarChallenge){const {v}=cedarChallenge;if((v.kind==="Swim"&&cedarSwimming)||(v.kind==="Run"&&!cedarSwimming&&keys.shift))cedarChallenge.score+=dist;if(cedarChallenge.score>=v.target)finishCedarChallenge();}
+ }
+ p.vx=Math.sin(p.a)*p.v;p.vz=Math.cos(p.a)*p.v;p.camA=wrap((p.camA??p.a)+wrap(p.a-(p.camA??p.a))*Math.min(1,dt*8));
+}
+function cedarEdge(i,l,y=0){
+ const a=cedarNodes[Math.max(0,i-1)],b=cedarNodes[Math.min(cedarNodes.length-1,i+1)],q=cedarNodes[i],d=len(a,b)||1;return {x:q.x+(b.z-a.z)/d*l,z:q.z-(b.x-a.x)/d*l,y};
+}
+function cedarBox(x,z,w,d,h,col,y=0){
+ const X=x+w/2,Z=z+d/2,A=x-w/2,B=z-d/2,t=y+h;
+ poly(quad(A,B,X,Z,t),col,null,-.35);
+ const wall=(a,b,c,d)=>poly([{x:a,z:b,y},{x:c,z:d,y},{x:c,z:d,y:t},{x:a,z:b,y:t}],col,null,-.4);
+ if(cam.x<A)wall(A,B,A,Z);if(cam.x>X)wall(X,B,X,Z);if(cam.z<B)wall(A,B,X,B);if(cam.z>Z)wall(A,Z,X,Z);
+}
+function drawBasin(){
+ const dark=renderNight;
+ for(let i=0;i<9;i++)for(let j=0;j<7;j++){
+  const x=651+i*97,z=1299+j*89;if(len(p,{x:x+42,z:z+43})>452)continue;
+  poly(quad(x,z,x+97,z+89,-.13),(dark?['#233e3e','#2b4845','#334942']:['#536b51','#587657','#63795e'])[(i+j*7)%3],null,520);
+ }
+ for(let i=1;i<cedarNodes.length;i++)if(Math.min(len(p,cedarNodes[i]),len(p,cedarNodes[i-1]))<370){
+  poly([cedarEdge(i-1,-17),cedarEdge(i-1,17),cedarEdge(i,17),cedarEdge(i,-17)],dark?"#5d6450":"#978c70",null,390);
+  poly([cedarEdge(i-1,-13.5,.02),cedarEdge(i-1,13.5,.02),cedarEdge(i,13.5,.02),cedarEdge(i,-13.5,.02)],dark?"#51534e":"#777260",null,384);
+  const seg=cedarRoad.segments[i-1];for(let j=5;j<seg.d-7;j+=16){const q=routeSample(cedarRoad,seg.start+j),r=routeSample(cedarRoad,seg.start+j+7);stroke3({...q,y:.074},{...r,y:.074},dark?"#b4a370":"#e2c58a",.25,380);}
+ }
+ const ring=(f,y)=>Array.from({length:34},(_,i)=>{const a=i*TAU/34;return{x:cedarLake.x+Math.cos(a)*cedarLake.rx*f,z:cedarLake.z+Math.sin(a)*cedarLake.rz*f,y};});
+ if(len(p,cedarLake)<442){
+  const coast=ring(1.045,.035),water=ring(1,.07);for(let i=0;i<34;i++){const j=(i+1)%34;poly([water[i],coast[i],coast[j],water[j]],dark?"#897e66":"#c1ab85",null,454);poly([{x:cedarLake.x,z:cedarLake.z,y:.075},water[i],water[j]],(dark?["#315f72","#306779","#376779"]:["#54979f","#589fa7","#61a5ac"])[i%3],null,452);}
+  for(let i=0;i<28;i++){const x=cedarLake.x+Math.sin(i*3.4)*119,z=cedarLake.z+Math.cos(i*4.2+time*.08)*105;if(cedarWater({x:x+6,z}))stroke3({x:x-3,z,y:.081},{x:x+4+Math.sin(time+i)*2,z:z+.6,y:.081},dark?"#a2d8d871":"#d5fbde80",.14,445);}
+  cedarBox(cedarDock.x,cedarDock.z+6,8,23,.36,"#9e8463",.10);
+  for(const side of [-1,1])for(let j=0;j<4;j++)cedarBox(cedarDock.x+side*3.7,cedarDock.z-3+j*7,.6,.74,1.0,"#725e49",.04);
+ }
+ for(const o of cedarTrees){
+  const dist=len(p,o),q=space(o);if(dist>320||q.z< -8||Math.abs(q.x)>q.z*1.10+15)continue;
+  if(dist<150)cedarBox(o.x,o.z,.32,.37,o.h*.57,dark?"#534945":"#776754");
+  for(let k=0;k<(dist>160?1:3);k++){
+   const r=o.w*(1-k*.20),y=o.h*(.23+k*.17),pts=[[o.x-r,o.z-r],[o.x+r,o.z-r],[o.x+r,o.z+r],[o.x-r,o.z+r]],tip={x:o.x+o.lean,z:o.z,y:o.h*(.71+k*.145)};
+   for(let f=0;f<4;f++){const [x,z]=pts[f],[X,Z]=pts[(f+1)%4];poly([{x,z,y},{x:X,z:Z,y},tip],(dark?["#264747","#31534d","#3b5c53","#2d4e4a"]:["#35594b","#426954","#517c5c","#497451"])[(f+(o.t*4|0))%4]);}
+  }
+ }
+ const stop={x:975,z:1499};if(len(p,stop)<260){cedarBox(stop.x,stop.z,.44,.44,5.5,"#766755");cedarBox(stop.x,stop.z,10,1,2.8,"#526746",3.6);label({...stop,y:5},"CEDAR BASIN","#f1ebc1",1.14);}
+ const hut={x:1121,z:1492};if(len(p,hut)<150){
+  cedarBox(hut.x,hut.z,12,8,4.7,"#80634e");
+  poly([{x:1114,z:1487,y:4.6},{x:1128,z:1487,y:4.6},{x:1127,z:1492,y:6.2},{x:1115,z:1492,y:6.2}],"#465c50");
+  poly([{x:1115,z:1492,y:6.2},{x:1127,z:1492,y:6.2},{x:1128,z:1497,y:4.6},{x:1114,z:1497,y:4.6}],"#537061");
+  label({...hut,y:6.8},"OUTFITTERS","#ffebbb",1.65);
+ }
+ for(const v of stations){
+  if(len(p,v)>140)continue;
+  cedarBox(v.x,v.z,.28,.28,2.5,"#826d5a");cedarBox(v.x,v.z,2.7,.23,.91,dark?"#485b57":"#6d8061",2);label({...v,y:3.6},v.name.toUpperCase(),v.c,.8);
+  if(v.kind==="Archery"){
+   for(const col of ["#d7c4a1","#9a755b","#c68c54","#e3b36f"]){const i=["#d7c4a1","#9a755b","#c68c54","#e3b36f"].indexOf(col),r=2-i*.43,x=v.x+6,z=v.z+7;cedarBox(x,z-i*.035,r,.16,r,col,2.5-r/2);}
+   cedarBox(v.x+6,v.z+7,.35,.35,2.0,"#806b53");
+  }else if(v.kind==="Climb"){
+   cedarBox(v.x+4,v.z+6,6,5,5,"#6c7773");
+   for(let j=0;j<6;j++)cedarBox(v.x+2+j*.74,v.z+3.44,.46,.33,.20,j%2?"#c79e69":"#9bb9aa",.65+j*.67);
+  }else if(v.kind==="Eat"){
+   cedarBox(v.x+4,v.z+3,4.4,2.3,.27,"#93715a",1.1);for(const sign of [-1,1])cedarBox(v.x+4+sign*1.5,v.z+3,.27,.45,1.1,"#705941");cedarBox(v.x+4,v.z+4.8,4.3,.62,.22,"#9a795b",.55);
+  }else if(v.kind==="Run"){
+   for(const sign of [-1,1])cedarBox(v.x+4+sign*4,v.z+7,.29,.29,4.5,"#79846f");cedarBox(v.x+4,v.z+7,8.3,.32,.39,"#c7bf82",4.3);
+  }else if(v.kind==="Swim"){
+   for(let i=0;i<4;i++)cedarBox(v.x+i*5,v.z+14,.52,.62,.23,"#e6b96c",.10);
+  }
+ }
+ if(cedarPark)vehicle(cedarPark,build.paint||profile().paint,{style:profile().body,stripe:build.stripe});
+}
+function basinAvatar(){
+ const swim=cedarSwimming,a=p.a,wave=Math.sin(cedarStride*3.4)*Math.min(.41,Math.abs(p.v)*.049);
+ const P=(x,y,z)=>({x:p.x+Math.cos(a)*x+Math.sin(a)*z,y,z:p.z-Math.sin(a)*x+Math.cos(a)*z});
+ if(swim){
+  for(let k=1;k<4;k++){const v=Math.sin(time*4.5+k)*.32;stroke3(P(-k*.3,.13,-k*.41+v),P(k*.3,.13,-k*.41-v),"#c3f8e299",.1,-6);}
+  poly([P(-.30,.17,-.67),P(.30,.17,-.67),P(.29,.26,.18),P(-.29,.26,.18)],"#486176",null,-3);
+ }else{
+  for(const k of [-1,1]){const z=k*wave;stroke3(P(k*.17,.98,0),P(k*.19,.50,z*.44),"#324660",.26,-3);stroke3(P(k*.19,.50,z*.44),P(k*.20,.12,z),"#23364c",.24,-4);stroke3(P(k*.20,.13,z-.14),P(k*.20,.13,z+.21),build.cedarShoes?"#ffd181":"#c9dbe4",.19,-5);}
+  cedarBox(p.x,p.z,.66,.40,.80,"#4d6c77",.93);
+  poly([P(-.30,1.07,-.23),P(.30,1.07,-.23),P(.26,1.63,-.24),P(-.26,1.63,-.24)],"#e39b62","#403a3e",-4);
+ }
+ const y=swim?.51:1.83,z=swim?.48:0;
+ cedarBox(P(0,y,z).x,P(0,y,z).z,.44,.43,.43,"#ca9f83",y);
+ cedarBox(P(0,y,z).x,P(0,y,z).z,.47,.46,.14,"#385160",y+.34);
+ for(const k of [-1,1]){const hand=swim?Math.sin(time*5+k*1.6)*.28:k*wave*.54;stroke3(P(k*.29,swim?.36:1.58,0),P(k*(swim?.57:.40),swim?.32:1.20,hand*.55),"#6d8d90",.17,-4);stroke3(P(k*(swim?.57:.4),swim?.32:1.2,hand*.55),P(k*(swim?.84:.41),swim?.24:1.05,hand),"#c99b81",.13,-5);}
+}
+function basinBoat(){
+ const a=p.a,P=(x,y,z)=>({x:p.x+Math.cos(a)*x+Math.sin(a)*z,y,z:p.z-Math.sin(a)*x+Math.cos(a)*z}),
+ hull=[[-1.35,-2.6],[1.35,-2.6],[1.50,.95],[0,3.8],[-1.50,.95]];
+ poly(hull.map(([x,z])=>P(x,.54,z)),boats[build.cedarBoat].color,"#203444",-5);
+ for(let i=0;i<hull.length;i++){const [x,z]=hull[i],[X,Z]=hull[(i+1)%hull.length];poly([P(x*.93,.11,z),P(X*.93,.11,Z),P(X,.54,Z),P(x,.54,z)],"#365467",null,-4.6);stroke3(P(x,.55,z),P(X,.55,Z),"#ead19d",.085,-6);}
+ for(const z of [-1.1,.68])poly([P(-1.05,.65,z-.13),P(1.05,.65,z-.13),P(1.05,.65,z+.13),P(-1.05,.65,z+.13)],"#634f47",null,-6);
+ cedarBox(p.x,p.z,.70,.55,.77,"#d39562",.56);cedarBox(p.x,p.z,.44,.42,.43,"#d2a384",1.30);
+ if(Math.abs(p.v)>1)for(let k=1;k<7;k++)for(const l of [-1,1])stroke3(P(l*(.67+k*.38),.095,-2.1-k*.70),P(l*(.90+k*.46),.095,-2.8-k*.78),"#d3f7e2a5",.12,-9);
+}
+function basinHud(){
+ text("mode",cedarMode==="drive"?"CEDAR BASIN / FOREST ROAD":cedarMode==="boat"?"BOATING / CEDAR LAKE":cedarSwimming?"SWIMMING / CEDAR LAKE":"ON FOOT / CEDAR BASIN");text("jobBtn",cedarMode==="drive"?"F / Get out":"F / Interact");
+ if(cedarMode==="drive"){text("objective","Follow the gravel loop. Stop at a turnout and press F.");return;}
+ if(cedarMode==="boat"){text("objective",on(p,cedarDock,21)?"Slow down and press F to dock":"Cruise the lake or return to the outfitter dock.");return;}
+ if(cedarChallenge){const {v,score}=cedarChallenge,rhythm=!["Swim","Run"].includes(v.kind);text("objective",v.kind+"  "+Math.floor(score)+" / "+v.target+(rhythm?(goldBeat(v.kind)?"  /  GOLD: Press F":"  /  wait for gold"):""));return;}
+ const st=closestCedarStation();text("objective",cedarPark&&on(p,cedarPark,7)?"F / Return to car":on(p,cedarDock,9)?"F / Visit dock":st?"F / "+st.name:cedarSwimming?"Swim toward any shore to walk again.":"Follow a trail sign or visit the lake and outfitter.");
+}
+
+const mapPoint=(p)=>({x:28+(p.x/TILE)*27.2,y:25+(13.15-p.z/TILE)*20.65});
 function drawMapHeading(ctx,x,y,a,size=8){
  ctx.save();ctx.translate(x,y);ctx.rotate(a);
  ctx.fillStyle="#fff";ctx.strokeStyle="#091320";ctx.lineWidth=1;ctx.lineJoin="round";
@@ -1636,6 +1819,7 @@ const ax=atlas.getContext('2d');
 function drawAtlas(){
  ax.fillStyle="#102033";ax.fillRect(0,0,460,340);
  ax.fillStyle="#1c3444";ax.fillRect(26,23,386,279);
+ const v=mapPoint({x:655,z:1840}),u=mapPoint({x:1460,z:1298}),l=mapPoint(cedarLake);ax.fillStyle="#48785482";ax.fillRect(v.x,v.y,u.x-v.x,u.y-v.y);ax.fillStyle="#5da9bf9c";ax.beginPath();ax.ellipse(l.x,l.y,cedarLake.rx/TILE*27.2,cedarLake.rz/TILE*20.65,0,0,TAU);ax.fill();ax.strokeStyle="#c6c295";ax.lineWidth=1.1;ax.beginPath();cedarNodes.forEach((q,i)=>{const v=mapPoint(q);if(i)ax.lineTo(v.x,v.y);else ax.moveTo(v.x,v.y);});ax.stroke();ax.font="800 9px system-ui";ax.fillStyle="#d8f1c8";ax.fillText("CEDAR BASIN",l.x-28,v.y+10);
  districts.forEach(d=>{
   const [x,z,r,b]=d.rect,one=mapPoint(at(x,b)),two=mapPoint(at(r,z));
   ax.fillStyle=d.c+"36";ax.fillRect(one.x,one.y,two.x-one.x,two.y-one.y);
@@ -1668,11 +1852,12 @@ function map(){
  if((mark>=0||cityTarget())&&!pit){
   const a=mapPoint(p),b=mapPoint(cityTarget()||events[mark].start);m.setLineDash([4,5]);m.strokeStyle=(jobs[job?.i??pin]||events[mark]).color;m.lineWidth=1.5;m.beginPath();m.moveTo(a.x,a.y);m.lineTo(b.x,a.y);m.lineTo(b.x,b.y);m.stroke();m.setLineDash([]);
  }
+ if(cedarPin&&state==="drive"){const a=mapPoint(p),b=mapPoint(cedarNodes[0]),d=mapPoint(cedarNodes[4]);m.strokeStyle="#dbff9c";m.setLineDash([4,4]);m.beginPath();m.moveTo(a.x,a.y);m.lineTo(b.x,a.y);m.lineTo(b.x,b.y);m.lineTo(d.x,d.y);m.stroke();m.setLineDash([]);}
  if(race){m.strokeStyle=events[race.i].color;m.lineWidth=2;m.beginPath();events[race.i].route.forEach((q,i)=>{const t=mapPoint(q);if(!i)m.moveTo(t.x,t.y);else m.lineTo(t.x,t.y);});m.stroke();}
  events.forEach((e,i)=>{const p=mapPoint(e.start);m.fillStyle=!unlocked(e)?"#657184":e.color;m.beginPath();m.arc(p.x,p.y,i===mark?7:4,0,TAU);m.fill();m.lineWidth=.8;m.strokeStyle="#162135";m.stroke();});
  for(const a of letters){if(build.tokyo&(1<<letters.indexOf(a)))continue;const q=mapPoint(a);m.fillStyle="#ffd666";m.beginPath();m.arc(q.x,q.y,4,0,TAU);m.fill();}
  for(const j of jobs){const q=mapPoint(j.start),r=5;m.fillStyle=j.color;m.beginPath();m.moveTo(q.x,q.y-r);m.lineTo(q.x+r,q.y);m.lineTo(q.x,q.y+r);m.lineTo(q.x-r,q.y);m.closePath();m.fill();}
- if(!pit){const pl=mapPoint(p),a=Math.atan2(Math.sin(p.a)*27.2,Math.cos(p.a)*30.5);drawMapHeading(m,pl.x,pl.y,a);}
+ if(!pit){const pl=mapPoint(p),a=Math.atan2(Math.sin(p.a)*27.2,Math.cos(p.a)*20.65);drawMapHeading(m,pl.x,pl.y,a);}
 }
 ids.minimap.addEventListener("click",e=>{const r=ids.minimap.getBoundingClientRect(),x=(e.clientX-r.left)*460/r.width,y=(e.clientY-r.top)*340/r.height;const idx=jobs.findIndex(j=>{let a=mapPoint(j.start);return Math.hypot(a.x-x,a.y-y)<8});if(idx>=0){markJob(idx);return;}const i=events.findIndex(ev=>{const p=mapPoint(ev.start);return Math.hypot(p.x-x,p.y-y)<13;});if(i>=0)pickMark(i);});
 function nextGate(){if(race)return events[race.i].route[race.step];return mark>=0?events[mark].start:null;}
@@ -1690,45 +1875,15 @@ function updateHud(){
  text("position",pit?pit.ai.filter(x=>x.hp>0).length+" rivals remain":race?race.position+" / "+(race.ai.length+1)+" racers":"Credits "+build.credits);
  text("speed",String(Math.round(Math.min(Math.abs(p.v),Math.hypot(p.vx,p.vz))*1.55)));const energy=Math.round(p.boost);ids.boostbar.style.width=energy+"%";text("energy",(build.jet?"JET ":"BOOST ")+energy+"%");
  jobHud();
+ if(inBasin(p)&&!race&&!pit&&!arc&&state==="drive")basinHud();
+ else if(cedarPin&&state==="drive"&&!race&&!pit&&!arc){text("objective","Cedar Basin / follow the northbound road from avenue 6");}
  text("journal",build.car<0?"Race, earn credits, make your car yours, and unlock the rest of the city.":build.wins+" wins · "+build.cleared.length+" unique street routes completed · "+["Starter races open","Akasaka races open","Harbor races open"][build.level]+(night()&&!lights?" · Z turns on the headlights.":""));
-}
-
-function forestHub(){
- if(job||!forestReady()||document.getElementById('basin'))return;
- pin=-1;mark=-1;showJobs();const d=document.createElement('dialog');d.id='basin';d.style.cssText='background:#183c37;color:#effbd9;border:3px solid #8db681;border-radius:14px;width:min(760px,90vw)';
- d.innerHTML='<h2>Cedar Basin</h2><p>Out of the car. Walk with WASD or arrows. E interacts near the colored trail signs.</p>';
- const c=document.createElement('canvas');c.width=680;c.height=330;c.style.cssText='max-width:100%;background:#284a3d';c.tabIndex=0;d.append(c);
- const msg=mk('p','Walk to a station and press E.');d.append(msg);
- for(let i=0;i<woodruns.length;i++)d.append(btn(woodruns[i][0],()=>{d.close();startRace(forestEvents+i);}));
- d.append(btn('Back to the car',()=>d.close()));document.body.append(d);
- const g=c.getContext('2d'), spots=[[155,218,'Fish'],[160,267,'Swim'],[345,74,'Run'],[510,111,'Climb'],[535,244,'Archery'],[388,265,'Eating contest']], held=new Set();
- const a={x:315,y:177};let play='',progress=0,t=0,last=0,flash=0,recorded=false;
- const help={Fish:'Press E when the float is near the gold mark.','Swim':'Keep moving with the arrows to swim three lengths.',Run:'Hit alternating A/D steps quickly.',Climb:'Use W to climb and E to latch.','Archery':'Press E when the aim crosses the bullseye.','Eating contest':'Tap E to take bites. Pace yourself to avoid a stall.'};
- const near=()=>spots.find(([x,y])=>Math.hypot(a.x-x,a.y-y)<32);
- function click(){if(!play){const here=near();if(!here)return;play=here[2];progress=t=flash=0;recorded=false;msg.textContent=help[play];return;}
- if(play==='Fish'||play==='Archery'){if(Math.abs(Math.sin(t*(play==='Fish'?2.8:3.65)))<.25)progress++;else msg.textContent='Missed the timing; watch the moving marker.';}
- if(play==='Climb'&&held.has('w'))progress++;
- if(play==='Eating contest'&&t-flash>.18){progress++;flash=t;}
- }
- d.addEventListener('keydown',e=>{const k=({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'})[e.key]||e.key.toLowerCase();if(!'wasde'.includes(k)||k.length!==1)return;e.preventDefault();e.stopPropagation();held.add(k);if(e.repeat)return;if(k==='e')click();if(play==='Run'&&'ad'.includes(k)&&a.key!==k){a.key=k;progress++;}});
- d.addEventListener('keyup',e=>{const k=({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'})[e.key]||e.key.toLowerCase();held.delete(k);});
- d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();c.focus();
- function paint(ms){if(!d.open)return;const dt=Math.min(.033,(ms-(last||ms))/1000);last=ms;
- if(!play){a.x=cClamp(a.x+dt*144*(+held.has('d')-+held.has('a')),15,665);a.y=cClamp(a.y+dt*144*(+held.has('s')-+held.has('w')),15,315);const q=near();msg.textContent=q?'E · '+q[2]:'Walk to a trail sign.';}else{t+=dt;if(play==='Swim'&&['w','s','a','d'].some(x=>held.has(x)))progress+=dt*3;const target={Fish:3,Swim:15,Run:18,Climb:5,Archery:4,'Eating contest':12}[play];
- if(progress>=target&&!recorded){recorded=true;build.credits+=65;save();renderGarage();msg.textContent=play+' complete · +65 credits';setTimeout(()=>{play='';},1500);}}
- g.fillStyle='#284a3d';g.fillRect(0,0,680,330);g.fillStyle='#417d81';g.beginPath();g.ellipse(121,255,116,68,0,0,7);g.fill();
- for(let i=0;i<30;i++){g.fillStyle=i%2?'#639073':'#3e704d';g.beginPath();g.arc((i*73)%680,(i*89)%330,5+i%7,0,7);g.fill();}
- for(const [x,y,name] of spots){g.fillStyle='#efce72';g.fillRect(x-4,y-4,9,9);g.font='bold 14px system-ui';g.fillText(name,x+8,y+4);}
- g.fillStyle='#fbefcc';g.beginPath();g.arc(a.x,a.y,8,0,7);g.fill();
- if(play){g.fillStyle='#192c35ed';g.fillRect(193,100,295,112);g.fillStyle='#f3eab6';g.font='bold 21px system-ui';g.fillText(play,219,136);g.font='bold 16px system-ui';g.fillText('Progress: '+Math.floor(progress),219,164);if(play==='Fish'||play==='Archery'){g.fillRect(221,186,245,3);g.fillStyle='#ffe070';g.fillRect(336,180,14,12);g.fillStyle='#9bffde';g.fillRect(341+Math.sin(t*(play==='Fish'?2.8:3.65))*116,178,5,15);}}
- requestAnimationFrame(paint);}
- const cClamp=(n,a,b)=>Math.max(a,Math.min(n,b));requestAnimationFrame(paint);
 }
 
 function advance(dt){
  time+=dt;
  if(bannerTimer>0){bannerTimer-=dt;if(bannerTimer<=0)ids.banner.hidden=true;}
- raceCooldown=Math.max(0,raceCooldown-dt);for(let i=0,n=Math.max(1,Math.ceil(dt*100));i<n;i++)drive(dt/n);tickJobs(dt);tickRace(dt);tickPit(dt);tickArc(dt);
+ raceCooldown=Math.max(0,raceCooldown-dt);if(cedarMode==="drive"){for(let i=0,n=Math.max(1,Math.ceil(dt*100));i<n;i++)drive(dt/n);tickJobs(dt);}else stepBasin(dt);tickRace(dt);tickPit(dt);tickArc(dt);
  for(const s of spark){s.t-=dt;s.x+=s.xv*dt;s.z+=s.zv*dt;}spark=spark.filter(s=>s.t>0).slice(-150);for(const b of burst)b.t-=dt;burst=burst.filter(b=>b.t>0);
  if(state==="drive"&&mark>=0&&unlocked(events[mark])&&raceCooldown<=0&&on(p,events[mark].start,19)){if(events[mark].kind==="pit")startPit();else startRace(mark);}
  if(state==="drive"&&!on(p,garagePoint,34))ids.garage.hidden=true;
@@ -1738,7 +1893,7 @@ function run(ms){
  if(elapsed<200)frameSmooth=blend(frameSmooth,elapsed,.028);
  if(frameSmooth>31)artLite=true;else if(frameSmooth<21)artLite=false;
  advance(dt);draw();
- if(state==="drive"||race&&!events[race.i].land)radar();
+ if((state==="drive"&&!inBasin(p))||race&&!events[race.i].land)radar();
  if(ms-lastMapPaint>53){map();lastMapPaint=ms;}
  updateHud();requestAnimationFrame(run);
 }

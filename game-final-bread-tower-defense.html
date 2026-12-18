@@ -14,18 +14,19 @@ aside{padding:14px;background:#fff5dc;color:var(--ink);border:2px solid #dbb687;
 @media(max-width:620px){main{padding:6px}header{display:block}h1{font-size:24px;margin:4px 0 7px;text-align:center}.stats{gap:4px}.stats>div{flex:1;text-align:center;padding:4px 3px 5px}.stats small{font-size:8px}.tower{display:block;text-align:center;padding:4px 2px}.tower canvas{margin:auto;width:33px}.tower small{font-size:10px;line-height:1.24}.tower b{display:block;font-size:12px}.tower em{display:block}#forecast{font-size:10px}#forecast b{display:block;margin:0}.ribbon{font-size:12px}button,select{min-height:36px;padding:5px 7px;font-size:13px}#start{min-width:0}.controls label{font-size:11px;gap:0}.controls{padding:7px;gap:5px}.inspectTop{font-size:18px}aside .cap,aside>.hint{display:none}aside{padding:7px}aside:before{margin:-7px -7px 7px;height:5px}#compare{padding:6px;margin:6px 0;font-size:12px}footer span{display:none}.shelf{gap:5px}.inspect .controls button{min-height:39px}.arena,aside{border-radius:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #confetti{position:fixed;z-index:9;inset:0;display:grid;place-items:center;color:#fff0ac;font-size:clamp(24px,6vw,56px);font-weight:900;pointer-events:none;text-shadow:0 3px 12px #452b14}#confetti[hidden]{display:none}#confetti i{position:absolute;top:-15px;width:10px;height:15px;animation:fall 2.4s cubic-bezier(.2,.65,.8,1) forwards}@keyframes fall{to{transform:translate(var(--d),100vh) rotate(700deg);opacity:0}}@media(prefers-reduced-motion:reduce){#confetti i{display:none}}
+.inspect{position:relative}.inspect.moldy:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 93% 9%,#7c9a5a 0 2.4px,#0000 3.4px),radial-gradient(circle at 96.5% 15%,#9ab46c 0 1.4px,#0000 2.3px),radial-gradient(circle at 90% 13%,#6c8a4f 0 1px,#0000 1.8px),radial-gradient(circle at 3% 92%,#6f8f52 0 2px,#0000 3px),radial-gradient(circle at 7% 96%,#a2bd77 0 1.2px,#0000 2px),radial-gradient(circle at 97% 97%,#7c9a5a 0 1.6px,#0000 2.5px);opacity:.8}
 </style></head><body><main>
 <header><div class="brand"><svg aria-hidden="true" viewBox="0 0 68 68"><circle cx="34" cy="34" r="32" fill="#c4763e" stroke="#ffdb98" stroke-width="2"/><path d="M16 50V32C3 10 65 10 52 32V50Z" fill="#ffdf9f" stroke="#5d3829" stroke-width="3"/><path d="M14 28Q34 24 54 28L52 37Q34 34 16 37Z" fill="#1b5646"/><path d="M22 31h6m12 0h6" stroke="#fff4d3" stroke-width="3"/><path d="M29 42q5 5 10 0" fill="none" stroke="#824227" stroke-width="2"/><path d="M23 23l6-5m3 4 6-5m2 6 5-4" stroke="#df9147" stroke-width="2"/></svg><div><div class="cap">Actis Arcade &nbsp; / &nbsp; The Toast Front</div><h1>Bread Tower Defense 2.0</h1></div></div>
 <div class="stats"><div><small>Wave</small><span id="wave"></span></div><div><small>Bread box</small><span id="hp"></span><i id="health"></i></div><div><small>◆ Crumbs</small><span id="cash"></span></div></div></header>
 <div class="layout"><section class="arena"><div class="ribbon"><span id="map"></span><div id="forecast"></div></div><div class="board"><canvas id="field" width="900" height="480" tabindex="0" aria-label="Defense board. Use arrow keys to choose a tile and Enter to place or inspect."></canvas><div id="end" hidden><h2 id="ending"></h2><p id="endDetail"></p><button id="again">Fresh route</button></div></div>
-<div class="controls"><button id="start">Send wave</button><button id="pause" disabled>Pause</button><span id="confetti" hidden aria-live="polite">🏆 Wave 10,000 cleared!</span><button id="relocate" disabled>Move selected tower</button><select id="speed" aria-label="Game speed"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select><label><input id="auto" type="checkbox"> Auto-send</label></div>
+<div class="controls"><button id="start">Send wave</button><button id="pause" disabled>Pause</button><span id="confetti" hidden aria-live="polite">🏆 Wave 1,000 cleared!</span><button id="relocate" disabled>Move selected tower</button><select id="speed" aria-label="Game speed"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select><label><input id="auto" type="checkbox"> Auto-send</label></div>
 <p class="notice" id="notice" aria-live="polite"></p></section>
 <aside><div class="cap">The bread brigade</div><p class="hint">Choose a defender, then tap a green tile. Tap a placed defender to improve it.</p><div class="shelf" id="shelf"></div>
 <div class="inspect"><div class="inspectTop"><b id="inspect"></b><span id="level"></span></div><p class="hint" id="detail"></p><div id="compare"></div><div class="controls"><button id="upgrade" hidden></button><button id="sell" hidden></button></div></div></aside></div>
 <footer><span>1–6 select &nbsp; · &nbsp; Arrows + Enter place or inspect &nbsp; · &nbsp; U upgrade &nbsp; · &nbsp; Space send / pause &nbsp; · &nbsp; Esc clear</span><div id="best"></div><button id="mapReset">New route</button></footer></main>
 <script>
 "use strict";
-const $=id=>document.getElementById(id), c=$("field"), N=15,M=8,T=60, maxWave=10000, key="actis-bread-defense-2";
+const $=id=>document.getElementById(id), c=$("field"), N=15,M=8,T=60, maxWave=1000, key="actis-bread-defense-2";
 let g=c.getContext("2d"),dirty=true,board,coverage,maxCoverage;
 const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const units=[
@@ -36,6 +37,14 @@ const units=[
  {name:"Bread Sniper",price:180,dmg:60,cd:6,range:230,color:"#97d4ff",info:"60 damage / 6s"},
  {name:"Bread Healer",price:120,dmg:20,cd:4,range:150,color:"#fe9fc2",info:"Restores 20 HP / 4s"}
 ];
+// Enemy kinds: 0 normal, 1 fast, 2 burnt, 3 boss, 4 miniboss, 5 Mold King, 6 grilled cheese, 7 Sourdough Colossus (rare)
+const HP=[140,80,130,400,300,1000,160,10000], SPEED=[47,86,45,20,63,16,42,5], SIZE=[1,.69,.96,1.42,1.20,1.65,1,2.4];
+const CHEESE=100, WARN=5, RARE_FROM=150, SIDES=['left','right','top','bottom'];
+function kindFor(w,i){if(w===maxWave&&i===0)return 5;if(w%20===0&&i===(w===maxWave?1:0))return 4;if(w%30===0&&i===0)return 3;if(w>=8&&i%9===6)return 6;if(w>4&&i%7===3)return 2;if(w>2&&i%4===1)return 1;return 0}
+function knifeSide(w){const r=rng((s.seed*31+w*7919)%2147483646+1);r();r();return SIDES[Math.floor(r()*4)]}
+function zone(side){return side==='left'?[0,0,180,480]:side==='right'?[720,0,900,480]:side==='top'?[0,0,900,120]:[0,360,900,480]}
+function inZone(x,y,side){const [a,b,c2,d]=zone(side);return x>=a&&x<c2&&y>=b&&y<d}
+function upcomingKnife(){if(s.done)return null;if(s.knife)return s.knife.phase==='warn'?s.knife.side:null;const q=s.wave+1;return q<=maxWave&&q%100===0?knifeSide(q):null}
 let s,route, points, tileSet, anim=[],pointer={x:4,y:2},picked=0,ins=-1,fx=0,last=null,hudAt=0, autoAt=0;
 const cap=(n,a,b)=>Math.min(b,Math.max(a,n)), tile=(x,y)=>y*N+x, center=(x,y)=>[x*T+T/2,y*T+T/2];
 function newSeed(){return Math.floor(Math.random()*2147483646)+1}
@@ -55,15 +64,17 @@ function construct(fresh){route=path(s.seed);points=route.cells.map(([x,y])=>cen
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
 function reset(){const old=s?.seed;let seed=newSeed();if(old&&seed%3===old%3)seed=seed===2147483646?seed-1:seed+1;s={seed,wave:0,hp:800,cash:100,towers:[],enemies:[],pending:0,delay:0,active:false,paused:false,done:false,best:s?.best||0,kills:0};autoAt=0;$("auto").checked=false;construct(true);save();note("Place two Warriors on gold dots before wave 1. Each leak costs 60 HP.")}
 function boot(){try {s=JSON.parse(localStorage.getItem(key)||"null")}catch{}
-if(!s||!Number.isInteger(s.seed)||!Array.isArray(s.towers)||!Array.isArray(s.enemies)) reset(); else {if(s.active)s.paused=true;for(const t of s.towers)t.hp??=120;construct(true);note(s.active?"Run restored. Resume whenever you’re ready.":"Place defenders, then send the next wave.")}}
+if(!s||!Number.isInteger(s.seed)||!Array.isArray(s.towers)||!Array.isArray(s.enemies)) reset(); else {if(s.active)s.paused=true;else s.knife=null;for(const t of s.towers)t.hp??=120;
+ if(s.wave>=maxWave&&!s.done&&!s.active){s.done=true;s.best=Math.max(s.best||0,s.wave)}
+ construct(true);note(s.active?"Run restored. Resume whenever you’re ready.":"Place defenders, then send the next wave.")}}
 function note(t,bad=false){$("notice").textContent=t;$("notice").classList.toggle('bad',bad)}
 function stats(t){const u=units[t.kind],n=t.level-1;return {dmg:Math.round(u.dmg*(1+n*.48)),cd:u.cd*(1-n*.085),range:t.kind===2?0:u.range+n*10,mint:30+n*15,streams:1+(t.kind===1)+Math.floor(n/2)}}
 function cost(t){return Math.ceil(units[t.kind].price*(.5 + .24*(t.level-1))/5)*5}
 function readout(k,a){return k===2?'+'+a.mint+' crumbs per clear':(k===5?'Heal ':'')+a.dmg+' damage every '+Number(a.cd.toFixed(2))+'s · '+(a.range/T).toFixed(1)+' tile range'}
 const roles=['Low-cost mist. Cover a bend to land more hits.','Long-range twin mist. Cover two stretches of the lane.','Grows crumbs instead of fighting. Use a remote corner.','Black hat · continuous mist.','Long sprayer · heavy precision hits.','Medic hat · heals damaged defenders.'];
 function describe(){
- const t=s.towers.find(t=>t.i===ins), up=$("upgrade"), sell=$("sell"), cmp=$("compare"),level=$("level");
- up.hidden=sell.hidden=!t;cmp.classList.remove('warn');level.hidden=false;
+ const t=s.towers.find(t=>t.i===ins), up=$("upgrade"), sell=$("sell"), cmp=$("compare"),level=$("level"),insp=document.querySelector('.inspect');
+ up.hidden=sell.hidden=!t;cmp.classList.remove('warn');level.hidden=false;insp.classList.remove('moldy');
  if(t){
   const a=stats(t),price=cost(t),can=t.level<5;
   $("inspect").textContent=units[t.kind].name;level.textContent='Lv '+t.level+' / 5';$("detail").textContent=readout(t.kind,a);
@@ -72,25 +83,30 @@ function describe(){
   sell.textContent='Sell · +'+Math.floor(t.spent*.7);sell.disabled=s.done;return
  }
  if(picked<0){
+  insp.classList.add('moldy');
+  const q=Math.min(maxWave,s.wave+1),side=upcomingKnife();
   $("inspect").textContent="Bread box briefing";level.hidden=true;
-  $("detail").textContent='Each leak costs 60 HP. Each defeat earns 20 crumbs.';
-  cmp.textContent='Pick a defender above or select one on the board to upgrade or sell.';return
+  $("detail").textContent=s.done?'Run complete. Bake a fresh route any time.':'Wave '+q.toLocaleString()+' · '+population(q)+' mold. Each leak costs 60 HP; each defeat earns 20 crumbs.';
+  cmp.classList.toggle('warn',!!side);
+  cmp.textContent=side?'Kitchen knife! It strikes the '+side.toUpperCase()+' side '+(s.knife?'in a moment':'on wave '+q.toLocaleString())+'. Move defenders out of the striped zone (pause first if needed).':q>=8&&!s.done?'Grilled cheese adds +1s to nearby defenders’ reload — never more than +1s, however many. Pick a defender or tap one to upgrade.':'Pick a defender above or select one on the board to upgrade or sell.';return
  }
  const u=units[picked],i=tile(pointer.x,pointer.y),occupied=s.towers.find(t=>t.i===i),n=coverage[picked][i];
  $("inspect").textContent=u.name;level.textContent='◆ '+u.price;$("detail").textContent=roles[picked];
  const problem=occupied?'Select to inspect '+units[occupied.kind].name+'.':tileSet.has(i)?'Blocked · Keep the lane clear.':s.cash<u.price?'Need '+(u.price-s.cash)+' more crumbs.':picked!==2&&n===0?'Out of reach · Move closer to the lane.':'';
  cmp.classList.toggle('warn',!!problem);
  cmp.textContent=problem||(picked===2?'Build here for +30 per clear.':(n/10).toFixed(1)+' tiles of lane covered · '+(n>=maxCoverage[picked]*.76?'Strong position.':'Try a bend for more coverage.'));
+ const kd=upcomingKnife();if(kd&&!problem&&inZone(...center(pointer.x,pointer.y),kd)){cmp.classList.add('warn');cmp.textContent+=' · ⚠ Knife zone ('+kd+' side)!'}
 }
 let movingTower=null,holdId=0,skipTap=false,holdXY=null;
-function celebrate(){const el=$("confetti");el.hidden=false;for(let i=0;i<64;i++){const p=document.createElement("i");p.style.left=(i*23%100)+"%";p.style.background=["#ffda73","#fe867c","#7ff0d1","#c697ff"][i%4];p.style.animationDelay=(i%10)*.048+"s";p.style.setProperty("--d",(i%2?1:-1)*(12+i%48)+"px");el.append(p)}setTimeout(()=>{el.hidden=true;el.replaceChildren("🏆 Wave 10,000 cleared!")},3100)}
+function celebrate(){const el=$("confetti");el.hidden=false;for(let i=0;i<64;i++){const p=document.createElement("i");p.style.left=(i*23%100)+"%";p.style.background=["#ffda73","#fe867c","#7ff0d1","#c697ff"][i%4];p.style.animationDelay=(i%10)*.048+"s";p.style.setProperty("--d",(i%2?1:-1)*(12+i%48)+"px");el.append(p)}setTimeout(()=>{el.hidden=true;el.replaceChildren("🏆 Wave 1,000 cleared!")},3100)}
 function chooseMove(i){const t=s.towers.find(t=>t.i===i);if(!t||s.done)return;movingTower=t;picked=-1;ins=i;refresh();note("Choose a clear tile. Escape cancels the move.")}
 $("relocate").onclick=()=>chooseMove(ins);
 function refresh(){
  $("relocate").disabled=s.done||!s.towers.some(t=>t.i===ins);
 
  const q=Math.min(maxWave,s.wave+1),threat=difficulty(q),remaining=s.pending+s.enemies.length;
- $("forecast").innerHTML=s.done?"<b>Run complete</b>":'<b>'+(s.active?remaining+' mold remaining':'Next: '+population(q)+' mold')+'</b>'+(q===10000?'Mold King · 1,000 HP':q%20===0?'Mold miniboss · 300 HP':q%30===0?'Boss next · 400 HP':q>4?'Normal 140 · Fast 80 · Burnt 130':'Normal mold · 140 HP');
+ const kn=upcomingKnife(),giant=s.enemies.some(e=>e.kind===7&&e.hp>0);
+ $("forecast").innerHTML=s.done?"<b>Run complete</b>":'<b>'+(s.active?remaining+' mold remaining':'Next: '+population(q)+' mold')+'</b>'+(giant?'Sourdough Colossus on the lane! · ':'')+(kn?'⚠ Knife: '+kn+' side · ':'')+(q===maxWave?'Mold King · 1,000 HP':q%20===0?'Mold miniboss · 300 HP':q%30===0?'Boss next · 400 HP':q>=8?'Normal · Fast · Burnt · Grilled cheese 160':q>4?'Normal 140 · Fast 80 · Burnt 130':'Normal mold · 140 HP');
  $("wave").textContent=s.wave.toLocaleString();
  $("hp").textContent=s.hp+" / 800";$("health").style.width=s.hp/8+'%';$("health").style.background=s.hp<260?'#f58c74':'var(--mint)';
  $("cash").textContent=s.cash.toLocaleString();
@@ -137,8 +153,29 @@ $("upgrade").onclick=()=>{
 $("sell").onclick=()=>{const t=s.towers.find(t=>t.i===ins);if(!t||s.done)return;const refund=Math.floor(t.spent*.7);s.cash+=refund;s.towers=s.towers.filter(u=>u!==t);ins=-1;save();refresh();note('Defender sold · '+refund+' crumbs returned.')};
 function difficulty(w){return cap(Math.log(Math.max(1,w))/Math.log(10000),0,1)}
 function population(w){return Math.min(64,2+Math.ceil(Math.sqrt(w)*2.7*Math.min(1,.25+w*.08)))}
-function start(){if(s.done||s.wave>=maxWave)return;s.wave++;const add=population(s.wave);s.spawnQueue??=Array.from({length:s.pending},()=>0);for(let i=0;i<add;i++)s.spawnQueue.push(i===0&&s.wave===10000?5:i===(s.wave===10000?1:0)&&s.wave%20===0?4:s.wave%30===0&&i===0?3:s.wave>4&&i%7===3?2:s.wave>2&&i%4===1?1:0);s.pending=s.spawnQueue.length;autoAt=0;if(!s.active){s.delay=.15;for(const t of s.towers)t.ready=0;}s.active=true;s.paused=false;save();refresh();note(s.towers.some(t=>t.kind!==2)?"Defeat mold for 20 crumbs each. You can upgrade during a wave.":"No mist defense! Pause to build a Warrior. Sell a Maker if needed.",!s.towers.some(t=>t.kind!==2))}
-function pause(){if(!s.done)return;s.paused=!s.paused;save();refresh();note(s.paused?"Wave paused. You can still build or upgrade.":"Wave resumed.")}
+function start(){
+ if(s.done||s.wave>=maxWave)return;s.wave++;const w=s.wave,add=population(w),was=s.active;
+ s.spawnQueue??=Array.from({length:s.pending},()=>0);
+ for(let i=0;i<add;i++)s.spawnQueue.push(kindFor(w,i));
+ // Rare Sourdough Colossus: 1% roll per wave from wave 150, never on knife waves or the final wave.
+ if(w>=RARE_FROM&&w%100!==0&&w<maxWave&&Math.random()<.01)s.spawnQueue.push(7);
+ s.pending=s.spawnQueue.length;autoAt=0;
+ if(!was){s.delay=.15;s.paused=false;for(const t of s.towers){t.ready=0;t.full=0}}
+ s.active=true;
+ if(w%100===0)s.knife={side:knifeSide(w),phase:'warn',t:0};
+ save();refresh();
+ if(s.knife&&s.knife.phase==='warn'&&w%100===0)note('Kitchen knife on the '+s.knife.side.toUpperCase()+' side in '+WARN+' seconds! Pause and move defenders out of the stripes.',true);
+ else if(s.paused)note('Wave '+w.toLocaleString()+' queued. Press Resume when ready.');
+ else note(s.towers.some(t=>t.kind!==2)?"Defeat mold for 20 crumbs each. You can upgrade during a wave.":"No mist defense! Pause to build a Warrior. Sell a Maker if needed.",!s.towers.some(t=>t.kind!==2))
+}
+function pause(){if(s.done||!s.active)return;s.paused=!s.paused;save();refresh();note(s.paused?"Wave paused · every timer is frozen. Build, move or upgrade freely.":"Wave resumed.")}
+function knifeStep(dt){const k=s.knife;k.t+=dt;if(k.phase==='warn'&&k.t>=WARN){k.phase='strike';k.t=0;strike(k.side)}else if(k.phase==='strike'&&k.t>=.9)s.knife=null}
+function strike(side){
+ let lost=0,mold=0;
+ s.towers=s.towers.filter(t=>{const [x,y]=center(t.i%N,t.i/N|0);if(!inZone(x,y,side))return true;lost++;burst(x,y,'swept!','#ffd9a0');if(t.i===ins)ins=-1;if(movingTower===t)movingTower=null;return false});
+ for(const e of s.enemies){if(e.hp<=0)continue;const [x,y]=pos(e.d);if(inZone(x,y,side)){e.hp=0;mold++}}
+ save();refresh();note('WHOMP! The kitchen knife swept the '+side+' side · '+mold+' mold and '+lost+' defender'+(lost===1?'':'s')+' cleared.',lost>0)
+}
 $("start").onclick=start;$("pause").onclick=pause;
 $("again").onclick=reset;$("mapReset").onclick=()=>{if((!s.wave&&!s.towers.length)||s.done||confirm("Abandon this run and bake a different route?"))reset()};
 function movePointer(x,y){
@@ -165,24 +202,29 @@ function pos(d){const n=cap(Math.floor(d/T),0,points.length-2),f=cap((d-n*T)/T,0
 function tick(dt){
  const pressure=difficulty(s.wave);
  s.delay-=dt;
- if(s.pending>0&&s.delay<=0){const kind=s.spawnQueue?.shift()??0, hp=[140,80,130,400,300,1000][kind];s.enemies.push({kind,hp,max:hp,d:0,step:s.pending});s.pending--;s.delay=Math.max(.19,.88-pressure*.54)+2.9*Math.exp(-(s.wave-1)*.36)}
- const offspring=[];for(const e of s.enemies){e.d+=dt*[47,86,45,20,63,16][e.kind||0]*(1+pressure);if(e.kind===4&&e.hp>0){e.timer=(e.timer??1)-dt;if(e.timer<=0){e.timer+=1;offspring.push({kind:1,hp:80,max:80,d:Math.max(0,e.d-12),step:0})}}}s.enemies.push(...offspring);
- for(const t of s.towers){t.hp??=120;if(t.kind===2||t.hp<=0)continue;t.ready=Math.max(0,t.ready-dt);if(t.ready>0)continue;
-  const a=stats(t),[x,y]=center(t.i%N,Math.floor(t.i/N));let target=null,best=-1;
-  if(t.kind===5){const hurt=s.towers.filter(q=>q!==t&&q.hp>0&&q.hp<120&&Math.hypot((q.i%N-t.i%N)*T,((q.i/N|0)-(t.i/N|0))*T)<a.range).sort((a,b)=>a.hp-b.hp)[0];if(hurt){hurt.hp=Math.min(120,hurt.hp+a.dmg);t.ready=a.cd;burst(...center(hurt.i%N,hurt.i/N|0),'+'+a.dmg+' HP','#8bffc7')}continue}
+ if(s.pending>0&&s.delay<=0){const kind=s.spawnQueue?.shift()??0, hp=HP[kind]??140;s.enemies.push({kind,hp,max:hp,d:0,step:s.pending});s.pending--;s.delay=Math.max(.19,.88-pressure*.54)+2.9*Math.exp(-(s.wave-1)*.36);
+  if(kind===7){burst(...points[0],'COLOSSUS!','#ffb35c');note('A rare Sourdough Colossus appeared! 10,000 HP but very slow · focus fire. Worth 500 crumbs.',true)}}
+ const offspring=[];for(const e of s.enemies){e.d+=dt*(SPEED[e.kind||0]??47)*(1+pressure);if(e.kind===4&&e.hp>0){e.timer=(e.timer??1)-dt;if(e.timer<=0){e.timer+=1;offspring.push({kind:1,hp:80,max:80,d:Math.max(0,e.d-12),step:0})}}}s.enemies.push(...offspring);
+ const cheese=s.enemies.filter(e=>e.kind===6&&e.hp>0).map(e=>pos(e.d));
+ for(const t of s.towers){t.hp??=120;const [x,y]=center(t.i%N,Math.floor(t.i/N));
+  // Grilled cheese: a flat +1s reload while any cheese is in reach; a yes/no flag, so it never stacks.
+  t.slow=t.kind!==2&&cheese.some(([u,v])=>(u-x)**2+(v-y)**2<CHEESE*CHEESE);
+  if(t.kind===2||t.hp<=0)continue;t.ready=Math.max(0,t.ready-dt);if(t.ready>0)continue;
+  const a=stats(t),wait=a.cd+(t.slow?1:0);let target=null,best=-1;
+  if(t.kind===5){const hurt=s.towers.filter(q=>q!==t&&q.hp>0&&q.hp<120&&Math.hypot((q.i%N-t.i%N)*T,((q.i/N|0)-(t.i/N|0))*T)<a.range).sort((a,b)=>a.hp-b.hp)[0];if(hurt){hurt.hp=Math.min(120,hurt.hp+a.dmg);t.ready=t.full=wait;burst(...center(hurt.i%N,hurt.i/N|0),'+'+a.dmg+' HP','#8bffc7')}continue}
   for(const e of s.enemies){if(e.hp<=0||e.d<best)continue;const [u,v]=pos(e.d);if((u-x)**2+(v-y)**2<a.range**2){target=e;best=e.d}}
-  if(target){target.hp-=a.dmg;t.ready=a.cd;const [u,v]=pos(target.d);t.angle=Math.atan2(v-y,u-x);anim.push({x,y,u,v,ttl:.31,duration:.31,streams:t.kind===3?5:a.streams,color:units[t.kind].color})}
+  if(target){target.hp-=a.dmg;t.ready=t.full=wait;const [u,v]=pos(target.d);t.angle=Math.atan2(v-y,u-x);anim.push({x,y,u,v,ttl:.31,duration:.31,streams:t.kind===3?5:a.streams,color:units[t.kind].color})}
  }
  const children=[];
  s.enemies=s.enemies.filter(e=>{
-  if(e.hp<=0){s.cash+=20;s.kills++;const [x,y]=pos(e.d);burst(x,y,"+20","#fff09e");
+  if(e.hp<=0){const pay=e.kind===7?500:20;s.cash+=pay;s.kills++;const [x,y]=pos(e.d);burst(x,y,"+"+pay,"#fff09e");
    if(e.kind===3)for(let i=0;i<5;i++)children.push({kind:1,hp:80,max:80,d:Math.max(0,e.d-i*12),step:i});
    if(e.kind===2){burst(x,y,"HOT CRUST!",'#ff8946');for(const q of s.towers){const [a,b]=center(q.i%N,q.i/N|0);if(Math.hypot(a-x,b-y)<=96)q.hp=(q.hp??120)-20}}
    return false}
-  if(e.d>=T*(points.length-1)){s.hp=Math.max(0,s.hp-60);burst(...points.at(-1),"−60","#ff9774");return false}return true});
+  if(e.d>=T*(points.length-1)){const leak=e.kind===7?200:60;s.hp=Math.max(0,s.hp-leak);burst(...points.at(-1),"−"+leak,"#ff9774");return false}return true});
  s.enemies.push(...children);s.towers=s.towers.filter(x=>(x.hp??120)>0);
- if(!s.hp){s.done=true;s.active=false;save();refresh()}
- else if(!s.pending&&!s.enemies.length){s.active=false;s.best=Math.max(s.best,s.wave);if(s.wave>=maxWave){s.done=true;celebrate()}const income=s.towers.reduce((sum,t)=>sum+(t.kind===2?stats(t).mint:0),0);s.cash+=income;if(income)for(const t of s.towers)if(t.kind===2)burst(...center(t.i%N,t.i/N|0),'+'+stats(t).mint,'#ffdc84');autoAt=fx+2.3;save();refresh();note("Wave "+s.wave+" cleared."+(income?" Makers added "+income+" crumbs.":" Upgrade or start the next wave."))}
+ if(!s.hp){s.done=true;s.active=false;s.knife=null;save();refresh()}
+ else if(!s.pending&&!s.enemies.length){s.active=false;s.knife=null;for(const t of s.towers)t.slow=false;s.best=Math.max(s.best,s.wave);if(s.wave>=maxWave){s.done=true;celebrate()}const income=s.towers.reduce((sum,t)=>sum+(t.kind===2?stats(t).mint:0),0);s.cash+=income;if(income)for(const t of s.towers)if(t.kind===2)burst(...center(t.i%N,t.i/N|0),'+'+stats(t).mint,'#ffdc84');autoAt=fx+2.3;save();refresh();note("Wave "+s.wave+" cleared."+(income?" Makers added "+income+" crumbs.":" Upgrade or start the next wave."))}
 }
 function rounded(x,y,w,h,r,fill,stroke){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
 function disk(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
@@ -232,6 +274,14 @@ function prepare(){
   if(i%2===1){for(const k of [-1,1]){line(-4,6*k,3,0,'#98572fa0',3);line(-4,6*k-1,3,-1,'#fff4cc',2)}}
   g.restore()
  }
+ const grime=rng(s.seed+40961);
+ for(let n=1;n<route.cells.length-1;n++){
+  const a=grime(),b=grime(),c2=grime(),d=grime();if(a>.17)continue;
+  const [x,y]=center(...route.cells[n]);g.save();g.translate(x+(b-.5)*16,y+(c2-.5)*10);g.rotate(d*3);
+  g.fillStyle='#6b4a2a30';g.beginPath();g.ellipse(0,0,13,6.5,0,0,7);g.fill();
+  g.fillStyle='#55633440';g.beginPath();g.ellipse(4,1.5,6,3.2,.4,0,7);g.fill();
+  disk(-7,3,1.5,'#5e6e3a70');disk(8,-3,1.2,'#5e6e3a70');disk(-2,-3.5,1,'#3b2a1a5c');g.restore()
+ }
  const [sx,sy]=points[0],[bx,by]=points.at(-1);
  disk(sx,sy,26,'#193728');disk(sx,sy,22,'#768741');disk(sx,sy,17,'#273c30');
  for(let i=-2;i<=2;i++)line(sx-13,sy+i*6,sx+13,sy+i*6,'#60783b',2);
@@ -245,7 +295,7 @@ function prepare(){
 }
 function defender(t,x,y,icon=false){
  const k=t.kind,u=units[k];g.save();g.translate(x,y);g.lineJoin='round';g.lineCap='round';
- if(!icon){disk(0,3,25,'#172b2b90');disk(0,0,24,'#1a3736');disk(0,0,21,'#2b514b');g.strokeStyle=u.color;g.lineWidth=2.3;g.beginPath();g.arc(0,0,23,-Math.PI/2,Math.PI*(1.5-2*(k===2?0:cap(t.ready/stats(t).cd,0,1))));g.stroke()}
+ if(!icon){disk(0,3,25,'#172b2b90');disk(0,0,24,'#1a3736');disk(0,0,21,'#2b514b');g.strokeStyle=u.color;g.lineWidth=2.3;g.beginPath();g.arc(0,0,23,-Math.PI/2,Math.PI*(1.5-2*(k===2?0:cap(t.ready/(t.full||stats(t).cd),0,1))));g.stroke()}
  if(k===2){
   rounded(-13,8,26,11,4,'#ac5533','#633929');rounded(-16,6,32,5,2,'#f3bb63','#80482d');line(0,6,0,-9,'#855039',6);
   for(const [dx,dy] of [[-11,-4],[11,-5],[0,-14],[0,-3]]){disk(dx,dy,11,'#214e39');disk(dx,dy-1,9,dx?'#78a74f':'#a7ca60')}
@@ -265,6 +315,49 @@ function defender(t,x,y,icon=false){
 function burst(x,y,txt,color){
  if(anim.length>72)anim.shift();
  anim.push({x,y,txt,color,ttl:.71,duration:.71});
+}
+function cheese(wob){
+ g.save();g.translate(0,wob);g.fillStyle='#25172575';g.beginPath();g.ellipse(1,18,18,5,0,0,7);g.fill();
+ rounded(-19,-3,6,11,3,'#ffcf3a');rounded(-17,-15,34,30,8,'#c9772f','#6e3b1c');rounded(-14,-12,28,24,6,'#eaa94f');
+ for(const o of [-8,0,8])line(o-5,-9,o+4,9,'#a8622c',2.2);
+ rounded(-16,9,32,5,2,'#ffd23f');for(const [dx,h] of [[-11,8],[-3,11],[6,7],[12,10]])rounded(dx-2.5,11,5,h,2.5,'#ffd23f');
+ disk(-6,-2,3.4,'#fff4d6');disk(6,-2,3.4,'#fff4d6');disk(-5.4,-1.4,1.7,'#2b1a12');disk(6.6,-1.4,1.7,'#2b1a12');
+ line(-9,-8,-3,-6,'#5a2d14',2);line(9,-8,3,-6,'#5a2d14',2);disk(9,5,2.4,'#7fa05a');disk(-9,5,1.5,'#93b06a');
+ g.restore()
+}
+function knifeArt(L,H){
+ const x0=-L/2+L*.28;
+ rounded(-L/2,-H*.24,L*.28,H*.48,H*.22,'#9a5a32','#4a2a18');line(-L/2+10,-H*.08,x0-12,-H*.08,'#c98a5a',3);
+ for(let j=1;j<=3;j++)disk(-L/2+L*.07*j,H*.04,H*.07,'#f1e2b8');
+ rounded(x0-4,-H*.34,12,H*.68,4,'#a7b4ba','#55626a');
+ g.beginPath();g.moveTo(x0+8,-H*.32);g.lineTo(L/2,-H*.32);g.quadraticCurveTo(L/2-H*.5,H*.42,L/2-H*1.8,H*.42);g.lineTo(x0+8,H*.42);g.closePath();
+ g.fillStyle='#e4ecef';g.fill();g.strokeStyle='#5b6a72';g.lineWidth=3;g.stroke();
+ line(x0+20,H*.3,L/2-H*1.9,H*.3,'#b8c6cc',3);line(x0+22,-H*.16,L/2-H*.9,-H*.16,'#ffffffcc',4);
+ g.fillStyle='#ffffff';g.beginPath();const sx=L/2-H*1.4,sy=-H*.05;for(let j=0;j<8;j++){const r=j%2?2:8,a=j*Math.PI/4;g.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}g.closePath();g.fill()
+}
+function drawKnifeZone(){
+ const k=s.knife,side=k?(k.phase==='warn'?k.side:null):upcomingKnife();if(!side)return;
+ const [x0,y0,x1,y1]=zone(side),w=x1-x0,h=y1-y0,cx=x0+w/2,cy=y0+h/2;g.save();
+ if(k){
+  const p=quiet?.5:.5+.5*Math.sin(k.t*9);g.globalAlpha=.18+.16*p;g.fillStyle='#ff5b45';g.fillRect(x0,y0,w,h);g.globalAlpha=1;
+  g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();for(let d=-480;d<900;d+=30)line(x0+d,y0+h+10,x0+d+h+20,y0-10,'#fff1c630',9);g.restore();
+  g.setLineDash([12,8]);g.lineDashOffset=quiet?0:-k.t*40;rounded(x0+3,y0+3,w-6,h-6,10,null,'#ffd36b');g.lineWidth=4;g.stroke();
+ }else{
+  g.fillStyle='#ff6b5512';g.fillRect(x0,y0,w,h);g.setLineDash([10,9]);g.beginPath();g.roundRect(x0+3,y0+3,w-6,h-6,10);g.lineWidth=3;g.strokeStyle='#ff9b7acc';g.stroke();g.setLineDash([]);
+  rounded(cx-92,cy-13,184,24,8,'#3a1a16d9','#ff9b7a');label('KNIFE ZONE · WAVE '+(s.wave+1).toLocaleString(),cx,cy+4,'900 12px system-ui','#ffd9b8');
+ }
+ g.restore()
+}
+function drawKnifeBlade(){
+ const k=s.knife;if(!k)return;const [x0,y0,x1,y1]=zone(k.side),cx=(x0+x1)/2,cy=(y0+y1)/2,vert=k.side==='left'||k.side==='right',L=vert?440:760,H=vert?86:74;
+ let sc=1,alpha=1,off=0;
+ if(k.phase==='warn'){
+  const p=cap(k.t/WARN,0,1);sc=1.45-.4*p;alpha=.45+.45*p;off=(1-p)*40+(quiet?0:Math.sin(k.t*6)*4);
+  g.save();g.globalAlpha=.15+.3*p;g.fillStyle='#1b0d0b';g.beginPath();g.ellipse(cx,cy,(vert?H:L)*.5*(.6+.4*p),(vert?L:H)*.5*(.6+.4*p),0,0,7);g.fill();g.restore();
+ }else{const q=k.t;off=q<.18?0:-(q-.18)*90;alpha=q<.18?1:cap(1-(q-.18)/.72,0,1);g.save();g.globalAlpha=cap((1-q/.9)*.75,0,1);g.fillStyle='#fffbe8';g.fillRect(x0,y0,x1-x0,y1-y0);g.restore()}
+ g.save();g.globalAlpha=alpha;g.translate(cx,cy-off);g.scale(sc,sc);if(vert)g.rotate(Math.PI/2);knifeArt(L,H);g.restore();
+ if(k.phase==='warn'){const n=Math.ceil(WARN-k.t);rounded(cx-74,cy-20,148,36,12,'#3a1a16e6','#ffd36b');label('KNIFE IN '+n,cx,cy+8,'900 22px system-ui','#ffe08a')}
+ else if(k.t<.6)label('WHOMP!',cx,cy+10,'900 34px system-ui','#fff1b0')
 }
 function draw(){
  g.drawImage(board,0,0);g.lineJoin='round';g.lineCap='round';
@@ -294,8 +387,17 @@ function draw(){
   if(blocked){line(x-8,y-8,x+8,y+8,color,4);line(x-8,y+8,x+8,y-8,color,4)}
  }
  if(selected&&document.activeElement===c&&hover!==ins)rounded(pointer.x*T+3,pointer.y*T+3,54,54,8,null,'#f8ebc4');
- for(const tower of s.towers){const [x,y]=center(tower.i%N,tower.i/N|0);defender(tower,x,y);if(tower.kind>=3){rounded(x-14,y-30,28,9,3,['#17151d','#416480','#ffe8ec'][tower.kind-3]);label(['•••','━','+'][tower.kind-3],x,y-22,'900 11px system-ui',tower.kind===5?'#e95a71':'#d6dbef')}for(let k=1;k<tower.level;k++)disk(x-12+k*5,y+17,2,'#ffe094');if((tower.hp??120)<120){rounded(x-15,y+21,30,4,2,'#5c3534');rounded(x-15,y+21,30*tower.hp/120,4,2,'#94e9b2')}}
- for(const e of s.enemies){const [x,y]=pos(e.d);g.save();g.translate(x,y);const scale=[1,.69,.96,1.42,1.20,1.65][e.kind||0];g.scale(scale,scale);bread(0,0,true,0,quiet?0:Math.sin(e.d*.12+e.step)*1.6);if(e.kind>=4){rounded(-13,-23,26,8,2,e.kind===5?"#f3c751":"#b883e2");for(let j=-1;j<=1;j++)disk(j*7,-24,3,e.kind===5?"#fff3b0":"#ead6ff")}if(e.kind===2)for(let k=0;k<4;k++){disk(-11+k*7,-13-Math.sin(e.d*.16+k)*5,4,'#ff834b');disk(-11+k*7,-13,2,'#ffde87');}g.restore();rounded(x-16,y-26,32,5,2,'#402922');g.fillStyle='#bbf588';g.fillRect(x-15,y-25,30*e.hp/e.max,3)}
+ drawKnifeZone();
+ for(const tower of s.towers){const [x,y]=center(tower.i%N,tower.i/N|0);defender(tower,x,y);if(s.active&&tower.slow){rounded(x+9,y-31,22,12,5,'#ffd23f','#8a5a1c');disk(x+13,y-18,2,'#ffd23f');g.font='900 9px system-ui';g.textAlign='center';g.fillStyle='#5a3410';g.fillText('+1s',x+20,y-22)}if(tower.kind>=3){rounded(x-14,y-30,28,9,3,['#17151d','#416480','#ffe8ec'][tower.kind-3]);label(['•••','━','+'][tower.kind-3],x,y-22,'900 11px system-ui',tower.kind===5?'#e95a71':'#d6dbef')}for(let k=1;k<tower.level;k++)disk(x-12+k*5,y+17,2,'#ffe094');if((tower.hp??120)<120){rounded(x-15,y+21,30,4,2,'#5c3534');rounded(x-15,y+21,30*tower.hp/120,4,2,'#94e9b2')}}
+ for(const e of s.enemies){if(e.kind===6&&e.hp>0){const [x,y]=pos(e.d);disk(x,y,CHEESE,'#ffd34a10');g.save();g.setLineDash([4,7]);g.beginPath();g.arc(x,y,CHEESE,0,7);g.strokeStyle='#ffd34a66';g.lineWidth=2;g.stroke();g.restore()}}
+ for(const e of s.enemies){const [x,y]=pos(e.d),kd=e.kind||0,wob=quiet?0:Math.sin(e.d*.12+e.step)*1.6;g.save();g.translate(x,y);const scale=SIZE[kd]??1;g.scale(scale,scale);
+  if(kd===7)disk(0,8,22,'#2a142055');
+  if(kd===6)cheese(wob);else bread(0,0,true,0,wob);
+  if(kd===4||kd===5){rounded(-13,-23,26,8,2,kd===5?"#f3c751":"#b883e2");for(let j=-1;j<=1;j++)disk(j*7,-24,3,kd===5?"#fff3b0":"#ead6ff")}
+  if(kd===7){for(const o of [-7,0,7])line(o-3,-13+wob,o+3,-6+wob,'#4a5332',2);g.fillStyle='#e89a3c';g.beginPath();g.moveTo(-10,-17);g.lineTo(-12,-26);g.lineTo(-5,-21);g.lineTo(0,-28);g.lineTo(5,-21);g.lineTo(12,-26);g.lineTo(10,-17);g.closePath();g.fill();g.strokeStyle='#7a4320';g.lineWidth=1.5;g.stroke()}
+  if(kd===2)for(let k=0;k<4;k++){disk(-11+k*7,-13-Math.sin(e.d*.16+k)*5,4,'#ff834b');disk(-11+k*7,-13,2,'#ffde87');}
+  g.restore();const bw=kd===7?72:32,by=kd===7?y-80:y-26;rounded(x-bw/2,by,bw,5,2,'#402922');g.fillStyle=kd===6?'#ffd23f':'#bbf588';g.fillRect(x-bw/2+1,by+1,(bw-2)*Math.max(0,e.hp)/e.max,3);
+  if(kd===7)label(Math.max(0,Math.ceil(e.hp)).toLocaleString()+' HP',x,by-5,'900 11px system-ui','#ffd27a')}
  for(const f of anim){
   const k=1-f.ttl/f.duration;g.save();g.globalAlpha=cap(1-k*k,0,1);
   if(f.txt){
@@ -315,6 +417,7 @@ function draw(){
   }
   g.restore()
  }
+ drawKnifeBlade();
  if(s.active&&s.paused){rounded(339,5,222,27,10,'#112d29f2','#ffdf8c');label('PAUSED  ·  BUILD & UPGRADE',450,23,'800 12px system-ui','#ffe3a3')}
 }
 function frame(ms){
@@ -324,6 +427,7 @@ function frame(ms){
  if(s.active&&!s.paused){
   const scaled=Number($("speed").value)*dt,steps=Math.ceil(scaled*40);
   for(let j=0;j<steps&&s.active;j++)tick(scaled/steps);
+  if(s.active&&s.knife)knifeStep(dt);
   if(ms-hudAt>240){hudAt=ms;refresh()}dirty=true
  }
  if(autoAt&&autoAt<fx&&!s.active&&!s.done&&$("auto").checked)start();

@@ -1478,6 +1478,235 @@
       "version": 9,
       "generator": "ASSISTANT",
       "sha256": "ab26215bc892cbe89e369c368adc406e5fafd6ce5caeb94b0bac19287197032d"
+    },
+    {
+      "title": "Bread Tower Defense 2.0",
+      "description": "Defend the bakery through 1,000 waves. Grilled cheese slows towers, rare bosses test your build, and a chopping hazard changes the board.",
+      "tags": [
+        "Tower defense",
+        "Strategy",
+        "Procedural routes"
+      ],
+      "id": "week4-bread-tower-defense",
+      "path": "game-final-bread-tower-defense.html",
+      "version": 5,
+      "week": 4,
+      "generator": "ROUND 8",
+      "sha256": "ed36f1344a5132ddb25655f332b60794b0efdd81a4c196f16d16afc8e7264d7d"
+    },
+    {
+      "id": "week4-cute-anime-verity",
+      "title": "Breakwater City",
+      "description": "Explore the harbor, meet Roy, and take on six jobs with distinct assignments around the city.",
+      "tags": [
+        "Open city",
+        "Scooter",
+        "Color customization"
+      ],
+      "path": "game-final-cute-anime-verity.html",
+      "week": 4,
+      "version": 9,
+      "generator": "ROUND 8",
+      "sha256": "21176650f17b59fe9b284c154c57614fb276b4d4a127a2cc2987ac6cc494c8f3"
+    },
+    {
+      "id": "week4-e-bike-life",
+      "title": "E-bike life",
+      "description": "Ride around town, customize your e-bike, and try wheelies with a redesigned bike, rider, and cockpit.",
+      "tags": [
+        "bikes",
+        "tricks"
+      ],
+      "path": "game-final-e-bike-life.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ROUND 8",
+      "sha256": "bf5c7156a4823ce0c73df57d08a611232e379b11779f0bd3fae432a7cb189cbc"
+    },
+    {
+      "id": "week4-football-fusion",
+      "title": "Football Fusion",
+      "description": "Call plays from a diagrammed playbook, see the field in a wider broadcast view, and follow the active player marker.",
+      "tags": [
+        "football",
+        "sports",
+        "single-player"
+      ],
+      "path": "game-final-football-fusion.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ROUND 8",
+      "sha256": "2f33f3d7228f676bcf9f362ba0db0ac1dcddb0336905502eaae423450530936a"
+    },
+    {
+      "id": "week4-gather-defend-survie",
+      "title": "Gather, Defend, Survive",
+      "description": "Mine and defend through a tougher four-boss relic siege with ten seconds to repair between fights.",
+      "tags": [
+        "defense",
+        "mining"
+      ],
+      "path": "game-final-gather-defend-survie.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ROUND 8",
+      "sha256": "991375763a34f36f1d900106f3d158ed3e41c53533528467ea03f5833310b15f"
+    },
+    {
+      "id": "week4-goal-line",
+      "title": "Goal Line",
+      "description": "Play offense, defense, and special teams through changing weather, drive the field, and earn stat boosts with touchdowns.",
+      "tags": [
+        "sports",
+        "first-person"
+      ],
+      "path": "game-final-goal-line.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ROUND 8",
+      "sha256": "c63170a42f9b0d22e0d259d664d60bc344fed1390f73313748e10be1cb7ca0ba"
+    },
+    {
+      "id": "week4-hospital-steps",
+      "title": "Hospital Steps",
+      "description": "Escape the hospital in three hits or fewer. Search medical bays, avoid slippery tables, and craft a grip aid from your backpack.",
+      "tags": [
+        "horror",
+        "exploration"
+      ],
+      "path": "game-final-hospital-steps.html",
+      "week": 4,
+      "version": 9,
+      "generator": "ROUND 8",
+      "sha256": "0d97da604c8b80eddefee3a40f798696c227be0ac3fb12eb28fe83690994afcb"
+    },
+    {
+      "id": "week4-lawyer-simulator",
+      "title": "Lawyer Simulator",
+      "description": "Finish the parkour, face the Neighbor, and take on a special courtroom case with an after-hours witness.",
+      "tags": [
+        "management",
+        "dialogue"
+      ],
+      "path": "game-final-lawyer-simulator.html",
+      "week": 4,
+      "version": 9,
+      "generator": "ROUND 8",
+      "sha256": "c0f7c44581e8f218782a8ee0e89b78a8bb4e167b64331f8b246daa51c3e59dc3"
+    },
+    {
+      "id": "week4-monster-mon",
+      "title": "Monster Mon",
+      "description": "Explore the six-route expedition or use your own reusable route code to generate a field survey.",
+      "tags": [
+        "monster catching",
+        "adventure"
+      ],
+      "path": "game-final-monster-mon.html",
+      "week": 4,
+      "version": 4,
+      "generator": "ROUND 8",
+      "sha256": "f3a84fed3e2d59933be3f02df66e19b10c53d8e88f76be5c6b8227246e07503f"
+    },
+    {
+      "id": "week4-motocross-life",
+      "title": "Motocross Life",
+      "description": "Race four motocross circuits and the Bonneville drag strip, or drop a ramp for a stunt.",
+      "tags": [
+        "bikes",
+        "racing"
+      ],
+      "path": "game-final-motocross-life.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ROUND 8",
+      "sha256": "3246b5b59d8db81b19c7cecc0b44d91b619694ecb65e4f4b64ca2dd679d6243f"
+    },
+    {
+      "title": "Motor Grounds",
+      "description": "Race the city circuit, see pedestrians on the sidewalks, and practise wheelies while navigating traffic.",
+      "tags": [
+        "Racing",
+        "Motorcycles",
+        "Free roam"
+      ],
+      "id": "week4-motor-grounds",
+      "path": "game-final-motor-grounds.html",
+      "version": 4,
+      "week": 4,
+      "generator": "ROUND 8",
+      "sha256": "8bb79c37500426669c4904baa9b46052ac563edbb0732dd1966d7156aea64bd5"
+    },
+    {
+      "id": "week4-race-cat",
+      "title": "Race Cat",
+      "description": "Race three themed courses with 3D cars, terrain, and scenery, and spend yarn on upgrades.",
+      "tags": [
+        "racing",
+        "cats"
+      ],
+      "path": "game-final-race-cat.html",
+      "week": 4,
+      "version": 7,
+      "generator": "ROUND 8",
+      "sha256": "f1519da32f652eabd576e685d97ef6a817dd135cca896d913630e4f48a96344e"
+    },
+    {
+      "id": "week4-rocket-leagues-brother",
+      "title": "The Rocket League’s Brother",
+      "description": "Play car soccer and choose from eight previewable engine sounds in the Garage.",
+      "tags": [
+        "sports",
+        "cars"
+      ],
+      "path": "game-final-rocket-leagues-brother.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ROUND 8",
+      "sha256": "8dde38f4712bb0fedd7b32d57e0a2282297a379691d0a89d06d9817c4b1ae78b"
+    },
+    {
+      "id": "week4-south-park-simulator",
+      "title": "South Park Simulator",
+      "description": "Explore the low-poly town and go inside the school to meet staff.",
+      "tags": [
+        "adventure",
+        "school sim"
+      ],
+      "path": "game-final-south-park-simulator.html",
+      "week": 4,
+      "version": 8,
+      "generator": "ROUND 8",
+      "sha256": "30f9da83aa8400fee01ecc40a9741d09473770aa363de3408c18d44527f5ca13"
+    },
+    {
+      "id": "week4-speed-glory",
+      "title": "Speed Glory",
+      "description": "Drive out of the city into a connected forest, explore the water, and discover boats and trail-running gear.",
+      "tags": [
+        "racing",
+        "driving",
+        "customization"
+      ],
+      "path": "game-final-speed-glory.html",
+      "week": 4,
+      "version": 6,
+      "generator": "ROUND 8",
+      "sha256": "3bbab673ba0dd1d9191ce0c2441494b44f4c7d6be1a3bca4caeab2a0e37e6b88"
+    },
+    {
+      "id": "week4-subway-runner",
+      "title": "Subway Surfers",
+      "description": "Run through dusk-lit tracks with customizable outfits, skin tones, and five guard-dog breeds.",
+      "tags": [
+        "runner",
+        "arcade"
+      ],
+      "path": "game-final-subway-runner.html",
+      "week": 4,
+      "version": 10,
+      "generator": "ROUND 8",
+      "sha256": "a661c41fab59cfa109c4755c89f1a7f4d47a05bd5d329ab402c98256c265c54e"
     }
   ]
 }
